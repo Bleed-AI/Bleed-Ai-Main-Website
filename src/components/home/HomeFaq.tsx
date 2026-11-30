@@ -58,7 +58,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: (
       <>
         <strong>
-          {TRIAL.length} on {TRIAL.slots}, free.
+          {TRIAL.length} on 2 services, free.
         </strong>{" "}
         We pick the services most likely to show you something real fast: your first posts, an article, an AI search check or a first campaign. You judge the work, then decide.
       </>

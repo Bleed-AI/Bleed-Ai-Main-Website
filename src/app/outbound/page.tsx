@@ -16,6 +16,9 @@ import { outcomeById, PRICE_LINE } from "@/lib/slots";
 
 const OUTCOME = "outbound" as const;
 const outcome = outcomeById(OUTCOME);
+// Outbound is waitlist only until its live switch is on (Taha ruling #32, 2026-11-30): no free weeks promised here.
+// The button still goes to the start form (/trial/?outcome=outbound, sent to app.bleedai.com/start), where outbound is the waitlist.
+const OUTBOUND_LIST = "Join the outbound list";
 
 export const metadata: Metadata = buildMeta({
   title: `${outcome.name}: ${outcome.title}`,
@@ -63,6 +66,7 @@ export default function OutboundPage() {
         }
         sub="We find the companies showing the signals your best customers showed, reach the people who decide by email and LinkedIn, and handle every reply until a call is on your calendar."
         points={["Buyers found by signal", "Email and LinkedIn on the same people", "Every reply handled for you"]}
+        buttonLabel={OUTBOUND_LIST}
       />
 
       <StatsStrip />
@@ -106,7 +110,7 @@ export default function OutboundPage() {
             }
             sub={`Test one market on two services, or run email and LinkedIn on the same buyers with four, where the fourth is free. ${PRICE_LINE}.`}
           />
-          <OutcomePackages outcome={OUTCOME} />
+          <OutcomePackages outcome={OUTCOME} showTrial={false} />
           <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] leading-relaxed text-[#9099b8]">
             Most clients start on a plan, find the market that bites, then step up to the{" "}
             <a href="#specialist" className="font-semibold text-white underline decoration-[#B1130F] underline-offset-4 hover:text-[#ff5a52]">
@@ -145,10 +149,12 @@ export default function OutboundPage() {
         outcome={OUTCOME}
         title={
           <>
-            See the replies <em className="hd-em">before you pay.</em>
+            Outbound email is opening in <em className="hd-em">small groups.</em>
           </>
         }
-        sub="Two weeks free. We pick the buyers with you, write the emails, send them and hand you every reply."
+        sub="Join the list and we tell you when your inboxes are ready."
+        buttonLabel={OUTBOUND_LIST}
+        footnote={false}
       />
 
       <Footer />

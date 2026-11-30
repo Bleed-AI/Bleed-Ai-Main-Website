@@ -47,7 +47,7 @@ export default function HomeFinalCta() {
           <em>starts with a free trial.</em>
         </h2>
         <p>
-          {TRIAL.length} on {TRIAL.slots}, made for you to judge. Then pick your plan, keep the services that work and swap the rest.
+          {TRIAL.length} on 2 services, made for you to judge. Then pick your plan, keep the services that work and swap the rest.
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href={TRIAL.href} className="btn-red" style={{ fontSize: 15.5, padding: "15px 32px" }}>

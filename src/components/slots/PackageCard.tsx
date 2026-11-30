@@ -12,6 +12,7 @@ export default function PackageCard({
   items,
   featured = false,
   trialOutcome,
+  showTrial = true,
 }: {
   id: string;
   name: string;
@@ -19,6 +20,8 @@ export default function PackageCard({
   items: PackageItem[];
   featured?: boolean;
   trialOutcome?: string;
+  /** false on /outbound/ while outbound is waitlist only (ruling #32 2026-11-30). */
+  showTrial?: boolean;
 }) {
   const count = itemsSlotCount(items);
   const pass = itemsPassThroughMonthly(items);
@@ -87,12 +90,14 @@ export default function PackageCard({
           Get started with this plan
         </a>
         <div className="flex flex-col gap-2 sm:flex-row xl:flex-col">
-          <a
-            href={trialHref}
-            className="flex-1 rounded-full border border-[#2a2a3e] px-5 py-2.5 text-center text-[13.5px] font-semibold text-white/90 hover:border-white/30"
-          >
-            Try it free first
-          </a>
+          {showTrial && (
+            <a
+              href={trialHref}
+              className="flex-1 rounded-full border border-[#2a2a3e] px-5 py-2.5 text-center text-[13.5px] font-semibold text-white/90 hover:border-white/30"
+            >
+              Try it free first
+            </a>
+          )}
           <a href={customiseHref(id)} className="flex-1 py-2 text-center text-[13px] font-semibold text-[#9099b8] hover:text-white">
             Customise
           </a>

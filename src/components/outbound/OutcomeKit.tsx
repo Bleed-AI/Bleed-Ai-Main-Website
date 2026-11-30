@@ -79,6 +79,7 @@ export function OutcomeHero({
   sub,
   points,
   aside,
+  buttonLabel,
 }: {
   outcome: string;
   name: string;
@@ -86,6 +87,8 @@ export function OutcomeHero({
   sub: ReactNode;
   points: string[];
   aside?: ReactNode;
+  /** Overrides the hero button label (outbound while it is waitlist only, ruling #32 2026-11-30). */
+  buttonLabel?: string;
 }) {
   return (
     <section className="relative -mt-14 overflow-hidden px-5 pb-16 pt-16 sm:-mt-[58px] sm:px-8 sm:pb-20 sm:pt-28">
@@ -107,7 +110,7 @@ export function OutcomeHero({
           From <span className="text-white">{money(priceFor(MIN_SLOTS))} a month</span> ({MIN_SLOTS} services at {money(SLOT_PRICE)}) &middot; Every 4th free &middot; Month to month
         </Reveal>
         <Reveal delay={160} className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-5">
-          <FreeWeeksButton outcome={outcome} />
+          <FreeWeeksButton outcome={outcome} label={buttonLabel} />
           <a href="#packages" className="text-[14.5px] font-semibold text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white">
             See the plans
           </a>
@@ -192,7 +195,20 @@ export function PageFaq({ items }: { items: { q: string; a: ReactNode }[] }) {
   );
 }
 
-export function PageCta({ outcome, title, sub }: { outcome: string; title: ReactNode; sub: ReactNode }) {
+/** buttonLabel and footnote={false}: outbound while it is waitlist only (ruling #32 2026-11-30); defaults unchanged. */
+export function PageCta({
+  outcome,
+  title,
+  sub,
+  buttonLabel,
+  footnote = true,
+}: {
+  outcome: string;
+  title: ReactNode;
+  sub: ReactNode;
+  buttonLabel?: string;
+  footnote?: boolean;
+}) {
   return (
     <section className="px-5 pb-24 pt-6 sm:px-8">
       <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-[#B1130F]/40 bg-[linear-gradient(160deg,#1a0d10,#0b0b14_60%)] px-6 py-14 text-center sm:px-12 sm:py-20">
@@ -200,12 +216,14 @@ export function PageCta({ outcome, title, sub }: { outcome: string; title: React
         <h2 className="relative font-display text-[30px] font-bold leading-[1.1] text-white sm:text-[46px]">{title}</h2>
         <p className="relative mx-auto mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#9099b8] sm:text-[17px]">{sub}</p>
         <div className="relative mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <TrialButton outcome={outcome} />
+          <TrialButton outcome={outcome} label={buttonLabel} />
           <GhostButton href="/pricing/">See pricing</GhostButton>
         </div>
-        <p className="relative mt-5 text-[12.5px] text-[#9099b8]">
-          {TRIAL.length} free on {TRIAL.slots}. Then month to month, from {money(priceFor(MIN_SLOTS))}.
-        </p>
+        {footnote && (
+          <p className="relative mt-5 text-[12.5px] text-[#9099b8]">
+            {TRIAL.length} free on {TRIAL.slots}. Then month to month, from {money(priceFor(MIN_SLOTS))}.
+          </p>
+        )}
       </Reveal>
     </section>
   );

@@ -5,7 +5,7 @@ const PRINT = [
   { h: "Month to month", b: `Billed monthly on a card subscription. No contract, no minimum term. Paying another way (bank transfer or invoice) adds a ${PROCESSING_FEE_PCT}% processing fee.` },
   { h: "Outside costs at cost", b: "A few services need outside software or postage, like a LinkedIn automation seat or printed cards. You pay what it costs us, no markup, and you see it before you start." },
   { h: "Change your plan monthly", b: "Swap any service for another, add services, drop services or pause. Changes start with your next month." },
-  { h: "Free trial", b: `${TRIAL.length} on ${TRIAL.slots}, for qualified companies. We pick the services most likely to work for you, together.` },
+  { h: "Free trial", b: `${TRIAL.length} on 2 services, for qualified companies. We pick the services most likely to work for you, together.` },
   { h: "Founding price", b: `${money(SLOT_PRICE)} a service. ${PRICE_LINE}, with every ${FREE_EVERY}th service free on top.` },
 ];
 

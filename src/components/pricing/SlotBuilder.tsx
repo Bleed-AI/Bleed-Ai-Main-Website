@@ -478,7 +478,7 @@ function Summary({
           Try it free first
         </a>
         <p className="mt-1 text-center text-[11.5px] text-[#505570]">
-          We launch within 48 hours of the call. The free trial runs {TRIAL.slots} for {TRIAL.length}, for qualified companies.
+          We launch within 48 hours of the call. The free trial runs 2 services for {TRIAL.length}, for qualified companies.
         </p>
       </div>
     </div>

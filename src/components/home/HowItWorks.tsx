@@ -6,7 +6,7 @@ const STEPS = [
   {
     n: "1",
     title: "Try it free",
-    body: `${TRIAL.length} on ${TRIAL.slots}, picked for what will work for you first. Posts, an article, an AI search check or a campaign, made for you to judge.`,
+    body: `${TRIAL.length} on 2 services, picked for what will work for you first. Posts, an article, an AI search check or a campaign, made for you to judge.`,
   },
   {
     n: "2",

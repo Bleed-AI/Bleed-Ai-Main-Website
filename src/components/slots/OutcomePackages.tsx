@@ -11,10 +11,13 @@ export default function OutcomePackages({
   outcome,
   builderHref = "/pricing/#builder",
   animate = false,
+  showTrial = true,
 }: {
   outcome: OutcomeId;
   builderHref?: string;
   animate?: boolean;
+  /** false on /outbound/ only, while outbound is waitlist only (ruling #32 2026-11-30). */
+  showTrial?: boolean;
 }) {
   const pkgs = packagesFor(outcome);
   const cards = pkgs.length + 1 + (outcome === "outbound" ? 1 : 0);
@@ -24,7 +27,7 @@ export default function OutcomePackages({
     <div className={`grid gap-6 pt-3 ${cols}`}>
       {pkgs.map((p, i) => (
         <div key={p.id} {...rise(i)}>
-          <PackageCard id={p.id} name={p.name} pitch={p.pitch} items={p.items} featured={p.featured} trialOutcome={outcome} />
+          <PackageCard id={p.id} name={p.name} pitch={p.pitch} items={p.items} featured={p.featured} trialOutcome={outcome} showTrial={showTrial} />
         </div>
       ))}
       {outcome === "outbound" && (
