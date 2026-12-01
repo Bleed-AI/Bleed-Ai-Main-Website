@@ -156,11 +156,11 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             Ready to reach your buyers?
           </h2>
           <p className="text-white/60 text-[15px] leading-relaxed mb-8 max-w-lg mx-auto">
-            See the replies before you pay us. Apply for a trial, or book a call to talk it through.
+            Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready. Or book a call to talk it through.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="/trial" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#B1130F] text-white font-semibold text-[15px] hover:scale-105 transition-transform">
-              Apply for a trial
+            <a href="/trial/?outcome=outbound" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#B1130F] text-white font-semibold text-[15px] hover:scale-105 transition-transform">
+              Join the outbound list
             </a>
             <a href="/book-call" className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-white/15 text-white font-semibold text-[15px] hover:border-white/40 transition-colors">
               Book a call

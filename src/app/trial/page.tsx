@@ -8,7 +8,7 @@ import { FREE_EVERY, MIN_SLOTS, PRICE_LINE, SLOT_PRICE, SWAP_LINE, TRIAL, money,
 
 export const metadata: Metadata = buildMeta({
   title: "Start a free trial",
-  description: "A free 2 week trial on 1 to 2 services for B2B companies that already sell. Pick what you want to try, we run it, and you see the work before you pay.",
+  description: "A free 2 week trial on 2 services for B2B companies that already sell. Pick what you want to try, we run it, and you see the work before you pay.",
   path: "/trial",
   noindex: false,
 });

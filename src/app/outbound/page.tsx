@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: "How fast is the first send?",
-    a: "We launch within 48 hours of sign-off. The first emails go out once the sending accounts are warmed, and replies typically start 2 to 3 weeks from launch.",
+    a: "Outbound email is opening in small groups. Every campaign sends from its own warmed inboxes, and those take a few weeks to get ready, so we open a few at a time. Join the list and we tell you when your inboxes are ready.",
   },
   {
     q: "What if a market does not bite?",
@@ -67,6 +67,7 @@ export default function OutboundPage() {
         sub="We find the companies showing the signals your best customers showed, reach the people who decide by email and LinkedIn, and handle every reply until a call is on your calendar."
         points={["Buyers found by signal", "Email and LinkedIn on the same people", "Every reply handled for you"]}
         buttonLabel={OUTBOUND_LIST}
+        hint="Every campaign sends from its own warmed inboxes, and those take a few weeks to get ready, so we open a few at a time."
       />
 
       <StatsStrip />

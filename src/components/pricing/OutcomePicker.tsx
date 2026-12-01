@@ -148,7 +148,7 @@ export default function OutcomePicker() {
                   How {outcome.name} works &rarr;
                 </a>
               </div>
-              <OutcomePackages outcome={outcome.id} builderHref="#builder" animate />
+              <OutcomePackages outcome={outcome.id} builderHref="#builder" animate showTrial={outcome.id !== "outbound"} />
             </div>
           ) : (
             <p className="mt-6 text-center text-[13.5px] text-[#505570]">Pick a package above to see its plans.</p>

@@ -112,7 +112,7 @@ export default function StartFlow({
         <p className="mt-2 text-[14px] leading-relaxed text-[#9099b8]">
           {trial
             ? "15 minutes. We check the fit, agree what your trial services should do, and start."
-            : "15 minutes. We review your pick before the call, confirm the details with you, and launch within 48 hours."}
+            : "15 minutes. We review your pick before the call and agree the details and your start date with you."}
           {emailFailed ? "" : ` We sent a copy to ${f.email.trim()}.`}
         </p>
         <div className="mt-4 overflow-hidden rounded-xl bg-white">
@@ -130,8 +130,8 @@ export default function StartFlow({
       </h3>
       <p className="mt-2 text-[14px] leading-relaxed text-[#9099b8]">
         {trial
-          ? `The trial runs on 1 or 2 services, not a whole plan, for ${TRIAL.length}. It is for B2B companies that already sell. Pick the one or two you want to see first.`
-          : "Send us your pick. We review it before the call, then a short call to confirm, and we launch within 48 hours."}
+          ? `The trial runs on 2 services, not a whole plan, for ${TRIAL.length}. It is for B2B companies that already sell. Pick the two you want to see first.`
+          : "Send us your pick. We review it before the call, then a short call to confirm the details and your start date."}
       </p>
 
       {!trial && lines.length > 0 && (
@@ -208,7 +208,7 @@ export default function StartFlow({
           <>
             Rather skip the trial?{" "}
             <button type="button" onClick={() => setMode("book")} className="font-semibold text-[#ff6b67] underline decoration-[#ff6b67]/40 underline-offset-4">
-              Book a call and launch your plan in 48 hours
+              Book a call and plan your start
             </button>
           </>
         ) : (

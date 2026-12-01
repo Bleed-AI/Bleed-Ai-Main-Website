@@ -25,6 +25,9 @@ import {
 } from "@/lib/slots";
 import ServiceSample from "./ServiceSample";
 
+// The outbound pages button while outbound is waitlist only (rulings #32 and #38), as on /outbound.
+const OUTBOUND_LIST = "Join the outbound list";
+
 function passThroughText(s: Slot): string | null {
   const p = s.passThrough;
   if (!p) return null;
@@ -89,7 +92,9 @@ export default function SlotPage({ id }: { id: string }) {
   const soon = s.status === "soon";
   const pass = passThroughText(s);
   const addHref = `/pricing/?slots=${s.id}:1#builder`;
-  const trialHref = soon ? TRIAL.href : `${TRIAL.href}?services=${s.id}:1`;
+  // Outbound is waitlist only until its live switch is on (rulings #32 and #38): no free weeks promised on its pages.
+  const waitlist = s.theme === "outbound";
+  const trialHref = waitlist ? `${TRIAL.href}?outcome=outbound` : soon ? TRIAL.href : `${TRIAL.href}?services=${s.id}:1`;
   // One plain, quotable sentence with the name and the sticker price, built as a single string so it is
   // one text node in the HTML (AI assistants quote provider pages; campaign-master Notion 41addcc6-efa6-812c).
   const priceSentence = servicePriceSentence(s);
@@ -137,7 +142,7 @@ export default function SlotPage({ id }: { id: string }) {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href={trialHref} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">
-                {soon ? TRIAL.label : `Try this service free`}
+                {waitlist ? OUTBOUND_LIST : soon ? TRIAL.label : `Try this service free`}
                 <Arrow />
               </a>
               {!soon && (
@@ -153,7 +158,7 @@ export default function SlotPage({ id }: { id: string }) {
             </div>
             {!soon && (
               <p className="mt-3 text-[12.5px] text-[#9099b8]">
-                Free for {TRIAL.length} on {TRIAL.slots}, for B2B companies that already sell.
+                {waitlist ? `Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready.` : `Free for ${TRIAL.length} on ${TRIAL.slots}, for B2B companies that already sell.`}
               </p>
             )}
           </div>
@@ -339,14 +344,24 @@ export default function SlotPage({ id }: { id: string }) {
       <section className="px-4 pb-24 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-4xl rounded-3xl border border-[#B1130F]/40 bg-[radial-gradient(120%_120%_at_50%_0%,#2a0d0c_0%,#0d0d16_60%)] px-6 py-10 text-center sm:px-10">
           <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-            Try it before you <em className="hd-em">pay for it.</em>
+            {waitlist ? (
+              <>
+                Outbound email is opening in <em className="hd-em">small groups.</em>
+              </>
+            ) : (
+              <>
+                Try it before you <em className="hd-em">pay for it.</em>
+              </>
+            )}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-[#c3c8dc]">
-            Free for {TRIAL.length} on {TRIAL.slots}. If it works, keep it at the founding price. If it doesn't, swap it for another service.
+            {waitlist
+              ? "Join the list and we tell you when your inboxes are ready."
+              : `Free for ${TRIAL.length} on ${TRIAL.slots}. If it works, keep it at the founding price. If it doesn't, swap it for another service.`}
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={trialHref} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">
-              {TRIAL.label}
+              {waitlist ? OUTBOUND_LIST : TRIAL.label}
               <Arrow />
             </a>
             <a href="/pricing/" className="inline-flex items-center justify-center rounded-full border border-[#2a2a3e] px-7 py-3.5 text-[15px] font-semibold text-white/90 hover:border-white/30">

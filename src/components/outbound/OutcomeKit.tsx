@@ -80,6 +80,7 @@ export function OutcomeHero({
   points,
   aside,
   buttonLabel,
+  hint,
 }: {
   outcome: string;
   name: string;
@@ -89,6 +90,8 @@ export function OutcomeHero({
   aside?: ReactNode;
   /** Overrides the hero button label (outbound while it is waitlist only, ruling #32 2026-11-30). */
   buttonLabel?: string;
+  /** Replaces the trial line under the hero button (outbound while it is waitlist only, ruling #38 2026-12-01). */
+  hint?: string;
 }) {
   return (
     <section className="relative -mt-14 overflow-hidden px-5 pb-16 pt-16 sm:-mt-[58px] sm:px-8 sm:pb-20 sm:pt-28">
@@ -116,7 +119,7 @@ export function OutcomeHero({
           </a>
         </Reveal>
         <Reveal delay={200}>
-          <CallLink outcome={outcome} className="mx-auto mt-4 max-w-xl" />
+          <CallLink outcome={outcome} sub={hint} className="mx-auto mt-4 max-w-xl" />
         </Reveal>
         <Reveal delay={240} className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2.5">
           {points.map((p) => (

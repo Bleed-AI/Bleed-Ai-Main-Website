@@ -467,7 +467,7 @@ export const TRIAL = {
   short: "Get 2 free weeks",
   sub: "Start with your website and work email. Your first pieces are waiting when you sign in. No card.",
   length: "2 weeks",
-  slots: "1 to 2 services",
+  slots: "2 services",
 };
 
 // ---------- helpers ----------

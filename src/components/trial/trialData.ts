@@ -1,6 +1,6 @@
 import { OUTCOMES, PACKAGES, SLOTS, packagesFor, type OutcomeId, type PackageItem, type Slot } from "@/lib/slots";
 
-/** The trial runs on 1 to 2 slots (TRIAL.slots in the config). */
+/** The trial runs on 2 slots (TRIAL.slots in the config). */
 export const TRIAL_MAX = 2;
 
 /**

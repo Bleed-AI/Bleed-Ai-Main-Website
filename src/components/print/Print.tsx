@@ -67,10 +67,10 @@ export function FreeWeeksButton({ outcome, label = TRIAL.label, className = "" }
 }
 
 /** Under the free weeks button: what starting takes, then the quiet second door (a call, as a text link). */
-export function CallLink({ outcome, lead = "Prefer to talk first?", className = "" }: { outcome?: string; lead?: string; className?: string }) {
+export function CallLink({ outcome, lead = "Prefer to talk first?", sub = TRIAL.sub, className = "" }: { outcome?: string; lead?: string; sub?: string; className?: string }) {
   return (
     <p className={`text-[13.5px] leading-relaxed text-[#9a9fb8] ${className}`}>
-      {TRIAL.sub} {lead}{" "}
+      {sub} {lead}{" "}
       <a href={outcome ? `${BOOK.href}?outcome=${outcome}` : BOOK.href} className="font-semibold text-white underline decoration-[#ff5a52]/60 underline-offset-4 hover:decoration-[#ff5a52]">
         Book a 15 min call with Taha
       </a>
