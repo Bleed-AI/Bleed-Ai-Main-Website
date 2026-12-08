@@ -84,8 +84,8 @@ export default function PrivacyPolicyPage() {
                 content).
               </li>
               <li>
-                Information you submit when booking a strategy call or joining
-                an outbound sprint (e.g. website URL, ICP, funnel details,
+                Information you submit when booking a strategy call or starting
+                a trial or a paid service (e.g. website URL, ICP, funnel details,
                 revenue goals).
               </li>
               <li>
