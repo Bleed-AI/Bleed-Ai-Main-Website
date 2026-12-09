@@ -20,7 +20,7 @@ import Footer from "@/components/Footer";
 // Round 2 (2026-10-30): visitor word is "service" (code keeps "slot"). The strategy-call popups (ExitPopup,
 // SidePopup, BookWidget) and the ROI band left the homepage; the ROI calculator lives on /outbound.
 // Outcome cards are text only; Demos holds the four realistic examples.
-// Previous homepage is archived at /home-v2 (noindex). Revert: branch pre-home-v2-swap-backup.
+// Previous homepage: branch pre-home-v2-swap-backup (the /home-v2 and /home-test copies were removed 2026-12-09: they sold the retired Sprint).
 export default function Home() {
   return (
     <main className="bai relative overflow-x-clip">

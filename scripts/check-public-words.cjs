@@ -10,7 +10,7 @@ const BANNED = [
   { re: /[–—]/, why: "no em or en dashes" },
 ];
 // Legacy pages outside the service model (old blog, tools, test homepages) are not scanned.
-const SLOT_EXEMPT = [/^blog\//, /^home-test\//, /^home-v2\//, /^industries\//, /^free-tools\//, /^book/, /^privacy-policy\//, /^terms\//];
+const SLOT_EXEMPT = [/^blog\//, /^industries\//, /^free-tools\//, /^book/, /^privacy-policy\//, /^terms\//];
 
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
