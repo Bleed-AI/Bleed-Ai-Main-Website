@@ -51,7 +51,7 @@ const FIRMS = [
   { name: "Linehaul Audit Group", line: "Built for very large shippers with their own audit team." },
 ];
 
-function AiChatExample() {
+export function AiChatExample() {
   const reduce = useReducedMotion();
   const { ref, inView } = useInView<HTMLDivElement>(0.35);
   const step = useSteps(inView, [900, 1500, 2100, 2700, 3200], reduce);
@@ -143,7 +143,7 @@ function LiIcon({ d, label }: { d: ReactNode; label: string }) {
   );
 }
 
-function LinkedInExample() {
+export function LinkedInExample() {
   const reduce = useReducedMotion();
   const { ref, inView } = useInView<HTMLDivElement>(0.35);
   const [n, setN] = useState(0);
@@ -267,7 +267,7 @@ function LinkedInExample() {
 
 /* ------------------------------------------------------------------ 3. Inbox (Outbound) */
 
-function InboxExample() {
+export function InboxExample() {
   const reduce = useReducedMotion();
   const { ref, inView } = useInView<HTMLDivElement>(0.35);
   const step = useSteps(inView, [1100], reduce);
@@ -343,7 +343,7 @@ function InboxExample() {
 
 /* ------------------------------------------------------------------ 4. Lead magnet app (Inbound Engine) */
 
-function CalculatorExample() {
+export function CalculatorExample() {
   const [spend, setSpend] = useState(85000);
   const [invoices, setInvoices] = useState(420);
   const yearly = Math.round((spend * 12 * 0.031) / 100) * 100;

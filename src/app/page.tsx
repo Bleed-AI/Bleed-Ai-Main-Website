@@ -1,9 +1,8 @@
 import Navigation from "@/components/Navigation";
-import HomeHero from "@/components/home/HomeHero";
-import StatsStrip from "@/components/StatsStrip";
-import Outcomes from "@/components/home/Outcomes";
-import HowItWorks from "@/components/home/HowItWorks";
-import Demos from "@/components/home/Demos";
+import HeroV3 from "@/components/home-v3/HeroV3";
+import ProofStrip from "@/components/home-v3/ProofStrip";
+import WorkTabs from "@/components/home-v3/WorkTabs";
+import StepsV3 from "@/components/home-v3/StepsV3";
 import HybridPackage from "@/components/home/HybridPackage";
 import RepliesMarquee from "@/components/RepliesMarquee";
 import Testimonials from "@/components/Testimonials";
@@ -14,22 +13,19 @@ import HomeFinalCta from "@/components/home/HomeFinalCta";
 import Footer from "@/components/Footer";
 
 // Homepage, slot model (2026-10-30). Inherits indexed SEO metadata from app/layout.tsx; do not add noindex here.
-// The old outbound sections (NotATool, SignalSheet, PassSystem, EveryDoor, InfraLine, AiFollowUp, TrialFlow,
-// Pricing, WhoIsThisFor) moved off the homepage; their files are kept for the Outbound page and older routes.
+// REDESIGN BRANCH redesign-hero-2026-12 (2026-12-11): the hero and the first sections are rebuilt with far less text
+// (design/redesign-hero-2026-12/DESIGN-PLAN.md). Hero words: lib/hero-copy.ts (ACTIVE_HERO is the one-line switch).
+// Replaced on this branch: HomeHero, StatsStrip, Outcomes, Demos, HowItWorks (files kept, only unhooked here).
 // Proof components (RepliesMarquee, Testimonials, ResultsMarqueeTest with id="results-section") stay unchanged (D12 veto).
-// Round 2 (2026-10-30): visitor word is "service" (code keeps "slot"). The strategy-call popups (ExitPopup,
-// SidePopup, BookWidget) and the ROI band left the homepage; the ROI calculator lives on /outbound.
-// Outcome cards are text only; Demos holds the four realistic examples.
 // Previous homepage: branch pre-home-v2-swap-backup (the /home-v2 and /home-test copies were removed 2026-12-09: they sold the retired Sprint).
 export default function Home() {
   return (
     <main className="bai relative overflow-x-clip">
       <Navigation />
-      <HomeHero />
-      <StatsStrip />
-      <Outcomes />
-      <Demos />
-      <HowItWorks />
+      <HeroV3 />
+      <ProofStrip />
+      <WorkTabs />
+      <StepsV3 />
       <HybridPackage />
       <RepliesMarquee />
       <Testimonials />

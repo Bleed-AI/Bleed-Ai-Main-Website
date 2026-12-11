@@ -1,0 +1,13 @@
+
+FAIL  http://localhost:3918/
+  visual tells: 7 (fails at 3)
+    - default font carries most of the text: "instrument sans"
+    - one italic word in a headline x6
+    - purple/blue gradient on 1 element(s)
+    - all-caps tracked small labels x47
+    - same shadow on 3+ siblings (1 group(s))
+    - emoji used as icons x8
+    - glow blobs / coloured big-blur shadows x3
+  copy: clean
+  refs: OK (8 images)
+  top fonts by text: instrument sans 10993 | arial 3332 | inter 159 | instrument serif 149
