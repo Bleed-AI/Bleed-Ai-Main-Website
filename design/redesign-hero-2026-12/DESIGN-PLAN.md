@@ -101,3 +101,12 @@ Taha's rulings arrived mid-build (campaign-master `clients/bleedai/strategy/dire
 | The 12 Dec session may reword it | Words stay in `src/lib/hero-copy.ts`. `positioning/POSITIONING.md` did not exist when the copy was written, so the `seen` words are mine (7 word headline). The old line (`team`) and the AI-only line (`shortlisted`) remain as switchable variants, previewable with `/?hero=team` and `/?hero=shortlisted`. |
 
 A fourth example was added for the "checked every month" tab: `src/components/home-v3/ScoreboardExample.tsx`, the shape of the monthly AI search check for the same invented client (Northwind Audit), inside a panel labelled Example. Its results are invented on purpose and are not a claim.
+
+## Judge rounds (fresh helpers who saw only the screenshots)
+
+| Round | AI-tell hunter | Eye path | Award and craft | What changed after it |
+|---|---|---|---|---|
+| 1 | 7 | 7 | 7.7 | The client app screenshot left the hero: as the hero picture it read as "software", and its trial notice ("you post it yourself") contradicts "done for you". The hero now shows the work (AI answer + LinkedIn post, one invented client). "B2B" added to the subline. Rating line added to the hero. Left edges aligned to the nav. Stats strip lost "85+ campaigns" (two 85s read as filler). Step 3 made a real step. Text contrast raised. |
+| 2 | 7 (tells) / 7 (eye path), one judge | | 7.7 | Showcase panel made flat (no second glow), cards top-aligned, the "Example client (invented)" label moved to the top of the panel. Stats strip removed from the page (it repeated the hero rating; file kept). Tabs open on the monthly scoreboard so the hero's ChatGPT answer is not repeated first; tabs are a 2x2 grid on phone (no hidden sideways scroll); inactive tab text brighter. The small app strip in the team section replaced by a legible crop of a post with Approved and Ask for a change. |
+
+No round reached 8 on every judge, so by the protocol this is NOT ready to ship; it is a branch to look at. What kept scores at 7: the red italic accent and Instrument fonts (kept on purpose, brand), the example being an invented client, and "who to hire" possibly reading as recruiting for a second.

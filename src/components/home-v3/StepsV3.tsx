@@ -10,13 +10,13 @@ import AppFrame from "./AppFrame";
 const STEPS = [
   { title: `Get ${TRIAL.length} free`, line: `${TRIAL.slots}, made for you to judge. No card.` },
   { title: "We do the work, you approve it", line: "Every piece waits for your yes. Ask for a change in plain words." },
-  { title: "Talk to us any time", line: `Every plan includes calls with Taha and the team. ${money(SLOT_PRICE)} a service a month, every ${FREE_EVERY}th free.` },
+  { title: "Stay on a plan that fits", line: `${money(SLOT_PRICE)} a month per service, every ${FREE_EVERY}th free, no contract. Calls with Taha and the team included.` },
 ];
 
 export default function StepsV3() {
   return (
     <section id="how-it-works" className="relative py-16 sm:py-24">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
         <div>
           <h2 className="font-display text-[32px] font-semibold leading-[1.05] text-white sm:text-[44px]">
             A team that <em className="hd-em whitespace-nowrap">does the work</em>
@@ -37,12 +37,21 @@ export default function StepsV3() {
           <FreeWeeksButton className="mt-10 w-full sm:w-auto sm:px-8" />
         </div>
 
-        <AppFrame
-          src="/images/redesign/app-article-approved.png"
-          phoneSrc="/images/redesign/app-article-approved-phone.png"
-          alt="Example from the BleedAI client app: an article approved by the client, ready to publish on their site"
-          path="app.bleedai.com/content"
-        />
+        <div className="mx-auto flex w-full max-w-[600px] flex-col gap-5">
+          <AppFrame
+            src="/images/redesign/app-post-card-phone.png"
+            alt="Example from the BleedAI client app: a LinkedIn post written for the client, just approved, with Ask for a change"
+            path="app.bleedai.com/content"
+          />
+          <div className="flex items-center gap-4 rounded-[18px] border border-white/[0.08] bg-[#11111a] p-4 sm:p-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/taha-headshot.jpg" alt="Taha Anwar, founder of BleedAI" className="h-16 w-16 shrink-0 rounded-full object-cover" />
+            <div>
+              <div className="text-[17px] font-semibold text-white">Taha Anwar, founder</div>
+              <div className="mt-0.5 text-[15px] leading-snug text-[#a3a6b8]">On your calls, with the team that does your work.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

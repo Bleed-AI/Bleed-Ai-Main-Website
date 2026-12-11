@@ -28,22 +28,18 @@ export interface HeroVariant {
   sub: string;
   /** Optional small proof line under the price. Must be a sourced row of the proof sheet. */
   note?: string;
-  /** Show the example AI answer card over the app picture (the Shortlisted picture). */
-  answerCard: boolean;
 }
 
 export const HERO_VARIANTS: Record<HeroVariantId, HeroVariant> = {
   seen: {
     lead: "When buyers ask who to hire,",
     accent: "it's you",
-    sub: "Our team gets you named in AI answers, posts on LinkedIn for you and reaches the buyers you want. You approve, we do the work.",
-    answerCard: true,
+    sub: "Our team gets your B2B company named in AI answers, posts on LinkedIn for you and reaches the buyers you want. You approve, we do the work.",
   },
   team: {
     lead: "The last marketing team",
     accent: "you'll ever hire",
     sub: "LinkedIn posts, articles, AI search and outreach for B2B companies. We do the work every month, you approve it.",
-    answerCard: false,
   },
   shortlisted: {
     lead: "Get named when buyers",
@@ -51,7 +47,6 @@ export const HERO_VARIANTS: Record<HeroVariantId, HeroVariant> = {
     sub: "We get B2B companies recommended by ChatGPT, Claude and Perplexity, and seen on LinkedIn. Done for you every month, you approve it.",
     // PROOF-AND-CREDIBILITY.md 1b, AI search study (bleedai.com/blog/ai-search-citation-study-2026/). Say "providers".
     note: "In our study of 80 AI answers, no provider was named more than 14 times.",
-    answerCard: true,
   },
 };
 

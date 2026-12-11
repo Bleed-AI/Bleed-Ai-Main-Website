@@ -25,7 +25,7 @@ export default function AppFrame({
   maxH?: number;
 }) {
   return (
-    <figure className={`relative ${className}`}>
+    <figure data-example="" className={`relative ${className}`}>
       <div className="rounded-[18px] border border-white/[0.09] bg-[#15151f] p-[10px] shadow-[0_40px_80px_-36px_rgb(0_0_0_/_0.75)]">
         <div className="flex items-center gap-3 px-1.5 pb-2.5 pt-0.5">
           <span aria-hidden="true" className="flex gap-1.5">

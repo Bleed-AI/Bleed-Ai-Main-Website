@@ -1,8 +1,9 @@
-
-PASS  C:/Users/taha0/AppData/Local/Temp/claude/s/075245149823/scratchpad/iso-fin.html
-  visual tells: 2 (fails at 3)
+FAIL  C:/Users/taha0/AppData/Local/Temp/claude/s/075245149823/scratchpad/iso-fin.html
+  visual tells: 4 (fails at 3)
     - default font carries most of the text: "instrument sans"
     - one italic word in a headline x1
+    - same shadow on 3+ siblings (1 group(s))
+    - 3-4 identical icon cards x1
   copy: clean
   refs: OK (8 images)
-  top fonts by text: instrument sans 1392 | -apple-system 97 | clash display 63 | instrument serif 36
+  top fonts by text: instrument sans 1346 | -apple-system 801 | clash display 58 | instrument serif 36

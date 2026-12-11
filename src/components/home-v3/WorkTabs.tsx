@@ -15,10 +15,10 @@ import ScoreboardExample from "./ScoreboardExample";
  * left the homepage story; its package page is unchanged.
  */
 const TABS: { id: string; title: string; line: string; tint: string; node: ReactNode; href: string; link: string }[] = [
+  { id: "check", title: "Your monthly scoreboard", line: "We check where AI names you, and where not yet.", tint: "rgba(255,255,255,0.07)", node: <ScoreboardExample />, href: outcomeById("shortlisted").href, link: "See Shortlisted" },
   { id: "named", title: "Named in AI answers", line: "Articles that get you named when buyers ask ChatGPT who to hire.", tint: "rgba(16,163,127,0.16)", node: <AiChatExample />, href: outcomeById("shortlisted").href, link: "See Shortlisted" },
   { id: "seen", title: "Seen on LinkedIn", line: "We post for you every week, written for your buyers.", tint: "rgba(10,102,194,0.2)", node: <LinkedInExample />, href: outcomeById("linkedin-authority").href, link: "See LinkedIn Authority" },
   { id: "reach", title: "In front of the right buyers", line: "LinkedIn and email to the buyers you pick. Replies handled.", tint: "rgba(177,19,15,0.2)", node: <InboxExample />, href: outcomeById("outbound").href, link: "See Outbound" },
-  { id: "check", title: "Checked every month", line: "An AI search check shows where you are named, and where not yet.", tint: "rgba(255,255,255,0.07)", node: <ScoreboardExample />, href: outcomeById("shortlisted").href, link: "See Shortlisted" },
 ];
 
 export default function WorkTabs() {
@@ -27,14 +27,15 @@ export default function WorkTabs() {
 
   return (
     <section id="one-goal" className="relative py-16 sm:py-24">
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="font-display max-w-3xl text-[32px] font-semibold leading-[1.05] text-white sm:text-[44px]">
           One goal: <em className="hd-em whitespace-nowrap">buyers pick you</em>
         </h2>
         <p className="mt-4 max-w-xl text-[17px] leading-snug text-[#a3a6b8]">Every service in your plan works on it.</p>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
-          <div role="tablist" aria-label="How we work on the goal" className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+          <div role="tablist" aria-label="How we work on the goal"
+            className="grid grid-cols-2 gap-2 lg:flex lg:flex-col lg:gap-1">
             {TABS.map((t, i) => {
               const on = i === active;
               return (
@@ -46,26 +47,26 @@ export default function WorkTabs() {
                   aria-selected={on}
                   aria-controls="work-panel"
                   onClick={() => setActive(i)}
-                  className={`shrink-0 rounded-xl px-4 py-3 text-left transition-colors duration-200 lg:px-5 lg:py-4 ${
+                  className={`shrink-0 rounded-xl px-4 py-3 text-left transition-colors duration-200 min-h-[48px] lg:px-5 lg:py-4 ${
                     on ? "bg-white/[0.07]" : "hover:bg-white/[0.035]"
                   }`}
                 >
-                  <span className={`block whitespace-nowrap text-[15px] font-semibold lg:text-[18px] ${on ? "text-white" : "text-[#a3a6b8]"}`}>{t.title}</span>
-                  <span className={`mt-1 hidden text-[14.5px] leading-snug lg:block ${on ? "text-[#c9cbd8]" : "text-[#6f7590]"}`}>{t.line}</span>
+                  <span className={`block text-[15px] font-semibold lg:text-[18px] ${on ? "text-white" : "text-[#a3a6b8]"}`}>{t.title}</span>
+                  <span className={`mt-1 hidden text-[14.5px] leading-snug lg:block ${on ? "text-[#d4d6e0]" : "text-[#9a9fb8]"}`}>{t.line}</span>
                 </button>
               );
             })}
-            <p className="mt-4 hidden px-5 text-[13px] text-[#6f7590] lg:block">Examples, made for an invented client.</p>
+            <p className="mt-4 hidden px-5 text-[14px] text-[#7f849c] lg:block">Examples, made for an invented client.</p>
           </div>
 
           <div
             id="work-panel"
+            data-example=""
             role="tabpanel"
             aria-labelledby={`tab-${tab.id}`}
-            className="relative flex min-h-[440px] min-w-0 items-center justify-center overflow-hidden rounded-[20px] border border-white/[0.08] px-4 pb-16 pt-12 sm:min-h-[520px] sm:px-10"
+            className="relative flex min-h-[440px] min-w-0 items-center justify-center overflow-hidden rounded-[20px] border border-white/[0.08] px-4 pb-16 pt-10 sm:min-h-[520px] sm:px-10"
             style={{ background: `radial-gradient(ellipse at 50% 0%, ${tab.tint}, transparent 70%), #0d0d16` }}
           >
-            <span className="absolute left-4 top-4 rounded-full bg-white/[0.08] px-2.5 py-[3px] text-[11px] font-semibold text-[#c9cbd8]">Example</span>
             <div key={tab.id} className="wt-in flex w-full justify-center">
               {tab.node}
             </div>
@@ -79,7 +80,9 @@ export default function WorkTabs() {
               </svg>
             </a>
           </div>
-          <p className="text-[14.5px] leading-snug text-[#c9cbd8] lg:hidden">{tab.line}</p>
+          <p className="text-[15px] leading-snug text-[#c9cbd8] lg:hidden">
+            {tab.line} <span className="text-[#7f849c]">Example, for an invented client.</span>
+          </p>
         </div>
       </div>
 
