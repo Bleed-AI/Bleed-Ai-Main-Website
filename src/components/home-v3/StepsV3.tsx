@@ -39,8 +39,8 @@ export default function StepsV3() {
 
         <div className="mx-auto flex w-full max-w-[600px] flex-col gap-5">
           <AppFrame
-            src="/images/redesign/app-post-card-phone.png"
-            alt="Example from the BleedAI client app: a LinkedIn post written for the client, just approved, with Ask for a change"
+            src="/images/redesign/app-post-approved-card.png"
+            alt="Example from the BleedAI client app: a LinkedIn post written for the client, just approved"
             path="app.bleedai.com/content"
           />
           <div className="flex items-center gap-4 rounded-[18px] border border-white/[0.08] bg-[#11111a] p-4 sm:p-5">

@@ -1,7 +1,7 @@
 /**
  * Example of the monthly AI search check (the scoreboard, Taha 11 Dec: "the AI search check as scoreboard").
  * Invented client Northwind Audit (the same one as the other examples), invented questions and results, shown inside
- * a panel labelled Example. It shows the SHAPE of the report a client gets, not a result we claim.
+ * the tab panel, which carries the label "Example client (invented): Northwind Audit". It shows the SHAPE of the report a client gets, not a result we claim.
  */
 const ASSISTANTS = ["ChatGPT", "Claude", "Perplexity"] as const;
 const ROWS: { q: string; named: boolean[] }[] = [

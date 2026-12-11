@@ -10,7 +10,8 @@ import ScoreboardExample from "./ScoreboardExample";
  * clients/bleedai/strategy/direction-2026-12/DECISIONS.md): lead with being seen and named (#5), reaching the right
  * buyers on LinkedIn and email is part of the SAME story, not a separate pitch (#5), and the unit sold is one goal
  * powered by several services (#10). So: one heading about the goal, four tabs that each show one side of it, ONE big
- * example at a time. Examples use the invented client Northwind Audit and are labelled Example; nothing new is claimed.
+ * example at a time. Examples use the invented client Northwind Audit, labelled at the top of the panel; nothing new is
+ * claimed. Opens on the monthly scoreboard so the hero's ChatGPT answer is not repeated first (judge round 2).
  * Replaces Outcomes (four text cards) and Demos (four large examples with paragraphs). The Inbound Engine calculator
  * left the homepage story; its package page is unchanged.
  */
@@ -64,9 +65,10 @@ export default function WorkTabs() {
             data-example=""
             role="tabpanel"
             aria-labelledby={`tab-${tab.id}`}
-            className="relative flex min-h-[440px] min-w-0 items-center justify-center overflow-hidden rounded-[20px] border border-white/[0.08] px-4 pb-16 pt-10 sm:min-h-[520px] sm:px-10"
+            className="relative flex min-h-[440px] min-w-0 items-center justify-center overflow-hidden rounded-[20px] border border-white/[0.08] px-4 pb-16 pt-14 sm:min-h-[520px] sm:px-10"
             style={{ background: `radial-gradient(ellipse at 50% 0%, ${tab.tint}, transparent 70%), #0d0d16` }}
           >
+            <p className="absolute left-4 top-4 text-[14px] text-[#b4b7c6] sm:left-6">Example client (invented): Northwind Audit</p>
             <div key={tab.id} className="wt-in flex w-full justify-center">
               {tab.node}
             </div>
@@ -81,7 +83,7 @@ export default function WorkTabs() {
             </a>
           </div>
           <p className="text-[15px] leading-snug text-[#c9cbd8] lg:hidden">
-            {tab.line} <span className="text-[#7f849c]">Example, for an invented client.</span>
+            {tab.line}
           </p>
         </div>
       </div>

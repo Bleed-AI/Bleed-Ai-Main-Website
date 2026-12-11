@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { FreeWeeksButton } from "@/components/print/Print";
 import HeroShader from "@/components/home/HeroShader";
 import { LinkedInExample } from "@/components/home/Demos";
-import { ACTIVE_HERO, heroVariant, type HeroVariant } from "@/lib/hero-copy";
+import { ACTIVE_HERO, BUTTON, heroVariant, type HeroVariant } from "@/lib/hero-copy";
+import { BOOK } from "@/lib/slots";
 
 /**
  * Homepage hero, redesign branch (2026-12-11). Plan: design/redesign-hero-2026-12/DESIGN-PLAN.md.
@@ -33,12 +34,25 @@ export default function HeroV3() {
       <div className="relative mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-16 lg:px-8 lg:pt-[72px]">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-[72px]">
           <h1 className="font-display text-balance text-[44px] font-semibold leading-[1.0] text-white sm:text-[60px] lg:text-[clamp(56px,5.3vw,80px)] lg:leading-[0.98]">
-            {v.lead} <em className="hd-em pr-1">{v.accent}</em>
+            {v.lead.split("|").map((part, i) => (
+              <span key={i}>
+                {i > 0 ? <br className="hidden lg:block" /> : null}
+                {i > 0 ? " " : null}
+                {part}
+              </span>
+            ))}{" "}
+            <em className="hd-em whitespace-nowrap pr-1">{v.accent}</em>
           </h1>
 
           <div className="lg:pt-3">
             <p className="max-w-[440px] text-pretty text-[17px] leading-[1.5] text-[#ece8e3] [text-shadow:0_1px_12px_rgba(10,8,12,0.6)] sm:text-[18.5px]">{v.sub}</p>
-            <FreeWeeksButton className="mt-6 w-full text-[15.5px] sm:w-auto sm:px-8" />
+            {BUTTON === "call" ? (
+              <a href={BOOK.href} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#B1130F] px-8 py-3.5 text-[15.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#c8170f] sm:w-auto">
+                Book 15 minutes with Taha
+              </a>
+            ) : (
+              <FreeWeeksButton className="mt-6 w-full text-[15.5px] sm:w-auto sm:px-8" />
+            )}
             <p className="mt-5 flex items-center gap-2.5 text-pretty text-[15px] text-[#ece8e3] [text-shadow:0_1px_12px_rgba(10,8,12,0.6)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/taha-headshot.jpg" alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />

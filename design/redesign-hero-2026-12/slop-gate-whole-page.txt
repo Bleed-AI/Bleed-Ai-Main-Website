@@ -11,4 +11,4 @@ FAIL  http://localhost:3918/
     - glow blobs / coloured big-blur shadows x3
   copy: clean
   refs: OK (8 images)
-  top fonts by text: instrument sans 10947 | arial 3332 | -apple-system 798 | inter 159
+  top fonts by text: instrument sans 10951 | arial 3332 | -apple-system 801 | inter 159
