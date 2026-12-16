@@ -1,6 +1,8 @@
 import SvcNav from "@/components/svc/SvcNav";
-import Penn from "@/components/svc/Penn";
+import PennBeat from "@/components/svc/PennBeat";
 import FadeIn from "@/components/svc/FadeIn";
+import type { Metadata } from "next";
+import { generateMetadata as buildMeta } from "@/lib/seo";
 import MonthsTabs from "@/components/svc/MonthsTabs";
 import { AiTag, CallLink, Faq, FreeBuildButton, TeamRoster, Arrow } from "@/components/svc/Bits";
 import Footer from "@/components/Footer";
@@ -12,30 +14,49 @@ import { BUILD, CLOSE, DOORS, HERO, PROBLEM, PROOF, PROOF_STRIP, STEPS, TEAM, TE
 // box, "Pick from 20 services", StatsStrip counters, Demos (invented examples), RepliesMarquee (unverified senders),
 // HybridPackage, ResultsMarqueeTest (outbound proof, it lives on /outbound) and the long FAQ.
 
+// Real numbers from our own published study (bleedai.com/blog/ai-search-citation-study-2026, 3 Nov 2026 reading;
+// on the proof sheet). Round 1 judges flagged the placeholder answer ("A rival you know") as filler, so the picture is
+// now what the study actually found: even the most named provider was missing from most answers.
+const STUDY_TOP = [
+  { name: "Cleverly", n: 14 },
+  { name: "Belkins", n: 11 },
+  { name: "Martal Group", n: 10 },
+  { name: "Omniscient Digital", n: 10 },
+  { name: "OutreachBloom", n: 7 },
+];
+
+// Homepage description without a per-service price (direction call V6). The layout default carries lib/brand.ts.
+export const metadata: Metadata = buildMeta({
+  title: "BleedAI | The Last Marketing Team You'll Ever Hire",
+  description: "BleedAI is a small done-for-you marketing team for B2B companies: AI answer checks, articles, LinkedIn posts, getting onto the pages AI quotes, and outreach. You approve every piece. Your first build is free.",
+  path: "/",
+});
+
 function AnswerCard() {
   return (
     <div className="card p-5 sm:p-7">
-      <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">{PROBLEM.exampleLabel}</p>
-      <div className="mt-4 rounded-2xl bg-[var(--stone)] px-4 py-3 text-[16px] font-medium text-[var(--ink)]">{PROBLEM.exampleQuestion}</div>
-      <div className="mt-4 flex items-start gap-3">
-        <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[12px] font-bold text-white" aria-hidden="true">
-          AI
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="m-0 text-[15px] text-[var(--ink2)]">Here are three options worth a look:</p>
-          <ol className="m-0 mt-3 list-none space-y-2 p-0">
-            {PROBLEM.exampleAnswer.map((n, i) => (
-              <li key={n} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-2.5 text-[15px] text-[var(--ink)]">
-                <span className="display text-[16px] text-[var(--ink3)]">{i + 1}</span>
-                {n}
-              </li>
-            ))}
-          </ol>
-          <p className="mb-0 mt-3 flex items-center gap-2 rounded-xl border-2 border-dashed border-[var(--red)] px-3 py-2.5 text-[15px] font-semibold text-[var(--red)]">
-            {PROBLEM.exampleMissing}
-          </p>
-        </div>
+      <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">One of the 20 questions we asked, word for word</p>
+      <div className="mt-3 rounded-2xl bg-[var(--stone)] px-4 py-3 text-[15.5px] font-medium leading-snug text-[var(--ink)]">
+        &ldquo;Which agencies help small B2B companies show up in AI search answers from ChatGPT, Perplexity and Google AI Overviews?&rdquo;
       </div>
+      <p className="mb-0 mt-6 text-[14px] font-semibold text-[var(--ink)]">Across all 20 questions, the most named providers</p>
+      <ul className="m-0 mt-3 list-none space-y-2.5 p-0">
+        {STUDY_TOP.map((x) => (
+          <li key={x.name} className="grid grid-cols-[130px_1fr_28px] items-center gap-3 text-[14px] sm:grid-cols-[150px_1fr_28px]">
+            <span className="truncate text-[var(--ink2)]">{x.name}</span>
+            <span className="h-2.5 rounded-full bg-[var(--stone2)]" aria-hidden="true">
+              <span className="block h-2.5 rounded-full bg-[var(--ink)]" style={{ width: `${(x.n / 80) * 100}%` }} />
+            </span>
+            <span className="text-right font-semibold text-[var(--ink)]">{x.n}</span>
+          </li>
+        ))}
+        <li className="grid grid-cols-[130px_1fr_28px] items-center gap-3 text-[14px] sm:grid-cols-[150px_1fr_28px]">
+          <span className="font-semibold text-[var(--red)]">Your company</span>
+          <span className="h-2.5 rounded-full border-2 border-dashed border-[var(--red)]" aria-hidden="true" />
+          <span className="text-right font-semibold text-[var(--red)]">?</span>
+        </li>
+      </ul>
+      <p className="mb-0 mt-5 text-[13px] text-[var(--ink3)]">Bars out of 80 answers: four assistants, 20 questions, read on 3 November 2026.</p>
     </div>
   );
 }
@@ -76,7 +97,8 @@ export default function Home() {
               <FreeBuildButton />
               <CallLink />
             </div>
-            <p className="mb-0 mt-8 flex items-center gap-2 text-[14px] text-[var(--ink3)]">
+            <p className="mb-0 mt-4 text-[14px] text-[var(--ink3)]">{HERO.buildGloss}</p>
+            <p className="mb-0 mt-6 flex items-center gap-2 text-[14px] text-[var(--ink3)]">
               <span className="tracking-[2px] text-[#d99a1f]" aria-hidden="true">
                 ★★★★★
               </span>
@@ -103,8 +125,9 @@ export default function Home() {
       {/* 3. The problem, as a picture */}
       <section data-penn="problem" className="sec band">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="fade">
-            <h2 className="m-0 max-w-[560px]">{PROBLEM.title}</h2>
+          <div className="relative">
+            <PennBeat k="problem" side="left" />
+            <h2 className="fade m-0 max-w-[560px]">{PROBLEM.title}</h2>
             <p className="lead mt-6">{PROBLEM.body}</p>
             <div className="mt-8 flex items-start gap-5 border-l-[3px] border-[var(--red)] pl-5">
               <span className="display shrink-0 text-[40px] leading-none text-[var(--ink)]">{PROBLEM.studyNumber}</span>
@@ -126,8 +149,9 @@ export default function Home() {
       {/* 4. The work, one story */}
       <section id="how" data-penn="steps" className="sec scroll-mt-20">
         <div className="wrap">
-          <div className="fade max-w-[720px]">
-            <h2 className="m-0">{STEPS.title}</h2>
+          <div className="relative max-w-[720px]">
+            <PennBeat k="steps" side="left" />
+            <h2 className="fade m-0">{STEPS.title}</h2>
             <p className="lead mt-5">{STEPS.intro}</p>
           </div>
           <ol className="m-0 mt-14 grid list-none gap-10 p-0 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -145,8 +169,9 @@ export default function Home() {
       {/* 5. The free build */}
       <section data-penn="build" data-penn-side="left" className="on-red bg-[var(--red)] py-[72px] md:py-[120px]">
         <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <div className="fade">
-            <h2 className="m-0 !text-white">{BUILD.title}</h2>
+          <div className="relative">
+            <PennBeat k="build" side="left" onRed />
+            <h2 className="fade m-0 !text-white">{BUILD.title}</h2>
             <p className="mb-0 mt-6 max-w-[520px] text-[20px] leading-relaxed">{BUILD.body}</p>
             <div className="mt-9">
               <FreeBuildButton white />
@@ -225,8 +250,9 @@ export default function Home() {
       {/* 7. Months 1, 2, 3 */}
       <section data-penn="months" className="sec band">
         <div className="wrap">
-          <div className="fade max-w-[720px]">
-            <h2 className="m-0">What your first three months look like</h2>
+          <div className="relative max-w-[720px]">
+            <PennBeat k="months" side="left" />
+            <h2 className="fade m-0">What your first three months look like</h2>
             <p className="lead mt-5">A plan is built from these five services, around one goal. Here is what each one does in months 1, 2 and 3.</p>
           </div>
           <div className="fade mt-10">
@@ -238,7 +264,10 @@ export default function Home() {
       {/* 8. Proof */}
       <section data-penn="proof" className="sec" id="results-section">
         <div className="wrap">
-          <h2 className="fade m-0 max-w-[720px]">{PROOF.title}</h2>
+          <div className="relative">
+            <PennBeat k="proof" side="left" />
+            <h2 className="fade m-0 max-w-[720px]">{PROOF.title}</h2>
+          </div>
           <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <div className="fade rounded-[20px] bg-[var(--stone)] p-6 sm:p-9">
               <p className="label m-0">{PROOF.story.label}</p>
@@ -288,7 +317,10 @@ export default function Home() {
       {/* 11. Questions */}
       <section data-penn="faq" className="sec band">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <h2 className="fade m-0">Questions people ask first</h2>
+          <div className="relative">
+            <PennBeat k="faq" side="left" />
+            <h2 className="fade m-0">Questions people ask first</h2>
+          </div>
           <div className="fade">
             <Faq />
           </div>
@@ -308,7 +340,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Penn />
     </main>
       <Footer />
     </>

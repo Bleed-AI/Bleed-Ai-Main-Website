@@ -1289,12 +1289,13 @@ body {
 }
 @media (max-width: 640px) { .svc { font-size: 16px; } }
 .svc h1, .svc h2, .svc h3, .svc .display { font-family: 'Clash Display', 'General Sans', system-ui, sans-serif; font-weight: 600; letter-spacing: 0; }
-.svc h1, .svc h2, .svc h3 { color: var(--ink); }
+/* :where() keeps these at zero specificity so a Tailwind colour class on the element always wins. */
+.svc :where(h1, h2, h3) { color: var(--ink); }
 .svc h1 { font-size: clamp(42px, 6.2vw, 76px); line-height: 1.02; }
 .svc h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.06; }
 .svc h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
-.svc p { color: var(--ink2); }
-.svc a { color: inherit; }
+.svc :where(p) { color: var(--ink2); }
+.svc :where(a) { color: inherit; }
 .svc .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 640px) { .svc .wrap { padding: 0 16px; } }
 .svc .sec { padding: 120px 0; }
@@ -1323,6 +1324,7 @@ body {
 .svc details > summary { list-style: none; cursor: pointer; }
 .svc details > summary::-webkit-details-marker { display: none; }
 .svc .penn-hop { animation: penn-hop .55s ease; }
+.svc .fade.in .penn-in, .svc .fade.in.penn-in { animation: penn-hop .6s ease .15s both; }
 @keyframes penn-hop { 0% { transform: translateY(0) } 35% { transform: translateY(-14px) rotate(-6deg) } 70% { transform: translateY(2px) } 100% { transform: none } }
 @keyframes penn-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
 .svc .penn-float { animation: penn-float 5s ease-in-out infinite; }

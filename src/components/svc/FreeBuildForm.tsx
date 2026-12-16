@@ -43,7 +43,7 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
     const live = LIVE_HOSTS.includes(window.location.hostname);
     if (live) {
       try {
-        await fetch(WEBHOOK, {
+        const r = await fetch(WEBHOOK, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -58,8 +58,9 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
             source: `bleedai.com${page || window.location.pathname}`,
           }),
         });
+        if (!r.ok) throw new Error(`webhook ${r.status}`);
       } catch {
-        // A network failure (not a server error) means nothing arrived: keep the form and let them send again.
+        // A network failure or a server error means nothing arrived: keep the form and let them send again.
         setState("form");
         setFailed(true);
         return;
@@ -117,11 +118,17 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
           {C.wants.map((w) => (
             <label
               key={w}
-              className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-[15px] leading-snug transition-colors ${
+              className={`flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-[15px] leading-snug transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1f6feb] ${
                 f.want === w ? "border-[var(--red)] bg-[var(--red-soft)] text-[var(--ink)]" : "border-[var(--line)] text-[var(--ink2)] hover:border-[#cfc9bf]"
               }`}
             >
-              <input type="radio" name="want" value={w} checked={f.want === w} onChange={set("want")} className="mt-1 accent-[#b1130f]" />
+              <input type="radio" name="want" value={w} checked={f.want === w} onChange={set("want")} className="peer sr-only" />
+              <span
+                aria-hidden="true"
+                className={`mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${f.want === w ? "border-[var(--red)]" : "border-[#b8b1a7] bg-white"}`}
+              >
+                {f.want === w && <span className="h-2 w-2 rounded-full bg-[var(--red)]" />}
+              </span>
               <span>{w}</span>
             </label>
           ))}
@@ -135,10 +142,11 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
       <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
       {failed && (
         <p role="alert" className="mb-0 mt-6 rounded-xl bg-[var(--red-soft)] px-4 py-3 text-[15px] text-[var(--red-deep)]">
-          We could not send that. Check your connection and press send again. Everything you typed is still here.
+          That did not reach us. Check your connection and press send again, or book 15 minutes with Taha instead. Everything you typed is still here.
         </p>
       )}
-      <button type="submit" className="btn btn-red mt-6 w-full sm:w-auto" disabled={state === "sending"}>
+      <p className="mb-0 mt-6 text-[15px] text-[var(--ink)]">{C.replyLine}</p>
+      <button type="submit" className="btn btn-red mt-4 w-full sm:w-auto" disabled={state === "sending"}>
         {state === "sending" ? C.sending : C.submit} <span className="arr" aria-hidden="true">&rarr;</span>
       </button>
       <p className="mb-0 mt-4 text-[14px] text-[var(--ink3)]">{C.privacy}</p>

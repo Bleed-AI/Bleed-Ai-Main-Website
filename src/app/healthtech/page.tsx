@@ -34,7 +34,7 @@ export default function HealthtechPage() {
               <CallLink />
             </div>
             <div className="mt-9 flex items-center gap-3">
-              <div className="flex -space-x-3">
+              <div className="flex flex-none -space-x-3">
                 {people.map((p) => (
                   <img key={p.id} src={p.photo} alt={p.name} width={44} height={44} className="face h-11 w-11 border-2 border-white" />
                 ))}
@@ -43,17 +43,19 @@ export default function HealthtechPage() {
             </div>
           </div>
           <div className="card p-5 sm:p-7">
-            <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">Example of what a clinic buyer sees</p>
+            <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">How a clinic buyer's question gets answered (example, names hidden)</p>
             <div className="mt-4 rounded-2xl bg-[var(--stone)] px-4 py-3 text-[16px] font-medium text-[var(--ink)]">{H.exampleQuestion}</div>
             <ol className="m-0 mt-4 list-none space-y-2 p-0">
-              {["A rival you know", "A rival you don't", "A third rival"].map((n, i) => (
-                <li key={n} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-2.5 text-[15px] text-[var(--ink)]">
-                  <span className="display text-[16px] text-[var(--ink3)]">{i + 1}</span>
-                  {n}
+              {[62, 48, 55].map((w, i) => (
+                <li key={i} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-3">
+                  <span className="display w-4 text-[16px] text-[var(--ink3)]">{i + 1}</span>
+                  <span className="h-3 rounded-full bg-[#d9d4cb]" style={{ width: `${w}%` }} aria-hidden="true" />
+                  <span className="ml-auto text-[13px] text-[var(--ink3)]">named</span>
                 </li>
               ))}
             </ol>
-            <p className="mb-0 mt-3 rounded-xl border-2 border-dashed border-[var(--red)] px-3 py-2.5 text-[15px] font-semibold text-[var(--red)]">Your product: not named</p>
+            <p className="mb-0 mt-3 rounded-xl border-2 border-dashed border-[var(--red)] px-3 py-2.5 text-[15px] font-semibold text-[var(--red)]">Your product: not in the answer</p>
+            <p className="mb-0 mt-4 text-[13px] text-[var(--ink3)]">We run your real buyer questions on ChatGPT, Claude, Perplexity and Google AI and show you the actual names and the pages behind them.</p>
           </div>
         </div>
       </section>
@@ -148,11 +150,12 @@ export default function HealthtechPage() {
               <FreeBuildButton white />
             </div>
           </div>
-          <div className="self-end">
+          <div className="flex flex-col items-start gap-6 self-end lg:items-end lg:text-right">
+            <img src="/images/penn/penn-happy.webp" alt="Penn, our AI assistant, smiling" width={150} height={164} className="penn-float h-auto w-[130px]" />
             <p className="m-0 text-[16px] !text-white/85">
               A person on the team replies to every ask within one working day. Prefer to talk first?
             </p>
-            <a href="https://calendly.com/bleedai/bleedai-start-your-services-or-a-2-week-free-trial" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[17px] font-semibold text-white underline decoration-white/40 underline-offset-[5px]">
+            <a href="https://calendly.com/bleedai/bleedai-start-your-services-or-a-2-week-free-trial" target="_blank" rel="noopener noreferrer" className="-mt-3 inline-block text-[17px] font-semibold !text-white underline decoration-white/50 underline-offset-[5px]">
               Book 15 minutes with Taha
             </a>
           </div>

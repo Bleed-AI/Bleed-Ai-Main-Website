@@ -55,9 +55,13 @@ export default function SvcNav() {
               {FREE_BUILD.short}
             </a>
           </nav>
+          <div className="flex items-center gap-1 lg:hidden">
+          <a href={FREE_BUILD.href} className="btn btn-red !min-h-[44px] !px-4 !py-2.5 !text-[14px]">
+            Free build
+          </a>
           <button
             type="button"
-            className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink)] lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-[var(--ink)]"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -66,6 +70,7 @@ export default function SvcNav() {
               {open ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>
+          </div>
         </div>
         {open && (
           <div className="border-t border-[var(--line)] bg-white lg:hidden">

@@ -11,11 +11,16 @@ export default function FreeBuildPage({ path }: { path: string }) {
     <main className="svc overflow-x-clip">
       <SvcNav />
       <section className="pb-[72px] pt-12 sm:pt-16 md:pb-[110px]">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+        <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
           <div>
             <h1 className="m-0 !text-[clamp(40px,5vw,62px)]">{C.headline}</h1>
             <p className="lead mt-6">{C.sub}</p>
-            <ol className="m-0 mt-10 list-none space-y-5 p-0">
+          </div>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <FreeBuildForm page={path} />
+          </div>
+          <div className="lg:col-start-1 lg:row-start-2">
+            <ol className="m-0 list-none space-y-5 p-0">
               {BUILD.after.map((a, i) => (
                 <li key={a.name} className="flex gap-4">
                   <span className="display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--stone)] text-[15px] text-[var(--red)]">{i + 1}</span>
@@ -27,7 +32,7 @@ export default function FreeBuildPage({ path }: { path: string }) {
               ))}
             </ol>
             <div className="mt-10 flex items-center gap-3">
-              <div className="flex -space-x-3">
+              <div className="flex flex-none -space-x-3">
                 {people.map((p) => (
                   <img key={p.id} src={p.photo} alt={p.name} width={44} height={44} className="face h-11 w-11 border-2 border-white" />
                 ))}
@@ -35,7 +40,6 @@ export default function FreeBuildPage({ path }: { path: string }) {
               <p className="m-0 text-[14px] text-[var(--ink3)]">Read by a person on the team, not a bot</p>
             </div>
           </div>
-          <FreeBuildForm page={path} />
         </div>
       </section>
     </main>
