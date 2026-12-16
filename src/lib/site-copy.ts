@@ -161,7 +161,7 @@ export type ServiceMonths = {
 };
 
 /** How a hand-run service is delivered, said on its page (Taha 16 Dec: never present a service as live without saying how). */
-export const HAND_RUN_LINE = "Run by the team by hand with our own tools, not from a screen in your app.";
+export const HAND_RUN_LINE = "Run by our team by hand, start to finish. You get updates in your shared channel and on your monthly call.";
 
 export const SERVICE_MONTHS: ServiceMonths[] = [
   {
@@ -235,7 +235,7 @@ export const OTHER_SERVICE_MONTHS: ServiceMonths[] = [
     oneLine: "Connections and messages from your profile to the buyers you pick.",
     months: [
       { label: "Month 1", body: "We agree who you want to reach and write the connection note and the message sequence with you. Requests start from your own profile." },
-      { label: "Month 2", body: "Up to about 600 connection requests a month. Replies are answered for you and interested people are booked onto your calendar." },
+      { label: "Month 2", body: "Up to about 600 connection requests a month. Replies are answered in the words you agreed, anything new comes to you first, and interested people are booked onto your calendar." },
       { label: "Month 3", body: "We see which titles and companies accept and reply, and point the next requests at them." },
     ],
     notPromised: "No number of meetings. LinkedIn sets its own limits, so we stay well inside them to keep your profile safe.",
@@ -274,10 +274,10 @@ export const OTHER_SERVICE_MONTHS: ServiceMonths[] = [
     oneLine: "Your LinkedIn network, grown with the buyers you want to reach.",
     months: [
       { label: "Month 1", body: "We agree your buyer and build the first list of people to connect with." },
-      { label: "Month 2", body: "About 150 to 200 connection requests a week from your profile, so your posts reach the right people." },
+      { label: "Month 2", body: "Up to 150 connection requests a week from your profile, so your posts reach the right people." },
       { label: "Month 3", body: "We see who accepts and keep the requests pointed at the people who engage." },
     ],
-    notPromised: "No follower target. LinkedIn sets its own limits and we stay inside them.",
+    notPromised: "No follower target or acceptance rate. LinkedIn sets its own weekly limits; if you also run LinkedIn outreach, both share one allowance on your profile.",
     handRun: true,
   },
   {
