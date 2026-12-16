@@ -92,7 +92,7 @@ The rest of this article is the "why" behind those calls.
 
 ## In-house SDR: what it actually costs and what you get
 
-**What "in-house SDR" actually means:** a full-time employee, on your payroll, sitting in your Slack, using your ICP, reporting to your sales leadership. They typically own everything: list-building, outreach, follow-up, qualification, meeting booking, and often light discovery calls.
+**What "in-house SDR" actually means:** a full-time employee, on your payroll, sitting in your Slack, using your ICP, reporting to your sales leadership. They typically own everything: list-building, outreach, follow-up, qualification, meeting booking, and often light discovery calls. Before those calls, most reps need a direct dial, and a quick [find phone number by email](https://www.reversecontact.com/blog/how-to-find-a-phone-number-from-email-address) lookup gets them one in seconds.
 
 **Real fully-loaded cost** (per rep, per year, in 2026):
 
