@@ -43,19 +43,24 @@ export default function HealthtechPage() {
             </div>
           </div>
           <div className="card p-5 sm:p-7">
-            <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">How a clinic buyer's question gets answered (example, names hidden)</p>
-            <div className="mt-4 rounded-2xl bg-[var(--stone)] px-4 py-3 text-[16px] font-medium text-[var(--ink)]">{H.exampleQuestion}</div>
-            <ol className="m-0 mt-4 list-none space-y-2 p-0">
-              {[62, 48, 55].map((w, i) => (
-                <li key={i} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-3">
-                  <span className="display w-4 text-[16px] text-[var(--ink3)]">{i + 1}</span>
-                  <span className="h-3 rounded-full bg-[#d9d4cb]" style={{ width: `${w}%` }} aria-hidden="true" />
-                  <span className="ml-auto text-[13px] text-[var(--ink3)]">named</span>
+            <p className="m-0 text-[14px] font-medium text-[var(--ink3)]">Your first build, for a healthtech company</p>
+            <ol className="m-0 mt-5 list-none space-y-4 p-0">
+              {[
+                ["Your buyers' real questions", "We write 20 questions your buyers ask, like: \u201c" + H.exampleQuestion + "\u201d"],
+                ["Who AI names today", "We ask ChatGPT, Claude, Perplexity and Google AI each one and record every company named."],
+                ["The pages behind the answers", "The reviews, lists and articles the assistants read before they answered."],
+                ["One article aimed at the biggest gap", "Sourced and ready for your site. You keep it, whatever you decide."],
+              ].map(([t, d], i) => (
+                <li key={t} className="flex gap-4">
+                  <span className="display flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--stone)] text-[14px] text-[var(--red)]">{i + 1}</span>
+                  <div>
+                    <p className="m-0 text-[16px] font-semibold text-[var(--ink)]">{t}</p>
+                    <p className="m-0 mt-1 text-[15px] leading-snug">{d}</p>
+                  </div>
                 </li>
               ))}
             </ol>
-            <p className="mb-0 mt-3 rounded-xl border-2 border-dashed border-[var(--red)] px-3 py-2.5 text-[15px] font-semibold text-[var(--red)]">Your product: not in the answer</p>
-            <p className="mb-0 mt-4 text-[13px] text-[var(--ink3)]">We run your real buyer questions on ChatGPT, Claude, Perplexity and Google AI and show you the actual names and the pages behind them.</p>
+            <p className="mb-0 mt-6 rounded-xl bg-[var(--red-soft)] px-4 py-3 text-[14.5px] font-medium text-[var(--red-deep)]">Free, no card. Then 15 minutes with Taha, if you want them.</p>
           </div>
         </div>
       </section>
@@ -88,15 +93,14 @@ export default function HealthtechPage() {
             <h2 className="m-0">{H.planTitle}</h2>
             <p className="lead mt-5">{H.priceLine}</p>
           </div>
-          <ol className="m-0 mt-12 grid list-none gap-8 p-0 md:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-            {H.plan.map((s, i) => (
-              <li key={s.name} className="fade border-t-2 border-[var(--ink)] pt-5">
-                <span className="display text-[15px] text-[var(--red)]">{i + 1}</span>
-                <h3 className="mb-0 mt-2 !text-[20px]">{s.name}</h3>
-                <p className="mb-0 mt-2 text-[15.5px] leading-relaxed">{s.body}</p>
-              </li>
+          <dl className="m-0 mt-10 max-w-[920px] divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            {H.plan.map((s) => (
+              <div key={s.name} className="fade grid gap-1 py-5 md:grid-cols-[300px_1fr] md:gap-8">
+                <dt className="text-[18px] font-semibold text-[var(--ink)]">{s.name}</dt>
+                <dd className="m-0 text-[16px] leading-relaxed text-[var(--ink2)]">{s.body}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </div>
       </section>
 

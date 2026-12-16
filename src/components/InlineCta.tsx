@@ -20,7 +20,7 @@ export default function InlineCta() {
             href={TRIAL.href}
             className="group relative inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#B1130F] text-white font-semibold text-sm rounded-full overflow-hidden transition-all duration-300 btn-glow whitespace-nowrap"
           >
-            <span className="relative z-10">Start a free trial</span>
+            <span className="relative z-10">Get your first build free</span>
             <svg
               className="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
               fill="none"

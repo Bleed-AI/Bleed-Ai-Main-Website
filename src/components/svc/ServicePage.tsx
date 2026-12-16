@@ -131,65 +131,84 @@ export default function ServicePage({ id }: { id: string }) {
   );
 }
 
-/** The /services/ index in the same look: every service by theme, no prices (V6). */
+/** The /services/ index in the same look: the five plan services first, with their months; then every other
+ * service as a plain list by kind of work. No prices (V6), no card grid (round 2 judges). */
 export function ServiceIndex() {
+  const planIds = SERVICE_MONTHS.map((m) => m.slot);
   return (
     <>
       <main className="svc overflow-x-clip">
         <SvcNav />
         <FadeIn />
-        <section className="pb-12 pt-12 sm:pt-16">
+        <section className="pb-14 pt-12 sm:pt-16">
           <div className="wrap max-w-[860px]">
             <p className="label m-0">Services</p>
             <h1 className="m-0 mt-3 !text-[clamp(40px,5.5vw,68px)]">Everything we do, for one goal at a time.</h1>
-            <p className="lead mt-6">
-              A plan is built around the one result you want, from the services below. Most plans start with the AI answer check, articles, Get cited, LinkedIn posts and outreach.
-            </p>
-            <nav className="mt-8 flex flex-wrap gap-2" aria-label="Kinds of work">
-              {THEMES.map((t) => (
-                <a key={t.id} href={`#${t.id}`} className="rounded-full bg-[var(--stone)] px-5 py-3 text-[15px] font-semibold text-[var(--ink)] no-underline hover:bg-[var(--stone2)]">
-                  {t.name}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </section>
-        {THEMES.map((t, i) => {
-          const list = SLOTS.filter((x) => x.theme === t.id);
-          return (
-            <section key={t.id} id={t.id} className={`scroll-mt-24 py-[64px] md:py-[88px] ${i % 2 === 0 ? "band" : ""}`}>
-              <div className="wrap">
-                <div className="fade max-w-[720px]">
-                  <h2 className="m-0 !text-[clamp(30px,3.4vw,42px)]">{t.name}</h2>
-                  <p className="lead mt-3">{t.blurb}</p>
-                </div>
-                <ul className="m-0 mt-8 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
-                  {list.map((x) => (
-                    <li key={x.id} className="fade">
-                      <a href={`/services/${x.id}/`} className="flex h-full flex-col rounded-[18px] border border-[var(--line)] bg-white p-5 no-underline transition-colors hover:border-[var(--ink)]">
-                        <span className="text-[17px] font-semibold text-[var(--ink)]">
-                          {x.name}
-                          {x.status === "soon" && <span className="ml-2 text-[13px] font-medium text-[var(--ink3)]">soon</span>}
-                        </span>
-                        <span className="mt-1.5 text-[15px] leading-snug text-[var(--ink2)]">{x.title}</span>
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--red)]">
-                          See the months <Arrow />
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          );
-        })}
-        <section className="sec">
-          <div className="wrap flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <h2 className="m-0 max-w-[620px]">Not sure where to start? Tell us what you want built first.</h2>
-            <div className="flex flex-col items-start gap-4">
+            <p className="lead mt-6">A plan is built around the one result you want. Most plans are made of the five services below; the rest are added when the goal needs them.</p>
+            <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
               <FreeBuildButton />
               <CallLink />
             </div>
+          </div>
+        </section>
+        <section className="band py-[64px] md:py-[96px]" aria-labelledby="core-h">
+          <div className="wrap">
+            <h2 id="core-h" className="fade m-0 !text-[clamp(30px,3.4vw,42px)]">The five services most plans are built from</h2>
+            <div className="mt-10 space-y-4">
+              {SERVICE_MONTHS.map((m) => (
+                <a key={m.id} href={`/services/${m.slot}/`} className="fade group block rounded-[20px] bg-white p-6 no-underline transition-shadow hover:shadow-[0_12px_32px_rgba(21,18,15,.10)] sm:p-8">
+                  <div className="grid gap-6 lg:grid-cols-[280px_1fr] lg:gap-10">
+                    <div>
+                      <h3 className="m-0">{m.name}</h3>
+                      <p className="m-0 mt-2 text-[15.5px] leading-snug">{m.oneLine}</p>
+                      <span className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[var(--ink)] underline decoration-[var(--line)] decoration-2 underline-offset-[5px] group-hover:decoration-[var(--red)]">
+                        Read more <Arrow />
+                      </span>
+                    </div>
+                    <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
+                      {m.months.map((x) => (
+                        <li key={x.label}>
+                          <p className="m-0 text-[14px] font-semibold text-[var(--red)]">{x.label}</p>
+                          <p className="m-0 mt-1 text-[15px] leading-relaxed">{x.body}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="sec" aria-labelledby="more-h">
+          <div className="wrap">
+            <h2 id="more-h" className="fade m-0 !text-[clamp(30px,3.4vw,42px)]">Added when the goal needs them</h2>
+            <div className="mt-10 grid gap-12 lg:grid-cols-3">
+              {THEMES.map((t) => {
+                const list = SLOTS.filter((x) => x.theme === t.id && !planIds.includes(x.id));
+                return (
+                  <div key={t.id} id={t.id} className="fade scroll-mt-24">
+                    <h3 className="m-0">{t.name}</h3>
+                    <ul className="m-0 mt-4 list-none divide-y divide-[var(--line)] border-t border-[var(--line)] p-0">
+                      {list.map((x) => (
+                        <li key={x.id}>
+                          <a href={`/services/${x.id}/`} className="block py-3.5 no-underline">
+                            <span className="text-[16px] font-semibold text-[var(--ink)] underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-[var(--red)]">{x.name}</span>
+                            {x.status === "soon" && <span className="ml-2 text-[13px] font-medium text-[var(--ink3)]">soon</span>}
+                            <span className="mt-0.5 block text-[14.5px] leading-snug text-[var(--ink2)]">{x.title}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        <section className="on-red bg-[var(--red)] py-[72px] md:py-[100px]">
+          <div className="wrap flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+            <h2 className="m-0 max-w-[620px] !text-white">Not sure where to start? Tell us what you want built first.</h2>
+            <FreeBuildButton white />
           </div>
         </section>
       </main>

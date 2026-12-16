@@ -115,10 +115,10 @@ export const STEPS = {
   title: "Four kinds of work, one team.",
   intro: "What AI says about you, what buyers see on LinkedIn and who hears from you are one job, so we run them as one plan and each part feeds the next.",
   items: [
-    { name: "Checked", body: "Every month we ask ChatGPT, Claude, Perplexity and Google AI the questions your buyers ask. You see who gets named and which pages the answers came from." },
-    { name: "Written", body: "Articles for your site that answer those questions, and LinkedIn posts in your founder's voice. You approve every piece before it goes live." },
-    { name: "Pitched", body: "We reach the people who run the lists and review pages the assistants quote, and make the case for including you." },
-    { name: "Reached", body: "We take the work to the right buyers on LinkedIn and by email and handle the replies, so being seen turns into conversations." },
+    { name: "Checked", service: "AI answer check", body: "Every month we ask ChatGPT, Claude, Perplexity and Google AI the questions your buyers ask. You see who gets named and which pages the answers came from." },
+    { name: "Written", service: "Articles and LinkedIn posts", body: "Articles for your site that answer those questions, and LinkedIn posts in your founder's voice. You approve every piece before it goes live." },
+    { name: "Pitched", service: "Get cited", body: "We reach the people who run the lists and review pages the assistants quote, and make the case for including you." },
+    { name: "Reached", service: "Outreach", body: "We take the work to the right buyers on LinkedIn and by email and handle the replies, so being seen turns into conversations." },
   ],
 };
 
@@ -248,7 +248,7 @@ export const DOORS = {
     title: "Only want outbound?",
     body: "We still run cold email on its own: the list, the copy, the sending setup and every reply.",
     link: "See outbound",
-    href: "/outbound/",
+    href: "/services/email-campaign/",
   },
 };
 

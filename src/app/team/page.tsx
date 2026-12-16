@@ -35,10 +35,6 @@ export default function TeamPage() {
               <PersonCard p={p} big />
             </div>
           ))}
-          <div className="fade flex flex-col justify-end rounded-[20px] bg-[var(--stone)] p-7">
-            <img src="/images/penn/penn-proud.webp" alt="Penn, our AI assistant" width={140} height={150} className="penn-float mb-auto h-auto w-[120px]" />
-            <p className="m-0 mt-6 text-[17px] font-medium text-[var(--ink)]">Penn is the only one of us who never sleeps. He hands everything that needs a person to the rest of the team.</p>
-          </div>
         </div>
       </section>
 

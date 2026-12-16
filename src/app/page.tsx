@@ -1,5 +1,6 @@
 import SvcNav from "@/components/svc/SvcNav";
 import PennBeat from "@/components/svc/PennBeat";
+import PennTravel from "@/components/svc/PennTravel";
 import FadeIn from "@/components/svc/FadeIn";
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
@@ -85,6 +86,7 @@ export default function Home() {
     <main className="svc overflow-x-clip">
       <SvcNav />
       <FadeIn />
+      <PennTravel />
 
       {/* 1. Hero */}
       <section data-penn="hero" className="pb-20 pt-12 sm:pt-20 lg:pb-28">
@@ -98,6 +100,14 @@ export default function Home() {
               <CallLink />
             </div>
             <p className="mb-0 mt-4 text-[14px] text-[var(--ink3)]">{HERO.buildGloss}</p>
+            <div className="mt-6 flex items-center gap-3 lg:hidden">
+              <div className="flex flex-none -space-x-3">
+                {TEAM.filter((p) => !p.ai).map((p) => (
+                  <img key={p.id} src={p.photo} alt={p.name} width={40} height={40} className="face h-10 w-10 border-2 border-white" />
+                ))}
+              </div>
+              <p className="m-0 text-[14px] text-[var(--ink3)]">Taha, Sophiya, Shahwaiz and Elara, with Penn (AI)</p>
+            </div>
             <p className="mb-0 mt-6 flex items-center gap-2 text-[14px] text-[var(--ink3)]">
               <span className="tracking-[2px] text-[#d99a1f]" aria-hidden="true">
                 ★★★★★
@@ -159,6 +169,7 @@ export default function Home() {
               <li key={s.name} className="fade border-t-2 border-[var(--ink)] pt-6">
                 <span className="display text-[15px] text-[var(--red)]">Step {i + 1}</span>
                 <h3 className="mb-0 mt-2 !text-[30px]">{s.name}</h3>
+                <p className="m-0 mt-1 text-[14px] font-semibold text-[var(--ink)]">{s.service}</p>
                 <p className="mb-0 mt-3 text-[16px] leading-relaxed">{s.body}</p>
               </li>
             ))}
@@ -239,10 +250,12 @@ export default function Home() {
                   </figcaption>
                 </figure>
               ))}
-              <a href="/team/" className="flex flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-[var(--line)] px-3 py-6 text-center text-[16px] font-semibold text-[var(--ink)] no-underline hover:border-[var(--red)]">
-                {TEAM_SECTION.link} <Arrow />
-              </a>
             </div>
+          </div>
+          <div className="mt-8 flex lg:justify-end">
+            <a href="/team/" className="quiet text-[17px]">
+              {TEAM_SECTION.link} <Arrow />
+            </a>
           </div>
         </div>
       </section>

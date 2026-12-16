@@ -1317,7 +1317,8 @@ body {
 .svc .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; }
 .svc .slip { background: #fff; border-radius: 14px; box-shadow: 0 12px 32px rgba(21,18,15,.10); }
 .svc .face { border-radius: 999px; object-fit: cover; background: var(--stone2); }
-.svc .fade { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+/* Hidden start state only when JS runs (layout adds html.js), so the page reads fine without scripts. */
+.js .svc .fade { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
 .svc .fade.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .svc .fade { opacity: 1; transform: none; transition: none; } }
 .svc .on-red p, .svc .on-red h2, .svc .on-red h3 { color: #fff; }

@@ -13,7 +13,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
       { label: "Get your first build free", href: "/free-build/" },
       { label: "Services", href: "/services/" },
       { label: "Healthtech", href: "/healthtech/" },
-      { label: "Outbound on its own", href: "/outbound/" },
+      { label: "Outbound on its own", href: "/services/email-campaign/" },
     ],
   },
   {
@@ -22,7 +22,6 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
       { label: "Team", href: "/team/" },
       { label: "How we work", href: "/#how" },
       { label: "Blog", href: "/blog/" },
-      { label: "About", href: "/about/" },
     ],
   },
   {
