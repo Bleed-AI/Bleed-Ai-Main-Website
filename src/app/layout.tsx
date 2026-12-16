@@ -57,7 +57,8 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-EV5EF53JYP');
+              // Only bleedai.com counts as a visit: previews and local builds send nothing (2026-12-16).
+              if (/(^|\.)bleedai\.com$/.test(location.hostname)) gtag('config', 'G-EV5EF53JYP');
             `
           }}
         />
@@ -65,7 +66,7 @@ export default function RootLayout({
         {/* RB2B Visitor Tracking */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://b2bjsstore.s3.us-west-2.amazonaws.com/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("4N210H5LZL6Z");`
+            __html: `!function(key) {if (window.reb2b || !/(^|\.)bleedai\.com$/.test(location.hostname)) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://b2bjsstore.s3.us-west-2.amazonaws.com/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("4N210H5LZL6Z");`
           }}
         />
 
