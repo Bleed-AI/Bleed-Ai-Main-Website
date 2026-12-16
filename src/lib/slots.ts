@@ -270,7 +270,8 @@ export const SLOTS: Slot[] = [
     monthly: "Companies visiting your site identified and reached",
     tooltip: "Most visitors leave without a word. We find out which companies they are and start a conversation.",
     weight: 1,
-    status: "live",
+    // "soon" since 2026-12-16: no visitor identification pipeline exists yet (campaign-master research-16dec R4 row 20).
+    status: "soon",
     passThrough: { label: "Visitor identification software, at cost", amount: 200, unit: "month" },
   },
   {
@@ -460,12 +461,14 @@ export const BOOK = {
 
 // Never the word "trial" on a button (Taha, DECISIONS #110). The href keeps /trial/: since 2026-11-18 a click on it is
 // sent to the self-serve start form at app.bleedai.com/start (StartModal); no call is needed to start.
+// Since 2026-12-16 the free offer is the FREE BUILD (Taha, campaign-master direction-2026-12 DECISIONS #18 #33): one finished
+// thing made for the company before it pays, no clock. The constant keeps its name so every page that reads it flips at once.
 export const TRIAL = {
-  href: "/trial/",
-  label: "Get 2 free weeks, done for you",
+  href: "/free-build/",
+  label: "Get your first build free",
   /** Nav button, where the full label does not fit. */
-  short: "Get 2 free weeks",
-  sub: "Start with your website and work email. Your first pieces are waiting when you sign in. No card.",
+  short: "Get your first build free",
+  sub: "Tell us what to build. We make one finished thing for your company, free, before you pay anything.",
   length: "2 weeks",
   slots: "2 services",
 };

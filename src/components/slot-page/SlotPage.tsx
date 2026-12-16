@@ -24,6 +24,7 @@ import {
   type Slot,
 } from "@/lib/slots";
 import ServiceSample from "./ServiceSample";
+import { SERVICE_MONTHS } from "@/lib/site-copy";
 
 // The outbound pages button while outbound is waitlist only (rulings #32 and #38), as on /outbound.
 const OUTBOUND_LIST = "Join the outbound list";
@@ -98,6 +99,8 @@ export default function SlotPage({ id }: { id: string }) {
   // One plain, quotable sentence with the name and the sticker price, built as a single string so it is
   // one text node in the HTML (AI assistants quote provider pages; campaign-master Notion 41addcc6-efa6-812c).
   const priceSentence = servicePriceSentence(s);
+  // Months 1, 2, 3 for the five services a plan is built from (2026-12-16, words in lib/site-copy.ts).
+  const months = SERVICE_MONTHS.find((m) => m.slot === s.id);
 
   return (
     <>
@@ -142,7 +145,7 @@ export default function SlotPage({ id }: { id: string }) {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href={trialHref} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">
-                {waitlist ? OUTBOUND_LIST : soon ? TRIAL.label : `Try this service free`}
+                {waitlist ? OUTBOUND_LIST : TRIAL.label}
                 <Arrow />
               </a>
               {!soon && (
@@ -158,7 +161,7 @@ export default function SlotPage({ id }: { id: string }) {
             </div>
             {!soon && (
               <p className="mt-3 text-[12.5px] text-[#9099b8]">
-                {waitlist ? `Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready.` : `Free for ${TRIAL.length} on ${TRIAL.slots}, for B2B companies that already sell.`}
+                {waitlist ? `Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready.` : TRIAL.sub}
               </p>
             )}
           </div>
@@ -167,6 +170,26 @@ export default function SlotPage({ id }: { id: string }) {
           </div>
         </div>
       </section>
+
+      {months && (
+        <section className="px-4 pb-14 sm:px-6 lg:px-8" aria-labelledby="months-h">
+          <div className="mx-auto max-w-6xl rounded-2xl border border-[#1f1f30] bg-[#0d0d16]/80 p-6 sm:p-8">
+            <h2 id="months-h" className="font-display text-2xl font-bold text-white sm:text-3xl">Your first three months</h2>
+            <ol className="mt-6 grid list-none gap-4 p-0 md:grid-cols-3">
+              {months.months.map((m) => (
+                <li key={m.label} className="rounded-xl border border-[#1f1f30] bg-[#141420] p-5">
+                  <div className="text-[13px] font-semibold text-[#ff6b67]">{m.label}</div>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-[#d6dae8]">{m.body}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-[14px] leading-relaxed text-[#9099b8]">
+              <span className="font-semibold text-white">What we don&apos;t promise: </span>
+              {months.notPromised}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* How it works + price */}
       <section className="px-4 pb-14 sm:px-6 lg:px-8">
@@ -350,14 +373,14 @@ export default function SlotPage({ id }: { id: string }) {
               </>
             ) : (
               <>
-                Try it before you <em className="hd-em">pay for it.</em>
+                See it before you <em className="hd-em">pay for it.</em>
               </>
             )}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-[#c3c8dc]">
             {waitlist
               ? "Join the list and we tell you when your inboxes are ready."
-              : `Free for ${TRIAL.length} on ${TRIAL.slots}. If it works, keep it at the founding price. If it doesn't, swap it for another service.`}
+              : "Your first build is free: one finished thing made for your company. If it is useful, we talk about a plan. If not, you keep it."}
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={trialHref} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">

@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+
+// The light service-company pages (2026-12-16) skip the dark loader: it flashed a dark screen before a white page.
+const LIGHT = ['/', '/team/', '/healthtech/', '/free-build/', '/trial/'];
 
 export default function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
+  const pathname = usePathname();
+  const light = LIGHT.includes(pathname || '') || LIGHT.includes((pathname || '') + '/');
 
   useEffect(() => {
     // Hide preloader after content is loaded
@@ -16,7 +22,7 @@ export default function Preloader() {
     };
   }, []);
 
-  if (!isLoading) return null;
+  if (!isLoading || light) return null;
 
   return (
     <div className="fixed inset-0 z-[9999] bg-[var(--bg-primary)] flex items-center justify-center">

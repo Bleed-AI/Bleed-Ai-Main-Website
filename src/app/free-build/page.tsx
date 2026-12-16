@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import { generateMetadata as buildMeta } from "@/lib/seo";
+import FreeBuildPage from "@/components/svc/FreeBuildPage";
+
+// The door every "Get your first build free" button leads to (Taha 2026-12-16, DECISIONS #18 #33).
+export const metadata: Metadata = buildMeta({
+  title: "Get your first build free",
+  description: "Tell us who you are and what you want built. BleedAI makes one finished thing for your company, free, before you pay anything.",
+  path: "/free-build",
+});
+
+export default function Page() {
+  return <FreeBuildPage path="/free-build/" />;
+}

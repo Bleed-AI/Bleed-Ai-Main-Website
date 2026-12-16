@@ -1,43 +1,316 @@
-import Navigation from "@/components/Navigation";
-import HomeHero from "@/components/home/HomeHero";
-import StatsStrip from "@/components/StatsStrip";
-import Outcomes from "@/components/home/Outcomes";
-import HowItWorks from "@/components/home/HowItWorks";
-import Demos from "@/components/home/Demos";
-import HybridPackage from "@/components/home/HybridPackage";
-import RepliesMarquee from "@/components/RepliesMarquee";
-import Testimonials from "@/components/Testimonials";
-import ResultsMarqueeTest from "@/components/ResultsMarqueeTest";
-import HomeFounder from "@/components/home/HomeFounder";
-import HomeFaq from "@/components/home/HomeFaq";
-import HomeFinalCta from "@/components/home/HomeFinalCta";
+import SvcNav from "@/components/svc/SvcNav";
+import Penn from "@/components/svc/Penn";
+import FadeIn from "@/components/svc/FadeIn";
+import MonthsTabs from "@/components/svc/MonthsTabs";
+import { AiTag, CallLink, Faq, FreeBuildButton, TeamRoster, Arrow } from "@/components/svc/Bits";
 import Footer from "@/components/Footer";
+import { BUILD, CLOSE, DOORS, HERO, PROBLEM, PROOF, PROOF_STRIP, STEPS, TEAM, TEAM_PAGE, TEAM_SECTION } from "@/lib/site-copy";
 
-// Homepage, slot model (2026-10-30). Inherits indexed SEO metadata from app/layout.tsx; do not add noindex here.
-// The old outbound sections (NotATool, SignalSheet, PassSystem, EveryDoor, InfraLine, AiFollowUp, TrialFlow,
-// Pricing, WhoIsThisFor) moved off the homepage; their files are kept for the Outbound page and older routes.
-// Proof components (RepliesMarquee, Testimonials, ResultsMarqueeTest with id="results-section") stay unchanged (D12 veto).
-// Round 2 (2026-10-30): visitor word is "service" (code keeps "slot"). The strategy-call popups (ExitPopup,
-// SidePopup, BookWidget) and the ROI band left the homepage; the ROI calculator lives on /outbound.
-// Outcome cards are text only; Demos holds the four realistic examples.
-// Previous homepage: branch pre-home-v2-swap-backup (the /home-v2 and /home-test copies were removed 2026-12-09: they sold the retired Sprint).
+// Homepage, service-company rebuild (2026-12-16, Notion 438ddcc6). Inherits indexed SEO metadata from app/layout.tsx.
+// Plan, references and section reasons: campaign-master clients/bleedai/strategy/direction-2026-12/website-16dec/DESIGN-PLAN.md.
+// Words live in lib/site-copy.ts. Cut on purpose from the slot-model homepage (kept on branch main history): the $495
+// box, "Pick from 20 services", StatsStrip counters, Demos (invented examples), RepliesMarquee (unverified senders),
+// HybridPackage, ResultsMarqueeTest (outbound proof, it lives on /outbound) and the long FAQ.
+
+function AnswerCard() {
+  return (
+    <div className="card p-5 sm:p-7">
+      <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">{PROBLEM.exampleLabel}</p>
+      <div className="mt-4 rounded-2xl bg-[var(--stone)] px-4 py-3 text-[16px] font-medium text-[var(--ink)]">{PROBLEM.exampleQuestion}</div>
+      <div className="mt-4 flex items-start gap-3">
+        <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[12px] font-bold text-white" aria-hidden="true">
+          AI
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="m-0 text-[15px] text-[var(--ink2)]">Here are three options worth a look:</p>
+          <ol className="m-0 mt-3 list-none space-y-2 p-0">
+            {PROBLEM.exampleAnswer.map((n, i) => (
+              <li key={n} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-2.5 text-[15px] text-[var(--ink)]">
+                <span className="display text-[16px] text-[var(--ink3)]">{i + 1}</span>
+                {n}
+              </li>
+            ))}
+          </ol>
+          <p className="mb-0 mt-3 flex items-center gap-2 rounded-xl border-2 border-dashed border-[var(--red)] px-3 py-2.5 text-[15px] font-semibold text-[var(--red)]">
+            {PROBLEM.exampleMissing}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DeliverySlips() {
+  const rows = [
+    { when: "Wednesday", what: "We send one finished article, free" },
+    { when: "Thursday", what: "It goes live on their own blog" },
+    { when: "Friday", what: "They pay for month one" },
+  ];
+  return (
+    <ol className="m-0 list-none space-y-3 p-0">
+      {rows.map((r, i) => (
+        <li key={r.when} className="slip flex items-center gap-4 px-5 py-4" style={{ marginLeft: `${i * 18}px` }}>
+          <span className="display w-[92px] shrink-0 text-[15px] text-[var(--red)]">{r.when}</span>
+          <span className="text-[16px] font-medium text-[var(--ink)]">{r.what}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
-      <HomeHero />
-      <StatsStrip />
-      <Outcomes />
-      <Demos />
-      <HowItWorks />
-      <HybridPackage />
-      <RepliesMarquee />
-      <Testimonials />
-      <ResultsMarqueeTest />
-      <HomeFounder />
-      <HomeFaq />
-      <HomeFinalCta />
-      <Footer />
+    <>
+    <main className="svc overflow-x-clip">
+      <SvcNav />
+      <FadeIn />
+
+      {/* 1. Hero */}
+      <section data-penn="hero" className="pb-20 pt-12 sm:pt-20 lg:pb-28">
+        <div className="wrap grid items-center gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+          <div>
+            <h1 className="m-0 max-w-[640px]">{HERO.headline}</h1>
+            <p className="lead mb-0 mt-7 !text-[21px] !text-[var(--ink)] sm:!text-[23px]">{HERO.sub}</p>
+            <p className="mb-0 mt-5 max-w-[560px] text-[17px]">{HERO.support}</p>
+            <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
+              <FreeBuildButton />
+              <CallLink />
+            </div>
+            <p className="mb-0 mt-8 flex items-center gap-2 text-[14px] text-[var(--ink3)]">
+              <span className="tracking-[2px] text-[#d99a1f]" aria-hidden="true">
+                ★★★★★
+              </span>
+              {HERO.proof}
+            </p>
+          </div>
+          <div className="pt-16 lg:pt-0">
+            <TeamRoster />
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Proof strip */}
+      <section aria-label="In short" className="border-y border-[var(--line)]">
+        <div className="wrap grid gap-3 py-6 sm:grid-cols-3">
+          {PROOF_STRIP.map((x) => (
+            <p key={x} className="m-0 text-center text-[15px] font-medium text-[var(--ink2)]">
+              {x}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. The problem, as a picture */}
+      <section data-penn="problem" className="sec band">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="fade">
+            <h2 className="m-0 max-w-[560px]">{PROBLEM.title}</h2>
+            <p className="lead mt-6">{PROBLEM.body}</p>
+            <div className="mt-8 flex items-start gap-5 border-l-[3px] border-[var(--red)] pl-5">
+              <span className="display shrink-0 text-[40px] leading-none text-[var(--ink)]">{PROBLEM.studyNumber}</span>
+              <div>
+                <p className="m-0 text-[16px] text-[var(--ink)]">{PROBLEM.studyLine}</p>
+                <p className="m-0 mt-2 text-[15px]">{PROBLEM.studyMove}</p>
+                <a href={PROBLEM.studyLink} className="quiet mt-3 inline-block text-[15px]">
+                  {PROBLEM.studyLinkLabel}
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="fade">
+            <AnswerCard />
+          </div>
+        </div>
+      </section>
+
+      {/* 4. The work, one story */}
+      <section id="how" data-penn="steps" className="sec scroll-mt-20">
+        <div className="wrap">
+          <div className="fade max-w-[720px]">
+            <h2 className="m-0">{STEPS.title}</h2>
+            <p className="lead mt-5">{STEPS.intro}</p>
+          </div>
+          <ol className="m-0 mt-14 grid list-none gap-10 p-0 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {STEPS.items.map((s, i) => (
+              <li key={s.name} className="fade border-t-2 border-[var(--ink)] pt-6">
+                <span className="display text-[15px] text-[var(--red)]">Step {i + 1}</span>
+                <h3 className="mb-0 mt-2 !text-[30px]">{s.name}</h3>
+                <p className="mb-0 mt-3 text-[16px] leading-relaxed">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. The free build */}
+      <section data-penn="build" data-penn-side="left" className="on-red bg-[var(--red)] py-[72px] md:py-[120px]">
+        <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <div className="fade">
+            <h2 className="m-0 !text-white">{BUILD.title}</h2>
+            <p className="mb-0 mt-6 max-w-[520px] text-[20px] leading-relaxed">{BUILD.body}</p>
+            <div className="mt-9">
+              <FreeBuildButton white />
+            </div>
+          </div>
+          <div className="fade">
+            <p className="m-0 text-[15px] font-medium !text-white/85">{BUILD.choicesTitle}</p>
+            <ul className="m-0 mt-4 list-none space-y-3 p-0">
+              {BUILD.choices.map((c) => (
+                <li key={c} className="slip flex items-start gap-4 px-5 py-4 text-[16px] font-medium leading-snug text-[var(--ink)]">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b1130f" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="wrap">
+          <p className="mb-0 mt-16 text-[15px] font-medium !text-white/85">{BUILD.afterTitle}</p>
+          <ol className="m-0 mt-5 grid list-none gap-8 border-t border-white/30 p-0 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {BUILD.after.map((a, i) => (
+              <li key={a.name}>
+                <span className="display text-[15px] text-white/70">{i + 1}</span>
+                <p className="m-0 mt-1 text-[18px] font-semibold">{a.name}</p>
+                <p className="m-0 mt-1.5 text-[16px] !text-white/85">{a.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 6. Your team */}
+      <section data-penn="team" className="sec">
+        <div className="wrap">
+          <div className="fade flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-[640px]">
+              <h2 className="m-0">{TEAM_SECTION.title}</h2>
+              <p className="lead mt-5">{TEAM_SECTION.body}</p>
+            </div>
+          </div>
+          <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <ul className="fade m-0 list-none space-y-6 p-0">
+              {TEAM_PAGE.how.map((h) => (
+                <li key={h.name} className="flex gap-4">
+                  <span className="mt-[11px] h-[2px] w-5 shrink-0 bg-[var(--red)]" aria-hidden="true" />
+                  <div>
+                    <p className="m-0 text-[18px] font-semibold text-[var(--ink)]">{h.name}</p>
+                    <p className="m-0 mt-1 text-[16px]">{h.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="fade grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {TEAM.map((p) => (
+                <figure key={p.id} className="m-0 flex flex-col items-center rounded-[20px] bg-[var(--stone)] px-3 py-6 text-center">
+                  <img src={p.photo} alt={p.ai ? "Penn, a round red felt character" : p.name} width={96} height={96} className="face h-24 w-24" />
+                  <figcaption className="mt-3">
+                    <span className="block text-[16px] font-semibold text-[var(--ink)]">
+                      {p.name}
+                      {p.ai && <AiTag />}
+                    </span>
+                    <span className="mt-0.5 block text-[13.5px] leading-snug text-[var(--ink3)]">{p.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+              <a href="/team/" className="flex flex-col items-center justify-center rounded-[20px] border-2 border-dashed border-[var(--line)] px-3 py-6 text-center text-[16px] font-semibold text-[var(--ink)] no-underline hover:border-[var(--red)]">
+                {TEAM_SECTION.link} <Arrow />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Months 1, 2, 3 */}
+      <section data-penn="months" className="sec band">
+        <div className="wrap">
+          <div className="fade max-w-[720px]">
+            <h2 className="m-0">What your first three months look like</h2>
+            <p className="lead mt-5">A plan is built from these five services, around one goal. Here is what each one does in months 1, 2 and 3.</p>
+          </div>
+          <div className="fade mt-10">
+            <MonthsTabs />
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Proof */}
+      <section data-penn="proof" className="sec" id="results-section">
+        <div className="wrap">
+          <h2 className="fade m-0 max-w-[720px]">{PROOF.title}</h2>
+          <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+            <div className="fade rounded-[20px] bg-[var(--stone)] p-6 sm:p-9">
+              <p className="label m-0">{PROOF.story.label}</p>
+              <h3 className="mb-0 mt-3 !text-[30px]">{PROOF.story.title}</h3>
+              <p className="mb-0 mt-4 text-[17px] leading-relaxed">{PROOF.story.body}</p>
+              <div className="mt-8">
+                <DeliverySlips />
+              </div>
+              <p className="mb-0 mt-6 text-[14px] text-[var(--ink3)]">{PROOF.story.note}</p>
+            </div>
+            <div className="fade">
+              <p className="m-0 text-[15px] font-medium text-[var(--ink3)]">{PROOF.quotesLabel}</p>
+              <div className="mt-4 space-y-8">
+                {PROOF.quotes.map((q) => (
+                  <figure key={q.who} className="m-0 border-l-[3px] border-[var(--line)] pl-5">
+                    <blockquote className="m-0 text-[18px] font-medium leading-relaxed text-[var(--ink)]">&ldquo;{q.text}&rdquo;</blockquote>
+                    <figcaption className="mt-3 text-[15px] text-[var(--ink3)]">
+                      <span className="font-semibold text-[var(--ink)]">{q.who}</span>, {q.where}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9 and 10. The doors */}
+      <section className="pb-[72px] md:pb-[120px]" aria-label="Other ways in">
+        <div className="wrap grid gap-4 md:grid-cols-2">
+          {[DOORS.healthtech, DOORS.outbound].map((d, i) => (
+            <a
+              key={d.href}
+              href={d.href}
+              className={`fade group block rounded-[20px] p-7 no-underline transition-colors sm:p-9 ${i === 0 ? "bg-[var(--ink)]" : "bg-[var(--stone)] hover:bg-[var(--stone2)]"}`}
+            >
+              <h3 className={`m-0 !text-[26px] ${i === 0 ? "!text-white" : ""}`}>{d.title}</h3>
+              <p className={`mb-0 mt-3 text-[16px] ${i === 0 ? "!text-white/80" : ""}`}>{d.body}</p>
+              <span className={`mt-6 inline-flex items-center gap-2 text-[16px] font-semibold ${i === 0 ? "text-white" : "text-[var(--ink)]"}`}>
+                {d.link} <Arrow />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* 11. Questions */}
+      <section data-penn="faq" className="sec band">
+        <div className="wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="fade m-0">Questions people ask first</h2>
+          <div className="fade">
+            <Faq />
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Close */}
+      <section data-penn="close" className="sec">
+        <div className="wrap flex flex-col items-center text-center">
+          <img src="/images/penn/penn-happy.webp" alt="Penn, our AI assistant, smiling" width={170} height={186} className="penn-float h-auto w-[140px] sm:w-[170px]" />
+          <h2 className="mb-0 mt-6 max-w-[720px]">{CLOSE.title}</h2>
+          <p className="lead mx-auto mt-5">{CLOSE.body}</p>
+          <div className="mt-9 flex flex-col items-center gap-5">
+            <FreeBuildButton />
+            <CallLink />
+          </div>
+        </div>
+      </section>
+
+      <Penn />
     </main>
+      <Footer />
+    </>
   );
 }

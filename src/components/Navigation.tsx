@@ -86,8 +86,8 @@ export default function Navigation() {
                     </div>
                   )}
                 </div>
-                <a href="/pricing/" className={linkCls}>Pricing</a>
-                <a href="/#results-section" className={linkCls}>Results</a>
+                <a href="/healthtech/" className={linkCls}>Healthtech</a>
+                <a href="/team/" className={linkCls}>Team</a>
                 <a
                   href={trialHref}
                   className="group relative px-5 py-2.5 bg-[#B1130F] text-white rounded-full text-sm font-semibold overflow-hidden transition-all duration-300 btn-glow"
@@ -153,9 +153,9 @@ export default function Navigation() {
                 ))}
                 <div className="my-4 h-px bg-white/5" />
                 {[
-                  ["/pricing/", "Pricing"],
+                  ["/healthtech/", "Healthtech"],
                   ["/pricing/#builder", "Build your own from services"],
-                  ["/#results-section", "Results"],
+                  ["/team/", "Team"],
                 ].map(([href, label]) => (
                   <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="px-3 py-3 text-[16px] font-semibold text-white hover:text-[#ff6b67]">
                     {label}

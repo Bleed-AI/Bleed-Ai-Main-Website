@@ -44,7 +44,7 @@ export const START_API = "https://calculator.bleedai.com/api/site-start";
 export const START_WEBHOOK = "https://bleedai.app.n8n.cloud/webhook/bleedai-trial";
 
 export function modeForPath(pathname: string): StartMode | null {
-  if (/^\/trial\/?$/.test(pathname)) return "trial";
+  // /trial/ and /free-build/ are real pages now (the free build form), so they are never intercepted (2026-12-16).
   if (/^\/book-call\/?$/.test(pathname)) return "book";
   return null;
 }
