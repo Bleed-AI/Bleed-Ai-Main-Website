@@ -3,7 +3,7 @@ import FadeIn from "@/components/svc/FadeIn";
 import Footer from "@/components/Footer";
 import { Arrow, CallLink, FreeBuildButton } from "@/components/svc/Bits";
 import { SLOTS, THEMES, slotById } from "@/lib/slots";
-import { SERVICE_MONTHS, TEAM } from "@/lib/site-copy";
+import { ALL_SERVICE_MONTHS, HAND_RUN_LINE, SERVICE_MONTHS, TEAM } from "@/lib/site-copy";
 
 /**
  * One service page in the service-company look (2026-12-16, Notion 438ddcc6). Replaces the slot-model page
@@ -14,10 +14,10 @@ import { SERVICE_MONTHS, TEAM } from "@/lib/site-copy";
 export default function ServicePage({ id }: { id: string }) {
   const s = slotById(id);
   const theme = THEMES.find((t) => t.id === s.theme)!;
-  const months = SERVICE_MONTHS.find((m) => m.slot === s.id);
+  const months = ALL_SERVICE_MONTHS.find((m) => m.slot === s.id);
   const soon = s.status === "soon";
   const outbound = s.theme === "outbound";
-  const siblings = SLOTS.filter((x) => x.theme === s.theme && x.id !== s.id);
+  const siblings = SLOTS.filter((x) => x.theme === s.theme && x.id !== s.id && x.status === "live");
   const people = TEAM.filter((p) => !p.ai);
 
   return (
@@ -48,7 +48,7 @@ export default function ServicePage({ id }: { id: string }) {
               </div>
               {outbound && !soon && (
                 <p className="mb-0 mt-5 max-w-[560px] text-[15px] text-[var(--ink3)]">
-                  Sending opens in small groups as inbox room frees up. Your first build here is a list of your buyers with two emails written, nothing sent.
+                  We start a few new outreach clients each month, so your first send date is agreed with you. Your first build here is a list of 50 of your buyers with two emails written; nothing is sent.
                 </p>
               )}
             </div>
@@ -56,6 +56,7 @@ export default function ServicePage({ id }: { id: string }) {
               <p className="m-0 text-[14px] font-medium text-[var(--ink3)]">Every month</p>
               <p className="m-0 mt-2 text-[19px] font-medium leading-snug text-[var(--ink)]">{s.monthly}</p>
               <div className="mt-6 border-t border-[var(--line)] pt-5">
+                {months?.handRun && <p className="m-0 mb-3 text-[15px] font-medium text-[var(--ink)]">{HAND_RUN_LINE}</p>}
                 <p className="m-0 text-[15px]">
                   Part of a plan built around one goal, with a kickoff call with Taha and a call every month. You approve every piece before it goes live.
                 </p>
@@ -184,7 +185,7 @@ export function ServiceIndex() {
             <h2 id="more-h" className="fade m-0 !text-[clamp(30px,3.4vw,42px)]">Added when the goal needs them</h2>
             <div className="mt-10 grid gap-12 lg:grid-cols-3">
               {THEMES.map((t) => {
-                const list = SLOTS.filter((x) => x.theme === t.id && !planIds.includes(x.id));
+                const list = SLOTS.filter((x) => x.theme === t.id && !planIds.includes(x.id) && x.status === "live");
                 return (
                   <div key={t.id} id={t.id} className="fade scroll-mt-24">
                     <h3 className="m-0">{t.name}</h3>

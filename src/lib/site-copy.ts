@@ -25,7 +25,7 @@ export const TAHA_CALL = {
 export const HERO = {
   headline: "The last marketing team you'll ever hire.",
   sub: "Your buyers ask ChatGPT who to shortlist before they talk to sales. We do the work to get you into that answer, onto LinkedIn and into their inbox.",
-  support: "A small team and the AI agents we built, doing marketing for B2B companies every month. You approve every piece before it goes live.",
+  support: "A small team and the AI agents we built, for B2B companies. You approve every piece before it goes live.",
   buildGloss: "One finished article, report, post or buyer list for your company. Free, no card.",
   proof: "Rated 5.0 on Upwork, Clutch and TechReviewer",
 };
@@ -156,7 +156,12 @@ export type ServiceMonths = {
   oneLine: string;
   months: { label: string; body: string }[];
   notPromised: string;
+  /** Delivered by the team by hand, no screen in the client app (R4 section 1.2). */
+  handRun?: boolean;
 };
+
+/** How a hand-run service is delivered, said on its page (Taha 16 Dec: never present a service as live without saying how). */
+export const HAND_RUN_LINE = "Run by the team by hand with our own tools, not from a screen in your app.";
 
 export const SERVICE_MONTHS: ServiceMonths[] = [
   {
@@ -221,6 +226,181 @@ export const SERVICE_MONTHS: ServiceMonths[] = [
   },
 ];
 
+/** Months 1, 2, 3 for every other live service (Taha 16 Dec: "every service listed with what happens in months 1, 2 and 3"). */
+export const OTHER_SERVICE_MONTHS: ServiceMonths[] = [
+  {
+    id: "linkedin-outreach",
+    slot: "linkedin-outreach",
+    name: "LinkedIn outreach",
+    oneLine: "Connections and messages from your profile to the buyers you pick.",
+    months: [
+      { label: "Month 1", body: "We agree who you want to reach and write the connection note and the message sequence with you. Requests start from your own profile." },
+      { label: "Month 2", body: "Up to about 600 connection requests a month. Replies are answered for you and interested people are booked onto your calendar." },
+      { label: "Month 3", body: "We see which titles and companies accept and reply, and point the next requests at them." },
+    ],
+    notPromised: "No number of meetings. LinkedIn sets its own limits, so we stay well inside them to keep your profile safe.",
+    handRun: true,
+  },
+  {
+    id: "post-engagers",
+    slot: "post-engagers",
+    name: "Follow up with post engagers",
+    oneLine: "Messages to the people who already engaged with your posts.",
+    months: [
+      { label: "Month 1", body: "We pull everyone who liked or commented on your recent posts and keep only those who fit your buyer." },
+      { label: "Month 2", body: "A short, personal message to each one, written around what they engaged with. Replies handled." },
+      { label: "Month 3", body: "We see which posts bring the best people in and tell your content side to make more of those." },
+    ],
+    notPromised: "No reply rate promised. Engagers are warm, not ready to buy.",
+    handRun: true,
+  },
+  {
+    id: "lead-magnet-posts",
+    slot: "lead-magnet-posts",
+    name: "Lead magnet posts",
+    oneLine: "Posts that offer a guide or tool your buyers comment to get.",
+    months: [
+      { label: "Month 1", body: "We pick one guide or tool your buyers want and write the first lead magnet post around it." },
+      { label: "Month 2", body: "About 3 lead magnet posts a month. Everyone who comments gets the guide, and fitting people get a follow up." },
+      { label: "Month 3", body: "We keep the offers that pull comments and retire the ones that do not." },
+    ],
+    notPromised: "No lead count promised. It depends on your audience size and the offer.",
+    handRun: true,
+  },
+  {
+    id: "network-growth",
+    slot: "network-growth",
+    name: "Buyer network growth",
+    oneLine: "Your LinkedIn network, grown with the buyers you want to reach.",
+    months: [
+      { label: "Month 1", body: "We agree your buyer and build the first list of people to connect with." },
+      { label: "Month 2", body: "About 150 to 200 connection requests a week from your profile, so your posts reach the right people." },
+      { label: "Month 3", body: "We see who accepts and keep the requests pointed at the people who engage." },
+    ],
+    notPromised: "No follower target. LinkedIn sets its own limits and we stay inside them.",
+    handRun: true,
+  },
+  {
+    id: "competitor-engagers",
+    slot: "competitor-engagers",
+    name: "Competitor audience",
+    oneLine: "Messages to the people engaging with your competitors on LinkedIn.",
+    months: [
+      { label: "Month 1", body: "We pick the competitors and pull the people engaging with their posts who fit your buyer." },
+      { label: "Month 2", body: "A personal message to each, about the problem they were reading about, not about the competitor." },
+      { label: "Month 3", body: "We keep the competitors whose audience replies and drop the rest." },
+    ],
+    notPromised: "No reply rate promised. We never mention or criticise the competitor.",
+    handRun: true,
+  },
+  {
+    id: "video",
+    slot: "video",
+    name: "Explainer video",
+    oneLine: "One finished video a month, with about 10 minutes of your time.",
+    months: [
+      { label: "Month 1", body: "We agree the topic, write the script and send it for your approval before anything is made." },
+      { label: "Month 2", body: "One finished explainer video a month for your site, LinkedIn or sales emails." },
+      { label: "Month 3", body: "We look at where the videos were watched and shape the next topic around it." },
+    ],
+    notPromised: "No view counts promised. Product demos need your own footage or a screen recording.",
+    handRun: true,
+  },
+  {
+    id: "video-repurpose",
+    slot: "video-repurpose",
+    name: "Video everywhere",
+    oneLine: "One video of yours, cut for every channel.",
+    months: [
+      { label: "Month 1", body: "You send a video you already have: a talk, a webinar, a call you are allowed to share." },
+      { label: "Month 2", body: "We cut it into short clips for LinkedIn and your site, with captions, each sent for your approval." },
+      { label: "Month 3", body: "We keep the formats that get watched and drop the rest." },
+    ],
+    notPromised: "Needs your video. We do not film anything.",
+    handRun: true,
+  },
+  {
+    id: "lead-magnet-app",
+    slot: "lead-magnet-app",
+    name: "Calculator on your site",
+    oneLine: "Your report or method turned into an interactive tool that captures leads.",
+    months: [
+      { label: "Month 1", body: "We agree what the tool should calculate and build a working first version for your approval." },
+      { label: "Month 2", body: "The tool goes live on a page you choose, and every visitor who uses it can leave their details." },
+      { label: "Month 3", body: "We see how people use it and improve the questions and the result page." },
+    ],
+    notPromised: "No lead count promised. A tool works best with traffic or outreach pointed at it.",
+    handRun: true,
+  },
+  {
+    id: "page-revamp",
+    slot: "page-revamp",
+    name: "Landing page rebuild",
+    oneLine: "One page of your site rebuilt to read well for buyers and for AI.",
+    months: [
+      { label: "Month 1", body: "We pick the page that matters most and rebuild it as a draft, with the technical SEO done." },
+      { label: "Month 2", body: "The page goes live once you approve it. Then the next page, one a month." },
+      { label: "Month 3", body: "We check the rebuilt pages are found and read, and choose the next one from that." },
+    ],
+    notPromised: "No ranking by a date. We fix what we can measure and show you the before and after.",
+    handRun: true,
+  },
+  {
+    id: "buyer-list",
+    slot: "buyer-list",
+    name: "Signal list",
+    oneLine: "A list of companies showing the signals your best buyers showed.",
+    months: [
+      { label: "Month 1", body: "We study your best customers and agree the signals that marked them out." },
+      { label: "Month 2", body: "A fresh list of companies and decision makers showing those signals, checked before you get it." },
+      { label: "Month 3", body: "We keep the signals that led to conversations and drop the ones that did not." },
+    ],
+    notPromised: "A list, not meetings. It is built to be used by your outreach or ours.",
+    handRun: true,
+  },
+  {
+    id: "job-signals",
+    slot: "job-signals",
+    name: "Job signals",
+    oneLine: "Companies that just hired or posted a job that fits what you sell.",
+    months: [
+      { label: "Month 1", body: "We agree which hires and job posts mean a company needs you." },
+      { label: "Month 2", body: "A list of companies showing those signals each month, with the right person to contact." },
+      { label: "Month 3", body: "We keep the signals that turned into conversations." },
+    ],
+    notPromised: "A list, not meetings. Timing helps, it does not guarantee interest.",
+    handRun: true,
+  },
+  {
+    id: "direct-mail",
+    slot: "direct-mail",
+    name: "Direct mail",
+    oneLine: "A personal card on the desk of a buyer you most want to reach.",
+    months: [
+      { label: "Month 1", body: "We pick a short list of high value buyers with you and design the card." },
+      { label: "Month 2", body: "Cards are written and sent only after you approve the list and the words." },
+      { label: "Month 3", body: "We follow up each card by email or LinkedIn and track who replies." },
+    ],
+    notPromised: "No response rate promised. Mail is a late touch for buyers who already know your name.",
+    handRun: true,
+  },
+  {
+    id: "reactivation",
+    slot: "reactivation",
+    name: "Lead reactivation",
+    oneLine: "Old leads and past conversations, woken up.",
+    months: [
+      { label: "Month 1", body: "You share the list of old leads and past customers you are allowed to contact. We clean it first." },
+      { label: "Month 2", body: "A short, personal sequence to each, with something new worth replying to." },
+      { label: "Month 3", body: "Interested replies go to your calendar; the rest rest." },
+    ],
+    notPromised: "Needs your list. We never email anyone who asked not to be contacted.",
+    handRun: true,
+  },
+];
+
+export const ALL_SERVICE_MONTHS: ServiceMonths[] = [...SERVICE_MONTHS, ...OTHER_SERVICE_MONTHS];
+
 export const PROOF = {
   title: "What the work has done",
   story: {
@@ -240,7 +420,7 @@ export const PROOF = {
 export const DOORS = {
   healthtech: {
     title: "Selling software to clinics and health systems?",
-    body: "We wrote a page for you: what health buyers ask AI, and how we get your product into the answer.",
+    body: "We wrote a page for you: what health buyers ask AI, and the work we do to get your product into the answer.",
     link: "See the healthtech page",
     href: "/healthtech/",
   },
@@ -296,7 +476,7 @@ export const CLOSE = {
 export const PENN_NOTES: Record<string, { mood: string; line: string }> = {
   hero: { mood: "waving", line: "Hi, I'm Penn. I'll walk down the page with you." },
   problem: { mood: "thinking", line: "This is where your buyers start now." },
-  steps: { mood: "reading", line: "Four kinds of work, one team behind them." },
+  steps: { mood: "reading", line: "Each part feeds the next one." },
   build: { mood: "happy", line: "This part is free. Really." },
   team: { mood: "proud", line: "These are the people I pass the big things to." },
   months: { mood: "reading", line: "Pick a service to see its first three months." },
@@ -373,7 +553,7 @@ export const FREE_BUILD_PAGE = {
     "Who ChatGPT names for my buyers, and an article aimed at the biggest gap",
     "An article for our site",
     "A LinkedIn post with a short video",
-    "A first list of buyers with two emails",
+    "A first list of 50 buyers with two emails",
     "A competitor gap report",
     "Not sure, you pick",
   ],

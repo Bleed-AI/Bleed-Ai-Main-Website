@@ -155,7 +155,8 @@ export default function HealthtechPage() {
             </div>
           </div>
           <div className="flex flex-col items-start gap-6 self-end lg:items-end lg:text-right">
-            <img src="/images/penn/penn-happy.webp" alt="Penn, our AI assistant, smiling" width={150} height={164} className="penn-float h-auto w-[130px]" />
+            <img src="/images/penn/penn-happy.webp" alt="Penn, our AI assistant, smiling" width={150} height={164} className="penn-float h-auto w-[110px]" />
+            <p className="m-0 -mt-4 text-[13px] !text-white/80">Penn, our AI assistant</p>
             <p className="m-0 text-[16px] !text-white/85">
               A person on the team replies to every ask within one working day. Prefer to talk first?
             </p>

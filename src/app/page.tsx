@@ -18,12 +18,14 @@ import { BUILD, CLOSE, DOORS, HERO, PROBLEM, PROOF, PROOF_STRIP, STEPS, TEAM, TE
 // Real numbers from our own published study (bleedai.com/blog/ai-search-citation-study-2026, 3 Nov 2026 reading;
 // on the proof sheet). Round 1 judges flagged the placeholder answer ("A rival you know") as filler, so the picture is
 // now what the study actually found: even the most named provider was missing from most answers.
+// Names hidden on the homepage (round 3 judges: rival agencies on our own page read as advertising them); the
+// study page names them.
 const STUDY_TOP = [
-  { name: "Cleverly", n: 14 },
-  { name: "Belkins", n: 11 },
-  { name: "Martal Group", n: 10 },
-  { name: "Omniscient Digital", n: 10 },
-  { name: "OutreachBloom", n: 7 },
+  { name: "Provider A", n: 14 },
+  { name: "Provider B", n: 11 },
+  { name: "Provider C", n: 10 },
+  { name: "Provider D", n: 10 },
+  { name: "Provider E", n: 7 },
 ];
 
 // Homepage description without a per-service price (direction call V6). The layout default carries lib/brand.ts.
@@ -36,11 +38,11 @@ export const metadata: Metadata = buildMeta({
 function AnswerCard() {
   return (
     <div className="card p-5 sm:p-7">
-      <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">One of the 20 questions we asked, word for word</p>
+      <p className="m-0 text-[13px] font-medium text-[var(--ink3)]">We tested our own category first. One of the 20 questions, word for word</p>
       <div className="mt-3 rounded-2xl bg-[var(--stone)] px-4 py-3 text-[15.5px] font-medium leading-snug text-[var(--ink)]">
         &ldquo;Which agencies help small B2B companies show up in AI search answers from ChatGPT, Perplexity and Google AI Overviews?&rdquo;
       </div>
-      <p className="mb-0 mt-6 text-[14px] font-semibold text-[var(--ink)]">Across all 20 questions, the most named providers</p>
+      <p className="mb-0 mt-6 text-[14px] font-semibold text-[var(--ink)]">The providers AI named most, out of 80 answers</p>
       <ul className="m-0 mt-3 list-none space-y-2.5 p-0">
         {STUDY_TOP.map((x) => (
           <li key={x.name} className="grid grid-cols-[130px_1fr_28px] items-center gap-3 text-[14px] sm:grid-cols-[150px_1fr_28px]">
@@ -53,11 +55,11 @@ function AnswerCard() {
         ))}
         <li className="grid grid-cols-[130px_1fr_28px] items-center gap-3 text-[14px] sm:grid-cols-[150px_1fr_28px]">
           <span className="font-semibold text-[var(--red)]">Your company</span>
-          <span className="h-2.5 rounded-full border-2 border-dashed border-[var(--red)]" aria-hidden="true" />
+          <span className="text-[13px] font-medium text-[var(--red)]">We run this on your buyers&apos; questions</span>
           <span className="text-right font-semibold text-[var(--red)]">?</span>
         </li>
       </ul>
-      <p className="mb-0 mt-5 text-[13px] text-[var(--ink3)]">Bars out of 80 answers: four assistants, 20 questions, read on 3 November 2026.</p>
+      <p className="mb-0 mt-5 text-[13px] text-[var(--ink3)]">Bars out of 80 answers: four assistants, 20 questions, read on 3 November 2026. Names are in the study.</p>
     </div>
   );
 }
@@ -343,7 +345,8 @@ export default function Home() {
       {/* 12. Close */}
       <section data-penn="close" className="sec">
         <div className="wrap flex flex-col items-center text-center">
-          <img src="/images/penn/penn-happy.webp" alt="Penn, our AI assistant, smiling" width={170} height={186} className="penn-float h-auto w-[140px] sm:w-[170px]" />
+          <img src="/images/penn/penn-happy.webp" alt="Penn, our AI assistant, smiling" width={170} height={186} className="penn-float h-auto w-[120px] sm:w-[140px]" />
+          <p className="m-0 mt-2 text-[13px] text-[var(--ink3)]">Penn, our AI assistant</p>
           <h2 className="mb-0 mt-6 max-w-[720px]">{CLOSE.title}</h2>
           <p className="lead mx-auto mt-5">{CLOSE.body}</p>
           <div className="mt-9 flex flex-col items-center gap-5">

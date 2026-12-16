@@ -1291,6 +1291,7 @@ body {
 .svc h1, .svc h2, .svc h3, .svc .display { font-family: 'Clash Display', 'General Sans', system-ui, sans-serif; font-weight: 600; letter-spacing: 0; }
 /* :where() keeps these at zero specificity so a Tailwind colour class on the element always wins. */
 .svc :where(h1, h2, h3) { color: var(--ink); }
+.svc h1, .svc h2, .svc h3 { text-wrap: balance; }
 .svc h1 { font-size: clamp(42px, 6.2vw, 76px); line-height: 1.02; }
 .svc h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.06; }
 .svc h3 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }

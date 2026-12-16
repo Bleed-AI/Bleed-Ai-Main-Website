@@ -60,7 +60,7 @@ export default function PennTravel() {
       }`}
       style={{ left: "max(12px, calc((100vw - 1200px) / 2 - 116px))", top: `calc(${16 + progress * 52}vh)` }}
     >
-      <img key={hop} src={`/images/penn/face-${mood}.webp`} alt="" width={88} height={88} className="penn-hop h-[88px] w-[88px]" />
+      <img key={hop} src={`/images/penn/face-${mood}.webp`} alt="" width={108} height={108} className="penn-hop h-[108px] w-[108px]" />
       {note && !away && (
         <div className={`mt-2 ${key === "build" ? "rounded-lg bg-white px-2 py-1.5" : ""}`}>
           <p className="m-0 text-[12.5px] font-medium leading-snug text-[var(--ink)]">{note.line}</p>

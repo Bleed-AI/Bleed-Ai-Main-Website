@@ -9,7 +9,8 @@ const LIGHT = ['/', '/team/', '/healthtech/', '/free-build/', '/trial/'];
 export default function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
   const pathname = usePathname();
-  const light = LIGHT.includes(pathname || '') || LIGHT.includes((pathname || '') + '/');
+  const p = pathname || '';
+  const light = LIGHT.includes(p) || LIGHT.includes(p + '/') || p.startsWith('/services');
 
   useEffect(() => {
     // Hide preloader after content is loaded

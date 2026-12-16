@@ -42,10 +42,9 @@ export default function TeamPage() {
         <div className="wrap">
           <h2 className="fade m-0 max-w-[720px]">{TEAM_PAGE.howTitle}</h2>
           <ol className="m-0 mt-12 grid list-none gap-8 p-0 md:grid-cols-2 lg:grid-cols-4">
-            {TEAM_PAGE.how.map((h, i) => (
+            {TEAM_PAGE.how.map((h) => (
               <li key={h.name} className="fade border-t-2 border-[var(--ink)] pt-6">
-                <span className="display text-[15px] text-[var(--red)]">{i + 1}</span>
-                <h3 className="mb-0 mt-2">{h.name}</h3>
+                <h3 className="m-0">{h.name}</h3>
                 <p className="mb-0 mt-3 text-[16px] leading-relaxed">{h.body}</p>
               </li>
             ))}
