@@ -107,7 +107,7 @@ export default function Navigation() {
                   href={trialHref}
                   className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#B1130F] text-white rounded-full text-xs sm:text-sm font-semibold btn-glow whitespace-nowrap"
                 >
-                  2 free weeks
+                  First build free
                 </a>
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

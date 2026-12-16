@@ -41,7 +41,7 @@ export default function SvcNav() {
         }`}
       >
         <div className="wrap flex h-[68px] items-center justify-between gap-6">
-          <a href="/" className="flex items-center gap-2.5 no-underline" aria-label="BleedAI home">
+          <a href="/" className="flex min-h-[44px] items-center gap-2.5 no-underline" aria-label="BleedAI home">
             <img src="/favicon.png?v=2" alt="" width={30} height={30} className="h-[30px] w-[30px]" />
             <span className="display text-[22px] leading-none text-[var(--ink)]">BleedAI</span>
           </a>

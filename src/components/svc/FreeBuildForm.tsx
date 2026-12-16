@@ -18,6 +18,7 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
   const [state, setState] = useState<"form" | "sending" | "done">("form");
   const [preview, setPreview] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setF((p) => ({ ...p, [k]: e.target.value }));
@@ -30,6 +31,12 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
     if (!ready || state === "sending") return;
     if (f.hp) {
       setState("done");
+      return;
+    }
+    setFailed(false);
+    // Offline: keep everything they typed and say so, never a fake "done".
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      setFailed(true);
       return;
     }
     setState("sending");
@@ -52,7 +59,10 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
           }),
         });
       } catch {
-        // never block the visitor on a webhook error
+        // A network failure (not a server error) means nothing arrived: keep the form and let them send again.
+        setState("form");
+        setFailed(true);
+        return;
       }
     } else {
       setPreview(true);
@@ -123,6 +133,11 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
         <textarea className={`${field} min-h-[96px] resize-y`} value={f.note} onChange={set("note")} maxLength={1200} />
       </label>
       <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
+      {failed && (
+        <p role="alert" className="mb-0 mt-6 rounded-xl bg-[var(--red-soft)] px-4 py-3 text-[15px] text-[var(--red-deep)]">
+          We could not send that. Check your connection and press send again. Everything you typed is still here.
+        </p>
+      )}
       <button type="submit" className="btn btn-red mt-6 w-full sm:w-auto" disabled={state === "sending"}>
         {state === "sending" ? C.sending : C.submit} <span className="arr" aria-hidden="true">&rarr;</span>
       </button>

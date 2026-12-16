@@ -3,13 +3,13 @@ import { generateMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = generateMetadata({
   title: "Book a Free Strategy Call",
-  description: "Book a free call to plan your marketing: AI search, LinkedIn, your website and outbound. Start with the services you need, or try 2 free weeks.",
+  description: "Book a free call to plan your marketing: AI search, LinkedIn, your website and outbound. Start with the services you need, or ask for your first build free.",
   path: "/book-call",
   keywords: [
     "book call",
     "free strategy call",
     "marketing team",
-    "2 free weeks",
+    "free build",
     "outbound consultation",
     "schedule meeting",
     "free consultation"
@@ -41,7 +41,7 @@ const benefits = [
     icon: <TargetIcon />,
   },
   {
-    text: "Businesses that want to see results before committing, with 2 free weeks",
+    text: "Businesses that want to see real work before committing: the first build is free",
     icon: <EmailIcon />,
   },
   {
@@ -183,7 +183,7 @@ export default function BookCall() {
                     </li>
                     <li className="flex items-center gap-3">
                       <CheckIcon />
-                      <span className="text-[var(--text-secondary)]">A clear plan for your first month, or your 2 free weeks</span>
+                      <span className="text-[var(--text-secondary)]">A clear plan for your first month, or what we build for you first</span>
                     </li>
                   </ul>
                 </div>

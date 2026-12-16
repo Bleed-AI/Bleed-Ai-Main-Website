@@ -11,7 +11,7 @@ const footerLinks = {
     { label: "Outbound", href: "/outbound/" },
     { label: "Inbound Engine", href: "/inbound-engine/" },
     { label: "Pricing", href: "/pricing/" },
-    { label: "2 free weeks", href: "/trial/" },
+    { label: "Your first build free", href: "/free-build/" },
     { label: "Results", href: "/#results-section" },
     { label: "Blog", href: "/blog/" },
   ] as { label: string; href: string; external?: boolean }[],
