@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FREE_BUILD_PAGE as C, TAHA_CALL } from "@/lib/site-copy";
 
 // The free build door (Taha 2026-12-16, DECISIONS #18 #33): who you are, your site, what you want built.
@@ -19,6 +19,14 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
   const [preview, setPreview] = useState(false);
   const [touched, setTouched] = useState(false);
   const [failed, setFailed] = useState(false);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+
+  // On a phone the confirmation is shorter than the form it replaces, so it can land above the screen: bring it into view and focus it.
+  useEffect(() => {
+    if (state !== "done" || !doneRef.current) return;
+    doneRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
+    doneRef.current.focus({ preventScroll: true });
+  }, [state]);
 
   const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setF((p) => ({ ...p, [k]: e.target.value }));
@@ -75,7 +83,7 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
     return (
       <div className="card p-6 sm:p-8" role="status">
         <img src="/images/penn/face-celebrating.webp" alt="" width={64} height={64} className="mb-4 h-16 w-16 rounded-full" />
-        <h3 className="m-0">{C.doneTitle}</h3>
+        <h3 ref={doneRef} tabIndex={-1} className="m-0 outline-none">{C.doneTitle}</h3>
         <p className="mb-0 mt-3">{C.doneBody}</p>
         {preview && (
           <p className="mb-0 mt-3 rounded-xl bg-[var(--stone)] px-4 py-3 text-[14px] text-[var(--ink2)]">
