@@ -158,7 +158,7 @@ export default function SlotPage({ id }: { id: string }) {
             </div>
             {!soon && (
               <p className="mt-3 text-[12.5px] text-[#9099b8]">
-                {waitlist ? `Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready.` : `Free for ${TRIAL.length} on ${TRIAL.slots}, for B2B companies that already sell.`}
+                {waitlist ? `Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready.` : `Your first build is free, for B2B companies that already sell.`}
               </p>
             )}
           </div>
@@ -357,7 +357,7 @@ export default function SlotPage({ id }: { id: string }) {
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-[#c3c8dc]">
             {waitlist
               ? "Join the list and we tell you when your inboxes are ready."
-              : `Free for ${TRIAL.length} on ${TRIAL.slots}. If it works, keep it at the founding price. If it doesn't, swap it for another service.`}
+              : `Your first build is free. If the service works for you, keep it at the founding price. If it doesn't, swap it for another.`}
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={trialHref} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">

@@ -57,8 +57,8 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             {data.title}
           </h1>
           <p className="text-white/65 text-lg leading-relaxed max-w-2xl mx-auto">{data.buyers}</p>
-          <a href="/trial" className="inline-flex items-center gap-2 mt-8 px-7 py-3.5 rounded-full bg-[#B1130F] text-white font-semibold text-[15px] hover:scale-105 transition-transform">
-            Apply for a trial
+          <a href="/free-build/" className="inline-flex items-center gap-2 mt-8 px-7 py-3.5 rounded-full bg-[#B1130F] text-white font-semibold text-[15px] hover:scale-105 transition-transform">
+            Get your first build free
           </a>
         </div>
       </section>

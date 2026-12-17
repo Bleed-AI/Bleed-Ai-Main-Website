@@ -1,12 +1,12 @@
 import Reveal from "@/components/Reveal";
-import { FREE_EVERY, MIN_SLOTS, TRIAL, unitLabel } from "@/lib/slots";
+import { FREE_EVERY, MIN_SLOTS, unitLabel } from "@/lib/slots";
 
-/** Three steps: trial, pick a plan, swap monthly. Text only (round 2: fewer, cleaner visuals on the homepage). */
+/** Three steps: a free first build, pick a plan, swap monthly. Text only (round 2: fewer, cleaner visuals on the homepage). */
 const STEPS = [
   {
     n: "1",
-    title: "Try it free",
-    body: `${TRIAL.length} on 2 services, picked for what will work for you first. Posts, an article, an AI search check or a campaign, made for you to judge.`,
+    title: "Get your first build free",
+    body: "Tell us what you want built: an article, a LinkedIn post, an AI search check or a first buyer list. We make it and send it to you to judge.",
   },
   {
     n: "2",

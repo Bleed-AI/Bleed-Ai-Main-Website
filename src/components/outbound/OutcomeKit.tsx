@@ -224,7 +224,7 @@ export function PageCta({
         </div>
         {footnote && (
           <p className="relative mt-5 text-[12.5px] text-[#9099b8]">
-            {TRIAL.length} free on {TRIAL.slots}. Then month to month, from {money(priceFor(MIN_SLOTS))}.
+            Your first build is free. Then month to month, from {money(priceFor(MIN_SLOTS))}.
           </p>
         )}
       </Reveal>

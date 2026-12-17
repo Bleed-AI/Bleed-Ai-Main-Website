@@ -1,6 +1,7 @@
-import { FREE_EVERY, freeSlots, MIN_SLOTS, money, paidSlots, priceFor, unitLabel } from "@/lib/slots";
+import { FREE_EVERY, freeSlots, MIN_SLOTS, money, paidSlots, priceFor, RECOMMENDED_SIZES, unitLabel } from "@/lib/slots";
 
-const SIZES = [2, 3, 4, 5, 6, 8];
+// From the minimum of 4 (Taha 2026-12-17, DECISIONS #76); 6 and 8 marked as the recommended plans.
+const SIZES = [4, 5, 6, 8, 10, 12];
 
 /** "What your plan costs": a worked table generated from priceFor, free services marked. */
 export default function PriceTable() {
@@ -35,6 +36,7 @@ export default function PriceTable() {
                 <span className="col-start-1 row-start-1 font-display text-[17px] font-bold text-white md:col-start-auto md:row-start-auto">
                   {unitLabel(n)}
                   {free > 0 && <span className="ml-2 text-[12px] font-semibold text-[#34d399]">{free} free</span>}
+                  {RECOMMENDED_SIZES.includes(n) && <span className="ml-2 rounded-full bg-[#B1130F]/25 px-2 py-0.5 align-middle text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#ff8a86]">Recommended</span>}
                 </span>
                 <span className="col-span-2 row-start-2 flex flex-wrap gap-1 md:col-span-1 md:row-start-auto">
                   {Array.from({ length: n }, (_, i) => {

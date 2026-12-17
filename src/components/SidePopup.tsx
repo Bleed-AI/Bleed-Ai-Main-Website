@@ -56,9 +56,9 @@ export default function SidePopup() {
 
       <div className={`left-slide${current === 0 ? " active" : ""}`}>
         <div className="lp-badge">
-          <span className="dot" /> Free trial
+          <span className="dot" /> First build free
         </div>
-        <div className="lp-title">Try {TRIAL.slots} free for {TRIAL.length}</div>
+        <div className="lp-title">Your first build is on us</div>
         <div className="lp-desc">
           Posts, articles, AI search or outbound, picked for you. {SWAP_LINE}
         </div>

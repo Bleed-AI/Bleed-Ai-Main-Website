@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { OUTCOMES, TRIAL } from "@/lib/slots";
 
-// Nav (2026-10-30): packages menu, pricing, results, free trial CTA. The ROI calculator lives on /outbound only (Taha).
+// Nav (2026-10-30): packages menu, pricing, results, free first build CTA. The ROI calculator lives on /outbound only (Taha).
 // The Sprint link is retired; its successor (Outbound Specialist) lives on /outbound.
 
 function trialHrefFor(pathname: string | null): string {
@@ -107,7 +107,7 @@ export default function Navigation() {
                   href={trialHref}
                   className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#B1130F] text-white rounded-full text-xs sm:text-sm font-semibold btn-glow whitespace-nowrap"
                 >
-                  2 free weeks
+                  {TRIAL.short}
                 </a>
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

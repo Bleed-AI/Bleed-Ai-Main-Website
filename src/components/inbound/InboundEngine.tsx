@@ -48,8 +48,8 @@ const faqs = [
     a: "A short call to start, then about 10 minutes a week to approve posts and drafts. Nothing goes live without your yes.",
   },
   {
-    q: `What happens in the free ${TRIAL.length}?`,
-    a: `We pick ${TRIAL.slots} that will show you the most, usually the page revamp or the tool, and deliver real work you can judge. No card needed.`,
+    q: "What is the free first build?",
+    a: "One finished piece of work for your company, usually a rewrite of your key page or a first version of the tool, so you can judge real work. No card needed.",
   },
   { q: "Can I cancel?", a: "Anytime. It's month to month, and you keep everything we made." },
 ];
@@ -259,7 +259,7 @@ export default function InboundEngine() {
             Your site already gets visitors. <em className="hd-em">Start keeping them.</em>
           </H2>
           <p className="mx-auto mb-8 max-w-lg text-[15px] leading-relaxed text-white/65">
-            Start with {TRIAL.length} free on {TRIAL.slots}. We usually begin with the page or the tool, so you see something real on your own site. No card needed.
+            Start with a free first build. We usually begin with the page or the tool, so you see something real for your own site. No card needed.
           </p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <TrialButton outcome={OUTCOME} />

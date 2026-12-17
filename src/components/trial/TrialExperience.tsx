@@ -47,7 +47,7 @@ export default function TrialExperience() {
         <div className="min-w-0">
           <div className="mb-5 flex items-center gap-3">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#B1130F] text-[13px] font-bold text-white">1</span>
-            <h2 className="font-display text-2xl font-bold text-white">Pick {TRIAL.slots} to try</h2>
+            <h2 className="font-display text-2xl font-bold text-white">Pick 2 services to try</h2>
           </div>
           <p className="mb-5 text-[14px] leading-relaxed text-[#9099b8]">
             {source ? (

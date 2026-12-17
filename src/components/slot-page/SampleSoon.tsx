@@ -16,7 +16,7 @@ export default function SampleSoon({ slot }: { slot: Slot }) {
           </div>
           <h2 className="font-display text-2xl font-bold text-white sm:text-[28px]">See the real work here soon</h2>
           <p className="mt-3 text-[14.5px] leading-relaxed text-[#9099b8]">
-            We are adding a real sample of this slot to the page, so you can judge the quality before you try it. Until then, the free trial shows it on your own business, which beats any sample.
+            We are adding a real sample of this slot to the page, so you can judge the quality before you try it. Until then, a free first build shows it on your own business, which beats any sample.
           </p>
         </div>
         <div className="min-w-0" aria-hidden>

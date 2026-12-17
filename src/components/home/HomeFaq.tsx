@@ -41,7 +41,7 @@ const faqs: { q: string; a: ReactNode }[] = [
         <strong>
           {money(SLOT_PRICE)} a service a month, and every {FREE_EVERY}th service is free.
         </strong>{" "}
-        The minimum is {unitLabel(MIN_SLOTS)} ({money(priceFor(MIN_SLOTS))} a month). Four services cost {money(priceFor(4))}, and eight cost {money(priceFor(8))} with {freeSlots(8)} free. A few services need software we pass through at cost, and we show it before you start. {PRICE_LINE}.
+        The minimum is {unitLabel(MIN_SLOTS)}, one of them free ({money(priceFor(MIN_SLOTS))} a month). Most companies start with six ({money(priceFor(6))}) or eight, which cost {money(priceFor(8))} with {freeSlots(8)} free. A few services need software we pass through at cost, and we show it before you start. {PRICE_LINE}.
       </>
     ),
   },
@@ -54,13 +54,13 @@ const faqs: { q: string; a: ReactNode }[] = [
     ),
   },
   {
-    q: "What does the free trial include?",
+    q: "What is the free first build?",
     a: (
       <>
         <strong>
-          {TRIAL.length} on 2 services, free.
+          One finished piece of work, made for your company, free.
         </strong>{" "}
-        We pick the services most likely to show you something real fast: your first posts, an article, an AI search check or a first campaign. You judge the work, then decide.
+        You tell us what you want built: an article, a LinkedIn post, an AI search check or a first buyer list. We make it and send it to you. No clock, no card. Then you decide.
       </>
     ),
   },
@@ -107,7 +107,7 @@ export default function HomeFaq() {
             <em>No small print.</em>
           </Reveal>
           <Reveal as="p" delay={80} style={{ color: "var(--sub)", fontSize: 15, marginBottom: 36, maxWidth: 460, marginLeft: "auto", marginRight: "auto" }}>
-            How services, swaps, pricing and the free trial actually work.
+            How services, swaps, pricing and the free first build actually work.
           </Reveal>
           <Reveal className="faq-list" style={{ margin: "0 auto" }}>
             {faqs.map((f, i) => (

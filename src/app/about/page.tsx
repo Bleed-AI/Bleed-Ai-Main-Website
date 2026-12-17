@@ -31,7 +31,7 @@ const orgJsonLd = {
 const facts: [string, string][] = [
   ["What we are", "A done-for-you marketing team for small B2B companies, about 2 to 50 staff."],
   ["What we run", "Cold email campaigns with replies handled, LinkedIn outreach and founder posts, articles, and AI search visibility (getting named by ChatGPT, Claude, Perplexity and Google AI)."],
-  ["How we price it", "$495 a service a month, every 4th service free, month to month, minimum 2 services. A free trial comes first."],
+  ["How we price it", "$495 a service a month, every 4th service free, month to month, minimum 4 services. Your first build is free."],
   ["Where we are", "We're a Wyoming-registered LLC and the team works remotely."],
   ["Founded", "2021"],
 ];
@@ -104,8 +104,8 @@ export default function AboutPage() {
             <li>Company page: <a className="text-[#ff6b67] hover:underline" href="https://www.linkedin.com/company/bleedai" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
 
-          <a href="/trial/" className="inline-block rounded-full bg-[#ff6b67] text-white font-semibold px-6 py-3 hover:opacity-90">
-            Start a free trial
+          <a href="/free-build/" className="inline-block rounded-full bg-[#ff6b67] text-white font-semibold px-6 py-3 hover:opacity-90">
+            Get your first build free
           </a>
         </div>
       </section>

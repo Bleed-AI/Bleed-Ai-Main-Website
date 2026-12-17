@@ -126,11 +126,11 @@ export default function StartFlow({
     <form onSubmit={submit} noValidate>
       <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#ff6b67]">Step 1 of 2</div>
       <h3 className="mt-2 font-display text-[22px] font-bold leading-tight text-white sm:text-[26px]">
-        {trial ? "Start a 2 week free trial" : "Book a call and get started"}
+        {trial ? "Get your first build free" : "Book a call and get started"}
       </h3>
       <p className="mt-2 text-[14px] leading-relaxed text-[#9099b8]">
         {trial
-          ? `The trial runs on 2 services, not a whole plan, for ${TRIAL.length}. It is for B2B companies that already sell. Pick the two you want to see first.`
+          ? "One finished piece of work for your company, free, before you pay anything."
           : "Send us your pick. We review it before the call, then a short call to confirm the details and your start date."}
       </p>
 

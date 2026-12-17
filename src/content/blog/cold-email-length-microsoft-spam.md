@@ -240,4 +240,4 @@ The plain text test did nothing at Microsoft, but it was the only change in roun
 
 We moved the length rule into code after writing it in a doc and watching the next batch come out at 86 to 97 words anyway. If you run your own sending, a spreadsheet column with the worst-case word count of each step does most of the same job.
 
-If you would rather have someone else hold the line on this, it is part of how we run [outbound for clients](/outbound/): the list is checked for Microsoft exposure, every step is gated on worst-case length, and placement is read per provider before anything scales. You can also see it working on your own market first with a [free two week trial](/trial/).
+If you would rather have someone else hold the line on this, it is part of how we run [outbound for clients](/outbound/): the list is checked for Microsoft exposure, every step is gated on worst-case length, and placement is read per provider before anything scales. You can also see it working on your own market first with a [free first build](/free-build/).

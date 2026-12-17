@@ -97,10 +97,10 @@ export default function SlotIndex() {
       <section className="px-4 pb-24 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-4xl rounded-3xl border border-[#B1130F]/40 bg-[radial-gradient(120%_120%_at_50%_0%,#2a0d0c_0%,#0d0d16_60%)] px-6 py-10 text-center sm:px-10">
           <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-            Not sure which services? <em className="hd-em">Try two free.</em>
+            Not sure which services? <em className="hd-em">Start with a free build.</em>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-[#c3c8dc]">
-            Free for {TRIAL.length} on {TRIAL.slots}. {SWAP_LINE}
+            One finished piece of work, free, before you pay anything. {SWAP_LINE}
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={TRIAL.href} className="inline-flex items-center justify-center rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">

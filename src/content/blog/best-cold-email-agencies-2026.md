@@ -18,7 +18,7 @@ faqs:
   - question: "What's the average reply rate for cold email in 2026?"
     answer: "Per Instantly's 2026 platform data (1.6M+ accounts), the platform-wide average is 3.43%. Top quartile sits at 5.5%+, and top performers (top 10%) hit 10.7%+. Industry varies: Legal Services is the highest at ~10%, SaaS/Software the lowest at 1.9-3.5%. If an agency promises you 'guaranteed 15% reply rates' without seeing your ICP, they're lying."
   - question: "How much should I actually pay a cold email agency in 2026?"
-    answer: "Three pricing bands: subscription/productized ($1.5K-$3K/mo, e.g. Cleverly), mid-market done-for-you ($3K-$8K/mo, e.g. Martal, CIENCE), and enterprise/per-meeting ($8K+/mo or $300-$700 per qualified meeting, e.g. Belkins). BleedAI prices per service instead ($495 a service a month, every 4th service free, month to month, after a free trial) so you can validate before committing to a monthly retainer."
+    answer: "Three pricing bands: subscription/productized ($1.5K-$3K/mo, e.g. Cleverly), mid-market done-for-you ($3K-$8K/mo, e.g. Martal, CIENCE), and enterprise/per-meeting ($8K+/mo or $300-$700 per qualified meeting, e.g. Belkins). BleedAI prices per service instead ($495 a service a month, every 4th service free, month to month, from 4 services, after a free first build) so you can validate before committing to a monthly retainer."
   - question: "Will sending cold email burn my main domain?"
     answer: "Yes, if the agency sends from your primary domain. Don't do this. Reputable agencies own a pool of warmed-up secondary domains (yourcompany.io, getyourcompany.com, etc.) and send from those. MailDeck's 2026 audit of 1,000+ domains found 67% had at least one critical authentication error, most of those got there from running cold outbound on a primary domain."
   - question: "How long until I see results?"
@@ -151,13 +151,13 @@ Alphabetical. There's no "best", different agencies fit different businesses. We
 
 **Best for:** B2B SaaS, agencies, consultancies, and services businesses with $5K+ LTV that want a try-before-you-buy path before a real commitment.
 
-**Approach:** AI-first signal-based outbound. We source prospects against buying triggers (hiring intent, tech adoption, growth indicators), not static firmographic lists. Campaigns launch from our pre-warmed infrastructure. We test 2-3 offer angles during the free trial to find what resonates before scaling.
+**Approach:** AI-first signal-based outbound. We source prospects against buying triggers (hiring intent, tech adoption, growth indicators), not static firmographic lists. Campaigns launch from our pre-warmed infrastructure. We test 2-3 offer angles in the first month to find what resonates before scaling.
 
-**Pricing:** Public at [bleedai.com/pricing](https://bleedai.com/pricing): $495 a service a month, every 4th service free, month to month, minimum 2 services. A free trial comes first (bleedai.com/trial).
+**Pricing:** Public at [bleedai.com/pricing](https://bleedai.com/pricing): $495 a service a month, every 4th service free, month to month, minimum 4 services (one of them free). Your first build is free (bleedai.com/free-build).
 
 **Owns warm infrastructure:** Yes.
 
-**Real talk:** We exist because every B2B founder we talked to had been burned by an agency that scaled volume before validating the offer. Our default is a free trial that proves whether the offer + ICP combo produces real conversations. **Not for:** companies with LTV under $3K (the unit economics don't work), founders who already have an in-house SDR team firing on all cylinders, or anyone who wants meetings booked without input on the offer/messaging. We're collaborative, not turnkey.
+**Real talk:** We exist because every B2B founder we talked to had been burned by an agency that scaled volume before validating the offer. Our default starting point is a free first build: one finished piece of work, so you can judge us on real work before you pay. **Not for:** companies with LTV under $3K (the unit economics don't work), founders who already have an in-house SDR team firing on all cylinders, or anyone who wants meetings booked without input on the offer/messaging. We're collaborative, not turnkey.
 
 <div class="not-prose" style="margin:1rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
   <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
@@ -249,7 +249,7 @@ Alphabetical. There's no "best", different agencies fit different businesses. We
 | Agency | Best for | Pricing band | Owns warm domains | Pilot available | Channels |
 |---|---|---|---|---|---|
 | **Belkins** | Enterprise appointment-setting | $5K-$15K/mo | ✅ | ❌ | Email + LinkedIn |
-| **BleedAI** | B2B with $5K+ LTV | $495/service/mo, min 2 ($990/mo) | ✅ | ✅ Free trial | Email + LinkedIn + SMS |
+| **BleedAI** | B2B with $5K+ LTV | $495/service/mo, min 4 with 1 free ($1,485/mo) | ✅ | ✅ Free first build | Email + LinkedIn + SMS |
 | **CIENCE** | Mid-market multi-channel | $6K-$15K/mo+ | ✅ | ❌ | Email + LinkedIn + Phone + Display |
 | **Cleverly** | Subscription / low-touch | $1.5K-$2.8K/mo | ⚠️ Varies | ❌ | Email + LinkedIn |
 | **Martal Group** | Full-funnel SaaS partner | $4K-$10K/mo | ✅ | ❌ | Email + LinkedIn + Phone |
@@ -317,7 +317,7 @@ Since this is our blog, here's the honest version:
   </div>
 </div>
 
-Translation: **we're not the right fit for everyone**, and saying so up front is the cheapest filter both of us have. If we sound like a match, start with [the free trial](https://bleedai.com/trial), then it is $495 a service a month, month to month.
+Translation: **we're not the right fit for everyone**, and saying so up front is the cheapest filter both of us have. If we sound like a match, start with [a free first build](https://bleedai.com/free-build/), then it is $495 a service a month, month to month, every 4th service free.
 
 ## Recommendations by your situation
 
@@ -325,7 +325,7 @@ If you're trying to skip ahead, here's the punchline based on your business shap
 
 | Your situation | Pick | Why |
 |---|---|---|
-| **B2B SaaS, $5K+ LTV, want to validate offer first** | BleedAI | Free trial, then month-to-month services + signal-based targeting + we test offer angles |
+| **B2B SaaS, $5K+ LTV, want to validate offer first** | BleedAI | Free first build, then month-to-month services + signal-based targeting + we test offer angles |
 | **Enterprise, need a steady meeting flow** | Belkins | Boring is good when you need consistent appointment delivery |
 | **Smaller team, clear offer, tight budget** | Cleverly | Cheapest credible productized option |
 | **Want a full-funnel SDR extension, not just outbound** | Martal Group | Multi-channel partner that integrates with your sales team |
@@ -373,6 +373,6 @@ If you take **one thing** from this guide, take this:
   <p style="margin:0.85rem 0 0 0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Their answers will tell you more in 30 seconds than any sales deck will in an hour.</p>
 </div>
 
-When you're ready to test what an AI-first, signal-based campaign looks like for your business, the lowest-friction starting point is the free trial, then $495 a service a month, month to month. *No 12-month lock-in, no domain risk, no vibes-based pricing.*
+When you're ready to test what an AI-first, signal-based campaign looks like for your business, the lowest-friction starting point is a free first build, then $495 a service a month, month to month. *No 12-month lock-in, no domain risk, no vibes-based pricing.*
 
 Touch grass, look at the data, pick the agency that fits **your** business, not the one that ranked itself #1.

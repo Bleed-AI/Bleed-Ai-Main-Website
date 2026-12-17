@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
-import { OUTCOMES, type OutcomeId } from "@/lib/slots";
+import { OUTCOMES, PACKAGES, slotById, type OutcomeId } from "@/lib/slots";
 
 /*
- * The four packages as clean text cards (round 2, 2026-10-30). The realistic examples of the work live in
- * Demos.tsx, one per package, so this section stays light. Visitor words: package (outcome), service (slot).
+ * Services as problems solved (Taha 2026-12-17, campaign-master direction-2026-12 DECISIONS #75: "present services more on the
+ * homepage ... in a solution-oriented way, like solving problems"). Each card opens with the buyer problem in their words,
+ * then what we do about it and the services that do it (from the package marked featured). Links unchanged.
+ * Before: the four packages as clean text cards (round 2, 2026-10-30). The realistic examples of the work live in Demos.tsx.
  */
 
 const ICON: Record<OutcomeId, ReactNode> = {
@@ -31,16 +33,29 @@ const ICON: Record<OutcomeId, ReactNode> = {
   ),
 };
 
+/** The problem each package solves, in the buyer's own words. */
+const PROBLEM: Record<OutcomeId, string> = {
+  shortlisted: "Buyers ask ChatGPT who to shortlist, and your name isn't in the answer.",
+  "linkedin-authority": "Your buyers are on LinkedIn every day, and they've never heard of you.",
+  outbound: "Your pipeline depends on referrals, and they come when they come.",
+  "inbound-engine": "People visit your site, read a page and leave without a word.",
+};
+
+function servicesFor(id: OutcomeId): string[] {
+  const pkg = PACKAGES.find((p) => p.outcome === id && p.featured) ?? PACKAGES.find((p) => p.outcome === id);
+  return pkg ? Array.from(new Set(pkg.items.map((i) => slotById(i.slot).name))) : [];
+}
+
 export default function Outcomes() {
   return (
     <section id="outcomes" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <Reveal className="sec-label">Pick a package</Reveal>
+        <Reveal className="sec-label">What we fix</Reveal>
         <Reveal as="h2" className="font-display mb-4 max-w-4xl text-[32px] font-bold leading-[1.08] tracking-tight text-white sm:text-[44px]">
-          Four results. <em className="hd-em">One team</em> behind all of them.
+          Four problems. <em className="hd-em">One team</em> on all of them.
         </Reveal>
         <Reveal as="p" className="mb-12 max-w-2xl text-[16px] leading-relaxed text-[#9099b8]" delay={60}>
-          Start with the result you want most. Each package is a set of services, and you can mix them, so you never have to juggle five agencies again.
+          Start with the one that costs you most. Each fix is a set of services we run for you every month, and you can mix them.
         </Reveal>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -55,11 +70,20 @@ export default function Outcomes() {
                     {ICON[o.id]}
                   </svg>
                 </span>
-                <span className="mt-5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#ff5a52]">{o.name} package</span>
+                <span className="mt-5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#7d84a3]">The problem</span>
+                <p className="mt-1.5 text-[16px] font-medium leading-snug text-[#e6e8f0]">{PROBLEM[o.id]}</p>
+                <span className="mt-5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#ff5a52]">What we do</span>
                 <h3 className="font-display mt-1.5 text-[21px] font-bold leading-tight text-white">{o.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#9099b8]">{o.summary}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {servicesFor(o.id).map((n) => (
+                    <li key={n} className="rounded-full border border-[#2a2a3e] bg-[#0d0d16] px-2.5 py-1 text-[12px] text-[#c3c8dc]">
+                      {n}
+                    </li>
+                  ))}
+                </ul>
                 <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-white">
-                  See the package
+                  See how we fix it
                   <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>

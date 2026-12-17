@@ -142,7 +142,7 @@ export default function RoiCalculator() {
       </div>
 
       <div className="cta-row">
-        <a className="btn btn-red" href="/trial/?outcome=outbound">Start a free trial →</a>
+        <a className="btn btn-red" href="/free-build/">Get your first build free →</a>
         <a className="btn btn-ghost" href="/outbound/">See the outbound plans</a>
       </div>
 

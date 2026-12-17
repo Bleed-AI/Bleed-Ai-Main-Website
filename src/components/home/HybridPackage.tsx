@@ -1,6 +1,6 @@
 import Reveal from "@/components/Reveal";
 import PackageCard from "@/components/slots/PackageCard";
-import { FREE_EVERY, HYBRID_PACKAGE, slotById } from "@/lib/slots";
+import { FREE_EVERY, freeSlots, HYBRID_PACKAGE, money, priceFor, slotById } from "@/lib/slots";
 
 /** The homepage hybrid: get found by the buyers searching, booked with the ones who are not. */
 const FOUND = ["linkedin-posts", "articles"];
@@ -36,7 +36,7 @@ export default function HybridPackage() {
               {HYBRID_PACKAGE.name}: <em className="hd-em">both sides</em> of your pipeline.
             </Reveal>
             <Reveal as="p" className="mb-8 max-w-xl text-[16px] leading-relaxed text-[#9099b8]" delay={60}>
-              Content gets you found. Outreach gets you booked. Most agencies sell you one half. These are the services we would pick for most companies on day one, and the {FREE_EVERY}th service is on us.
+              Content gets you found. Outreach gets you booked. Most agencies sell you one half. These are the four services we would pick for most companies on day one, and the {FREE_EVERY}th is on us. Most plans grow to six ({money(priceFor(6))} a month) or eight ({money(priceFor(8))}, with {freeSlots(8)} free).
             </Reveal>
             <Reveal className="grid gap-4 sm:grid-cols-2" delay={100}>
               <Half label="Found" line="Buyers who are already looking find you, on Google, in AI answers and in their feed." ids={FOUND} tone="green" />

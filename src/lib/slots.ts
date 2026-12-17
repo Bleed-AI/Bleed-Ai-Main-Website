@@ -12,7 +12,9 @@
 // pools, playbooks or prompts here. A pass-through cost is described by what it is, never by brand.
 
 export const SLOT_PRICE = 495;
-export const MIN_SLOTS = 2;
+// Minimum 4 services, one of them free; 6 or 8 recommended (Taha 2026-12-17, campaign-master direction-2026-12 DECISIONS #76).
+export const MIN_SLOTS = 4;
+export const RECOMMENDED_SIZES = [6, 8];
 /** Every 4th slot is free. */
 export const FREE_EVERY = 4;
 /** Paying outside the card subscription adds this fee. Suggested by Claude, Taha to confirm. */
@@ -373,8 +375,8 @@ export const PACKAGES: Package[] = [
     id: "linkedin-starter",
     outcome: "linkedin-authority",
     name: "LinkedIn Starter",
-    pitch: "Great posts, seen by a network that is all buyers.",
-    items: [{ slot: "linkedin-posts" }, { slot: "network-growth" }],
+    pitch: "Great posts, seen by a network that is all buyers, and everyone who engages followed up.",
+    items: [{ slot: "linkedin-posts" }, { slot: "network-growth" }, { slot: "post-engagers" }, { slot: "competitor-engagers" }],
   },
   {
     id: "linkedin-authority",
@@ -388,8 +390,8 @@ export const PACKAGES: Package[] = [
     id: "outbound-test",
     outcome: "outbound",
     name: "Test a market",
-    pitch: "One market, one campaign, a clear read on whether it bites.",
-    items: [{ slot: "email-campaign" }, { slot: "buyer-list" }],
+    pitch: "One market, worked by email and LinkedIn, a clear read on whether it bites.",
+    items: [{ slot: "email-campaign" }, { slot: "buyer-list" }, { slot: "linkedin-outreach" }, { slot: "job-signals" }],
   },
   {
     id: "outbound-steady",
@@ -458,16 +460,15 @@ export const BOOK = {
   label: "Book a call to get started",
 };
 
-// Never the word "trial" on a button (Taha, DECISIONS #110). The href keeps /trial/: since 2026-11-18 a click on it is
-// sent to the self-serve start form at app.bleedai.com/start (StartModal); no call is needed to start.
+// The free door is the first build (Taha 2026-12-16 and 2026-12-17, campaign-master direction-2026-12 DECISIONS #18 #33 #75):
+// one finished thing made for the company, free, no clock, no card. The 2 free weeks are retired; never "trial" on a button.
+// The name TRIAL is kept so every page that imports it follows. /trial/ (old links) shows the same free build page.
 export const TRIAL = {
-  href: "/trial/",
-  label: "Get 2 free weeks, done for you",
+  href: "/free-build/",
+  label: "Get your first build free",
   /** Nav button, where the full label does not fit. */
-  short: "Get 2 free weeks",
-  sub: "Start with your website and work email. Your first pieces are waiting when you sign in. No card.",
-  length: "2 weeks",
-  slots: "2 services",
+  short: "First build free",
+  sub: "Tell us your site and what you want built. We make it and send it to you. No card.",
 };
 
 // ---------- helpers ----------

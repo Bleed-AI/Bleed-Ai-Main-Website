@@ -77,7 +77,7 @@ export default function TrialTimeline({ picked }: { picked: string[] }) {
     <div ref={ref} className="relative overflow-hidden rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0a0a12)] p-5 sm:p-6">
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#ff6b67]">Your {TRIAL.length}</div>
+          <div className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#ff6b67]">Your 2 weeks</div>
           <div className="mt-1 font-display text-[28px] font-bold leading-none text-white">
             {day === 0 ? "Day 1" : `Day ${day}`}
             <span className="text-[16px] font-semibold text-[#505570]"> of {DAYS}</span>
@@ -114,7 +114,7 @@ export default function TrialTimeline({ picked }: { picked: string[] }) {
       {/* lanes legend */}
       <div className="mb-4 flex flex-wrap gap-2">
         {picked.length === 0 ? (
-          <span className="text-[12.5px] text-[#9099b8]">Pick a service to see what it produces in the {TRIAL.length}.</span>
+          <span className="text-[12.5px] text-[#9099b8]">Pick a service to see what it produces in the 2 weeks.</span>
         ) : (
           picked.map((id, i) => (
             <span key={id} className="inline-flex items-center gap-1.5 rounded-full border border-[#2a2a3e] bg-[#0d0d16] px-2.5 py-1 text-[12px] font-semibold text-white/90">

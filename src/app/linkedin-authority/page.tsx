@@ -98,7 +98,7 @@ export default function LinkedinAuthorityPage() {
                 Pick a plan. <em className="hd-em">Swap any service.</em>
               </>
             }
-            sub={`Start with ${unitLabel(MIN_SLOTS)} or go straight to four, where the fourth is free. ${PRICE_LINE}.`}
+            sub={`Start with ${unitLabel(MIN_SLOTS)}, and the fourth is free. ${PRICE_LINE}.`}
           />
           <OutcomePackages outcome={OUTCOME} />
           <SwapInServices
@@ -125,7 +125,7 @@ export default function LinkedinAuthorityPage() {
             Be the name they <em className="hd-em">already know.</em>
           </>
         }
-        sub="Two weeks free. We write your first posts and start growing your network, you approve everything."
+        sub="Your first build is free: a post in your voice, written for you to judge. You approve everything."
       />
 
       <Footer />

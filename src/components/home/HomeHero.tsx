@@ -15,9 +15,9 @@ const BADGES = [
  * services in buyer words), how it is priced ($495 a service, every 4th free, from 2 services, month to month) and
  * what to do next. The right side SHOWS an example month instead of describing it.
  * Previous version (the SlotBoard sparkline board) is in git history before this date.
- * Primary door since 2026-11-20: the 2 free weeks (self-serve start in the client app), with a call as the quiet second
- * door. Homepage and nav keep the free weeks first; only the pricing page leads with the call. Do not flip this back
- * to book-first without the owner's word.
+ * Primary door since 2026-12-17: the free first build (/free-build/), with a call as the quiet second door (the 2 free weeks
+ * are retired, campaign-master direction-2026-12 DECISIONS #18 #33 #75). The line under the headline names the problem and
+ * the breadth (DECISIONS #39 #75); the minimum is 4 services, one free (#76). Do not flip this to book-first without the owner's word.
  */
 export default function HomeHero() {
   return (
@@ -38,10 +38,9 @@ export default function HomeHero() {
             </h1>
 
             <p className="mb-7 max-w-xl text-[17px] leading-relaxed text-[#c3c6d4] lg:text-[18px]">
-              The done-for-you marketing team for B2B companies. We get you <span className="font-semibold text-white">recommended by ChatGPT</span>,
-              post on <span className="font-semibold text-white">LinkedIn</span> every week, publish <span className="font-semibold text-white">articles</span>{" "}
-              that get found, rebuild your <span className="font-semibold text-white">website</span> and book meetings through{" "}
-              <span className="font-semibold text-white">email outreach</span>. Pick from {SLOTS.length} services. We do the work every month, you approve it.
+              Your buyers ask <span className="font-semibold text-white">ChatGPT</span>, scroll <span className="font-semibold text-white">LinkedIn</span> and
+              read your <span className="font-semibold text-white">website</span> long before they talk to you. We run the marketing that gets you found in all
+              three, and the <span className="font-semibold text-white">outreach</span> that books the meetings. {SLOTS.length} services, done for you every month.
             </p>
 
             {/* the price, said plainly */}

@@ -191,4 +191,4 @@ Nobody controls what an assistant says. Anyone who guarantees you will be the nu
 
 If you would rather not spend the afternoon, we will do it. We run your buyer questions across ChatGPT, Claude, Perplexity and Google's AI, and show you who gets named, which pages the answers were built from, and where you are missing. It is the same check that sits at the start of [Shortlisted](/shortlisted/), our done-for-you service for getting B2B companies named in AI answers.
 
-[Ask us for your free AI visibility check](/shortlisted/). If you want to see the full service working before you pay for anything, it also comes with a [free two week trial](/trial/).
+[Ask us for your free AI visibility check](/shortlisted/). If you want to see the full service working before you pay for anything, your [first build is free](/free-build/).

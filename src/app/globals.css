@@ -1273,3 +1273,37 @@ body {
   .slug-bleed::before, .crop > .cm { animation: none; }
 }
 .font-serif-it { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+/* Penn, the homepage guide (2026-12-17, campaign-master direction-2026-12 DECISIONS #75): bob, hop, wiggle, doze. */
+.penn-body { transition: transform 0.25s ease-out; }
+.penn-bob { animation: penn-bob 3.2s ease-in-out infinite; }
+.penn-hop { animation: penn-hop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.penn-body:hover .penn-hop, .penn-body:focus-visible .penn-hop { animation: penn-wiggle 0.6s ease-in-out; }
+.penn-zzz { animation: penn-zzz 2.2s ease-in-out infinite; }
+.penn-float { animation: penn-bob 3.6s ease-in-out infinite; }
+@keyframes penn-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+@keyframes penn-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(2px) scale(1.12, 0.86); }
+  55% { transform: translateY(-22px) scale(0.92, 1.1); }
+  80% { transform: translateY(0) scale(1.06, 0.94); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes penn-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  50% { transform: rotate(10deg); }
+  75% { transform: rotate(-6deg); }
+}
+@keyframes penn-zzz {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -18px) scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .penn-bob, .penn-hop, .penn-zzz, .penn-float { animation: none !important; }
+  .penn-body { transition: none; }
+}

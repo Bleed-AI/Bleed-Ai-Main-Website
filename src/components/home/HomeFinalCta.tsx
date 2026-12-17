@@ -33,21 +33,23 @@ export function RoiBand() {
   );
 }
 
-/** Final call to action: the free trial. */
+/** Final call to action: the free first build. */
 export default function HomeFinalCta() {
   return (
     <section id="final-cta">
       <div className="final-cta">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/penn/face-celebrating.webp" alt="Penn, our AI assistant, celebrating" width={92} height={92} className="penn-float mx-auto mb-4 h-[92px] w-[92px] rounded-full ring-2 ring-[#B1130F]/60" />
         <div className="sec-label" style={{ textAlign: "center", marginBottom: 10 }}>
           Start small, keep what works
         </div>
         <h2>
           Your last marketing team
           <br />
-          <em>starts with a free trial.</em>
+          <em>starts with a free build.</em>
         </h2>
         <p>
-          {TRIAL.length} on 2 services, made for you to judge. Then pick your plan, keep the services that work and swap the rest.
+          Tell us what to build first. We make it, you judge it. Then pick your plan, keep the services that work and swap the rest.
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href={TRIAL.href} className="btn-red" style={{ fontSize: 15.5, padding: "15px 32px" }}>
