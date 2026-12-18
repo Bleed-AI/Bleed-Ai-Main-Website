@@ -242,6 +242,12 @@ export default function PennGuide() {
 
   // Type the line in, a few letters at a time. On a phone the note folds away after a few seconds so it never sits on the text.
   useEffect(() => {
+    // On a phone the first hello would sit on the hero's main button, so it stays folded until the visitor moves on.
+    const phone = window.matchMedia("(max-width: 640px)").matches;
+    if (phone && key === "hero" && !ctaWave && !sleepy) {
+      setNoteOpen(false);
+      return;
+    }
     setNoteOpen(true);
     if (still.current) {
       setTyped(line.length);
@@ -257,6 +263,7 @@ export default function PennGuide() {
       if (window.matchMedia("(max-width: 640px)").matches) noteTimer.current = setTimeout(() => setNoteOpen(false), 4500);
       return () => clearInterval(t);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [line]);
 
   if (hidden) return null;
