@@ -278,7 +278,7 @@ export default function PennGuide() {
   useEffect(() => {
     if (noteTimer.current) clearTimeout(noteTimer.current);
     // On the proof sections he only changes mood, so his note never sits on a review, reply or result.
-    if ((key === "hero" || PROOF.has(key)) && !ctaWave && !sleepy) {
+    if ((key === "hero" && !ctaWave && !sleepy) || PROOF.has(key)) {
       setNoteOpen(false);
       return;
     }
