@@ -39,7 +39,7 @@ export default function HomeHero() {
                 you&apos;ll ever hire.
                 {/* Drawn-in red underline (2026-12-18 motion pass), CSS only; shown already drawn under reduced motion. */}
                 <svg className="hd-underline" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M12 13 C 66 6, 124 5, 182 8 S 270 13, 296 7" fill="none" stroke="#ff5a52" strokeWidth="3.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                  <path d="M12 13 C 66 6, 124 5, 182 8 S 270 13, 296 7" fill="none" stroke="#ff5a52" strokeWidth="3.6" strokeLinecap="round" pathLength={1} />
                 </svg>
               </em>
             </h1>
