@@ -113,9 +113,9 @@ export default function PennGuide() {
     const rocks: [number, number][] = [[12, 0.13], [-3, 0.19], [10, 0.15], [-5, 0.18], [8, 0.14]];
     ctx.current?.add(() => {
       const tl = gs.timeline({ delay: 0.1 });
-      tl.to(breath.current, { y: -3, rotate: side * rocks[0][0], duration: rocks[0][1], ease: "power2.inOut" });
+      tl.to(breath.current, { y: -3, x: side * 3, rotate: side * rocks[0][0], duration: rocks[0][1], ease: "power2.inOut" });
       rocks.slice(1).forEach(([a, d]) => tl.to(breath.current, { rotate: side * a, duration: d, ease: "power2.inOut" }));
-      tl.to(breath.current, { y: 0, rotate: 0, duration: 0.35, ease: "back.out(1.4)" });
+      tl.to(breath.current, { y: 0, x: 0, rotate: 0, duration: 0.35, ease: "back.out(1.4)" });
     });
   };
 
@@ -229,6 +229,15 @@ export default function PennGuide() {
             ctx.current?.add(() => gsap.delayedCall(gsap.utils.random(2.6, 5.5), blink));
           };
           gsap.delayedCall(1.2, blink);
+          // One short hello (two rocks, about 0.6s, no bubble) so the first screen still feels alive.
+          gsap.delayedCall(1.8, () => {
+            if (!breath.current) return;
+            gsap.timeline()
+              .to(breath.current, { y: -2, rotate: -10, duration: 0.14, ease: "power2.inOut" })
+              .to(breath.current, { rotate: 4, duration: 0.17, ease: "power2.inOut" })
+              .to(breath.current, { rotate: -8, duration: 0.14, ease: "power2.inOut" })
+              .to(breath.current, { y: 0, rotate: 0, duration: 0.3, ease: "back.out(1.4)" });
+          });
         });
       });
     };
@@ -268,7 +277,8 @@ export default function PennGuide() {
   // The first screen stays calm: no note in the hero unless he is waving at the button or asleep.
   useEffect(() => {
     if (noteTimer.current) clearTimeout(noteTimer.current);
-    if (key === "hero" && !ctaWave && !sleepy) {
+    // On the proof sections he only changes mood, so his note never sits on a review, reply or result.
+    if ((key === "hero" || PROOF.has(key)) && !ctaWave && !sleepy) {
       setNoteOpen(false);
       return;
     }
@@ -295,7 +305,7 @@ export default function PennGuide() {
   const lidBoxes = LIDS[mood];
 
   return (
-    <aside aria-label="Penn, our AI assistant" className="penn-guide fixed bottom-4 right-4 z-40 flex items-end gap-2 sm:bottom-6 sm:right-6">
+    <aside aria-label="Penn, our AI assistant" className="penn-guide fixed bottom-10 right-3 z-40 flex items-end gap-2 sm:bottom-6 sm:right-6">
       {noteOpen && (
         <div className="relative mb-6 max-w-[236px] rounded-2xl rounded-br-md border border-white/10 bg-[#f6f1e7] px-4 py-3 text-left shadow-[0_14px_40px_rgba(0,0,0,.45)] sm:max-w-[260px]">
           <p className="m-0 min-h-[2.6em] text-[14px] font-medium leading-snug text-[#1b1512]">
