@@ -1276,7 +1276,7 @@ body {
 
 /* Penn, the homepage guide (2026-12-17, campaign-master direction-2026-12 DECISIONS #75). Since 2026-12-18 GSAP in PennGuide.tsx
    moves him (blink, breath, hop, lean, wave); CSS only draws him: rim light, ground shadow, eyelids (open = scaleY 0). */
-.penn-img { filter: drop-shadow(0 0 1px rgba(255, 90, 82, 0.35)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.penn-img { filter: drop-shadow(0 0 1px rgba(255, 90, 82, 0.15)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
 .penn-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
 .penn-lid {
   border-radius: 50%;
@@ -1315,4 +1315,5 @@ body {
 @keyframes read-grow { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
   .hd-underline path { animation: none; stroke-dashoffset: 0; }
+  .read-progress { display: none !important; }
 }
