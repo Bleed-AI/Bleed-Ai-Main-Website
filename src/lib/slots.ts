@@ -71,6 +71,8 @@ export interface Slot {
   /** Optional "more volume": each extra unit is one more slot. */
   volume?: string;
   passThrough?: PassThrough;
+  /** Months 1 to 3, GENERATED from campaign-master services.json (scripts/services/catalog-check.cjs --write-site). */
+  months?: { 1: string; 2: string; 3: string };
 }
 
 export const SLOTS: Slot[] = [
@@ -84,6 +86,7 @@ export const SLOTS: Slot[] = [
     tooltip: "We research what your market and your competitors are saying, then write and design 8 posts in your voice. You approve them before they go out.",
     weight: 1,
     status: "live",
+    months: {1: "Kickoff: your voice, rules and topics set from your site and a short call; 8 posts made, ideas first, each approved or changed by you; how they go out is agreed (your profile connected, or you post them).",2: "8 posts shaped by what got reach and comments in month 1, with a short note on what worked and what we changed.",3: "8 posts with more of the formats and topics that worked; the weekly ideas pass now draws on your own results."},
   },
   {
     id: "lead-magnet-posts",
@@ -94,6 +97,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Each post offers something your buyers actually want. Everyone who asks for it is a warm lead we can follow up.",
     weight: 1,
     status: "live",
+    months: {1: "One guide or tool made with you; 3 posts offering it; everyone who comments gets it.",2: "3 posts, with a new or refreshed guide.",3: "3 posts; the guide that pulled the most comments made into a second version."},
     parent: "linkedin-posts",
   },
   {
@@ -105,6 +109,7 @@ export const SLOTS: Slot[] = [
     tooltip: "A like is a raised hand. We find the ones who fit your buyer and start the conversation for you.",
     weight: 1,
     status: "live",
+    months: {1: "Engagers from your recent posts listed; the ones who fit your buyer picked; the follow-up messages approved by you; the first follow-ups sent.",2: "Weekly follow-ups to new engagers; replies handled or passed to you.",3: "The same, with the fit rules tightened on who replied."},
     parent: "linkedin-posts",
   },
   {
@@ -116,6 +121,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Your posts only work if buyers see them. We grow your network with the exact people you sell to, so every post lands in front of them.",
     weight: 1,
     status: "live",
+    months: {1: "Your profile connected and the seat set up; the target list approved by you; requests rise to the weekly number while the account warms.",2: "150 to 200 requests a week to your buyers.",3: "The same, with the list refreshed on who accepted."},
     passThrough: { label: "LinkedIn automation seat, at cost", amount: 50, unit: "month" },
   },
   {
@@ -127,6 +133,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Anyone commenting on a competitor's post is shopping in your category right now. We reach them before your competitor does.",
     weight: 1,
     status: "live",
+    months: {1: "Your competitors picked with you; the people engaging with their posts listed and filtered to your buyer; the messages approved by you; the first ones sent.",2: "Weekly sends to new engagers; replies handled.",3: "The same, with competitors added or dropped on what replied."},
     pro: "Pro: more competitors and a bigger weekly volume",
   },
   {
@@ -138,6 +145,7 @@ export const SLOTS: Slot[] = [
     tooltip: "We pick the topic, write the script and do the whole edit. Your part is a short read through and a screen share.",
     weight: 1,
     status: "live",
+    months: {1: "The topic and script approved by you (about 10 minutes of your time); one finished video.",2: "The second video, on the next topic.",3: "The third video, in the format that did best."},
     volume: "Each extra video is one more service",
   },
   {
@@ -149,6 +157,7 @@ export const SLOTS: Slot[] = [
     tooltip: "One recording becomes a YouTube video, short clips and posts, each written for the channel it lives on.",
     weight: 1,
     status: "live",
+    months: {1: "Your footage in; cuts for each channel with titles, descriptions and calls to action; approved by you.",2: "Each new video cut the same way.",3: "The same, with the channel that did best getting more cuts."},
     parent: "video",
   },
   {
@@ -160,6 +169,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Real comments that add something, on the posts your buyers read, so your name keeps coming up.",
     weight: 1,
     status: "soon",
+    months: {1: "Your target network agreed; comment drafts approved by you before any comment goes out; then comments most days.",2: "Comments most days across the network.",3: "The same, focused on the people who answered."},
     pro: "Pro: a bigger network and daily coverage",
   },
 
@@ -173,6 +183,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Articles that answer the exact questions your buyers ask Google, ChatGPT and Claude, with calculators, charts and sources AI likes to quote.",
     weight: 1,
     status: "live",
+    months: {1: "Your buyers' questions agreed; your site checked so search engines and AI crawlers can read it; 2 articles as finished pages, each source linked; published by you or by us once we have access.",2: "2 more articles; month 1's articles checked for being indexed and submitted where they are not.",3: "2 more articles; a first read of how the articles show in Google for long, specific questions (needs your Search Console). No AI mention is promised by a date."},
     volume: "Each 2 more articles is one more service",
   },
   {
@@ -184,6 +195,7 @@ export const SLOTS: Slot[] = [
     tooltip: "You see who gets named for each question, which pages the AI quoted, your share against competitors and the trend month on month. Then we fix what is missing.",
     weight: 1,
     status: "live",
+    months: {1: "Your 20 buyer questions agreed; the baseline reading across 4 assistants; a check of your site (AI crawler access, service pages, sitemap, Google rank per question); the fix list.",2: "The second reading, the change against the baseline, and which fixes are done.",3: "The third reading and the trend; which pages the assistants cite now. Being named on broad 'best X' questions is not promised by a date."},
   },
   {
     id: "citations",
@@ -194,6 +206,7 @@ export const SLOTS: Slot[] = [
     tooltip: "AI recommends the companies other sites mention. We get you onto the pages it reads.",
     weight: 1,
     status: "live",
+    months: {1: "The pages AI cites for your category and who writes them; pitches approved by you and sent to about 40 outlets.",2: "Follow-ups and new outlets; replies handled; any listing that asks for money is put to you first.",3: "Placements won so far, what each one cost, and the next list. No number of placements is promised."},
     pro: "Pro: about 80 outlets a month",
   },
   {
@@ -205,6 +218,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Something your buyers use and share, that asks for an email in return. Built, hosted on your site and improved every month.",
     weight: 1,
     status: "live",
+    months: {1: "The tool agreed with you; a first version; your changes; live on your site or on a hosted link.",2: "Changes from how people used it; the leads it captured sent where you want them.",3: "A second tool or a bigger version of the first."},
     pro: "Pro: a more complex app",
   },
   {
@@ -216,6 +230,7 @@ export const SLOTS: Slot[] = [
     tooltip: "A sharper message, a faster page and the technical fixes Google and AI crawlers need to read you properly.",
     weight: 1,
     status: "live",
+    months: {1: "The page agreed; a redesigned version as a mock; your changes; the page live with the technical SEO done.",2: "The next page, or a second version of the first tested against it.",3: "The next page."},
     pro: "Pro: several main pages",
   },
 
@@ -229,6 +244,7 @@ export const SLOTS: Slot[] = [
     tooltip: "We pick the buyers, write the emails with you, send them and handle every reply. You get the conversations.",
     weight: 1,
     status: "live",
+    months: {1: "Your buyer and offer agreed; the list built and approved by you; the emails approved by you; sending set up (new inboxes warm up about 2 weeks first); the first emails out and every reply handled.",2: "1,500 emails; the angle that got replies kept, the weak one replaced; replies and follow-ups handled.",3: "1,500 emails; a new segment or angle tested beside the winner; calls booked counted against what was sent."},
     volume: "Each 1,500 more emails is one more service",
   },
   {
@@ -240,6 +256,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Not a bought list. We find the companies showing the signals your best customers showed, and the right people inside them.",
     weight: 1,
     status: "live",
+    months: {1: "The signals your best buyers showed, found with you; up to 4,000 contacts built, checked and approved by you.",2: "The next 4,000, with the signals sharpened on who replied or bought.",3: "The same, with a new signal tested beside the best one."},
     pro: "Pro: harder to find markets",
   },
   {
@@ -251,6 +268,7 @@ export const SLOTS: Slot[] = [
     tooltip: "Connection requests and messages to the buyers you pick, written for each one, with replies handed to you.",
     weight: 1,
     status: "live",
+    months: {1: "Your profile connected and the seat set up; the target list and the messages approved by you; requests start slowly while the account warms, then rise.",2: "Up to about 600 requests; the sequence running; replies handled or passed to you.",3: "The same volume, with targeting tightened on who accepted and replied."},
     passThrough: { label: "LinkedIn automation seat, at cost", amount: 50, unit: "month" },
   },
   {
@@ -262,6 +280,7 @@ export const SLOTS: Slot[] = [
     tooltip: "For the accounts that matter most. A real card, written for them, that arrives when the emails do.",
     weight: 1,
     status: "live",
+    months: {1: "Your top accounts picked; the card designed and approved by you; the first cards sent only after your OK.",2: "The next batch, timed with the emails they get.",3: "The same, to the accounts that opened or replied elsewhere."},
     passThrough: { label: "Printing and postage, at cost", amount: 1, unit: "target" },
   },
   {
@@ -272,7 +291,7 @@ export const SLOTS: Slot[] = [
     monthly: "Companies visiting your site identified and reached",
     tooltip: "Most visitors leave without a word. We find out which companies they are and start a conversation.",
     weight: 1,
-    status: "live",
+    status: "soon",
     passThrough: { label: "Visitor identification software, at cost", amount: 200, unit: "month" },
   },
   {
@@ -284,6 +303,7 @@ export const SLOTS: Slot[] = [
     tooltip: "A new head of sales or a job post for your exact problem is the best timing you will get. We catch it and reach out that week.",
     weight: 1,
     status: "live",
+    months: {1: "The hires and job posts that signal a need agreed with you; the first weekly list; the messages approved by you.",2: "A fresh list every week, reached.",3: "The same, with the signals that led to replies kept."},
   },
   {
     id: "reactivation",
@@ -294,6 +314,7 @@ export const SLOTS: Slot[] = [
     tooltip: "The people who already know you are the cheapest deals you will close. We clean the list and give them a reason to reply.",
     weight: 1,
     status: "live",
+    months: {1: "Your old list in, cleaned and checked; the wake-up emails approved by you and sent; replies handled.",2: "Follow-ups to the ones who did not answer; replies handled.",3: "What is left tried again with a new angle."},
   },
 ];
 
