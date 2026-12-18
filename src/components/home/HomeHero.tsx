@@ -34,7 +34,14 @@ export default function HomeHero() {
             <SlugLine parts={["01", "Done-for-you marketing", "For B2B companies"]} className="mb-6" />
 
             <h1 className="font-display mb-5 text-[2.55rem] font-semibold leading-[1.02] tracking-[-0.012em] sm:text-6xl lg:text-[4.1rem] xl:text-[4.45rem]">
-              The last marketing team <em className="hd-em pr-1">you&apos;ll ever hire.</em>
+              The last marketing team{" "}
+              <em className="hd-em relative inline-block pr-1">
+                you&apos;ll ever hire.
+                {/* Drawn-in red underline (2026-12-18 motion pass), CSS only; shown already drawn under reduced motion. */}
+                <svg className="hd-underline" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M12 13 C 66 6, 124 5, 182 8 S 270 13, 296 7" fill="none" stroke="#ff5a52" strokeWidth="3.2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                </svg>
+              </em>
             </h1>
 
             <p className="mb-7 max-w-xl text-[17px] leading-relaxed text-[#c3c6d4] lg:text-[18px]">

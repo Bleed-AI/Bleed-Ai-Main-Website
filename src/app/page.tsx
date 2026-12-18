@@ -29,6 +29,7 @@ export default function Home() {
   return (
     <main className="bai relative overflow-x-clip">
       <Navigation />
+      <div aria-hidden="true" className="read-progress" />
       {/* data-penn: which line Penn shows while that section is mid-screen (PennGuide, 2026-12-17). */}
       <div data-penn="hero">
         <HomeHero />

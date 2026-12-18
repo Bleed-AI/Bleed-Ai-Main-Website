@@ -1274,29 +1274,23 @@ body {
 }
 .font-serif-it { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
 
-/* Penn, the homepage guide (2026-12-17, campaign-master direction-2026-12 DECISIONS #75): bob, hop, wiggle, doze. */
-.penn-body { transition: transform 0.25s ease-out; }
-.penn-bob { animation: penn-bob 3.2s ease-in-out infinite; }
-.penn-hop { animation: penn-hop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-.penn-body:hover .penn-hop, .penn-body:focus-visible .penn-hop { animation: penn-wiggle 0.6s ease-in-out; }
+/* Penn, the homepage guide (2026-12-17, campaign-master direction-2026-12 DECISIONS #75). Since 2026-12-18 GSAP in PennGuide.tsx
+   moves him (blink, breath, hop, lean, wave); CSS only draws him: rim light, ground shadow, eyelids (open = scaleY 0). */
+.penn-img { filter: drop-shadow(0 0 1px rgba(255, 90, 82, 0.35)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
+.penn-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
+.penn-lid {
+  border-radius: 50%;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  background: radial-gradient(120% 90% at 50% 20%, #9e2124 0%, #86171a 60%, #6d1013 100%);
+  box-shadow: inset 0 -3px 2px -1px #3a0608, 0 0 2px 1px rgba(110, 16, 19, 0.8);
+}
+.penn-body:focus-visible { outline: 2px solid #ff5a52; outline-offset: 4px; border-radius: 50%; }
 .penn-zzz { animation: penn-zzz 2.2s ease-in-out infinite; }
 .penn-float { animation: penn-bob 3.6s ease-in-out infinite; }
 @keyframes penn-bob {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-7px) rotate(-2deg); }
-}
-@keyframes penn-hop {
-  0% { transform: translateY(0) scale(1, 1); }
-  25% { transform: translateY(2px) scale(1.12, 0.86); }
-  55% { transform: translateY(-22px) scale(0.92, 1.1); }
-  80% { transform: translateY(0) scale(1.06, 0.94); }
-  100% { transform: translateY(0) scale(1, 1); }
-}
-@keyframes penn-wiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-12deg); }
-  50% { transform: rotate(10deg); }
-  75% { transform: rotate(-6deg); }
 }
 @keyframes penn-zzz {
   0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
@@ -1304,6 +1298,21 @@ body {
   100% { opacity: 0; transform: translate(10px, -18px) scale(1.2); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .penn-bob, .penn-hop, .penn-zzz, .penn-float { animation: none !important; }
-  .penn-body { transition: none; }
+  .penn-zzz, .penn-float { animation: none !important; }
+}
+
+/* 2026-12-18 motion pass (website-18dec-motion/DESIGN-PLAN.md). Both are CSS only, nothing to load.
+   1. The hand-drawn red underline that draws itself under "you'll ever hire." */
+.hd-underline { position: absolute; left: 0; right: 0.3em; bottom: -0.08em; width: calc(100% - 0.3em); height: 0.22em; overflow: visible; pointer-events: none; }
+.hd-underline path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hd-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
+@keyframes hd-draw { to { stroke-dashoffset: 0; } }
+/* 2. A thin red line under the nav that fills as you read down the homepage (browsers with scroll timelines only). */
+.read-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .read-progress { display: block; position: fixed; left: 0; right: 0; top: 56px; height: 2px; z-index: 49; background: #B1130F; transform-origin: 0 50%; transform: scaleX(0); animation: read-grow linear both; animation-timeline: scroll(root); pointer-events: none; }
+  @media (min-width: 640px) { .read-progress { top: 58px; } }
+}
+@keyframes read-grow { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .hd-underline path { animation: none; stroke-dashoffset: 0; }
 }

@@ -90,6 +90,7 @@ export default function Navigation() {
                 <a href="/#results-section" className={linkCls}>Results</a>
                 <a
                   href={trialHref}
+                  data-penn-cta=""
                   className="group relative px-5 py-2.5 bg-[#B1130F] text-white rounded-full text-sm font-semibold overflow-hidden transition-all duration-300 btn-glow"
                 >
                   <span className="relative z-10 flex items-center gap-2">
@@ -105,6 +106,7 @@ export default function Navigation() {
               <div className="flex lg:hidden items-center gap-2 sm:gap-3">
                 <a
                   href={trialHref}
+                  data-penn-cta=""
                   className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#B1130F] text-white rounded-full text-xs sm:text-sm font-semibold btn-glow whitespace-nowrap"
                 >
                   {TRIAL.short}
@@ -163,6 +165,7 @@ export default function Navigation() {
                 ))}
                 <a
                   href={trialHref}
+                  data-penn-cta=""
                   onClick={() => setMobileMenuOpen(false)}
                   className="mt-6 flex items-center justify-center gap-2 w-full px-6 py-4 bg-[#B1130F] text-white rounded-full font-bold text-base btn-glow"
                 >

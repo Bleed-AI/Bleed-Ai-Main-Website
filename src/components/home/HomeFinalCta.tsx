@@ -39,7 +39,7 @@ export default function HomeFinalCta() {
     <section id="final-cta">
       <div className="final-cta">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/penn/face-celebrating.webp" alt="Penn, our AI assistant, celebrating" width={92} height={92} className="penn-float mx-auto mb-4 h-[92px] w-[92px] rounded-full ring-2 ring-[#B1130F]/60" />
+        <img src="/images/penn/cut-celebrating.webp" alt="Penn, our AI assistant, celebrating" width={92} height={92} className="penn-float penn-img mx-auto mb-4 h-[92px] w-[92px]" />
         <div className="sec-label" style={{ textAlign: "center", marginBottom: 10 }}>
           Start small, keep what works
         </div>
@@ -52,7 +52,7 @@ export default function HomeFinalCta() {
           Tell us what to build first. We make it, you judge it. Then pick your plan, keep the services that work and swap the rest.
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href={TRIAL.href} className="btn-red" style={{ fontSize: 15.5, padding: "15px 32px" }}>
+          <a href={TRIAL.href} data-penn-cta="" className="btn-red" style={{ fontSize: 15.5, padding: "15px 32px" }}>
             {TRIAL.label} &rarr;
           </a>
           <a
