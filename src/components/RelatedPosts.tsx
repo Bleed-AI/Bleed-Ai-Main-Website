@@ -1,4 +1,4 @@
-import type { PostSummary } from '@/lib/blog';
+import { bannerSrc, type PostSummary } from '@/lib/blog';
 
 interface Props {
   posts: PostSummary[];
@@ -45,7 +45,8 @@ export default function RelatedPosts({ posts }: Props) {
               <div className="relative aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={post.banner}
+                  src={bannerSrc(post.banner)}
+                  loading="lazy"
                   alt={post.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

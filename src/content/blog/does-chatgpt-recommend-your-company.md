@@ -126,7 +126,7 @@ Pull the wording from your sales calls, your support inbox, Google's autocomplet
 
 **4. Look at the cited pages too.** This is where the fix comes from. If every answer cites the same two roundup articles and one review site, those three pages decide your market's shortlist. Are you on them?
 
-**5. Date it and keep it.** This first run is your baseline. Run the same questions the same way every month, and you will see whether anything you do moves the needle.
+**5. Date it and keep it.** This first run is your baseline. Run the same questions the same way every month, ask each one more than once, and you will see whether anything you do moves the needle. Our [own repeated runs](/blog/ai-search-citation-study-2026/) show how much one reading can mislead, and you can [check that the crawlers can read your site](/blog/does-chatgpt-read-your-website/) in a minute.
 
 Expect the first run to be humbling. In our three-company check above, two of the three were missing.
 

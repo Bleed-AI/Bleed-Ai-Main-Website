@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { generateMetadata as buildMeta } from '@/lib/seo';
-import { getAllPosts } from '@/lib/blog';
+import { bannerSrc, getAllPosts } from '@/lib/blog';
 import Navigation from '@/components/Navigation';
 import BackgroundOrbs from '@/components/BackgroundOrbs';
 import Footer from '@/components/Footer';
@@ -61,7 +61,8 @@ export default function BlogIndexPage() {
                   <div className="relative aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={post.banner}
+                      src={bannerSrc(post.banner)}
+                      loading="lazy"
                       alt={post.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />

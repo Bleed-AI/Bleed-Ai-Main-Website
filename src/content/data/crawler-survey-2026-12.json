@@ -1,0 +1,1988 @@
+{
+ "summary": {
+  "run_at": "2026-12-22T21:15:35.756Z",
+  "source_answers": 240,
+  "domains_asked": 200,
+  "unreachable": 4,
+  "robots_read": 194,
+  "browser_ok": 172,
+  "search_bot_blocked_by_robots": 5,
+  "any_ai_bot_blocked_by_robots": 8,
+  "google_extended_blocked": 6,
+  "perBot": [
+   {
+    "bot": "OAI-SearchBot",
+    "company": "OpenAI",
+    "job": "search",
+    "robotsBlocked": 1,
+    "fetchRefused": 3
+   },
+   {
+    "bot": "GPTBot",
+    "company": "OpenAI",
+    "job": "training",
+    "robotsBlocked": 6,
+    "fetchRefused": 9
+   },
+   {
+    "bot": "ChatGPT-User",
+    "company": "OpenAI",
+    "job": "a person asking",
+    "robotsBlocked": 2,
+    "fetchRefused": 3
+   },
+   {
+    "bot": "Claude-SearchBot",
+    "company": "Anthropic",
+    "job": "search",
+    "robotsBlocked": 4,
+    "fetchRefused": 3
+   },
+   {
+    "bot": "ClaudeBot",
+    "company": "Anthropic",
+    "job": "training",
+    "robotsBlocked": 8,
+    "fetchRefused": 7
+   },
+   {
+    "bot": "Claude-User",
+    "company": "Anthropic",
+    "job": "a person asking",
+    "robotsBlocked": 5,
+    "fetchRefused": 3
+   },
+   {
+    "bot": "PerplexityBot",
+    "company": "Perplexity",
+    "job": "search",
+    "robotsBlocked": 4,
+    "fetchRefused": 3
+   },
+   {
+    "bot": "Perplexity-User",
+    "company": "Perplexity",
+    "job": "a person asking",
+    "robotsBlocked": 4,
+    "fetchRefused": 3
+   },
+   {
+    "bot": "Googlebot",
+    "company": "Google",
+    "job": "search",
+    "robotsBlocked": 1,
+    "fetchRefused": 6
+   },
+   {
+    "bot": "Bingbot",
+    "company": "Microsoft",
+    "job": "search",
+    "robotsBlocked": 1,
+    "fetchRefused": 7
+   }
+  ]
+ },
+ "rows": [
+  {
+   "domain": "reddit.com",
+   "cited": 76,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Googlebot",
+    "Bingbot"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "youtube.com",
+   "cited": 66,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "techradar.com",
+   "cited": 57,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "en.wikipedia.org",
+   "cited": 36,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "ClaudeBot",
+    "Googlebot",
+    "Bingbot"
+   ]
+  },
+  {
+   "domain": "axios.com",
+   "cited": 28,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "outreachbloom.com",
+   "cited": 28,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "intentsignal.ai",
+   "cited": 24,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "sales.co",
+   "cited": 24,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "frontbrick.io",
+   "cited": 20,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "firstpagesage.com",
+   "cited": 18,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "getaob.com",
+   "cited": 18,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "apnews.com",
+   "cited": 17,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [
+    "GPTBot",
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "cymate.io",
+   "cited": 17,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "cleverly.co",
+   "cited": 16,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "linkedin.com",
+   "cited": 16,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [
+    "GPTBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "understoryagency.com",
+   "cited": 16,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "outboundsystem.com",
+   "cited": 15,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "belkins.io",
+   "cited": 14,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "breakingb2b.com",
+   "cited": 14,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "goextrovert.com",
+   "cited": 14,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "kiplinger.com",
+   "cited": 14,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "oneaway.io",
+   "cited": 14,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "qcgrowth.com",
+   "cited": 14,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "tacteradigital.com",
+   "cited": 13,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "theatlantic.com",
+   "cited": 13,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "ayautomate.com",
+   "cited": 12,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "blog.hubspot.com",
+   "cited": 12,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "lemlist.com",
+   "cited": 12,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "salesbread.com",
+   "cited": 12,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "GPTBot",
+    "ClaudeBot"
+   ]
+  },
+  {
+   "domain": "doableclaw.com",
+   "cited": 11,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "growsurely.com",
+   "cited": 11,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "static1.squarespace.com",
+   "cited": 11,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "animalz.co",
+   "cited": 10,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "coldmailer.ai",
+   "cited": 10,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "genflows.com",
+   "cited": 10,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "growleads.io",
+   "cited": 10,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "unreadable",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "itpro.com",
+   "cited": 10,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "revenueboost.net",
+   "cited": 10,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "windmillgrowth.com",
+   "cited": 10,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "builtforb2b.com",
+   "cited": 9,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "GPTBot",
+    "ClaudeBot"
+   ]
+  },
+  {
+   "domain": "tomsguide.com",
+   "cited": 9,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "a-sales.co",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "coldiq.com",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "demanddept.com",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "intelemark.com",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "lemonde.fr",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "Claude-User"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "outreach2day.com",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "reachly.co",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "rethinkgtm.io",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "salespipe.co",
+   "cited": 8,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "beleaded.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "claude.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "dev.to",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "emailanalytics.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "getsales.io",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "increditors.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "litemail.ai",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "onfolio.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 520,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "outgrow.co",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "poweredbysearch.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "prospeo.io",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "revsculpt.com",
+   "cited": 7,
+   "ok": false,
+   "browser": null,
+   "robotsState": null,
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "salescaptain.io",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "salesforge.ai",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "singlegrain.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "smartlead.ai",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "smartreach.io",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "stopthescroll.io",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "upwork.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "vendasta.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "yesoptimist.com",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "zen-mode.io",
+   "cited": 7,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "artisan.co",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "business.linkedin.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 999,
+   "robotsState": "unreadable",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "cdn.featuredcustomers.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "clutch.co",
+   "cited": 6,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "codeifydigital.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "coldoutreach.ai",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "connectsafely.ai",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "contentbeta.com",
+   "cited": 6,
+   "ok": false,
+   "browser": null,
+   "robotsState": null,
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "einpresswire.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "frontal.so",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "getagent360.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "ghostwriterindex.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "guideflow.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "kometmedia.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "maildeck.co",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "minuttia.com",
+   "cited": 6,
+   "ok": false,
+   "browser": null,
+   "robotsState": null,
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "nextreplygroup.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "rocktherankings.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "scalerrs.co",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "semrush.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "shrutikaushik.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "startupcookie.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "thedigitalelevator.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "vikingmarketing.ai",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "GPTBot",
+    "Bingbot"
+   ]
+  },
+  {
+   "domain": "virtustant.com",
+   "cited": 6,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "16e5347fbeff55f6b140.b-cdn.net",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "50pros.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "algoacquisition.ai",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "amazeai.co",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "GPTBot",
+    "Googlebot",
+    "Bingbot"
+   ]
+  },
+  {
+   "domain": "androidcentral.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "apify.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "apollo.io",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "appointmentsetters.us",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "arxiv.org",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "bayleafdigital.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "beomniscient.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "creativebloq.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "cuttingedgepr.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [
+    "GPTBot",
+    "ClaudeBot"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "discoveredlabs.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "empact.partners",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "executivepresence.io",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "expandi.io",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "foundationinc.co",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "GPTBot",
+    "ClaudeBot"
+   ]
+  },
+  {
+   "domain": "foundera.co",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "grizzle.io",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "growpad.pro",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Googlebot",
+    "Bingbot"
+   ]
+  },
+  {
+   "domain": "hackceleration.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "jamcopr.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "ken.so",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "leadmagnetstudio.co",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [
+    "GPTBot",
+    "ClaudeBot"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "outboundagencyindex.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "outreachengine.co",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "producthunt.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "scaletheory.ai",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "schedulenchill.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "scopicstudios.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "superside.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "syncgtm.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "thezulumethod.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "ultragrowthmedia.com",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "GPTBot",
+    "Googlebot",
+    "Bingbot"
+   ]
+  },
+  {
+   "domain": "wisemango.io",
+   "cited": 5,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "accelerateb2b.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "ahrefs.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "alleyoop.io",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "artdeptinc.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "audienti.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "buntingpost.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "buzzlead.io",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "campfirelabs.co",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "clipwing.pro",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "constantcontact.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "crowjack.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "curiodigital.io",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "echopulse.media",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "explorium.ai",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "fs.honeycrmapp.net",
+   "cited": 4,
+   "ok": true,
+   "browser": 400,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "geoagencies.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "github.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "growthcab.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "growthspreeofficial.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "gtm8020.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "gtmbud.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "help.openai.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "images.g2crowd.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "inflopartners.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "insights.smokesignals.ai",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "knkoutbound.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "ks-media.co",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "leadhaste.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "leadresponse.co",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "leadsnow.ai",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "learn.microsoft.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Googlebot",
+    "Bingbot"
+   ]
+  },
+  {
+   "domain": "ligosocial.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "lilachbullock.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "loudface.co",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "martal.ca",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "moriah.ai",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "newlead.io",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "newsroom.prkarma.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "o8.agency",
+   "cited": 4,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "oppora.ai",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "otterly.ai",
+   "cited": 4,
+   "ok": false,
+   "browser": null,
+   "robotsState": null,
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "outboundpilot.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "programminginsider.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [
+    "GPTBot",
+    "ClaudeBot"
+   ],
+   "refused": []
+  },
+  {
+   "domain": "provena-ai.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "radyant.io",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "reply.io",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "reports.boxpilot.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "revenueflow.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "roimaxi.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "s24.q4cdn.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "s3.amazonaws.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "salesforce.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "ClaudeBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Googlebot",
+    "Bingbot"
+   ]
+  },
+  {
+   "domain": "salesone.now",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "sequenzy.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "slsbmb.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "sophyx.io",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "spicymargarita.co",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "superhumanprospecting.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "therankmasters.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "tvtechnology.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "ultimatevideo.co",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "windowscentral.com",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "xql.group",
+   "cited": 4,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "0e190a550a8c4c8c4b93-fcd009c875a5577fd4fe2f5b7e3bf4eb.ssl.cf2.rackcdn.com",
+   "cited": 3,
+   "ok": true,
+   "browser": 404,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "100signals.com",
+   "cited": 3,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "99calls.com",
+   "cited": 3,
+   "ok": true,
+   "browser": 200,
+   "robotsState": "read",
+   "blocked": [],
+   "refused": []
+  },
+  {
+   "domain": "adage.com",
+   "cited": 3,
+   "ok": true,
+   "browser": 403,
+   "robotsState": "none",
+   "blocked": [],
+   "refused": []
+  }
+ ]
+}

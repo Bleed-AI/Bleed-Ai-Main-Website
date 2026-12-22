@@ -23,10 +23,15 @@ export interface PostFrontmatter {
   keywords?: string[];
   banner: string;
   date: string;
+  /** Set only when the content changed; drives dateModified and the sitemap. */
+  updated?: string;
   author: string;
   faqs?: FaqItem[];
   noindex?: boolean;
 }
+
+/** The small copy of a banner for showing on a page; the frontmatter PNG stays for social previews. */
+export const bannerSrc = (banner: string) => banner.replace(/^(\/images\/blog\/.+)\.png$/, '$1.webp');
 
 export interface PostSummary extends PostFrontmatter {
   slug: string;

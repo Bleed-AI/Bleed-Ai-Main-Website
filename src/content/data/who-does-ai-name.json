@@ -1,0 +1,203 @@
+{
+ "dates": [
+  "2026-11-03",
+  "2026-11-11",
+  "2026-12-02"
+ ],
+ "answersPerRun": 80,
+ "minShown": 5,
+ "rows": [
+  {
+   "name": "Cleverly",
+   "n": [
+    14,
+    11,
+    13
+   ]
+  },
+  {
+   "name": "Belkins",
+   "n": [
+    11,
+    13,
+    10
+   ]
+  },
+  {
+   "name": "SalesBread",
+   "n": [
+    7,
+    6,
+    9
+   ]
+  },
+  {
+   "name": "OutreachBloom",
+   "n": [
+    7,
+    9,
+    8
+   ]
+  },
+  {
+   "name": "Instantly",
+   "n": [
+    6,
+    7,
+    7
+   ]
+  },
+  {
+   "name": "Apollo.io",
+   "n": [
+    6,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "Smartlead",
+   "n": [
+    6,
+    5,
+    7
+   ]
+  },
+  {
+   "name": "CIENCE",
+   "n": [
+    6,
+    8,
+    6
+   ]
+  },
+  {
+   "name": "Omniscient Digital",
+   "n": [
+    10,
+    8,
+    6
+   ]
+  },
+  {
+   "name": "Sales.co",
+   "n": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "Clay",
+   "n": [
+    6,
+    4,
+    6
+   ]
+  },
+  {
+   "name": "Martal Group",
+   "n": [
+    10,
+    8,
+    5
+   ]
+  },
+  {
+   "name": "Understory",
+   "n": [
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "Upwork",
+   "n": [
+    5,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "First Page Sage",
+   "n": [
+    6,
+    2,
+    5
+   ]
+  },
+  {
+   "name": "Animalz",
+   "n": [
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "name": "NoGood",
+   "n": [
+    3,
+    5,
+    4
+   ]
+  },
+  {
+   "name": "Leadium",
+   "n": [
+    2,
+    5,
+    3
+   ]
+  },
+  {
+   "name": "Siege Media",
+   "n": [
+    6,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "SalesHive",
+   "n": [
+    2,
+    8,
+    2
+   ]
+  },
+  {
+   "name": "ColdIQ",
+   "n": [
+    5,
+    3,
+    2
+   ]
+  },
+  {
+   "name": "iPullRank",
+   "n": [
+    2,
+    5,
+    1
+   ]
+  },
+  {
+   "name": "Frontal",
+   "n": [
+    5,
+    2,
+    1
+   ]
+  },
+  {
+   "name": "Minuttia",
+   "n": [
+    5,
+    1,
+    1
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { generateMetadata as buildMeta } from '@/lib/seo';
-import { getAllPostSlugs, getPost, getRelatedPosts } from '@/lib/blog';
+import { bannerSrc, getAllPostSlugs, getPost, getRelatedPosts } from '@/lib/blog';
 import { DEFINING_SENTENCE, FACT_SENTENCE } from '@/lib/brand';
 import Navigation from '@/components/Navigation';
 import BackgroundOrbs from '@/components/BackgroundOrbs';
@@ -10,6 +10,7 @@ import BlogToc from '@/components/BlogToc';
 import BlogShareButtons from '@/components/BlogShareButtons';
 import BlogFaq from '@/components/BlogFaq';
 import InlineCta from '@/components/InlineCta';
+import PostBody from '@/components/widgets/PostBody';
 import EmailSubscribe from '@/components/EmailSubscribe';
 import RelatedPosts from '@/components/RelatedPosts';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
@@ -95,7 +96,7 @@ export default async function BlogPostPage({
     description: post.metaDescription || post.excerpt,
     image: absoluteBanner,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated || post.date,
     author: {
       '@type': 'Person',
       name: post.author,
@@ -160,6 +161,12 @@ export default async function BlogPostPage({
 
             <div className="flex items-center justify-center gap-3 text-xs text-[var(--text-muted)] uppercase tracking-wider mb-5">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated && (
+                <>
+                  <span className="w-1 h-1 rounded-full bg-[var(--text-muted)]" />
+                  <span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time></span>
+                </>
+              )}
               <span className="w-1 h-1 rounded-full bg-[var(--text-muted)]" />
               <span>{post.author}</span>
             </div>
@@ -179,7 +186,7 @@ export default async function BlogPostPage({
           <div className="max-w-5xl mx-auto">
             <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--border-strong)] shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.banner} alt={post.title} className="w-full h-full object-cover" />
+              <img src={bannerSrc(post.banner)} width={1600} height={900} alt={post.title} className="w-full h-full object-cover" />
             </div>
           </div>
         </section>
@@ -226,7 +233,7 @@ export default async function BlogPostPage({
                     i < sections.length - 1;
                   return (
                     <div key={i}>
-                      <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: chunk }} />
+                      <PostBody className={PROSE_CLASSES} html={chunk} />
                       {showInlineCta && <InlineCta />}
                     </div>
                   );
