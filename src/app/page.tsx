@@ -9,7 +9,6 @@ import HomeFounder from "@/components/home/HomeFounder";
 import FaqLight from "@/components/home/FaqLight";
 import FinalAsk from "@/components/home/FinalAsk";
 import HomeMotion from "@/components/home/HomeMotion";
-import PennGuide from "@/components/home/PennGuide";
 import Footer from "@/components/Footer";
 import "./home-light.css";
 
@@ -31,13 +30,14 @@ export default function Home() {
           <TrustStrip />
         </div>
         <div data-penn="outcomes" className="snap"><ServiceTiles /></div>
-        <ProofBlock />
+        <div className="snap"><ProofBlock part="video" /></div>
         <div data-penn="how" className="snap"><HowPrice /></div>
+        <div className="snap"><ProofBlock part="results" /></div>
         <div data-penn="founder" className="snap"><HomeFounder creds={false} short /></div>
-        <div data-penn="faq" className="snap"><FaqLight /></div>
+        <div data-penn="faq" className="snap-none"><FaqLight /></div>
         <div data-penn="close" className="snap"><FinalAsk /></div>
         <HomeMotion />
-        <PennGuide />
+        {/* Penn removed for now (Sophiya 2026-12-22); component file and data-penn attributes kept. */}
       </main>
       {/* the one dark band */}
       <div className="bai">

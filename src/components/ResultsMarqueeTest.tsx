@@ -108,15 +108,25 @@ export default function ResultsMarqueeTest({ compact = false }: { compact?: bool
           )}
           {!compact && <Reveal className="sec-label">Campaign Snapshots</Reveal>}
           <Reveal as="h2" className="sec-h2">
-            We Don&apos;t Hope for Replies.
-            <br />
-            <em>We Engineer Them.</em>
+            {compact ? (
+              <>
+                We don&apos;t hope for replies.
+                <br />
+                <em>We engineer them.</em>
+              </>
+            ) : (
+              <>
+                We Don&apos;t Hope for Replies.
+                <br />
+                <em>We Engineer Them.</em>
+              </>
+            )}
           </Reveal>
-          <Reveal as="p" className="sec-sub" delay={80}>
-            {compact
-              ? "Real campaigns, real clients, real data."
-              : "Real campaigns, real clients, real data. These aren't cherry-picked outliers - they're what happens when outbound is engineered, not improvised."}
-          </Reveal>
+          {!compact && (
+            <Reveal as="p" className="sec-sub" delay={80}>
+              Real campaigns, real clients, real data. These aren't cherry-picked outliers - they're what happens when outbound is engineered, not improvised.
+            </Reveal>
+          )}
 
           <Reveal className="camp-marquee">
             <div className="camp-track">

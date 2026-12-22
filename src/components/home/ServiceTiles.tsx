@@ -88,7 +88,7 @@ export default function ServiceTiles() {
           ))}
         </div>
         <p className="rv mt-12 text-center text-[16px] text-[#5B5B66]">
-          {SLOTS.length} services in all. Swap any month.{" "}
+          {SLOTS.length} services. Pick 4, pay for 3. Swap any month.{" "}
           <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
             See every service
           </a>

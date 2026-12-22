@@ -1,4 +1,4 @@
-import { FREE_EVERY, TRIAL } from "@/lib/slots";
+import { TRIAL } from "@/lib/slots";
 import { PenArrow, PenUnderline } from "./Pen";
 
 export default function FinalAsk() {
@@ -11,8 +11,6 @@ export default function FinalAsk() {
             <PenUnderline className="final-line" delay={300} />
           </span>
         </h2>
-        <p className="mt-4 text-[17px] text-[#5B5B66]">We make it, you judge it. Month to month after that.</p>
-        <p className="usp-big usp-final mt-5">Every {FREE_EVERY}th service free.</p>
         <a href={TRIAL.href} data-penn-cta="" className="hl-btn mt-8">
           {TRIAL.label}
           <PenArrow className="btn-arrow" />

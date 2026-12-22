@@ -14,7 +14,7 @@ import RepliesMarquee from "@/components/RepliesMarquee";
  * rendered on the homepage (her call); it stays in the components for the other pages.
  * The marquees only run while this block is on screen (class is-live), so the page never runs them all at once.
  */
-export default function ProofBlock() {
+export default function ProofBlock({ part = "video" }: { part?: "video" | "results" }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [live, setLive] = useState(false);
   useEffect(() => {
@@ -26,19 +26,26 @@ export default function ProofBlock() {
   }, []);
   return (
     <div ref={ref} className={`proof-light bg-white ${live ? "is-live" : ""}`}>
+      {part === "video" && (
+        <>
       <div className="rv mx-auto max-w-[900px] px-5 pb-2 pt-[72px] text-center lg:pt-[120px]">
         <h2 className="text-[34px] font-semibold leading-[40px] tracking-[-0.02em] text-[#0E0E10] lg:text-[48px] lg:leading-[56px]">What happens when we run it.</h2>
-        <p className="mt-3 text-[18px] text-[#5B5B66]">Real clients. Real campaigns. On camera.</p>
       </div>
       <div data-penn="testimonials"><Testimonials compact /></div>
-      <figure className="rv pull-quote mx-auto max-w-5xl px-5 py-[72px] text-center lg:py-[120px]">
+      <figure className="rv pull-quote mx-auto max-w-5xl px-5 py-10 text-center lg:py-14">
         <blockquote className="text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0E0E10] sm:text-[48px] lg:text-[72px]">
-          &ldquo;Over <span className="pq-mark">100 opportunities</span> in December alone.&rdquo;
+          &ldquo;<span className="pq-mark">Night and day</span> difference.&rdquo;
         </blockquote>
-        <figcaption className="mt-6 text-[16px] text-[#5B5B66]">Martijn Versteeg, Group Effort</figcaption>
+        <figcaption className="mt-6 text-[16px] text-[#5B5B66]">Alberto Castiel, Minute Call</figcaption>
       </figure>
-      <div data-penn="results"><ResultsMarqueeTest compact /></div>
-      <div data-penn="replies"><RepliesMarquee compact /></div>
+        </>
+      )}
+      {part === "results" && (
+        <>
+          <div data-penn="results"><ResultsMarqueeTest compact /></div>
+          <div data-penn="replies"><RepliesMarquee compact /></div>
+        </>
+      )}
     </div>
   );
 }

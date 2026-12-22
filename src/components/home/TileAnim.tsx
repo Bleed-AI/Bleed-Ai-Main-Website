@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { Logo } from "./Logos";
+import { useLoop } from "./useLoop";
+import { PhoneLinkedin, WindowOutbound, WindowAiSearch, CardsReplies } from "./PhoneFlows";
 
 /**
  * Moving visuals for the six "One team" tiles (round 2, Sophiya: "the static photos should move, like Mobbin's tiles").
@@ -10,22 +12,6 @@ import { Logo } from "./Logos";
  * video; the buyer question from the hero) and loops with GSAP only while the tile is on screen. Static HTML shows the
  * finished state; reduced motion keeps it that way.
  */
-function useLoop(root: RefObject<HTMLDivElement | null>, build: (tl: gsap.core.Timeline, q: (s: string) => Element[]) => void) {
-  useEffect(() => {
-    const el = root.current;
-    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ repeat: -1, repeatDelay: 1.2, paused: true });
-      build(tl, (s) => gsap.utils.toArray(s, el) as Element[]);
-      const io = new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause()), { threshold: 0.35 });
-      io.observe(el);
-      return () => io.disconnect();
-    }, el);
-    return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-}
-
 const EASE = "power3.out";
 
 function Outbound() {
@@ -125,6 +111,7 @@ function Articles() {
   });
   return (
     <div ref={ref} className="ta ta-art">
+      <div className="bw-bar"><i /><i /><i /></div>
       <div className="text-[13px] font-semibold leading-[1.2] text-[#0E0E10]">How Long Should a Cold Email Be?</div>
       <div className="mt-1 text-[10px] uppercase tracking-[0.08em] text-[#5B5B66]">Inbox rate</div>
       <div className="mt-3 flex h-[96px] items-end justify-around gap-4">
@@ -163,7 +150,7 @@ function AiSearch() {
     <div ref={ref} className="ta ta-ai">
       <div className="flex items-center justify-center gap-4 text-[#0E0E10]">
         {(["chatgpt", "claude", "perplexity", "google"] as const).map((k) => (
-          <Logo key={k} k={k} className="s-logo h-[22px] w-[22px]" />
+          <Logo key={k} k={k} className="s-logo h-[30px] w-[30px]" />
         ))}
       </div>
       <div className="s-prompt">
@@ -224,11 +211,11 @@ function Replies() {
 
 export default function TileAnim({ kind }: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video" | "replies" }) {
   switch (kind) {
-    case "outbound": return <Outbound />;
-    case "linkedin": return <Linkedin />;
+    case "outbound": return <WindowOutbound />;
+    case "linkedin": return <PhoneLinkedin />;
     case "articles": return <Articles />;
-    case "aisearch": return <AiSearch />;
+    case "aisearch": return <WindowAiSearch />;
     case "video": return <Video />;
-    default: return <Replies />;
+    default: return <CardsReplies />;
   }
 }

@@ -1,0 +1,92 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { FREE_EVERY } from "@/lib/slots";
+
+/**
+ * A plain phone frame (our own paper and ink look, no brand marks) that plays the three "How it works" steps as one
+ * flow, screen by screen: 1 pick what to build first, 2 the finished free build lands, 3 pick services with the 4th
+ * free. Loops every 3.2s only while on screen; the steps beside it light up in sync (data-step on #how-it-works).
+ * GSAP slides the track and retargets if the step changes mid-slide. Static HTML shows screen 1; reduced motion keeps it.
+ * Content is only what the page already says: our own post title, the four service names from the tiles.
+ */
+const PICKS = ["Article", "LinkedIn post", "AI search check", "Buyer list"];
+const SERVICES = ["Outbound email", "LinkedIn", "Articles and website", "AI search"];
+
+export default function PhoneJourney() {
+  const root = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    const tr = track.current;
+    if (!el || !tr || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const section = el.closest("section");
+    let i = 0;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const show = (n: number) => {
+      i = n;
+      gsap.to(tr, { xPercent: -(100 / 3) * n, duration: 0.55, ease: "power3.out", overwrite: true });
+      gsap.fromTo(el.querySelectorAll(`[data-screen="${n}"] .pj-in`), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.07, delay: 0.15 });
+      if (section) section.setAttribute("data-step", String(n));
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!timer) timer = setInterval(() => show((i + 1) % 3), 3200);
+          if (section && !section.getAttribute("data-step")) section.setAttribute("data-step", "0");
+        } else if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (timer) clearInterval(timer);
+      gsap.killTweensOf(tr);
+    };
+  }, []);
+
+  return (
+    <div ref={root} className="phone" role="img" aria-label="A phone showing the three steps: pick what to build, your free build arrives, pick services with every 4th free">
+      <div className="phone-screen">
+        <div ref={track} className="phone-track">
+          <div className="phone-s" data-screen="0">
+            <div className="pj-in pj-h">What should we build first?</div>
+            {PICKS.map((p, k) => (
+              <div key={p} className={`pj-in pj-pick ${k === 1 ? "is-picked" : ""}`}>
+                {p}
+              </div>
+            ))}
+            <div className="pj-in pj-cta">Start my free build</div>
+          </div>
+          <div className="phone-s" data-screen="1">
+            <div className="pj-in pj-h">Your free build is here</div>
+            <div className="pj-in pj-mail">
+              <span className="pj-dot" />
+              <div className="pj-tag">LinkedIn post</div>
+              <div className="pj-title">ChatGPT&apos;s agency shortlist is wide open</div>
+              <div className="pj-bar" />
+              <div className="pj-bar w-2/3" />
+            </div>
+            <div className="pj-in pj-note">Made for your company. No card.</div>
+          </div>
+          <div className="phone-s" data-screen="2">
+            <div className="pj-in pj-h">Pick your services</div>
+            {SERVICES.map((s, k) => (
+              <div key={s} className={`pj-in pj-svc ${k === FREE_EVERY - 1 ? "is-free" : ""}`}>
+                <span>{s}</span>
+                {k === FREE_EVERY - 1 && <b>FREE</b>}
+              </div>
+            ))}
+            <div className="pj-in pj-note">Every {FREE_EVERY}th service free</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -8,21 +8,12 @@ const BADGES = [
   { icon: "/images/techr-icon.svg", name: "TechReviewer", href: "https://techreviewer.co/companies/bleed-ai" },
 ];
 
-// Client names exactly as they appear on the homepage testimonials (Testimonials.tsx): the three video clients' companies
-// and the wall's named companies. Plain ink wordmarks, no logos.
-const CLIENTS = ["Group Effort", "Minute Call", "SupporterHub", "Capital Live Scan", "More Conversions"];
-
 export default function TrustStrip() {
   return (
     <section className="relative bg-white pb-12 pt-2 lg:pb-16">
-      <div className="rv mx-auto flex max-w-5xl flex-col items-center gap-6 px-5">
-        <div className="flex flex-col items-center gap-3">
+      <div className="rv mx-auto flex max-w-5xl flex-col items-center gap-4 px-5">
+        <div className="flex flex-col items-center">
           <span className="text-[13px] font-medium text-[#5B5B66]">Trusted by teams at</span>
-          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[17px] font-semibold tracking-[-0.01em] text-[#0E0E10]">
-            {CLIENTS.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 whitespace-nowrap">
           {BADGES.map((p, k) => {

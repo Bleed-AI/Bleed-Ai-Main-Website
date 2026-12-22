@@ -34,8 +34,11 @@ export default function HomeFounder({ creds = true, short = false }: { creds?: b
                   <Reveal as="h2" className="sec-h2" style={{ fontSize: 36, marginBottom: 16 }}>
                     Hi, I&apos;m Taha.
                   </Reveal>
-                  <Reveal as="p" className="founder-bio" delay={80}>
-                    I build AI systems, and I run your marketing like one. Every service gets measured, and whatever stops working gets swapped.
+                  <Reveal as="p" className="founder-lead" delay={60}>
+                    Bleed AI started in 2021 with an engineer who had taught AI to over a million people. It&apos;s still run that way at heart: every service built like a system, and measured like one.
+                  </Reveal>
+                  <Reveal as="p" className="founder-bio" delay={120}>
+                    Every service has to earn its place. The moment one stops working, we swap it out.
                   </Reveal>
                 </>
               ) : (

@@ -8,11 +8,11 @@ import { Logo, LOGO_PATHS } from "./Logos";
 
 /**
  * White hero, paper cut-outs style (redesign preview 2026-12-22, round 2). One line, the word "marketing" swaps through
- * the services on a red paper strip. Six plain ink platform marks sit around it: hover or tap one and the word switches
- * to that channel and its buyer question pops in the top-left bubble. The bubbles drift with the cursor (light
- * parallax, GSAP). One button. The questions illustrate what buyers ask: no names, no vote counts, never a real thread.
+ * the services on a red paper strip on its own timer. Six plain ink platform marks sit around it. The hero reacts to the
+ * cursor: bubbles and tags drift with it (light parallax) and the tags lean toward it with a soft magnetic pull and a
+ * slight tilt (GSAP). Not clickable. Touch and reduced motion: static. One button. The questions illustrate what buyers ask: no names, no vote counts, never a real thread.
  * Static HTML stacks every swap word in one grid cell (the first is visible), so it reads without JS.
- * Reduced motion: no auto-rotate, no parallax; the logos still switch the word.
+ * Reduced motion: no auto-rotate, no parallax.
  */
 type Entry = { k: keyof typeof LOGO_PATHS; word: string; q: string; pos: string };
 const ENTRIES: Entry[] = [
@@ -28,24 +28,11 @@ const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 export default function HeroLight() {
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState(-1);
-  const pausedUntil = useRef(0);
-  const reduce = useRef(false);
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const go = (next: number, hold = false) => {
-    setI((cur) => {
-      if (cur === next) return cur;
-      setPrev(cur);
-      return next;
-    });
-    if (hold) pausedUntil.current = Date.now() + 9000;
-  };
-
   useEffect(() => {
-    reduce.current = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce.current) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
-      if (Date.now() < pausedUntil.current) return;
       setI((cur) => {
         setPrev(cur);
         return (cur + 1) % ENTRIES.length;
@@ -65,7 +52,24 @@ export default function HeroLight() {
       x: gsap.quickTo(l, "x", { duration: 0.9, ease: "power3.out" }),
       y: gsap.quickTo(l, "y", { duration: 0.9, ease: "power3.out" }),
     }));
+    // soft magnetic pull on the logo tags: near the cursor they lean toward it (up to 16px) and tilt a few degrees
+    const mags = Array.from(el.querySelectorAll<HTMLElement>(".mag")).map((m) => ({
+      m,
+      x: gsap.quickTo(m, "x", { duration: 0.6, ease: "power3.out" }),
+      y: gsap.quickTo(m, "y", { duration: 0.6, ease: "power3.out" }),
+      r: gsap.quickTo(m, "rotation", { duration: 0.6, ease: "power3.out" }),
+    }));
     const onMove = (e: PointerEvent) => {
+      mags.forEach((g) => {
+        const b = (g.m.parentElement as HTMLElement).getBoundingClientRect();
+        const dx = e.clientX - (b.left + b.width / 2);
+        const dy = e.clientY - (b.top + b.height / 2);
+        const dist = Math.hypot(dx, dy);
+        const k = dist < 200 ? 1 - dist / 200 : 0;
+        g.x(dist ? (dx / dist) * 16 * k : 0);
+        g.y(dist ? (dy / dist) * 16 * k : 0);
+        g.r((dx / 200) * 8 * k);
+      });
       const r = el.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
@@ -74,8 +78,19 @@ export default function HeroLight() {
         m.y(ny * m.depth);
       });
     };
+    const onLeave = () => {
+      mags.forEach((g) => {
+        g.x(0);
+        g.y(0);
+        g.r(0);
+      });
+    };
     el.addEventListener("pointermove", onMove);
-    return () => el.removeEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+    };
   }, []);
 
   const active = ENTRIES[i];
@@ -112,19 +127,11 @@ export default function HeroLight() {
         <div data-depth="-14" className="absolute inset-0">
           <div className="drift-c absolute inset-0">
             {ENTRIES.map((e, k) => (
-              <button
-                key={e.k}
-                type="button"
-                aria-label={`${LOGO_PATHS[e.k].label}: ${e.word}`}
-                aria-pressed={k === i}
-                className={`pop logo-tag absolute pointer-events-auto ${e.pos} ${k === i ? "is-on" : ""}`}
-                style={d([1.5, 0.8, 1.15, 0.95, 1.3, 1.1][k])}
-                onMouseEnter={() => go(k, true)}
-                onFocus={() => go(k, true)}
-                onClick={() => go(k, true)}
-              >
-                <Logo k={e.k} className="h-[22px] w-[22px]" />
-              </button>
+              <span key={e.k} className={`pop logo-tag absolute ${e.pos}`} style={d([1.5, 0.8, 1.15, 0.95, 1.3, 1.1][k])}>
+                <span className="mag">
+                  <Logo k={e.k} className="h-[46px] w-[46px]" />
+                </span>
+              </span>
             ))}
           </div>
         </div>
@@ -161,24 +168,9 @@ export default function HeroLight() {
             {TRIAL.label}
             <PenArrow className="btn-arrow" />
           </a>
-          <span className="usp-tag">Every {FREE_EVERY}th service free</span>
           <a href="/services/" className="hl-link">
             or see all {SLOTS.length} services and prices
           </a>
-        </div>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:hidden">
-          {ENTRIES.map((e, k) => (
-            <button
-              key={e.k}
-              type="button"
-              aria-label={`${LOGO_PATHS[e.k].label}: ${e.word}`}
-              aria-pressed={k === i}
-              className={`logo-tag ${k === i ? "is-on" : ""}`}
-              onClick={() => go(k, true)}
-            >
-              <Logo k={e.k} className="h-5 w-5" />
-            </button>
-          ))}
         </div>
       </div>
     </section>
