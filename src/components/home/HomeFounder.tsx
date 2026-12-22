@@ -12,7 +12,7 @@ export default function HomeFounder({ creds = true, short = false }: { creds?: b
             <div className="founder-left">
               <Reveal className="founder-photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/taha-anwar.png" alt="Taha Anwar, Founder of BleedAI" />
+                <img src="/images/taha-anwar-640.webp" alt="Taha Anwar, Founder of BleedAI" />
               </Reveal>
               {!short && <Reveal
                 as="a"

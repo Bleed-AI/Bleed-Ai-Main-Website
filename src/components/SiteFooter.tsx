@@ -96,7 +96,7 @@ export default function SiteFooter({ dark = false }: { dark?: boolean }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className={`inline-flex h-11 w-11 items-center justify-center ${ink} ${hover}`}
+            className={`-mr-3 inline-flex h-11 w-11 items-center justify-center ${ink} ${hover}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="3" />

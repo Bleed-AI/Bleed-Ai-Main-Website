@@ -511,3 +511,7 @@ body:has(.bai-light) footer { border-top: 1px solid #D9D5CC; }
 
 @media (min-width: 761px) { #results-section { padding-top: 96px; } }
 @media (min-width: 761px) { #results-section { padding-top: 64px; } }
+
+/* round 9 */
+@media (min-width: 761px) { #results-section { padding-top: 96px; } #founder { padding-top: 96px; } #faq { padding-top: 106px; } }
+@media (max-width: 760px) { #results-section { padding-top: 56px; } #founder { padding-top: 64px; } }
