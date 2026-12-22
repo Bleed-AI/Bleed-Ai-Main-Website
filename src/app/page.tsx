@@ -9,7 +9,7 @@ import HomeFounder from "@/components/home/HomeFounder";
 import FaqLight from "@/components/home/FaqLight";
 import FinalAsk from "@/components/home/FinalAsk";
 import HomeMotion from "@/components/home/HomeMotion";
-import Footer from "@/components/Footer";
+import FooterCompact from "@/components/FooterCompact";
 import "./home-light.css";
 
 // Homepage redesign PREVIEW (branch site-redesign-2026-12-22, campaign-master direction-2026-12/website-22dec-slop-audit
@@ -41,7 +41,7 @@ export default function Home() {
       </main>
       {/* the one dark band */}
       <div className="bai">
-        <Footer />
+        <FooterCompact />
       </div>
     </div>
   );

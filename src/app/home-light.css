@@ -404,3 +404,17 @@ body:has(.bai-light) footer img[src*="bleed-ai-logo"] { filter: brightness(0); }
   .price-card.in .gift-lid { animation: gift-lift .7s var(--ease-out) .5s 1 both; }
 }
 @keyframes gift-lift { 0% { transform: none; } 40% { transform: translateY(-2px) rotate(-3deg); } 100% { transform: none; } }
+
+/* ===== Round 5: FAQ toggle, final ask centring ===== */
+.faq-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s var(--ease-out), opacity .25s var(--ease-out); visibility: hidden; }
+.faq-more.is-open { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.faq-more-in { overflow: hidden; min-height: 0; }
+.faq-toggle { display: inline-flex; align-items: center; gap: 6px; margin: 18px auto 0; font-size: 14px; font-weight: 600; color: #0E0E10; background: none; border: 0; padding: 6px 4px; cursor: pointer; }
+.faq-toggle[aria-expanded] { display: flex; width: max-content; }
+.faq-toggle svg { transition: transform .25s var(--ease-out); }
+.faq-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .faq-toggle:hover { color: #C4161C; } }
+.faq-toggle:focus-visible { outline: 2px solid #C4161C; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .faq-more, .faq-toggle svg { transition: none; } }
+#final-cta h2 { width: 100%; text-align: center; }
+#final-cta .hl-btn { align-self: center; }
