@@ -31,7 +31,18 @@ export default function HowPrice() {
         <div className="order-2 flex justify-center lg:order-none"><PhoneJourney /></div>
         <Sketch v={2} className="rv price-card order-3 lg:order-none">
           <div className="usp-big">Every {FREE_EVERY}th service free.</div>
-          <p className="mt-2 text-[18px] font-semibold text-[#0E0E10]">{FREE_EVERY} services for the price of {FREE_EVERY - 1}</p>
+          <p className="gift-line mt-2 flex items-center gap-2 text-[18px] font-semibold text-[#0E0E10]">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C4161C" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4.2 11.3 C 4.1 14.5, 4.4 17.6, 4.3 20.2 C 8.6 20.5, 15.4 20.4, 19.7 20.1 C 19.6 17.5, 19.8 14.4, 19.7 11.2" />
+              <g className="gift-lid">
+                <path d="M2.8 7.9 C 8 7.6, 16 7.7, 21.3 8 C 21.4 9.2, 21.3 10.3, 21.2 11.4 C 16 11.7, 8 11.6, 2.9 11.3 C 2.7 10.2, 2.7 9, 2.8 7.9 Z" />
+                <path d="M12 7.8 C 11.9 5.5, 12.1 3.5, 12 2.8" />
+                <path d="M12 7.8 C 10 7.6, 7.6 7.2, 7.5 5.4 C 7.5 3.7, 9.9 3.9, 12 7.8 C 14.1 3.9, 16.5 3.7, 16.5 5.4 C 16.4 7.2, 14 7.6, 12 7.8" />
+              </g>
+              <path d="M12 11.4 C 12.1 14.5, 11.9 17.6, 12 20.3" />
+            </svg>
+            (That&apos;s our gift to you.)
+          </p>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-[32px] font-semibold leading-none tracking-[-0.03em] text-[#0E0E10]">{money(SLOT_PRICE)}</span>
             <span className="text-[16px] text-[#5B5B66]">a service, a month</span>

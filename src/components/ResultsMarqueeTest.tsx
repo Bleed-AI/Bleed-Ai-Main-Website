@@ -63,11 +63,11 @@ const campaigns: Camp[] = [
   },
 ];
 
-function Card({ c, hidden }: { c: Camp; hidden?: boolean }) {
+function Card({ c, hidden, compact }: { c: Camp; hidden?: boolean; compact?: boolean }) {
   return (
     <div className="camp-card" aria-hidden={hidden}>
       <div className="camp-head">
-        <div className="camp-icon">{c.icon}</div>
+        {!compact && <div className="camp-icon">{c.icon}</div>}
         <div>
           <div className="camp-title">{c.title}</div>
           <div className="camp-sub">{c.sub}</div>
@@ -131,7 +131,7 @@ export default function ResultsMarqueeTest({ compact = false }: { compact?: bool
           <Reveal className="camp-marquee">
             <div className="camp-track">
               {[...campaigns, ...(mounted ? campaigns : [])].map((c, i) => (
-                <Card key={i} c={c} hidden={i >= campaigns.length} />
+                <Card key={i} c={c} hidden={i >= campaigns.length} compact={compact} />
               ))}
             </div>
           </Reveal>

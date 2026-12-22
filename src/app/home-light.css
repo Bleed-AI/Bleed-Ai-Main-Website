@@ -397,3 +397,10 @@ body:has(.bai-light) footer [class*="text-white/55"] { color: #5B5B66; }
 body:has(.bai-light) footer h4, body:has(.bai-light) footer .font-display { color: #0E0E10; }
 body:has(.bai-light) footer a:hover { color: #B1130F; }
 body:has(.bai-light) footer img[src*="bleed-ai-logo"] { filter: brightness(0); }
+
+/* gift icon: lid lifts 2px once when the price card enters view; still under reduced motion */
+.gift-lid { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .price-card.in .gift-lid { animation: gift-lift .7s var(--ease-out) .5s 1 both; }
+}
+@keyframes gift-lift { 0% { transform: none; } 40% { transform: translateY(-2px) rotate(-3deg); } 100% { transform: none; } }
