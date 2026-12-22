@@ -1,5 +1,6 @@
 import { SLOTS, slotHref } from "@/lib/slots";
-import { PenArrow, PenCircle, PenUnderline, Sketch } from "./Pen";
+import { Sketch } from "./Pen";
+import TileAnim from "./TileAnim";
 
 /**
  * "One team for all your needs": six paper cards, each holding ONE real piece of our own work (cropped from real
@@ -9,9 +10,9 @@ import { PenArrow, PenCircle, PenUnderline, Sketch } from "./Pen";
  * `mark` positions are percentages of the picture box (circle: left, top, width, height).
  */
 type Mark = { kind: "circle" | "underline" | "arrow"; l: number; t: number; w: number; h: number };
-const TILES: { name: string; img: string; alt: string; line: string; href: string; mark: Mark; rot: number }[] = [
+const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video" | "replies"; name: string; img: string; alt: string; line: string; href: string; mark: Mark; rot: number }[] = [
   {
-    name: "Outbound email",
+    kind: "outbound", name: "Outbound email",
     img: "/images/home/tile-outbound.webp",
     alt: "A real campaign dashboard from a client campaign",
     line: "1,500 emails to about 750 buyers a month, every reply handled.",
@@ -20,7 +21,7 @@ const TILES: { name: string; img: string; alt: string; line: string; href: strin
     rot: -0.8,
   },
   {
-    name: "LinkedIn",
+    kind: "linkedin", name: "LinkedIn",
     img: "/images/home/tile-linkedin.webp",
     alt: "A LinkedIn carousel slide we made",
     line: "8 researched posts a month, each with an image, carousel or GIF.",
@@ -29,7 +30,7 @@ const TILES: { name: string; img: string; alt: string; line: string; href: strin
     rot: 0.7,
   },
   {
-    name: "Articles and website",
+    kind: "articles", name: "Articles and website",
     img: "/images/home/tile-articles.webp",
     alt: "An article page we wrote and built",
     line: "2 in-depth, interactive articles a month, with keyword research.",
@@ -38,7 +39,7 @@ const TILES: { name: string; img: string; alt: string; line: string; href: strin
     rot: -0.5,
   },
   {
-    name: "AI search",
+    kind: "aisearch", name: "AI search",
     img: "/images/home/tile-aisearch.webp",
     alt: "The ChatGPT check: who does the AI name?",
     line: "20 buyer questions a month checked across ChatGPT, Claude, Perplexity and Google AI.",
@@ -47,7 +48,7 @@ const TILES: { name: string; img: string; alt: string; line: string; href: strin
     rot: 1,
   },
   {
-    name: "Video",
+    kind: "video", name: "Video",
     img: "/images/home/tile-video.webp",
     alt: "A video we produced",
     line: "One 10 to 12 minute video a month, about 10 minutes of your time.",
@@ -56,7 +57,7 @@ const TILES: { name: string; img: string; alt: string; line: string; href: strin
     rot: -1.2,
   },
   {
-    name: "Reply handling",
+    kind: "replies", name: "Reply handling",
     img: "/images/home/tile-replies.webp",
     alt: "A real reply thread with a prospect, names removed",
     line: "Every reply answered, so a warm buyer never waits.",
@@ -80,13 +81,7 @@ export default function ServiceTiles() {
               <Sketch v={k} className="sk-fill" />
               <h3>{t.name}</h3>
               <div className="shot">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t.img} alt={t.alt} loading="lazy" width={900} height={675} />
-                <span className="mark" style={{ left: `${t.mark.l}%`, top: `${t.mark.t}%`, width: `${t.mark.w}%`, height: `${t.mark.h}%` }} aria-hidden="true">
-                  {t.mark.kind === "circle" && <PenCircle delay={300} />}
-                  {t.mark.kind === "underline" && <PenUnderline delay={300} />}
-                  {t.mark.kind === "arrow" && <PenArrow className="red" delay={300} />}
-                </span>
+                <TileAnim kind={t.kind} />
               </div>
               <p>{t.line}</p>
             </a>

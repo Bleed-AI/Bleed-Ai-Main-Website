@@ -29,16 +29,18 @@ function renderBody(body: string, redact?: string[]) {
   );
 }
 
-export default function RepliesMarquee() {
+export default function RepliesMarquee({ compact = false }: { compact?: boolean } = {}) {
   const mounted = useMounted();
   return (
     <section id="replies-section">
       <div className="sec dark">
         <div className="sec-inner">
-          <Reveal className="email-label-row" style={{ justifyContent: "flex-start" }}>
-            <span className="email-live-dot" />
-            <span className="sec-label" style={{ margin: 0 }}>Straight from prospects</span>
-          </Reveal>
+          {!compact && (
+            <Reveal className="email-label-row" style={{ justifyContent: "flex-start" }}>
+              <span className="email-live-dot" />
+              <span className="sec-label" style={{ margin: 0 }}>Straight from prospects</span>
+            </Reveal>
+          )}
           <Reveal as="h2" className="sec-h2">
             The kind of replies <em>we get.</em>
           </Reveal>

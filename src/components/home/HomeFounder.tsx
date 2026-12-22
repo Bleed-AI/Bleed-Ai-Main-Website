@@ -3,7 +3,7 @@
 import Reveal from "@/components/Reveal";
 
 /** Founder section for the slot model homepage. Claims as on the live site and the proof sheet. */
-export default function HomeFounder({ creds = true }: { creds?: boolean } = {}) {
+export default function HomeFounder({ creds = true, short = false }: { creds?: boolean; short?: boolean } = {}) {
   return (
     <section id="founder">
       <div className="sec dark">
@@ -28,21 +28,34 @@ export default function HomeFounder({ creds = true }: { creds?: boolean } = {}) 
               </Reveal>
             </div>
             <div>
-              <Reveal className="sec-label">The builder</Reveal>
-              <Reveal as="h2" className="sec-h2" style={{ fontSize: 32, marginBottom: 20 }}>
-                Marketing, run by an engineer,
-                <br />
-                not a <em>salesperson.</em>
-              </Reveal>
-              <Reveal as="p" className="founder-bio" delay={80}>
-                I&apos;m <strong>Taha Anwar</strong>. Before BleedAI, I spent years building AI systems and teaching them to more than <strong>1 million students</strong> worldwide.
-                <br />
-                <br />
-                That is why we run marketing like a system. Every service is measured, every month is reported, and anything that stops working gets swapped for something that does.
-                <br />
-                <br />
-                <strong>Most agencies sell you one channel and then defend it. We would rather move your money to what works.</strong>
-              </Reveal>
+              {!short && <Reveal className="sec-label">The builder</Reveal>}
+              {short ? (
+                <>
+                  <Reveal as="h2" className="sec-h2" style={{ fontSize: 36, marginBottom: 16 }}>
+                    Hi, I&apos;m Taha.
+                  </Reveal>
+                  <Reveal as="p" className="founder-bio" delay={80}>
+                    I build AI systems, and I run your marketing like one. Every service gets measured, and whatever stops working gets swapped.
+                  </Reveal>
+                </>
+              ) : (
+                <>
+                  <Reveal as="h2" className="sec-h2" style={{ fontSize: 32, marginBottom: 20 }}>
+                    Marketing, run by an engineer,
+                    <br />
+                    not a <em>salesperson.</em>
+                  </Reveal>
+                  <Reveal as="p" className="founder-bio" delay={80}>
+                    I&apos;m <strong>Taha Anwar</strong>. Before BleedAI, I spent years building AI systems and teaching them to more than <strong>1 million students</strong> worldwide.
+                    <br />
+                    <br />
+                    That is why we run marketing like a system. Every service is measured, every month is reported, and anything that stops working gets swapped for something that does.
+                    <br />
+                    <br />
+                    <strong>Most agencies sell you one channel and then defend it. We would rather move your money to what works.</strong>
+                  </Reveal>
+                </>
+              )}
               {creds && <Reveal className="founder-creds" delay={120}>
                 <div className="cred"><div className="cred-num">1M<span>+</span></div><div className="cred-lbl">Students taught</div></div>
                 <div className="cred-div" />

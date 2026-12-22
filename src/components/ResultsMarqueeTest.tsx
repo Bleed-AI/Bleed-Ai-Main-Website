@@ -91,27 +91,31 @@ function Card({ c, hidden }: { c: Camp; hidden?: boolean }) {
   );
 }
 
-export default function ResultsMarqueeTest() {
+export default function ResultsMarqueeTest({ compact = false }: { compact?: boolean } = {}) {
   const mounted = useMounted();
   return (
     <section id="results-section">
       <div className="sec dark">
         <div className="sec-inner">
-          <Reveal className="tpill">
-            <div className="tpill-stars">★★★★★</div>
-            <div className="tpill-quote">
-              &ldquo;Generated a lot of great leads with a very targeted list. Excellent work.&rdquo;
-            </div>
-            <div className="tpill-author">Verified Upwork review</div>
-          </Reveal>
-          <Reveal className="sec-label">Campaign Snapshots</Reveal>
+          {!compact && (
+            <Reveal className="tpill">
+              <div className="tpill-stars">★★★★★</div>
+              <div className="tpill-quote">
+                &ldquo;Generated a lot of great leads with a very targeted list. Excellent work.&rdquo;
+              </div>
+              <div className="tpill-author">Verified Upwork review</div>
+            </Reveal>
+          )}
+          {!compact && <Reveal className="sec-label">Campaign Snapshots</Reveal>}
           <Reveal as="h2" className="sec-h2">
             We Don&apos;t Hope for Replies.
             <br />
             <em>We Engineer Them.</em>
           </Reveal>
           <Reveal as="p" className="sec-sub" delay={80}>
-            Real campaigns, real clients, real data. These aren&apos;t cherry-picked outliers - they&apos;re what happens when outbound is engineered, not improvised.
+            {compact
+              ? "Real campaigns, real clients, real data."
+              : "Real campaigns, real clients, real data. These aren't cherry-picked outliers - they're what happens when outbound is engineered, not improvised."}
           </Reveal>
 
           <Reveal className="camp-marquee">

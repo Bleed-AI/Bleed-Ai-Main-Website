@@ -26,18 +26,18 @@ export default function Home() {
       <main className="bai bai-light relative overflow-x-clip">
         <Navigation light />
         {/* data-penn: which line Penn shows while that section is mid-screen (PennGuide). */}
-        <div data-penn="hero">
+        <div data-penn="hero" className="snap">
           <HeroLight />
           <TrustStrip />
         </div>
-        <div data-penn="outcomes"><ServiceTiles /></div>
+        <div data-penn="outcomes" className="snap"><ServiceTiles /></div>
         <ProofBlock />
-        <div data-penn="how"><HowPrice /></div>
-        <div data-penn="founder"><HomeFounder creds={false} /></div>
-        <div data-penn="faq"><FaqLight /></div>
-        <div data-penn="close"><FinalAsk /></div>
+        <div data-penn="how" className="snap"><HowPrice /></div>
+        <div data-penn="founder" className="snap"><HomeFounder creds={false} short /></div>
+        <div data-penn="faq" className="snap"><FaqLight /></div>
+        <div data-penn="close" className="snap"><FinalAsk /></div>
         <HomeMotion />
-        <PennGuide quiet />
+        <PennGuide />
       </main>
       {/* the one dark band */}
       <div className="bai">

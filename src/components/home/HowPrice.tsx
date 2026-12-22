@@ -1,10 +1,10 @@
-import { FREE_EVERY, MIN_SLOTS, money, PRICE_LINE, priceFor, SLOT_PRICE } from "@/lib/slots";
-import { PenTick, PenUnderline, Sketch } from "./Pen";
+import { FREE_EVERY, MIN_SLOTS, money, priceFor, SLOT_PRICE } from "@/lib/slots";
+import { PenTick, Sketch } from "./Pen";
 
 const STEPS = [
   { n: "1", title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list." },
   { n: "2", title: "We build it free, you decide", body: "We make it and send it to you. No card. If it is useful, you pick a plan." },
-  { n: "3", title: `Pick ${MIN_SLOTS} or more services`, body: "Swap any service, any month. Same team, same price." },
+  { n: "3", title: `Pick ${MIN_SLOTS} or more services. Every ${FREE_EVERY}th one is free.`, body: "Swap any service, any month. Same team, same price." },
 ];
 
 export default function HowPrice() {
@@ -28,24 +28,20 @@ export default function HowPrice() {
           </ol>
         </div>
         <Sketch v={2} className="rv price-card">
-          <div className="text-[15px] font-semibold text-[#5B5B66]">One price for every service</div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="relative inline-block text-[56px] font-semibold leading-none tracking-[-0.03em] text-[#0E0E10]">
-              {money(SLOT_PRICE)}
-              <PenUnderline className="price-line" delay={400} />
-            </span>
-            <span className="text-[17px] text-[#5B5B66]">a service, a month</span>
+          <div className="usp-big">Every {FREE_EVERY}th service free.</div>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-[32px] font-semibold leading-none tracking-[-0.03em] text-[#0E0E10]">{money(SLOT_PRICE)}</span>
+            <span className="text-[16px] text-[#5B5B66]">a service, a month</span>
           </div>
           <ul className="mt-7 space-y-3 text-[16px] text-[#0E0E10]">
-            {[`Every ${FREE_EVERY}th service free`, `From ${money(priceFor(MIN_SLOTS))} a month for ${MIN_SLOTS}`, "Month to month, cancel any time"].map((x) => (
+            {[`From ${money(priceFor(MIN_SLOTS))} a month for ${MIN_SLOTS}`, "Month to month, cancel any time"].map((x) => (
               <li key={x} className="flex items-center gap-3">
                 <PenTick />
                 {x}
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[14px] text-[#5B5B66]">{PRICE_LINE}.</p>
-          <a href="/pricing/" className="hl-link mt-5 inline-block font-semibold text-[#0E0E10]">
+          <a href="/pricing/" className="hl-link mt-6 inline-block font-semibold text-[#0E0E10]">
             See plans and prices
           </a>
         </Sketch>

@@ -103,21 +103,25 @@ function Avatar({ av, name }: { av: Wall["av"]; name: string }) {
   return <img className={cls} src={av.val} alt={altText} />;
 }
 
-export default function Testimonials() {
+export default function Testimonials({ compact = false }: { compact?: boolean } = {}) {
   const mounted = useMounted();
   return (
     <section id="testimonials">
       <div className="sec">
         <div className="sec-inner">
-          <Reveal className="sec-label">What Clients Say</Reveal>
-          <Reveal as="h2" className="sec-h2">
-            100+ Opportunities in a Single Month.
-            <br />
-            <em>Hear it directly from them.</em>
-          </Reveal>
-          <Reveal as="p" className="sec-sub" delay={80}>
-            Not stock testimonials. Video proof from real clients who let us show the actual campaign data.
-          </Reveal>
+          {!compact && (
+            <>
+              <Reveal className="sec-label">What Clients Say</Reveal>
+              <Reveal as="h2" className="sec-h2">
+                100+ Opportunities in a Single Month.
+                <br />
+                <em>Hear it directly from them.</em>
+              </Reveal>
+              <Reveal as="p" className="sec-sub" delay={80}>
+                Not stock testimonials. Video proof from real clients who let us show the actual campaign data.
+              </Reveal>
+            </>
+          )}
 
           <div className="testi-grid">
             {videos.map((v, i) => (
