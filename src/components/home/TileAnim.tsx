@@ -204,8 +204,7 @@ function Replies() {
       .set(q(".r-tag"), { scale: 0.5, opacity: 0, transformOrigin: "50% 50%" })
       .to(q(".r-row"), { x: 0, opacity: 1, duration: 0.5, ease: EASE, stagger: 0.5 }, 0.2)
       .to(q(".r-tag"), { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)", stagger: 0.5 }, 0.9)
-      .to({}, { duration: 2.2 })
-      .to(q(".r-row"), { x: -40, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.08 });
+      .to({}, { duration: 2.6 });
   });
   return (
     <div ref={ref} className="ta ta-rep">

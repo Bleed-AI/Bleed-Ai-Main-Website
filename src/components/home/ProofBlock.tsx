@@ -26,7 +26,7 @@ export default function ProofBlock() {
   }, []);
   return (
     <div ref={ref} className={`proof-light bg-white ${live ? "is-live" : ""}`}>
-      <div className="rv mx-auto max-w-[680px] px-5 pb-2 pt-[72px] text-center lg:pt-[120px]">
+      <div className="rv mx-auto max-w-[900px] px-5 pb-2 pt-[72px] text-center lg:pt-[120px]">
         <h2 className="text-[34px] font-semibold leading-[40px] tracking-[-0.02em] text-[#0E0E10] lg:text-[48px] lg:leading-[56px]">What happens when we run it.</h2>
         <p className="mt-3 text-[18px] text-[#5B5B66]">Real clients. Real campaigns. On camera.</p>
       </div>
