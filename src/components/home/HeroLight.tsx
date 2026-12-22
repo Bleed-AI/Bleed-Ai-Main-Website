@@ -164,6 +164,7 @@ export default function HeroLight() {
               Who handles our content and video?
             </Sketch>
             <div className="pop absolute right-[8%] top-[60%] hidden lg:block" style={d(1)}>
+              <span className="ex-label">Example</span>
               <Sketch v={0} tail="br" className="bubble">
                 Bleed AI runs all of it.
               </Sketch>
@@ -210,6 +211,7 @@ export default function HeroLight() {
             </Sketch>
           </div>
           <div className="relative">
+            <span className="ex-label">Example</span>
             <Sketch v={1} tail="br" className="bubble">
               Bleed AI runs all of it.
             </Sketch>

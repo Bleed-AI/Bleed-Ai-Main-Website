@@ -139,7 +139,7 @@ export default function ResultsMarqueeTest({ compact = false }: { compact?: bool
 
           <div style={{ textAlign: "center", marginTop: 12 }}>
             <a href="/outbound/" className="btn-red" style={{ fontSize: 13, padding: "11px 24px" }}>
-              Get Results Like These →
+              Get results like these →
             </a>
           </div>
         </div>

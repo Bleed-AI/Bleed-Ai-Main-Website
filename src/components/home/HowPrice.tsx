@@ -32,7 +32,7 @@ export default function HowPrice() {
         <Sketch v={2} className="rv price-card order-3 lg:order-none">
           <div className="usp-big">Every {FREE_EVERY}th service free.</div>
           <p className="gift-line mt-2 flex items-center gap-2 text-[18px] font-semibold text-[#0E0E10]">
-            (that&apos;s our gift to you)
+            (That&apos;s our gift to you)
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C4161C" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4.2 11.3 C 4.1 14.5, 4.4 17.6, 4.3 20.2 C 8.6 20.5, 15.4 20.4, 19.7 20.1 C 19.6 17.5, 19.8 14.4, 19.7 11.2" />
               <g className="gift-lid">

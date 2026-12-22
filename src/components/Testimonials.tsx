@@ -105,6 +105,9 @@ function Avatar({ av, name }: { av: Wall["av"]; name: string }) {
 
 export default function Testimonials({ compact = false }: { compact?: boolean } = {}) {
   const mounted = useMounted();
+  // Homepage (compact): six cards, one per person, Martijn is already in the video row (round 7).
+  const WALL6 = ["John Mumo", "Jayanthi Raja", "John Speights", "Hunter Owens", "Jay", "Peter"];
+  const list = compact ? wall.filter((w, i, a) => WALL6.includes(w.name) && a.findIndex((x) => x.name === w.name) === i) : wall;
   return (
     <section id="testimonials">
       <div className="sec">
@@ -132,13 +135,13 @@ export default function Testimonials({ compact = false }: { compact?: boolean } 
           <Reveal className="wall-label">More from clients</Reveal>
           <Reveal className="wall-marquee">
             <div className="wall-track">
-              {[...wall, ...(mounted ? wall : [])].map((w, i) => (
-                <div className="wall-card" key={i} aria-hidden={i >= wall.length}>
+              {[...list, ...(mounted ? list : [])].map((w, i) => (
+                <div className="wall-card" key={i} aria-hidden={i >= list.length}>
                   <div>
                     <div className="wall-stars">★★★★★</div>
                     <div className="wall-quote">
                       &ldquo;{w.pre}
-                      <span className="hl">{w.hl}</span>
+                      <span className={/^[,.!?]/.test(w.post) ? "hl hl-tight" : "hl"}>{w.hl}</span>
                       {w.post}&rdquo;
                     </div>
                   </div>

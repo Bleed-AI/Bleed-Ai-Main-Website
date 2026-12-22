@@ -31,6 +31,9 @@ function renderBody(body: string, redact?: string[]) {
 
 export default function RepliesMarquee({ compact = false }: { compact?: boolean } = {}) {
   const mounted = useMounted();
+  // Homepage (compact): six replies, call bookings plus the referral (round 7).
+  const COMPACT = ["Marcus Avery", "Mateo Ferraro", "Julien Mercier", "Mike Sullivan", "Louis Fontaine", "Adam Whitfield"];
+  const list = compact ? replies.filter((r) => COMPACT.includes(r.name)) : replies;
   return (
     <section id="replies-section">
       <div className="sec dark">
@@ -45,13 +48,13 @@ export default function RepliesMarquee({ compact = false }: { compact?: boolean 
             The kind of replies <em>we get.</em>
           </Reveal>
           <Reveal as="p" className="sec-sub" delay={80}>
-            {compact ? "Real replies from our campaigns. Names changed for privacy." : "Real responses from real decision-makers - to the cold outreach our system runs. Not edited, not cherry-picked."}
+            {compact ? "Example replies. Names and companies changed." : "Real responses from real decision-makers - to the cold outreach our system runs. Not edited, not cherry-picked."}
           </Reveal>
 
           <Reveal className="email-marquee">
             <div className="email-track">
-              {[...replies, ...(mounted ? replies : [])].map((r, i) => (
-                <div className="email-card" key={i} aria-hidden={i >= replies.length}>
+              {[...list, ...(mounted ? list : [])].map((r, i) => (
+                <div className="email-card" key={i} aria-hidden={i >= list.length}>
                   <div className="email-hdr">
                     <span className="email-name">{r.name}</span>
                     <span className="email-addr">{r.addr}</span>

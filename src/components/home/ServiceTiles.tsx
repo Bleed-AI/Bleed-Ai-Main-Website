@@ -60,7 +60,7 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     kind: "replies", name: "Reply handling",
     img: "/images/home/tile-replies.webp",
     alt: "A real reply thread with a prospect, names removed",
-    line: "Every reply answered, so a warm buyer never waits.",
+    line: "Every reply handled, so a warm buyer gets an answer.",
     href: "/outbound/",
     mark: { kind: "arrow", l: 56, t: 58, w: 38, h: 20 },
     rot: 0.6,

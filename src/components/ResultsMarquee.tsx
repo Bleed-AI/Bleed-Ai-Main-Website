@@ -124,7 +124,7 @@ export default function ResultsMarquee() {
 
           <div style={{ textAlign: "center", marginTop: 12 }}>
             <a href={SPRINT_URL} target="_blank" rel="noopener noreferrer" className="btn-red" style={{ fontSize: 13, padding: "11px 24px" }}>
-              Get Results Like These →
+              Get results like these →
             </a>
           </div>
         </div>

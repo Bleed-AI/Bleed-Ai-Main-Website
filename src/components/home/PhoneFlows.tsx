@@ -140,7 +140,7 @@ export function WindowAiSearch() {
   return (
     <div ref={ref} className="ta ta-flow">
       <div className="win">
-        <div className="win-bar"><i /><i /><i /><span>Ask AI</span></div>
+        <div className="win-bar"><i /><i /><i /><span>Ask AI</span><em className="ex-in">Example</em></div>
         <div className="win-body">
           <div className="flex items-center justify-center gap-4 pb-1">
             {(["chatgpt", "claude", "perplexity", "google"] as const).map((k) => (
