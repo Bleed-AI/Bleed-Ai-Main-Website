@@ -39,7 +39,7 @@ export default function SiteFooter({ dark = false }: { dark?: boolean }) {
   const grey = dark ? "text-white/65" : "text-[#5B5B66]";
   const hover = "transition-colors duration-150 hover:text-[#C4161C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4161C]";
   return (
-    <footer className={dark ? "relative bg-[var(--bg-secondary)] text-white" : "border-t-2 border-[#0E0E10] bg-[#F4F1EA] text-[#0E0E10]"}>
+    <footer className={dark ? "relative bg-[var(--bg-secondary)] text-white" : "border-t border-[#D9D5CC] bg-[#F4F1EA] text-[#0E0E10]"}>
       <div className="mx-auto max-w-6xl px-5 pb-8 pt-12 sm:px-8 lg:pb-10 lg:pt-[72px]">
         <div className="flex flex-col gap-10 lg:flex-row lg:justify-between lg:gap-12">
           <div className="flex flex-col items-start gap-7">
@@ -55,15 +55,15 @@ export default function SiteFooter({ dark = false }: { dark?: boolean }) {
               <img
                 src={dark ? "/images/ai-agency-radar-badge-dark.svg" : "/images/ai-agency-radar-badge-light.svg"}
                 alt="Ranked #13 in AI Sales Agencies, AI Agency Radar 2026"
-                width={260}
-                height={78}
-                className="h-auto w-[200px] lg:w-[260px]"
+                width={340}
+                height={102}
+                className="h-auto w-[260px] lg:w-[340px]"
                 loading="eager"
               />
             </a>
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:flex-1 lg:max-w-[720px] lg:justify-items-start lg:gap-x-12">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:flex-1 lg:max-w-[640px] lg:justify-items-start lg:gap-x-12">
             {COLS.map((c) => (
               <div key={c.title}>
                 <h4 className={`text-[13px] font-semibold uppercase tracking-[0.08em] ${grey}`}>{c.title}</h4>

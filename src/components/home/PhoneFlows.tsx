@@ -37,7 +37,7 @@ export function PhoneLinkedin() {
       .to(q(".li-btn"), { scale: 0.9, duration: 0.08 }, "+=0.3")
       .to(q(".li-btn"), { scale: 1, duration: 0.15 })
       .to(q(".li-compose"), { opacity: 0, y: -8, duration: 0.3, ease: EASE })
-      .to(q(".li-post"), { opacity: 1, y: 0, duration: 0.45, ease: EASE }, "<0.1")
+      .to(q(".li-post"), { opacity: 1, y: 0, duration: 0.45, ease: EASE }, ">")
       .to(q(".li-react"), { opacity: 1, y: 0, duration: 0.35, ease: EASE }, ">0.2")
       .to(q(".li-b"), { opacity: 1, scale: 1, y: (i) => -34 - (i % 3) * 16, x: (i) => (i - 2.5) * 9, duration: 0.55, ease: "back.out(1.6)", stagger: 0.12 }, "<")
       .to(q(".li-b"), { opacity: 0, y: "-=26", duration: 0.5, stagger: 0.08 }, ">0.5")

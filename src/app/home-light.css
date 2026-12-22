@@ -483,3 +483,31 @@ body:has(.bai-light) .bai:not(.bai-light) { padding-top: 0; background: #F4F1EA;
 .ex-label { position: absolute; top: -17px; left: 8px; font-size: 11px; line-height: 1; color: #8a8a94; letter-spacing: .02em; pointer-events: none; z-index: 2; }
 .win-bar .ex-in { margin-left: auto; font-size: 11px; font-style: normal; color: #8a8a94; }
 .bai.bai-light .wall-quote .hl.hl-tight { margin-right: -3px; }
+
+/* ===== round 8 (2026-12-22): ONE padding owner per boundary. Each section owns its TOP gap (--g); nothing owns a bottom. ===== */
+.bai-light { --g: 112px; }
+@media (max-width: 760px) { .bai-light { --g: 80px; } }
+/* nobody pads their bottom, and the inner .sec wrapper adds nothing vertical */
+.bai.bai-light .sec { padding-top: 0; padding-bottom: 0; }
+.bai-light section.relative.bg-white:not(#final-cta) { padding-bottom: 0; }
+#services { padding-top: var(--g); padding-bottom: 0; }
+.proof-light > .rv.text-center { padding-top: var(--g); padding-bottom: 8px; }
+.proof-light .pull-quote { padding-top: 40px; padding-bottom: 0; }
+#how-it-works { padding-top: var(--g); padding-bottom: 0; }
+#results-section { padding-top: var(--g); }
+#replies-section { padding-top: var(--g); }
+#founder { padding-top: var(--g); }
+#faq { padding-top: 130px; padding-bottom: 0; }
+#final-cta { padding-top: var(--g); padding-bottom: 96px; }
+@media (max-width: 760px) {
+  #faq { padding-top: var(--g); }
+  #final-cta { padding-bottom: 64px; }
+  #results-section { padding-top: var(--g); }
+}
+/* footer: hairline, not a heavy rule */
+body:has(.bai-light) footer { border-top: 1px solid #D9D5CC; }
+/* one left edge: header, content grid, founder all on the 1088px content box */
+.bai-light .sec-inner { max-width: 1088px; }
+
+@media (min-width: 761px) { #results-section { padding-top: 96px; } }
+@media (min-width: 761px) { #results-section { padding-top: 64px; } }

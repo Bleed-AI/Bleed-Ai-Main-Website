@@ -44,7 +44,7 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
     <>
       <nav className={`fixed top-0 left-0 right-0 transition-all duration-500 ${mobileMenuOpen ? "z-[9990]" : "z-50"}`}>
         <div className={`border-b border-[var(--border-color)] backdrop-blur-xl ${light ? "bg-white/90" : "bg-[#07070d]/90"}`}>
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className={light ? "max-w-6xl mx-auto px-5 sm:px-8" : "max-w-7xl mx-auto px-6 lg:px-8"}>
             <div className="h-14 sm:h-[58px] flex justify-between items-center">
               <a href="/" className="relative group">
                 <Image
