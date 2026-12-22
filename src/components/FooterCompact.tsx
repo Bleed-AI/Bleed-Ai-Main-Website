@@ -32,11 +32,10 @@ const link = "transition-colors duration-150 hover:text-[#C4161C] focus-visible:
 export default function FooterCompact() {
   return (
     <footer className="border-t-2 border-[#0E0E10] bg-[#F4F1EA] text-[#0E0E10]">
-      <div className="mx-auto max-w-[1120px] px-4 pb-5 pt-6 md:px-6 md:pt-7">
+      <div className="mx-auto max-w-6xl px-5 pb-5 pt-6 sm:px-8 md:pt-7">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-            <Image src="/images/bleed-ai-logo.svg" alt="BleedAI" width={96} height={24} className="h-[22px] w-auto self-start brightness-0 md:h-6" />
-            <p className="max-w-[28ch] text-[14px] leading-snug md:max-w-none">BleedAI is the last marketing team you&apos;ll ever hire.</p>
+            <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={96} height={32} className="h-8 w-auto self-start md:h-9" />
           </div>
           <a href="https://aiagencyradar.com/agency/bleedai/" target="_blank" rel="noopener" className="inline-block self-start transition-opacity hover:opacity-90">
             {/* eslint-disable-next-line @next/next/no-img-element */}

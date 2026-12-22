@@ -75,7 +75,7 @@ export default function ServiceTiles() {
           <h2 className="text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[#0E0E10] lg:text-[40px] lg:leading-[48px]">One team for all your needs.</h2>
           <p className="mt-4 text-[17px] text-[#5B5B66]">Stop hiring a different team for every channel. We run all of it, and you only deal with us.</p>
         </div>
-        <div className="mt-14 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 tiles-grid grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((t, k) => (
             <a key={t.name} href={t.href} className="tile rv" style={{ "--d": `${(k % 3) * 80}ms`, "--rot": `${t.rot}deg` } as React.CSSProperties}>
               <Sketch v={k} className="sk-fill" />
@@ -87,7 +87,7 @@ export default function ServiceTiles() {
             </a>
           ))}
         </div>
-        <p className="rv mt-12 text-center text-[16px] text-[#5B5B66]">
+        <p className="rv mt-10 text-center text-[16px] text-[#5B5B66]">
           {SLOTS.length} services. Pick 4, pay for 3. Swap any month.{" "}
           <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
             See every service

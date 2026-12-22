@@ -20,8 +20,8 @@ const FAQS: { q: string; a: string; more?: boolean }[] = [
 export default function FaqLight() {
   const [open, setOpen] = useState(false);
   return (
-    <section id="faq" className="bg-white pb-[72px] pt-4 lg:pb-[120px]">
-      <div className="mx-auto max-w-[760px] px-5 sm:px-8">
+    <section id="faq" className="faq-sec border-t border-[#ECECEF] bg-white pb-[72px] pt-[72px] lg:pb-[120px] lg:pt-[120px]">
+      <div className="sec"><div className="sec-inner"><div className="max-w-[760px]">
         <h2 className="rv text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[#0E0E10] lg:text-[40px] lg:leading-[48px]">Common questions.</h2>
         <div className="faq-l rv mt-8 border-t border-[#ECECEF]">
           {FAQS.filter((f) => !f.more).map((f) => (
@@ -48,6 +48,7 @@ export default function FaqLight() {
           </svg>
         </button>
       </div>
+      </div></div>
     </section>
   );
 }

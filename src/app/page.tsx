@@ -34,7 +34,7 @@ export default function Home() {
         <div data-penn="how" className="snap"><HowPrice /></div>
         <div className="snap"><ProofBlock part="results" /></div>
         <div data-penn="founder" className="snap"><HomeFounder creds={false} short /></div>
-        <div data-penn="faq" className="snap-none"><FaqLight /></div>
+        <div data-penn="faq" className="snap"><FaqLight /></div>
         <div data-penn="close" className="snap"><FinalAsk /></div>
         <HomeMotion />
         {/* Penn removed for now (Sophiya 2026-12-22); component file and data-penn attributes kept. */}

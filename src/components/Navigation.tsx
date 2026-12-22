@@ -46,15 +46,14 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
         <div className={`border-b border-[var(--border-color)] backdrop-blur-xl ${light ? "bg-white/90" : "bg-[#07070d]/90"}`}>
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="h-14 sm:h-[58px] flex justify-between items-center">
-              <a href="/" className={light ? "relative group flex items-center gap-2" : "relative group"}>
+              <a href="/" className="relative group">
                 <Image
-                  src="/images/bleed-ai-logo.svg"
+                  src={light ? "/images/bleed-ai-logo-ink.svg" : "/images/bleed-ai-logo.svg"}
                   alt="BleedAI"
                   width={160}
                   height={48}
                   className="h-8 sm:h-9 lg:h-11 w-auto transition-transform duration-300 group-hover:scale-105"
                 />
-                {light && <span className="font-display text-[19px] font-bold leading-none tracking-[-0.02em] text-[#0E0E10] sm:text-[21px]">Bleed AI</span>}
               </a>
 
               {/* Desktop */}

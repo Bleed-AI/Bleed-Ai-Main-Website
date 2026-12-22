@@ -335,7 +335,7 @@ html:has(.bai-light) { scroll-snap-type: y proximity; scroll-padding-top: 58px; 
 .pj-bar { height: 6px; border-radius: 3px; background: #d4d4da; }
 .pj-note { font-size: 12px; color: #5B5B66; text-align: center; margin-top: 2px; }
 .how-step > * { transition: opacity .3s var(--ease-out); }
-#how-it-works[data-step] .how-step > * { opacity: .45; }
+#how-it-works[data-step] .how-step > * { opacity: .7; }
 #how-it-works[data-step="0"] .how-step[data-i="0"] > *, #how-it-works[data-step="1"] .how-step[data-i="1"] > *, #how-it-works[data-step="2"] .how-step[data-i="2"] > * { opacity: 1; }
 @media (max-width: 1023px) { .phone { width: 200px; height: 360px; } }
 
@@ -396,7 +396,6 @@ body:has(.bai-light) footer [class*="text-white"] { color: #3F3F48; }
 body:has(.bai-light) footer [class*="text-white/55"] { color: #5B5B66; }
 body:has(.bai-light) footer h4, body:has(.bai-light) footer .font-display { color: #0E0E10; }
 body:has(.bai-light) footer a:hover { color: #B1130F; }
-body:has(.bai-light) footer img[src*="bleed-ai-logo"] { filter: brightness(0); }
 
 /* gift icon: lid lifts 2px once when the price card enters view; still under reduced motion */
 .gift-lid { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -418,3 +417,46 @@ body:has(.bai-light) footer img[src*="bleed-ai-logo"] { filter: brightness(0); }
 @media (prefers-reduced-motion: reduce) { .faq-more, .faq-toggle svg { transition: none; } }
 #final-cta h2 { width: 100%; text-align: center; }
 #final-cta .hl-btn { align-self: center; }
+
+/* ===== round 6 (2026-12-22) ===== */
+/* FAQ: own section, same container as the founder block */
+.faq-sec .sec { padding-top: 0; padding-bottom: 0; }
+.faq-sec .sec-inner { padding-top: 0; }
+/* results: its own snap target with the same top room as the other sections */
+.bai-light .snap:has(#results-section) { scroll-snap-align: none; }
+#results-section { scroll-snap-align: start; padding-top: 56px; scroll-margin-top: 0; }
+@media (max-width: 760px) { #results-section { padding-top: 24px; } }
+/* how it works: balanced titles */
+.how-step h3, .how-step p:first-child { text-wrap: balance; }
+/* service tiles: equal rows, captions on one baseline, row 2 fades only */
+.tiles-grid { grid-auto-rows: 1fr; }
+.tiles-grid .tile { display: flex; flex-direction: column; }
+.tiles-grid .tile > p { margin-top: 0; }
+.tiles-grid .tile .shot { margin-bottom: 14px; }
+.tiles-grid .tile.rv:nth-child(n+4) { transform: none; }
+/* results cards: reserve the screenshot height (no layout shift) */
+.camp-shot { aspect-ratio: 16 / 10; overflow: hidden; }
+.camp-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+/* paper footer wrapper: no dark band above it */
+body:has(.bai-light) .bai:not(.bai-light) { padding-top: 0; background: #F4F1EA; }
+/* gift line */
+.gift-line { flex-wrap: nowrap; }
+/* founder: LinkedIn button under the paragraph */
+.founder-li-inline { margin-top: 24px; display: inline-flex; }
+/* page rhythm: tighter gaps on desktop */
+@media (min-width: 1024px) {
+  #services, #how-it-works { padding-top: 96px; padding-bottom: 96px; }
+}
+/* mobile rhythm and tap targets */
+@media (max-width: 760px) {
+  #services, #how-it-works { padding-top: 56px; padding-bottom: 56px; }
+  #final-cta { padding-top: 64px; padding-bottom: 56px; }
+  #faq { padding-top: 56px; padding-bottom: 56px; }
+  .faq-toggle { min-height: 44px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .hl-link { display: inline-flex; align-items: center; min-height: 44px; }
+  nav a[data-penn-cta] { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; padding-left: 14px; padding-right: 14px; }
+  nav button[aria-label="Toggle menu"] { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .bai-light .camp-track, .bai-light .email-track, .bai-light .wall-track { margin-left: 16px; }
+  .bai-light :is(.camp-marquee, .email-marquee, .wall-marquee) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 92%, transparent); }
+}

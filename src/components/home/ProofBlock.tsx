@@ -28,15 +28,15 @@ export default function ProofBlock({ part = "video" }: { part?: "video" | "resul
     <div ref={ref} className={`proof-light bg-white ${live ? "is-live" : ""}`}>
       {part === "video" && (
         <>
-      <div className="rv mx-auto max-w-[900px] px-5 pb-2 pt-[72px] text-center lg:pt-[120px]">
+      <div className="rv mx-auto max-w-[900px] px-5 pb-2 pt-[56px] text-center lg:pt-[96px]">
         <h2 className="text-[34px] font-semibold leading-[40px] tracking-[-0.02em] text-[#0E0E10] lg:text-[48px] lg:leading-[56px]">What happens when we run it.</h2>
       </div>
       <div data-penn="testimonials"><Testimonials compact /></div>
       <figure className="rv pull-quote mx-auto max-w-5xl px-5 py-10 text-center lg:py-14">
         <blockquote className="text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0E0E10] sm:text-[48px] lg:text-[72px]">
-          &ldquo;Already seeing <span className="pq-mark">great value</span>.&rdquo;
+          &ldquo;<span className="pq-mark">Night and day</span> difference.&rdquo;
         </blockquote>
-        <figcaption className="mt-6 text-[16px] text-[#5B5B66]">John Mumo, JustGreatLawyers</figcaption>
+        <figcaption className="mt-6 text-[16px] text-[#5B5B66]">Alberto Castiel, Minute Call</figcaption>
       </figure>
         </>
       )}
