@@ -25,11 +25,11 @@ export default function TrustStrip() {
               </>
             );
             return p.href ? (
-              <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-70">
+              <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="trust-tag inline-flex items-center gap-2.5">
                 {inner}
               </a>
             ) : (
-              <span key={p.name} className="inline-flex items-center gap-2.5">
+              <span key={p.name} className="trust-tag inline-flex items-center gap-2.5">
                 {inner}
               </span>
             );

@@ -196,3 +196,27 @@
 /* remove-animations pass: the dark theme's drifting dot grid, blurred orbs and cursor glow are invisible on white and cost paint every frame, so the light homepage turns them off. */
 .bai.bai-light { animation: none; background-image: none; }
 body:has(.bai-light) .bai-bg, body:has(.bai-light) .cursor-glow { display: none; }
+
+/* ===== PAPER CUT-OUTS (Sophiya 2026-12-22, second style to compare): flat cut paper in white, off-white #F4F1EA, black and red #C4161C,
+   stacked with short soft shadows. No gradients, no glow. Overrides the ink-and-red-pen block above; same markup. ===== */
+:root { --paper: #F4F1EA; --sh1: 0 1px 1px rgba(14,14,16,.10), 0 3px 6px rgba(14,14,16,.12); --sh2: 0 1px 1px rgba(14,14,16,.12), 0 5px 10px rgba(14,14,16,.14); }
+.sk-line, .pen-rule, .swap-line, .price-line, .final-line, .pen-ring, .tile .mark { display: none; }
+.sk { background: #fff; border-radius: 5px 8px 6px 7px; box-shadow: var(--sh1); }
+.sk-tail { stroke: none; fill: #fff; filter: drop-shadow(0 2px 1px rgba(14,14,16,.10)); }
+.bubble:has(+ .pen-ring) { background: #C4161C; color: #fff; }
+.bubble:has(+ .pen-ring) .sk-tail { fill: #C4161C; }
+.chip { background: var(--paper); border-radius: 3px 6px 4px 5px; padding: 5px 14px; }
+.swap { background: #C4161C; color: #fff; padding: 0 .2em; margin: 0 .03em; border-radius: 3px 7px 4px 6px; box-shadow: 0 2px 0 rgba(14,14,16,.2), 0 8px 12px rgba(14,14,16,.14); rotate: -1.5deg; }
+.hl-btn { border-radius: 8px 12px 9px 11px; box-shadow: 0 3px 0 #8f0f14, 0 8px 12px rgba(14,14,16,.16); }
+.hl-btn:active { translate: 0 2px; box-shadow: 0 1px 0 #8f0f14, 0 3px 6px rgba(14,14,16,.16); }
+.trust-tag { background: var(--paper); padding: 8px 14px; border-radius: 3px 7px 4px 6px; box-shadow: var(--sh1); }
+.pen-stars { fill: #C4161C; stroke: #C4161C; stroke-width: .8; }
+.pen-tick { stroke: #C4161C; }
+.ink-mark { filter: brightness(0); }
+.tile .sk-fill { box-shadow: 5px 6px 0 -1px var(--paper), 5px 6px 0 0 rgba(14,14,16,.10), var(--sh2); }
+.tile::before { content: ""; position: absolute; z-index: 2; top: -10px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: rgba(244,241,234,.92); rotate: -2.5deg; box-shadow: 0 1px 2px rgba(14,14,16,.16); }
+.tile .shot { border: none; border-radius: 2px; box-shadow: 0 1px 3px rgba(14,14,16,.28); }
+.step-n.sk { background: #C4161C; color: #fff; }
+.price-card.sk { background: #fff; box-shadow: 6px 7px 0 -1px var(--paper), 6px 7px 0 0 rgba(14,14,16,.10), var(--sh2); }
+.pop { animation-duration: .4s; animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-14px) rotate(-2deg); } to { opacity: 1; transform: none; } }
