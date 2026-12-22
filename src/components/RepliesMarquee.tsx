@@ -1,6 +1,7 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
+import { useMounted } from "@/components/useMounted";
 
 const replies: { name: string; addr: string; body: string; redact?: string[] }[] = [
   { name: "Marcus Avery", addr: "marcus@averylabs.com", body: "Thanks for putting this together! Seriously impressed by the depth of your research and how well you mapped out the tech landscape for Averylabs. Let's stay in touch.", redact: ["Averylabs"] },
@@ -29,6 +30,7 @@ function renderBody(body: string, redact?: string[]) {
 }
 
 export default function RepliesMarquee() {
+  const mounted = useMounted();
   return (
     <section id="replies-section">
       <div className="sec dark">
@@ -46,7 +48,7 @@ export default function RepliesMarquee() {
 
           <Reveal className="email-marquee">
             <div className="email-track">
-              {[...replies, ...replies].map((r, i) => (
+              {[...replies, ...(mounted ? replies : [])].map((r, i) => (
                 <div className="email-card" key={i} aria-hidden={i >= replies.length}>
                   <div className="email-hdr">
                     <span className="email-name">{r.name}</span>

@@ -109,7 +109,7 @@ export default function OutboundPage() {
                 Start with a test. <em className="hd-em">Keep what works.</em>
               </>
             }
-            sub={`Test one market on two services, or run email and LinkedIn on the same buyers with four, where the fourth is free. ${PRICE_LINE}.`}
+            sub={`Test one market on four services, with email and LinkedIn on the same buyers, where the fourth is free. ${PRICE_LINE}.`}
           />
           <OutcomePackages outcome={OUTCOME} showTrial={false} />
           <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] leading-relaxed text-[#9099b8]">

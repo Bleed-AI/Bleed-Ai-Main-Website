@@ -3,7 +3,7 @@
 import Reveal from "@/components/Reveal";
 
 /** Founder section for the slot model homepage. Claims as on the live site and the proof sheet. */
-export default function HomeFounder() {
+export default function HomeFounder({ creds = true }: { creds?: boolean } = {}) {
   return (
     <section id="founder">
       <div className="sec dark">
@@ -43,7 +43,7 @@ export default function HomeFounder() {
                 <br />
                 <strong>Most agencies sell you one channel and then defend it. We would rather move your money to what works.</strong>
               </Reveal>
-              <Reveal className="founder-creds" delay={120}>
+              {creds && <Reveal className="founder-creds" delay={120}>
                 <div className="cred"><div className="cred-num">1M<span>+</span></div><div className="cred-lbl">Students taught</div></div>
                 <div className="cred-div" />
                 <div className="cred"><div className="cred-num">85<span>+</span></div><div className="cred-lbl">5-star reviews</div></div>
@@ -51,7 +51,7 @@ export default function HomeFounder() {
                 <div className="cred"><div className="cred-num">12<span>+</span></div><div className="cred-lbl">Industries served</div></div>
                 <div className="cred-div" />
                 <div className="cred"><div className="cred-num">5.0<span className="cred-star">★</span></div><div className="cred-lbl">Upwork · Clutch · TechReviewer</div></div>
-              </Reveal>
+              </Reveal>}
             </div>
           </div>
         </div>

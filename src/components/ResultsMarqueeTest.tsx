@@ -1,6 +1,7 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
+import { useMounted } from "@/components/useMounted";
 
 
 type Camp = {
@@ -91,6 +92,7 @@ function Card({ c, hidden }: { c: Camp; hidden?: boolean }) {
 }
 
 export default function ResultsMarqueeTest() {
+  const mounted = useMounted();
   return (
     <section id="results-section">
       <div className="sec dark">
@@ -114,7 +116,7 @@ export default function ResultsMarqueeTest() {
 
           <Reveal className="camp-marquee">
             <div className="camp-track">
-              {[...campaigns, ...campaigns].map((c, i) => (
+              {[...campaigns, ...(mounted ? campaigns : [])].map((c, i) => (
                 <Card key={i} c={c} hidden={i >= campaigns.length} />
               ))}
             </div>

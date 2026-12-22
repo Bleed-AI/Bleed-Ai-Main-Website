@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
+import { useMounted } from "@/components/useMounted";
 
 const MARTIJN_PHOTO = "https://groupeffort.nl/wp-content/uploads/2026/01/MartijnSquigle.jpeg";
 
@@ -103,6 +104,7 @@ function Avatar({ av, name }: { av: Wall["av"]; name: string }) {
 }
 
 export default function Testimonials() {
+  const mounted = useMounted();
   return (
     <section id="testimonials">
       <div className="sec">
@@ -126,7 +128,7 @@ export default function Testimonials() {
           <Reveal className="wall-label">More from clients</Reveal>
           <Reveal className="wall-marquee">
             <div className="wall-track">
-              {[...wall, ...wall].map((w, i) => (
+              {[...wall, ...(mounted ? wall : [])].map((w, i) => (
                 <div className="wall-card" key={i} aria-hidden={i >= wall.length}>
                   <div>
                     <div className="wall-stars">★★★★★</div>

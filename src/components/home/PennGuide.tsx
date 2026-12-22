@@ -50,7 +50,10 @@ type Gsap = typeof import("gsap").gsap;
 type Ctx = ReturnType<Gsap["context"]>;
 type Tween = ReturnType<Gsap["to"]>;
 
-export default function PennGuide() {
+// quiet (2026-12-22 redesign preview): his note opens only when the visitor taps him, and he steps out of sight while a
+// free-build button is on screen, so he is never over a button.
+export default function PennGuide({ quiet = false }: { quiet?: boolean } = {}) {
+  const [dodge, setDodge] = useState(false);
   const [key, setKey] = useState("hero");
   const [sleepy, setSleepy] = useState(false);
   // Starts hidden and shows after the sessionStorage check, so a visitor who hid him never sees a flash.
@@ -278,7 +281,7 @@ export default function PennGuide() {
   useEffect(() => {
     if (noteTimer.current) clearTimeout(noteTimer.current);
     // On the proof sections he only changes mood, so his note never sits on a review, reply or result.
-    if ((key === "hero" && !ctaWave && !sleepy) || PROOF.has(key)) {
+    if (quiet || (key === "hero" && !ctaWave && !sleepy) || PROOF.has(key)) {
       setNoteOpen(false);
       return;
     }
@@ -301,11 +304,23 @@ export default function PennGuide() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [line]);
 
+  useEffect(() => {
+    if (!quiet) return;
+    const els = Array.from(document.querySelectorAll("[data-penn-cta]"));
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      setDodge(seen.size > 0);
+    });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [quiet]);
+
   if (hidden) return null;
   const lidBoxes = LIDS[mood];
 
   return (
-    <aside aria-label="Penn, our AI assistant" className="penn-guide fixed bottom-10 right-3 z-40 flex items-end gap-2 sm:bottom-6 sm:right-6">
+    <aside aria-label="Penn, our AI assistant" className={`penn-guide fixed bottom-10 right-3 z-40 flex items-end gap-2 transition-opacity duration-300 sm:bottom-6 sm:right-6 ${dodge ? "pointer-events-none opacity-0" : ""}`}>
       {noteOpen && (
         <div className="relative mb-6 max-w-[236px] rounded-2xl rounded-br-md border border-white/10 bg-[#f6f1e7] px-4 py-3 text-left shadow-[0_14px_40px_rgba(0,0,0,.45)] sm:max-w-[260px]">
           <p className="m-0 min-h-[2.6em] text-[14px] font-medium leading-snug text-[#1b1512]">

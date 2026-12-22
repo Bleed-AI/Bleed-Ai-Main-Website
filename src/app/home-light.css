@@ -1,0 +1,198 @@
+/* Light homepage (redesign preview 2026-12-22, branch site-redesign-2026-12-22).
+   Everything is scoped under .bai-light, so no other page changes. The proof components (RepliesMarquee, Testimonials,
+   ResultsMarqueeTest) keep their markup and words; this file only re-skins them with the light tokens. */
+
+/* Motion tokens from the animate skill (Emil Kowalski): strong ease-out for entering and exiting, never the built-in keyword. */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+.bai.bai-light {
+  --red: #C4161C; --red2: #a31217; --green: #0f8a5f; --yellow: #d99100;
+  --ink: #0E0E10; --text: #0E0E10; --sub: #5B5B66; --muted: #7a7a86;
+  --bg: #fff; --bg2: #F6F6F8; --bg3: #F6F6F8; --card: #F6F6F8; --card2: #fff;
+  --border: #ECECEF; --border2: #dcdce2; --tile: #F6F6F8;
+  --bg-primary: #fff; --bg-secondary: #F6F6F8; --bg-tertiary: #F6F6F8; --surface-elevated: #fff;
+  --text-primary: #0E0E10; --text-secondary: #5B5B66; --text-muted: #7a7a86;
+  --border-color: #ECECEF; --border-strong: #dcdce2;
+  background-color: #fff; background-image: none; animation: none;
+  color: var(--ink);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 17px; line-height: 1.65;
+}
+/* One face on the homepage: Plus Jakarta Sans. Old class names that pointed at Clash, Inter, Instrument Serif or mono fall back to it. */
+.bai-jakarta, .bai-jakarta .font-display, .bai-jakarta .sec-h2, .bai-jakarta .final-cta h2, .bai-jakarta .hd-em,
+.bai-jakarta .sec-h2 em, .bai-jakarta .font-mono-bai, .bai-jakarta .font-serif-it, .bai-jakarta .tpill::before {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+.bai.bai-light .sec-h2 em, .bai.bai-light .hd-em { font-style: normal; font-weight: inherit; color: inherit; -webkit-text-fill-color: currentColor; }
+
+/* Headings and labels */
+.bai.bai-light .sec-h2, .bai.bai-light .final-cta h2 { font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; }
+.bai.bai-light .sec-label, .bai.bai-light .wall-label { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--sub); margin-bottom: 6px; }
+.bai.bai-light .wall-label { color: var(--ink); text-align: left; margin: 44px 0 16px; font-size: 18px; }
+.bai.bai-light .sec-sub { font-size: 16px; color: var(--sub); }
+.bai.bai-light .sec { padding: 40px 32px; }
+.bai.bai-light .sec.dark { border: 0; }
+@media (max-width: 640px) { .bai.bai-light .sec { padding: 32px 16px; } }
+
+/* Buttons: pill, red, no pulsing glow */
+.bai.bai-light .btn-red { border-radius: 999px; animation: none; background: var(--red); }
+.bai.bai-light .btn-red:hover { background: var(--red2); transform: none; }
+.hl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 28px; border-radius: 999px; background: #C4161C; color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; transition: scale 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease; }
+/* transitions-dev 39 "button press and hover": press 80ms to 0.97, release 150ms, hover in 120ms, out 200ms */
+@media (hover: hover) and (pointer: fine) { .hl-btn:hover { background: #a31217; transition-duration: 150ms, 120ms; } }
+.hl-btn:active { scale: .97; transition-duration: 80ms, 120ms; }
+@media (prefers-reduced-motion: reduce) { .hl-btn:active { scale: none; } }
+.hl-link { color: #5B5B66; font-size: 15px; text-decoration: underline; text-decoration-color: #d4d4da; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+.hl-link:hover { color: #0E0E10; text-decoration-color: #C4161C; }
+
+/* Proof components on white */
+.bai.bai-light .email-card { box-shadow: 0 1px 2px rgba(14,14,16,.06), 0 10px 24px rgba(14,14,16,.08); border-color: #e2e2e8; }
+.bai.bai-light .email-live-dot { display: none; }
+.bai.bai-light .email-label-row { justify-content: flex-start; }
+.bai.bai-light .camp-card, .bai.bai-light .wall-card, .bai.bai-light .testi-card, .bai.bai-light .tpill { background: #fff; border-color: var(--border); }
+.bai.bai-light .camp-card:hover { border-color: #d4d4da; }
+.bai.bai-light .camp-stats > div, .bai.bai-light .camp-shot { background: #F6F6F8; }
+.bai.bai-light .camp-stats { background: var(--border); }
+.bai.bai-light .camp-icon { background: #F6F6F8; }
+.bai.bai-light .results-fade { display: none; }
+.bai.bai-light .tpill::before { display: none; }
+.bai.bai-light .tpill { margin: 0 0 28px; max-width: 560px; text-align: left; }
+.bai.bai-light .tpill-quote { font-style: normal; max-width: none; margin: 0; }
+.bai.bai-light .testi-quote, .bai.bai-light .wall-quote { font-style: normal; }
+.bai.bai-light .testi-quote { font-size: 14px; }
+.bai.bai-light .testi-thumb { background: #e9e9ee; }
+.bai.bai-light .wall-quote .hl { color: var(--ink); background: #fbe9ea; padding: 0 3px; border-radius: 4px; }
+.bai.bai-light .testi-metric { background: #fbe9ea; border-color: #f3ccce; color: var(--red); }
+.bai.bai-light .wall-av-initials { background: #0E0E10; }
+.bai.bai-light .founder-linkedin:hover { background: #fbe9ea; }
+.bai.bai-light .founder-photo { background: #F6F6F8; }
+.bai.bai-light .founder-bio { font-size: 16px; }
+.bai.bai-light .founder-grid { grid-template-columns: 300px 1fr; }
+@media (max-width: 860px) { .bai.bai-light .founder-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Marquees run only while the proof block is on screen (class set by ProofBlock). */
+.proof-light .email-track, .proof-light .camp-track, .proof-light .wall-track { animation-play-state: paused; }
+.proof-light.is-live .email-track, .proof-light.is-live .camp-track, .proof-light.is-live .wall-track { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .proof-light .email-track, .proof-light .camp-track, .proof-light .wall-track { animation: none !important; transform: none; }
+  .proof-light .email-marquee, .proof-light .camp-marquee, .proof-light .wall-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* Old Reveal wrapper: visible when scripting is off */
+@media (scripting: none) { .bai-light .opacity-0 { opacity: 1 !important; transform: none !important; } }
+
+/* Reveal for the new sections: visible by default, hidden only when scripting is on, until HomeMotion adds .in */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rv { opacity: 0; transform: translateY(12px); transition: opacity .35s var(--ease-out), transform .35s var(--ease-out); transition-delay: var(--d, 0ms); }
+  .rv.in { opacity: 1; transform: none; }
+}
+
+/* Hero */
+.hero-light { position: relative; overflow: hidden; background: #fff; min-height: min(760px, calc(100svh - 58px)); display: flex; align-items: center; justify-content: center; padding: 56px 20px 64px; }
+.hero-light h1 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 40px; color: #0E0E10; }
+@media (min-width: 640px) { .hero-light h1 { font-size: 52px; } }
+@media (min-width: 1024px) { .hero-light h1 { font-size: 64px; line-height: 72px; } }
+.swap { display: inline-grid; vertical-align: bottom; color: #C4161C; }
+/* transitions-dev 04 "text states swap": old word exits up with 2px blur, new one enters from below; 250ms (--duration-fast), ease-in-out, 8px (--distance-base) */
+.swap > span { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(8px); filter: blur(2px); transition: opacity 250ms ease-in-out, transform 250ms ease-in-out, filter 250ms ease-in-out; }
+.swap > span[data-on="1"] { opacity: 1; transform: none; filter: none; }
+.swap > span[data-past="1"] { transform: translateY(-8px); }
+@media (prefers-reduced-motion: reduce) { .swap > span { transition: none; } }
+/* bubbles + chips */
+.pop { opacity: 0; animation: pop-in .4s var(--ease-out) forwards; animation-delay: var(--d, 0s); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.drift-a { animation: drift 10s ease-in-out infinite; }
+.drift-b { animation: drift 12s ease-in-out -4s infinite reverse; }
+.drift-c { animation: drift 9s ease-in-out -2s infinite; }
+@keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; opacity: 1; } .drift-a, .drift-b, .drift-c { animation: none; } }
+/* ---- Ink and red pen (Sophiya 2026-12-22): fine black pen + red marker on white paper ---- */
+.sk-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: #0E0E10; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; z-index: 0; }
+.sk-line path { vector-effect: non-scaling-stroke; }
+.sk > :not(svg) { position: relative; z-index: 1; }
+.sk-tail { position: absolute; width: 18px; height: 14px; bottom: -13px; fill: #fff; stroke: #0E0E10; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.sk-tail-bl { left: 22px; }
+.sk-tail-br { right: 22px; transform: scaleX(-1); }
+.pen { position: absolute; fill: none; stroke: #0E0E10; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; overflow: visible; }
+.pen path { vector-effect: non-scaling-stroke; }
+.pen.red, .pen .red { stroke: #C4161C; }
+.pen-rule { display: block; width: 100%; height: 8px; fill: none; stroke: #0E0E10; stroke-width: 1.5; stroke-linecap: round; opacity: .85; }
+.pen-rule path { vector-effect: non-scaling-stroke; }
+.pen-tick { width: 20px; height: 20px; flex: none; fill: none; stroke: #0E0E10; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pen-stars { width: 88px; height: 16px; flex: none; fill: none; stroke: #C4161C; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.pen-stars path { vector-effect: non-scaling-stroke; }
+.ink-mark { filter: brightness(0); }
+
+/* drawing in: visible by default; hidden only when scripting is on and motion is allowed */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .pen-draw { stroke-dasharray: 600; stroke-dashoffset: 600; }
+  .rv.in .pen-draw { stroke-dashoffset: 0; transition: stroke-dashoffset .6s var(--ease-out) calc(var(--d, 0ms) + var(--k, 0) * 70ms); }
+  .hero-light .pen-draw { stroke-dasharray: 600; stroke-dashoffset: 600; animation: pen-draw .7s var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
+}
+@keyframes pen-draw { to { stroke-dashoffset: 0; } }
+
+/* hero pieces */
+.bubble { padding: 10px 18px; font-size: 14.5px; line-height: 1.4; color: #0E0E10; max-width: 250px; text-align: left; }
+.hero-light .bubble { pointer-events: none; }
+.pen-ring { inset: -9px -12px; width: calc(100% + 24px); height: calc(100% + 18px); }
+.chip { display: inline-block; padding: 5px 16px; font-size: 14px; font-weight: 500; color: #0E0E10; white-space: nowrap; }
+.swap { position: relative; }
+.swap-line { left: -2%; width: 104%; bottom: -.2em; height: .2em; stroke-width: 3; }
+.btn-arrow { position: static; width: 26px; height: 16px; stroke: #fff; stroke-width: 2; transition: transform .15s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .hl-btn:hover .btn-arrow { transform: translateX(3px); } }
+
+/* tiles: paper cards, slightly turned, with a red pen mark on the picture */
+.tile { position: relative; padding: 26px 24px 24px; display: flex; flex-direction: column; text-decoration: none; color: inherit; rotate: var(--rot, 0deg); transition: translate .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .tile:hover { translate: 0 -4px; } }
+.tile .sk-fill { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.tile .sk-fill .sk-line { fill: #fff; }
+.tile > :not(.sk-fill) { position: relative; z-index: 1; }
+.tile h3 { font-size: 18px; font-weight: 600; text-align: center; color: #0E0E10; letter-spacing: -0.01em; }
+.tile .shot { position: relative; margin: 18px 0 16px; border: 1.5px solid #0E0E10; border-radius: 3px; overflow: hidden; aspect-ratio: 4 / 3; background: #fff; }
+.tile .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.tile .mark { position: absolute; display: block; }
+.tile .mark .pen { inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); stroke-width: 2.6; }
+.tile p { font-size: 15px; line-height: 1.5; color: #5B5B66; text-align: center; margin-top: auto; }
+.sk-fill.sk > .sk-line { position: absolute; }
+
+/* steps and price card */
+.step-n { flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; color: #0E0E10; margin-top: 2px; }
+.step-n .sk-line { stroke-width: 1.5; }
+.price-card { padding: 34px 32px; }
+.price-line { left: -3%; width: 106%; bottom: -.12em; height: .16em; stroke-width: 3; }
+.final-line { left: -2%; width: 104%; bottom: -.14em; height: .14em; stroke-width: 3; }
+
+/* FAQ with details */
+.faq-l details { border-bottom: 1px solid #ECECEF; }
+.faq-l summary { cursor: pointer; list-style: none; padding: 18px 0; font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq-l summary::-webkit-details-marker { display: none; }
+.faq-l summary::after { content: ""; flex: none; width: 18px; height: 18px; transition: transform .2s; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23C4161C' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M10.2 2.6 C 9.6 7, 10.4 12.6, 9.8 17.4 M2.4 10.4 C 7 9.6, 13 10.6, 17.6 9.8'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---- proof components in the same pen: paper cards with an ink border, no emoji, ink/red marks ---- */
+.bai.bai-light .camp-icon { display: none; }
+.bai.bai-light .camp-card, .bai.bai-light .wall-card, .bai.bai-light .email-card, .bai.bai-light .testi-card, .bai.bai-light .tpill { border: 1.5px solid #0E0E10; border-radius: 4px; box-shadow: none; background: #fff; }
+.bai.bai-light .camp-card:nth-child(odd), .bai.bai-light .wall-card:nth-child(odd), .bai.bai-light .email-card:nth-child(odd) { rotate: -.5deg; }
+.bai.bai-light .camp-card:nth-child(even), .bai.bai-light .wall-card:nth-child(even), .bai.bai-light .email-card:nth-child(even) { rotate: .6deg; }
+.bai.bai-light .testi-card:nth-child(1) { rotate: -.6deg; }
+.bai.bai-light .testi-card:nth-child(2) { rotate: .4deg; }
+.bai.bai-light .testi-card:nth-child(3) { rotate: -.3deg; }
+.bai.bai-light .testi-card:hover { transform: none; border-color: #0E0E10; }
+.bai.bai-light .camp-card:hover { border-color: #0E0E10; }
+.bai.bai-light .camp-head, .bai.bai-light .camp-stats { border-color: #0E0E10; }
+.bai.bai-light .camp-stats { background: #0E0E10; }
+.bai.bai-light .camp-stat-v[style] { color: #C4161C !important; }
+.bai.bai-light .camp-shot img { border-color: #0E0E10; border-radius: 2px; }
+.bai.bai-light .tpill-stars, .bai.bai-light .wall-stars { color: #C4161C; }
+.bai.bai-light .wall-av:not(.wall-av-photo) { filter: grayscale(1) contrast(1.1); }
+.bai.bai-light .testi-play { background: #C4161C; }
+.bai.bai-light .testi-thumb { border-bottom: 1.5px solid #0E0E10; }
+.bai.bai-light .founder-photo { background: #fff; border: 1.5px solid #0E0E10; border-radius: 4px; padding: 10px; rotate: -1deg; }
+.bai.bai-light .founder-photo img { border-radius: 2px; }
+.bai.bai-light .founder-linkedin { border: 1.5px solid #0E0E10; border-radius: 4px; color: #0E0E10; }
+.bai.bai-light .founder-linkedin svg { color: #0E0E10; }
+.bai.bai-light .founder-bio strong { color: #0E0E10; }
+.faq-l details[open] summary::after { transform: rotate(45deg); }
+.faq-l details p { padding: 0 0 18px; color: #5B5B66; font-size: 16px; max-width: 640px; }
+
+/* remove-animations pass: the dark theme's drifting dot grid, blurred orbs and cursor glow are invisible on white and cost paint every frame, so the light homepage turns them off. */
+.bai.bai-light { animation: none; background-image: none; }
+body:has(.bai-light) .bai-bg, body:has(.bai-light) .cursor-glow { display: none; }

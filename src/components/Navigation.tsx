@@ -14,7 +14,8 @@ function trialHrefFor(pathname: string | null): string {
   return hit ? `${TRIAL.href}?outcome=${hit.id}` : TRIAL.href;
 }
 
-export default function Navigation() {
+// light: the 2026-12-22 white homepage preview passes it; every other page keeps the dark nav.
+export default function Navigation({ light = false }: { light?: boolean } = {}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -42,7 +43,7 @@ export default function Navigation() {
   return (
     <>
       <nav className={`fixed top-0 left-0 right-0 transition-all duration-500 ${mobileMenuOpen ? "z-[9990]" : "z-50"}`}>
-        <div className="border-b border-[var(--border-color)] bg-[#07070d]/90 backdrop-blur-xl">
+        <div className={`border-b border-[var(--border-color)] backdrop-blur-xl ${light ? "bg-white/90" : "bg-[#07070d]/90"}`}>
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="h-14 sm:h-[58px] flex justify-between items-center">
               <a href="/" className="relative group">
@@ -71,16 +72,16 @@ export default function Navigation() {
                   </button>
                   {servicesOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[440px]">
-                      <div className="rounded-2xl border border-[#2a2a3e] bg-[#0d0d16]/95 backdrop-blur-xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+                      <div className={light ? "rounded-2xl border border-[#ECECEF] bg-white p-2 shadow-[0_18px_40px_rgba(14,14,16,0.12)]" : "rounded-2xl border border-[#2a2a3e] bg-[#0d0d16]/95 backdrop-blur-xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.55)]"}>
                         {OUTCOMES.map((o) => (
-                          <a key={o.id} href={o.href} className="flex flex-col gap-0.5 rounded-xl px-4 py-3 hover:bg-white/[0.04] transition-colors">
-                            <span className="text-[14px] font-semibold text-white">{o.title}</span>
-                            <span className="text-[12.5px] text-[#9099b8] leading-snug">{o.name}: {o.summary}</span>
+                          <a key={o.id} href={o.href} className={`flex flex-col gap-0.5 rounded-xl px-4 py-3 transition-colors ${light ? "hover:bg-[#F6F6F8]" : "hover:bg-white/[0.04]"}`}>
+                            <span className={`text-[14px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}</span>
+                            <span className={`text-[12.5px] leading-snug ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.name}: {o.summary}</span>
                           </a>
                         ))}
-                        <a href="/pricing/#builder" className="mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t border-white/5 hover:bg-white/[0.04]">
-                          <span className="text-[13px] font-semibold text-[#ff6b67]">Build your own from services</span>
-                          <span className="text-[#ff6b67]">&rarr;</span>
+                        <a href="/pricing/#builder" className={`mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t ${light ? "border-[#ECECEF] hover:bg-[#F6F6F8]" : "border-white/5 hover:bg-white/[0.04]"}`}>
+                          <span className={`text-[13px] font-semibold ${light ? "text-[#C4161C]" : "text-[#ff6b67]"}`}>Build your own from services</span>
+                          <span className={light ? "text-[#C4161C]" : "text-[#ff6b67]"}>&rarr;</span>
                         </a>
                       </div>
                     </div>
@@ -91,7 +92,7 @@ export default function Navigation() {
                 <a
                   href={trialHref}
                   data-penn-cta=""
-                  className="group relative px-5 py-2.5 bg-[#B1130F] text-white rounded-full text-sm font-semibold overflow-hidden transition-all duration-300 btn-glow"
+                  className={`group relative px-5 py-2.5 text-white rounded-full text-sm font-semibold overflow-hidden transition-all duration-300 ${light ? "bg-[#C4161C] hover:bg-[#a31217]" : "bg-[#B1130F] btn-glow"}`}
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     <span>{TRIAL.short}</span>
@@ -107,7 +108,7 @@ export default function Navigation() {
                 <a
                   href={trialHref}
                   data-penn-cta=""
-                  className="px-3 sm:px-4 py-1.5 sm:py-2 bg-[#B1130F] text-white rounded-full text-xs sm:text-sm font-semibold btn-glow whitespace-nowrap"
+                  className={`px-3 sm:px-4 py-1.5 sm:py-2 text-white rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap ${light ? "bg-[#C4161C]" : "bg-[#B1130F] btn-glow"}`}
                 >
                   {TRIAL.short}
                 </a>
@@ -133,12 +134,12 @@ export default function Navigation() {
 
       {mobileMenuOpen && (
         <>
-          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[9990] lg:hidden" onClick={() => setMobileMenuOpen(false)} />
-          <div className="fixed top-0 right-0 bottom-0 w-full sm:w-[400px] bg-[#0d0d16] border-l border-[var(--border-color)] z-[9991] lg:hidden overflow-y-auto shadow-2xl h-screen">
+          <div className={`fixed inset-0 backdrop-blur-sm z-[9990] lg:hidden ${light ? "bg-black/30" : "bg-black/70"}`} onClick={() => setMobileMenuOpen(false)} />
+          <div className={`fixed top-0 right-0 bottom-0 w-full sm:w-[400px] border-l border-[var(--border-color)] z-[9991] lg:hidden overflow-y-auto shadow-2xl h-screen ${light ? "bg-white" : "bg-[#0d0d16]"}`}>
             <div className="p-6 sm:p-8 min-h-full flex flex-col">
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="absolute top-5 right-5 text-[var(--text-secondary)] hover:text-white p-2 rounded-lg"
+                className={`absolute top-5 right-5 text-[var(--text-secondary)] p-2 rounded-lg ${light ? "hover:text-[#0E0E10]" : "hover:text-white"}`}
                 aria-label="Close menu"
               >
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -148,18 +149,18 @@ export default function Navigation() {
               <nav className="mt-14 flex flex-col gap-1">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#505570] mb-2">Packages</p>
                 {OUTCOMES.map((o) => (
-                  <a key={o.id} href={o.href} onClick={() => setMobileMenuOpen(false)} className="rounded-xl px-3 py-3 hover:bg-white/[0.04]">
-                    <span className="block text-[16px] font-semibold text-white">{o.title}</span>
-                    <span className="block text-[13px] text-[#9099b8]">{o.name}</span>
+                  <a key={o.id} href={o.href} onClick={() => setMobileMenuOpen(false)} className={`rounded-xl px-3 py-3 ${light ? "hover:bg-[#F6F6F8]" : "hover:bg-white/[0.04]"}`}>
+                    <span className={`block text-[16px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}</span>
+                    <span className={`block text-[13px] ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.name}</span>
                   </a>
                 ))}
-                <div className="my-4 h-px bg-white/5" />
+                <div className={`my-4 h-px ${light ? "bg-[#ECECEF]" : "bg-white/5"}`} />
                 {[
                   ["/pricing/", "Pricing"],
                   ["/pricing/#builder", "Build your own from services"],
                   ["/#results-section", "Results"],
                 ].map(([href, label]) => (
-                  <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="px-3 py-3 text-[16px] font-semibold text-white hover:text-[#ff6b67]">
+                  <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-3 text-[16px] font-semibold ${light ? "text-[#0E0E10] hover:text-[#C4161C]" : "text-white hover:text-[#ff6b67]"}`}>
                     {label}
                   </a>
                 ))}
@@ -167,7 +168,7 @@ export default function Navigation() {
                   href={trialHref}
                   data-penn-cta=""
                   onClick={() => setMobileMenuOpen(false)}
-                  className="mt-6 flex items-center justify-center gap-2 w-full px-6 py-4 bg-[#B1130F] text-white rounded-full font-bold text-base btn-glow"
+                  className={`mt-6 flex items-center justify-center gap-2 w-full px-6 py-4 text-white rounded-full font-bold text-base ${light ? "bg-[#C4161C]" : "bg-[#B1130F] btn-glow"}`}
                 >
                   {TRIAL.label} &rarr;
                 </a>

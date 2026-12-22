@@ -144,7 +144,7 @@ Fully-loaded annual: $18K (subscription) to $60K-$96K (mid-market) to $100K+ (en
 **Pros:**
 - **Meetings in 1-2 weeks.** No 45-day hiring cycle, no 3-month ramp.
 - **Owns infrastructure.** Reputable agencies (BleedAI, Belkins, Martal, CIENCE) send from their own pre-warmed secondary domains, your primary domain reputation stays clean.
-- **De-risks experimentation.** Want to test a new segment? Agency runs a pilot campaign for $683-$5K. Same experiment in-house means hiring an SDR you might not need in 6 months.
+- **De-risks experimentation.** Want to test a new segment? An agency can start you on one service for a month ($495 at BleedAI, with the first build free). Same experiment in-house means hiring an SDR you might not need in 6 months.
 - **No HR overhead.** Sick days, PTO, benefits, comp reviews, terminations, not your problem.
 - **Learning across accounts.** Good agencies see 30+ campaigns per year across industries; that pattern-matching is hard to replicate in-house.
 

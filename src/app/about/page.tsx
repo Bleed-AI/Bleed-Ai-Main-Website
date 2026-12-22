@@ -29,7 +29,7 @@ const orgJsonLd = {
 };
 
 const facts: [string, string][] = [
-  ["What we are", "A done-for-you marketing team for small B2B companies, about 2 to 50 staff."],
+  ["What we are", "A done-for-you marketing team for small B2B companies, 2 to 60 people."],
   ["What we run", "Cold email campaigns with replies handled, LinkedIn outreach and founder posts, articles, and AI search visibility (getting named by ChatGPT, Claude, Perplexity and Google AI)."],
   ["How we price it", "$495 a service a month, every 4th service free, month to month, minimum 4 services. Your first build is free."],
   ["Where we are", "We're a Wyoming-registered LLC and the team works remotely."],
