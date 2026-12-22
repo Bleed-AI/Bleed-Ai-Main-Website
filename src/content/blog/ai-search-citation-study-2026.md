@@ -2,7 +2,7 @@
 title: "Who Does AI Name? 20 Agency Questions, Asked Again a Month Later"
 excerpt: "The same 20 questions small B2B companies ask when they hire outside help, put to ChatGPT, Claude, Perplexity and Google in November and again in December. Who gets named, how much it changes, and what happens when you ask three times."
 metaTitle: "Who Does AI Name? AI Search Study, December 2026 Update"
-metaDescription: "480 AI answers to 20 B2B agency questions. No agency was named in more than 14 of 80 answers, and asking the same question three times never gave the same list."
+metaDescription: "400 AI answers to 20 B2B agency questions. No agency was named in more than 14 of 80 answers, and asking the same question three times never gave the same list."
 keywords:
   - ai search study
   - which agencies does chatgpt recommend
@@ -15,23 +15,23 @@ updated: "2026-12-23"
 author: "Taha Anwar"
 noindex: false
 faqs:
-  - question: "Which agency does ChatGPT recommend most for B2B?"
+  - question: "Which agency do AI assistants recommend most for B2B?"
     answer: "No single one. Across 80 answers in each of our three runs (3 November, 11 November and 2 December 2026), the most frequently recommended provider appeared in 14, 13 and 13 of them."
   - question: "Do AI assistants give the same answer twice?"
-    answer: "No. In December we asked each question three times on each of four assistants. None of the 80 question and assistant pairs gave the same list of names all three times, and 645 of 962 names (67%) showed up in only one of the three."
-  - question: "Which pages do AI assistants read before recommending a provider?"
-    answer: "Mostly a provider's own service or pricing page and roundup lists. In the 3 November 2026 run, provider pages were 27% to 30% of the citations of ChatGPT, Perplexity and Google's AI. Reddit threads were 28% of ChatGPT's citations and none of Claude's or Perplexity's."
+    answer: "No. In December we asked each question three times on each of four assistants. Of the 75 question and assistant pairs that named anyone, none gave the same list all three times, and 645 of 962 names (67%) showed up in only one of the three."
+  - question: "Which pages do AI assistants pull up before recommending a provider?"
+    answer: "Mostly a provider's own service or pricing page and roundup lists. In the 3 November 2026 run, provider pages were 27% to 30% of the citations of ChatGPT, Perplexity and Google's AI. Reddit threads were 28% of the pages ChatGPT's search pulled up and none of the sources Claude or Perplexity listed."
   - question: "How was this study run?"
     answer: "20 questions written the way a small B2B buyer asks them, sent to ChatGPT, Claude, Perplexity and Google's AI with web search on, on 3 November, 11 November and 2 December 2026, plus two more December readings on 7 December. Each answer was read for the providers it recommends and the pages it cites."
 ---
 
-**The short version.** We asked four AI assistants the 20 questions small B2B companies ask when they look for outside marketing and sales help. We did it on 3 November, on 11 November and on 2 December 2026, then twice more on 7 December. 480 answers in all.
+**The short version.** We asked four AI assistants the 20 questions small B2B companies ask when they look for outside marketing and sales help. We did it on 3 November, on 11 November and on 2 December 2026, then twice more on 7 December. 400 answers in all.
 
 - **No provider was recommended in more than 14 of 80 answers** in any run.
 - **Most names appear once.** On 2 December, 213 of the 284 providers recommended (75%) were named in a single answer.
-- **Asking three times gives three lists.** Not one of the 80 question and assistant pairs returned the same set of names all three times.
-- **A month changes a lot.** Of the 341 providers named on 3 November, 123 were named at all on 2 December.
-- **Each assistant behaves differently.** On 2 December ChatGPT cited the most pages (923 citations) and made the fewest recommendations (58). Google's AI made the most (185).
+- **Asking three times gives three lists.** Where a question named anyone at all, it never returned the same set of names three times running.
+- **The long tail keeps changing.** Of the 341 providers named on 3 November, 123 were named on 2 December. Much of that is ordinary run to run variation, as the three readings below show.
+- **Each assistant behaves differently.** On 2 December ChatGPT's search pulled up the most pages (923) and it made the fewest recommendations (58). Google's AI made the most (185).
 
 ## What changed in December
 
@@ -88,7 +88,7 @@ Across those pairs there were 962 names to track:
 - **645 (67%) showed up in only one of the three readings.**
 - 200 (21%) showed up in two.
 - 117 (12%) showed up in all three.
-- No pair returned the same set of names three times.
+- 75 of the 80 pairs named at least one provider. None of those 75 returned the same set of names three times. (The other 5 named nobody all three times.)
 
 Time between readings is not the whole story. Comparing only the two readings taken on 7 December, on the same day, just 201 of 740 names (27%) appeared in both.
 
@@ -96,7 +96,7 @@ So if you searched your own company once and did not see it, or saw it, you have
 
 ## Each assistant reads a different internet
 
-What each assistant cited on 3 November, by type of page (share of that assistant's citations). We judged page types on that run only.
+The sources behind each assistant's answers on 3 November, by type of page. For ChatGPT this counts every page its search pulled up, most of which it did not link in the answer. For the others it counts the sources they listed. So compare the mix, not the totals. We judged page types on that run only.
 
 <div style="overflow-x:auto">
 
@@ -108,26 +108,27 @@ What each assistant cited on 3 November, by type of page (share of that assistan
 | How-to guide | 7% | 18% | 9% | 11% |
 | A list by a publisher that is not a provider | 3% | 22% | 16% | 12% |
 | Wikipedia | 6% | 0% | 0% | 0% |
-| Citations in total | 908 | 206 | 383 | 161 |
+| Everything else | 24% | 5% | 21% | 9% |
+| Pages counted | 908 | 206 | 383 | 161 |
 
 </div>
 
-On 2 December the pattern for ChatGPT was close to the same, with Reddit at 25% and Wikipedia at 3%. The new thing was YouTube: 46 of ChatGPT's 923 citations (5%), after none in either November run.
+On 2 December the pattern for ChatGPT was close to the same, with Reddit at 25% and Wikipedia at 3%. The new thing was YouTube: 46 of the 923 pages ChatGPT's search pulled up (5%), after none in either November run.
 
 Before any of this matters, a crawler has to be allowed to read your pages. [Check yours here](/blog/does-chatgpt-read-your-website/).
 
 ## What this means if you sell B2B services
 
 1. **The shortlist is open.** With no provider in more than 14 of 80 answers, a small firm can earn a place on specific questions without outspending anyone.
-2. **Say plainly what you do and what it costs, on your own pages.** Provider pages were 27% to 30% of what ChatGPT, Perplexity and Google's AI cited. A page that states the service, the deliverable and the price in a sentence is easy to quote.
+2. **Say plainly what you do and what it costs, on your own pages.** Provider pages were 27% to 30% of the sources for ChatGPT, Perplexity and Google's AI. A page that states the service, the deliverable and the price in a sentence is easy to quote.
 3. **Get onto the lists the assistants already read.** Roundups by other publishers were 22% of Claude's citations and 16% of Perplexity's.
 4. **Measure frequency, not position, and measure more than once.** How many answers name you, across repeated readings, is the number that means something.
 
 ## How we ran it, and what it cannot tell you
 
-- 20 buyer questions, 4 assistants (ChatGPT, Claude with web search, Perplexity Sonar, Google Gemini). The same models in every run.
+- 20 buyer questions, 4 assistants (ChatGPT, Claude, Perplexity Sonar, Google Gemini) with web search on, asked through each company's API and not the consumer apps, so what you see in an app can differ. The same models in every run.
 - Runs on 3 November, 11 November and 2 December 2026 with one reading per question; two more readings on 7 December.
 - A provider counts once per answer, only when the answer recommends it (a passing mention does not count). Obvious name variants were merged ("CIENCE" and "CIENCE Technologies", "Apollo" and "Apollo.io"); totals can be off by a few where a name was written two ways we did not catch.
-- Seven calls failed during the December runs and were asked again.
+- A few calls failed during the December runs and were asked again.
 - Counts of 5 or fewer can move by chance. Google's AI returned no citations on some questions in each run, which is missing data, not a finding.
 - We will re-run the same questions and update this page with each run.

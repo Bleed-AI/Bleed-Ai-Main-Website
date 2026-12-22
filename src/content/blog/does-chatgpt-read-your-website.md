@@ -21,7 +21,7 @@ faqs:
   - question: "How long does a robots.txt change take?"
     answer: "OpenAI says it can take about 24 hours from a robots.txt update for its search systems to adjust."
   - question: "Does allowing the crawlers get my company recommended?"
-    answer: "No. It only makes you readable. In our survey nearly every cited site allowed the crawlers, and so do millions of sites that are never named."
+    answer: "No. It only makes you readable. In our survey nearly every cited site allowed the crawlers, and so do plenty of sites that are never named."
 ---
 
 **The short answer.** ChatGPT search can use your pages if OpenAI's search crawler, called OAI-SearchBot, is allowed in your robots.txt file and your server or firewall does not turn it away. Claude and Perplexity have their own crawlers with the same two gates.
@@ -53,6 +53,7 @@ Each company uses different names for different jobs. Blocking one does not bloc
 | PerplexityBot | Perplexity | Showing and linking sites in Perplexity search |
 | Perplexity-User | Perplexity | Opening a page because a person asked |
 | Googlebot | Google | Google's search index |
+| Bingbot | Microsoft | Bing's search index |
 
 </div>
 
@@ -82,23 +83,23 @@ Whether to block training is your call. It does not change whether the search bo
 
 Many sites sit behind Cloudflare, and it has its own switches for AI bots. In July 2025 Cloudflare [announced](https://blog.cloudflare.com/content-independence-day-no-ai-crawl-without-compensation/) it was changing its default to block AI crawlers unless they pay. Its [documentation today](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/) says new domains allow Search, Agents and Training by default. Both are worth knowing, because your site may have been set up under either. Look in Security, then Settings, then the AI crawler and agent access policies. The same page warns that blocking Training also applies to crawlers that do both search and training.
 
-## What we found on 200 sites AI already cites
+## What we found on 200 sites that AI uses as sources
 
-We took the 200 sites that appeared as a source in the most answers in our [December AI search study](/blog/ai-search-citation-study-2026/) (20 buyer questions, 4 assistants, 3 readings each) and ran the same check on each on 22 December 2026.
+We took the 200 sites that turned up as a source in the most answers in our [December AI search study](/blog/ai-search-citation-study-2026/) (20 buyer questions, 4 assistants, 3 readings each) and ran the same check on each on 22 December 2026.
 
-- We could read the robots.txt rules of 194.
-- **186 of them shut out none of the OpenAI, Anthropic or Perplexity bots.**
-- 5 shut out at least one of the search bots. 8 shut out at least one AI bot of any kind.
-- ClaudeBot was blocked most often (8 sites), then GPTBot (6). OAI-SearchBot was blocked by 1.
-- 172 sites served our normal browser visit. Of those, 9 refused our test visit as GPTBot and 3 refused it as OAI-SearchBot.
+- We could read the robots.txt rules of 186.
+- **179 of them shut out none of the OpenAI, Anthropic or Perplexity bots.**
+- 5 shut out at least one of the search bots. 7 shut out at least one AI bot of any kind.
+- ClaudeBot was blocked most often (7 sites), then GPTBot and Claude-User (5 each). OAI-SearchBot was blocked by 1.
+- 171 sites served our normal browser visit. Of those, 9 refused our test visit as GPTBot and 3 refused it as OAI-SearchBot.
 
 Two things are worth reading carefully.
 
 **A refused test visit is not proof.** Wikipedia refused our test visit under Googlebot's name. It certainly lets Google in. Firewalls often check that a bot comes from the company's own addresses, and our server is not one of them.
 
-**Being blocked did not always mean being absent.** Reddit's robots.txt shuts out every bot on our list, and Reddit was still a source in 76 of those 240 answers. We do not know by which route, so do not copy that and expect the same.
+**Being blocked did not always mean being absent.** Reddit's robots.txt shuts out every bot on our list, and Reddit still turned up among the sources of 76 of those 240 answers (counting every page ChatGPT's search pulled up, not only links in the answer). We do not know by which route, so do not copy that and expect the same.
 
-One limit of this survey: we only looked at sites that were already being cited, so it cannot tell you what blocking costs. It tells you that open is the normal state of a cited site, and that a block on your side puts you in a small minority.
+One limit of this survey: we only looked at sites that were already turning up, so it cannot tell you what blocking costs. It tells you that open is the normal state of a cited site, and that a block on your side puts you in a small minority.
 
 ## If something is red
 

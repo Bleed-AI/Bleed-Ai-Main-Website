@@ -1,13 +1,13 @@
 {
  "summary": {
-  "run_at": "2026-12-22T21:15:35.756Z",
+  "run_at": "2026-12-22T21:26:16.935Z",
   "source_answers": 240,
   "domains_asked": 200,
-  "unreachable": 4,
-  "robots_read": 194,
-  "browser_ok": 172,
+  "unreachable": 5,
+  "robots_read": 186,
+  "browser_ok": 171,
   "search_bot_blocked_by_robots": 5,
-  "any_ai_bot_blocked_by_robots": 8,
+  "any_ai_bot_blocked_by_robots": 7,
   "google_extended_blocked": 6,
   "perBot": [
    {
@@ -21,7 +21,7 @@
     "bot": "GPTBot",
     "company": "OpenAI",
     "job": "training",
-    "robotsBlocked": 6,
+    "robotsBlocked": 5,
     "fetchRefused": 9
    },
    {
@@ -42,8 +42,8 @@
     "bot": "ClaudeBot",
     "company": "Anthropic",
     "job": "training",
-    "robotsBlocked": 8,
-    "fetchRefused": 7
+    "robotsBlocked": 7,
+    "fetchRefused": 5
    },
    {
     "bot": "Claude-User",
@@ -117,7 +117,7 @@
    "cited": 57,
    "ok": true,
    "browser": 200,
-   "robotsState": "none",
+   "robotsState": "unreadable",
    "blocked": [],
    "refused": []
   },
@@ -378,8 +378,7 @@
    "robotsState": "read",
    "blocked": [],
    "refused": [
-    "GPTBot",
-    "ClaudeBot"
+    "GPTBot"
    ]
   },
   {
@@ -745,7 +744,7 @@
    "cited": 7,
    "ok": true,
    "browser": 403,
-   "robotsState": "none",
+   "robotsState": "unreadable",
    "blocked": [],
    "refused": []
   },
@@ -799,7 +798,7 @@
    "cited": 6,
    "ok": true,
    "browser": 403,
-   "robotsState": "none",
+   "robotsState": "unreadable",
    "blocked": [],
    "refused": []
   },
@@ -808,7 +807,7 @@
    "cited": 6,
    "ok": true,
    "browser": 403,
-   "robotsState": "none",
+   "robotsState": "unreadable",
    "blocked": [],
    "refused": []
   },
@@ -1172,8 +1171,7 @@
    "robotsState": "read",
    "blocked": [],
    "refused": [
-    "GPTBot",
-    "ClaudeBot"
+    "GPTBot"
    ]
   },
   {
@@ -1244,13 +1242,10 @@
   {
    "domain": "leadmagnetstudio.co",
    "cited": 5,
-   "ok": true,
-   "browser": 200,
-   "robotsState": "read",
-   "blocked": [
-    "GPTBot",
-    "ClaudeBot"
-   ],
+   "ok": false,
+   "browser": null,
+   "robotsState": null,
+   "blocked": [],
    "refused": []
   },
   {
@@ -1559,7 +1554,7 @@
    "cited": 4,
    "ok": true,
    "browser": 403,
-   "robotsState": "none",
+   "robotsState": "unreadable",
    "blocked": [],
    "refused": []
   },
@@ -1816,7 +1811,7 @@
    "cited": 4,
    "ok": true,
    "browser": 403,
-   "robotsState": "none",
+   "robotsState": "unreadable",
    "blocked": [],
    "refused": []
   },
@@ -1980,7 +1975,7 @@
    "cited": 3,
    "ok": true,
    "browser": 403,
-   "robotsState": "none",
+   "robotsState": "unreadable",
    "blocked": [],
    "refused": []
   }

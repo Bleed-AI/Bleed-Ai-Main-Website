@@ -14,7 +14,7 @@ const ASSISTANT: Record<string, string> = { chatgpt: 'ChatGPT', claude: 'Claude'
 
 type Board = {
   slug: string; category: string; buyer: string; headline: string; description: string; days: string[]; updated: string;
-  questions: string[]; assistants: string[]; answers: number; answersByDay: number[]; namesTotal: number; minShown: number;
+  questions: string[]; topByQuestion: { name: string; n: number }[][]; assistants: string[]; answers: number; answersByDay: number[]; namesTotal: number; minShown: number;
   providers: { name: string; total: number; byDay: number[]; byQuestion: number[]; byAssistant: Record<string, number> }[];
   sources: { answersWithSources: number; readAList: number; topDomains: { domain: string; answers: number }[] };
   verdict: string[]; doesNotApply: string[];
@@ -89,17 +89,14 @@ export default async function BoardPage({ params }: { params: Promise<{ category
 
         <h2 className={H2}>Question by question</h2>
         <div className="space-y-3">
-          {b.questions.map((q, i) => {
-            const top = b.providers.filter((p) => p.byQuestion[i] > 0).sort((x, y) => y.byQuestion[i] - x.byQuestion[i]).slice(0, 3);
-            return (
-              <details key={q} className={`p-4 ${BOX}`} open={i === 0}>
-                <summary className="cursor-pointer font-semibold text-[var(--text-primary)]">{q}</summary>
-                <p className="mt-3 text-sm text-[var(--text-secondary)]">
-                  {top.map((p) => `${p.name} in ${p.byQuestion[i]} of ${b.answers / b.questions.length}`).join(', ') || 'None of the providers above came up.'}
-                </p>
-              </details>
-            );
-          })}
+          {b.questions.map((q, i) => (
+            <details key={q} className={`p-4 ${BOX}`} open={i === 1}>
+              <summary className="cursor-pointer font-semibold text-[var(--text-primary)]">{q}</summary>
+              <p className="mt-3 text-sm text-[var(--text-secondary)]">
+                {b.topByQuestion[i].map((t) => `${t.name} in ${t.n} of ${b.answers / b.questions.length}`).join(', ')}
+              </p>
+            </details>
+          ))}
         </div>
 
         <h2 className={H2}>The pages the assistants read most</h2>
@@ -114,7 +111,7 @@ export default async function BoardPage({ params }: { params: Promise<{ category
 
         <h2 className={H2}>How we ran it</h2>
         <p className={P}>
-          We asked the four questions above, written for {b.buyer}, to ChatGPT, Claude, Perplexity and Google AI with web search on: {b.days.map((d, i) => `${b.answersByDay[i]} answers on ${day(d)}`).join(' and ')}. A provider counts once per answer when the answer names it. A list is a page with &quot;best&quot; or &quot;top&quot; in its address, or a known directory.
+          We asked the four questions above, written for {b.buyer}, to ChatGPT, Claude, Perplexity and Google AI with web search on, through their APIs and not the chat apps: {b.days.map((d, i) => `${b.answersByDay[i]} answers on ${day(d)} (each question asked ${b.answersByDay[i] / (b.questions.length * b.assistants.length) === 1 ? 'once' : 'twice'} per assistant)`).join(' and ')}. A provider counts once per answer when the answer names it, recommended or only mentioned. A list is a page with &quot;best&quot; or &quot;top&quot; and the service in its address, or a known directory.
         </p>
 
         <h2 className={H2}>When this does not apply</h2>

@@ -10,7 +10,7 @@ function verdict(b: Bot, browser?: number) {
   if (browser === 200 && b.status && [401, 403, 429].includes(b.status)) return { tone: 'warn', text: `Allowed by robots.txt, but our test visit got ${b.status}` };
   if (b.robots === null) return { tone: 'warn', text: 'robots.txt could not be read' };
   if (b.status !== 200) return { tone: 'warn', text: `Allowed by robots.txt, test visit got ${b.status || 'no answer'}` };
-  return { tone: 'good', text: 'Allowed, and the page loads' };
+  return { tone: 'good', text: 'Allowed, and the home page loads' };
 }
 const DOT: Record<string, string> = { good: '#3ecf8e', warn: '#f5b83d', bad: '#ff5a52' };
 
@@ -60,7 +60,7 @@ export default function CrawlerChecker() {
         {result?.ok && (
           <div className="mt-5">
             <p className="text-sm font-semibold text-[var(--text-primary)]">
-              {problems === 0 ? `${result.host}: all ${bots.length} bots can get in.` : `${result.host}: ${problems} of ${bots.length} need a look.`}
+              {problems === 0 ? `${result.host}: all ${bots.length} bots can get into your home page.` : `${result.host}: ${problems} of ${bots.length} need a look.`}
             </p>
             {result.browserStatus !== 200 && (
               <p className="mt-1 text-sm text-[var(--text-secondary)]">A normal browser visit from our server also got {result.browserStatus}, so read the test visits with care. The robots.txt answers still hold.</p>

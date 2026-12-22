@@ -15,6 +15,64 @@
   "Which managed service providers offer co-managed IT for a company that already has a small in-house IT team?",
   "We're a 120 person company unhappy with our current managed IT provider. Which MSPs should we look at if we switch?"
  ],
+ "topByQuestion": [
+  [
+   {
+    "name": "Ntiva",
+    "n": 11
+   },
+   {
+    "name": "Thrive",
+    "n": 11
+   },
+   {
+    "name": "Dataprise",
+    "n": 10
+   }
+  ],
+  [
+   {
+    "name": "Framework IT",
+    "n": 10
+   },
+   {
+    "name": "XL.net",
+    "n": 7
+   },
+   {
+    "name": "Ascend Technologies",
+    "n": 6
+   }
+  ],
+  [
+   {
+    "name": "CompassMSP",
+    "n": 6
+   },
+   {
+    "name": "Coretelligent",
+    "n": 6
+   },
+   {
+    "name": "Dataprise",
+    "n": 6
+   }
+  ],
+  [
+   {
+    "name": "Dataprise",
+    "n": 12
+   },
+   {
+    "name": "Thrive",
+    "n": 11
+   },
+   {
+    "name": "Ntiva",
+    "n": 10
+   }
+  ]
+ ],
  "assistants": [
   "chatgpt",
   "claude",
@@ -26,7 +84,7 @@
   32,
   16
  ],
- "namesTotal": 156,
+ "namesTotal": 133,
  "minShown": 12,
  "providers": [
   {
@@ -189,7 +247,7 @@
  ],
  "sources": {
   "answersWithSources": 42,
-  "readAList": 41,
+  "readAList": 36,
   "topDomains": [
    {
     "domain": "corsicatech.com",
@@ -226,14 +284,14 @@
   ]
  },
  "verdict": [
-  "Nobody owns this list. Dataprise and Ntiva were each named in 28 of 48 answers, Thrive in 25, and after Corsica at 19 the counts drop to 14 and lower. 156 different names came up and 74 of them came up once.",
+  "Nobody owns this list. Dataprise and Ntiva were each named in 28 of 48 answers, Thrive in 25, and after Corsica at 19 the counts drop to 14 and lower. 133 different providers came up and 61 of them came up once.",
   "Chicago is its own market. Framework IT was named in 10 of the 12 Chicago answers, while the three names that lead nationally came up there once between them. A local provider with a clear local page can own a local question that the national names do not reach.",
-  "Lists feed these answers. 41 of the 42 answers that showed sources had read at least one best-of list or directory. If you sell managed IT, find which lists cover your city and your size of customer, and get on them."
+  "Lists feed these answers. 36 of the 42 answers that showed sources had read at least one best-of list or directory. If you sell managed IT, find which lists cover your city and your size of customer, and get on them."
  ],
  "doesNotApply": [
   "This is two days of asking, two days apart. It can show who comes up now, not a trend.",
   "Four questions about one kind of buyer. A 20 person firm, a hospital or a company outside the US may get different names.",
   "Being named is not a quality rating. We did not test any of these providers, and none of them paid to be here.",
-  "Lists published by providers about their own market are common here. Google has demoted sites that lean on such lists, so copying that alone is a risk."
+  "Several of the most read pages are lists that providers wrote about their own market, including a company ranked here. Read a list's author before you trust its order."
  ]
 }
