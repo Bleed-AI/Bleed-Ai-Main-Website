@@ -11,11 +11,11 @@ export const LOGO_PATHS: Record<string, { label: string; d: string }> = {
 
 // Official app icons, shown as-is (Sophiya 2026-12-22, Mobbin style): files in public/images/brand (128px, from the App Store
 // artwork, see H-build/brand-icons/SOURCES.md). A 22.4% rounded mask makes all six match; the 6% zoom hides baked corners.
-export function Logo({ k, className = "" }: { k: keyof typeof LOGO_PATHS; className?: string }) {
+export function Logo({ k, className = "", eager = false }: { k: keyof typeof LOGO_PATHS; className?: string; eager?: boolean }) {
   return (
     <span className={`app-ic inline-block shrink-0 ${className}`} style={{ borderRadius: "22.4%" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/images/brand/${k}.png`} alt="" width={128} height={128} loading="lazy" decoding="async" className="block h-full w-full" />
+      <img src={`/images/brand/${k}.png`} alt="" width={128} height={128} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async" className="block h-full w-full" />
     </span>
   );
 }

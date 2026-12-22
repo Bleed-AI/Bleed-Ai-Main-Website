@@ -42,6 +42,7 @@ export function PhoneLinkedin() {
       .to(q(".li-b"), { opacity: 1, scale: 1, y: (i) => -34 - (i % 3) * 16, x: (i) => (i - 2.5) * 9, duration: 0.55, ease: "back.out(1.6)", stagger: 0.12 }, "<")
       .to(q(".li-b"), { opacity: 0, y: "-=26", duration: 0.5, stagger: 0.08 }, ">0.5")
       .to({}, { duration: 1.2 });
+    return () => { typed.textContent = TITLE; };
   });
   return (
     <div ref={ref} className="ta ta-flow">
@@ -91,7 +92,7 @@ export function WindowOutbound() {
       .to(q(".em-send"), { scale: 1, duration: 0.15 })
       .to(q(".em-compose"), { opacity: 0, x: 40, duration: 0.35, ease: "power2.in" })
       .to(q(".em-row"), { opacity: 1, x: 0, duration: 0.45, ease: EASE, stagger: 0.4 }, ">0.1")
-      .fromTo(q(".em-int"), { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2.5)" }, ">-0.1")
+      .fromTo(q(".em-int"), { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2.5)", immediateRender: false }, ">-0.1")
       .to({}, { duration: 2 });
   });
   return (
@@ -134,6 +135,7 @@ export function WindowAiSearch() {
       .to(q(".s-answer"), { opacity: 1, y: 0, duration: 0.4, ease: EASE }, "+=0.3")
       .to(q(".s-stream"), { scaleX: 1, duration: 0.5, ease: EASE, stagger: 0.25 }, "<0.15")
       .to({}, { duration: 2.2 });
+    return () => { typed.textContent = PROMPT; };
   });
   return (
     <div ref={ref} className="ta ta-flow">
@@ -164,7 +166,7 @@ export function CardsReplies() {
       .set(q(".rc-day.is-booked"), { backgroundColor: "#ffffff", color: "#0E0E10" })
       .to(q(".rc"), { opacity: 1, x: 0, duration: 0.5, ease: EASE, stagger: 0.9 })
       .to(q(".rc-day.is-booked"), { backgroundColor: "#C4161C", color: "#ffffff", duration: 0.25 }, ">-0.2")
-      .fromTo(q(".rc-booked"), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)" }, "<")
+      .fromTo(q(".rc-booked"), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)", immediateRender: false }, "<")
       .to({}, { duration: 2 });
   });
   return (

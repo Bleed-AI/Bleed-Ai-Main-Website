@@ -5,6 +5,7 @@ import { useEffect } from "react";
 /** Adds .in to every .rv block the first time it is seen. Blocks are visible by default; the CSS hides them only when scripting is on. */
 export default function HomeMotion() {
   useEffect(() => {
+    document.documentElement.classList.add("rv-ok"); // failsafe in CSS only fires when this never ran
     const els = Array.from(document.querySelectorAll<HTMLElement>(".rv"));
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       els.forEach((e) => e.classList.add("in"));

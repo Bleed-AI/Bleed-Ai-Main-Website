@@ -93,8 +93,8 @@
 @media (min-width: 1024px) { .hero-light h1 { font-size: 64px; line-height: 72px; } }
 .swap { display: inline-grid; vertical-align: bottom; color: #C4161C; }
 /* transitions-dev 04 "text states swap": old word exits up with 2px blur, new one enters from below; 250ms (--duration-fast), ease-in-out, 8px (--distance-base) */
-.swap > span { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(8px); filter: blur(2px); transition: opacity 110ms ease-in, transform 250ms ease-in-out, filter 250ms ease-in-out; }
-.swap > span[data-on="1"] { opacity: 1; transform: none; filter: none; transition: opacity 160ms ease-out 110ms, transform 250ms ease-in-out 110ms, filter 250ms ease-in-out 110ms; }
+.swap > span { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity 110ms ease-in, transform 250ms ease-in-out; }
+.swap > span[data-on="1"] { opacity: 1; transform: none; filter: none; transition: opacity 160ms ease-out 110ms, transform 250ms ease-in-out 110ms; }
 .swap > span[data-past="1"] { transform: translateY(-8px); }
 @media (prefers-reduced-motion: reduce) { .swap > span { transition: none; } }
 /* bubbles + chips */
@@ -261,8 +261,8 @@ html:has(.bai-light) { scroll-snap-type: y proximity; scroll-padding-top: 58px; 
   .rv { transform: translateY(40px) scale(.98); transition: opacity .6s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--d, 0ms); }
   .rv.in { transform: none; }
   /* varied entrances: headings rise 64px and clear a 4px blur; tiles come in from alternating sides; the price card grows from .94 */
-  h2.rv, .rv > h2 { transform: translateY(64px); filter: blur(4px); transition: opacity .7s var(--ease-out), transform .8s var(--ease-out), filter .6s var(--ease-out); }
-  h2.rv.in, .rv.in > h2 { transform: none; filter: none; }
+  h2.rv, .rv > h2 { transform: translateY(64px); transition: opacity .7s var(--ease-out), transform .8s var(--ease-out); }
+  h2.rv.in, .rv.in > h2 { transform: none; }
   .tile.rv { transform: translateX(-56px) scale(.97); transition: opacity .6s var(--ease-out), transform .7s var(--ease-out), translate .2s var(--ease-out); transition-delay: var(--d, 0ms), var(--d, 0ms), 0ms; }
   .tile.rv:nth-child(even) { transform: translateX(56px) scale(.97); }
   .tile.rv.in { transform: none; }
@@ -334,9 +334,9 @@ html:has(.bai-light) { scroll-snap-type: y proximity; scroll-padding-top: 58px; 
 .pj-title { font-size: 14px; font-weight: 700; line-height: 1.2; }
 .pj-bar { height: 6px; border-radius: 3px; background: #d4d4da; }
 .pj-note { font-size: 12px; color: #5B5B66; text-align: center; margin-top: 2px; }
-.how-step { transition: opacity .3s var(--ease-out); }
-#how-it-works[data-step] .how-step { opacity: .45; }
-#how-it-works[data-step="0"] .how-step[data-i="0"], #how-it-works[data-step="1"] .how-step[data-i="1"], #how-it-works[data-step="2"] .how-step[data-i="2"] { opacity: 1; }
+.how-step > * { transition: opacity .3s var(--ease-out); }
+#how-it-works[data-step] .how-step > * { opacity: .45; }
+#how-it-works[data-step="0"] .how-step[data-i="0"] > *, #how-it-works[data-step="1"] .how-step[data-i="1"] > *, #how-it-works[data-step="2"] .how-step[data-i="2"] > * { opacity: 1; }
 @media (max-width: 1023px) { .phone { width: 200px; height: 360px; } }
 
 /* ===== Round 3: judge fixes (J-R2-SLOP) ===== */
@@ -355,3 +355,45 @@ body:has(.bai-light) footer { --bg-secondary: #F4F1EA; --text-primary: #0E0E10; 
 .app-ic img { transform: scale(1.06); }
 .founder-lead { font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -0.015em; color: #0E0E10; max-width: 36ch; margin-bottom: 14px; }
 @media (min-width: 1024px) { .founder-lead { font-size: 26px; } }
+
+/* ===== Round 4 ===== */
+.hero-light.is-off [class*="drift-"] { animation-play-state: paused; }
+.app-ic { background: var(--paper); }
+.phone-track { display: block; position: relative; width: 100%; }
+.phone-s { position: absolute; inset: 0; width: 100%; background: var(--paper); opacity: 0; }
+.phone-s[data-screen="0"] { opacity: 1; }
+
+/* item 7: no emoji icons in the snapshot cards */
+.proof-light .camp-icon { display: none; }
+/* item 8: one paper family on the proof cards (same stacked-sheet look as the tiles); tape on video + snapshot cards only */
+.bai.bai-light .camp-card, .bai.bai-light .wall-card, .bai.bai-light .email-card, .bai.bai-light .testi-card, .bai.bai-light .tpill {
+  border: 0; border-radius: 3px 6px 4px 5px; background: #fff; overflow: visible; position: relative;
+  box-shadow: 0 1px 2px rgba(14,14,16,.14), 3px 4px 0 -1px #F4F1EA, 3px 4px 1px -1px rgba(14,14,16,.2);
+}
+.bai.bai-light .camp-card::before, .bai.bai-light .testi-card::before { content: ""; position: absolute; left: 50%; top: -9px; width: 64px; height: 18px; margin-left: -32px; background: #F4F1EA; box-shadow: 0 1px 2px rgba(14,14,16,.14); rotate: -2deg; z-index: 2; pointer-events: none; }
+/* item 10: marquees pause on hover; FAQ answers open with a short height + fade; failsafe if JS never runs */
+@media (hover: hover) and (pointer: fine) {
+  .proof-light .email-track:hover, .proof-light .camp-track:hover, .proof-light .wall-track:hover { animation-play-state: paused !important; }
+}
+:root { interpolate-size: allow-keywords; }
+.faq-l details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size .25s var(--ease-out), opacity .2s var(--ease-out), content-visibility .25s allow-discrete; }
+.faq-l details[open]::details-content { block-size: auto; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .faq-l details::details-content { transition: none; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(.rv-ok) .rv { animation: rv-fs 0s 6s forwards; }
+}
+@keyframes rv-fs { to { opacity: 1; transform: none; } }
+/* item 11: tighter tiles on phones */
+@media (max-width: 640px) {
+  .tile { padding: 18px 16px 16px; }
+  .tile .shot { aspect-ratio: 16 / 10; margin: 10px 0 12px; }
+  .tile p { font-size: 14px; }
+}
+
+/* footer on the paper homepage: ink and grey text on the paper background (Footer.tsx hard-codes white text, so override here, homepage only) */
+body:has(.bai-light) footer { --border-color: #D9D4C8; --border: #D9D4C8; }
+body:has(.bai-light) footer [class*="text-white"] { color: #3F3F48; }
+body:has(.bai-light) footer [class*="text-white/55"] { color: #5B5B66; }
+body:has(.bai-light) footer h4, body:has(.bai-light) footer .font-display { color: #0E0E10; }
+body:has(.bai-light) footer a:hover { color: #B1130F; }
+body:has(.bai-light) footer img[src*="bleed-ai-logo"] { filter: brightness(0); }

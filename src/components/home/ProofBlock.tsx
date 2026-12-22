@@ -34,9 +34,9 @@ export default function ProofBlock({ part = "video" }: { part?: "video" | "resul
       <div data-penn="testimonials"><Testimonials compact /></div>
       <figure className="rv pull-quote mx-auto max-w-5xl px-5 py-10 text-center lg:py-14">
         <blockquote className="text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0E0E10] sm:text-[48px] lg:text-[72px]">
-          &ldquo;<span className="pq-mark">Night and day</span> difference.&rdquo;
+          &ldquo;Already seeing <span className="pq-mark">great value</span>.&rdquo;
         </blockquote>
-        <figcaption className="mt-6 text-[16px] text-[#5B5B66]">Alberto Castiel, Minute Call</figcaption>
+        <figcaption className="mt-6 text-[16px] text-[#5B5B66]">John Mumo, JustGreatLawyers</figcaption>
       </figure>
         </>
       )}

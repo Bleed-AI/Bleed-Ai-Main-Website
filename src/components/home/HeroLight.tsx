@@ -29,10 +29,12 @@ export default function HeroLight() {
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState(-1);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const visible = useRef(true);
 
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
+      if (!visible.current) return;
       setI((cur) => {
         setPrev(cur);
         return (cur + 1) % ENTRIES.length;
@@ -41,56 +43,104 @@ export default function HeroLight() {
     return () => clearInterval(id);
   }, []);
 
-  // light parallax: each depth layer follows the cursor a few pixels (GSAP quickTo, transform only)
+  // visibility: the swap timer, the drift and the cursor work all stop while the hero is off screen
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      visible.current = e.isIntersecting;
+      el.classList.toggle("is-off", !e.isIntersecting);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // cursor parallax: layers travel about 20-32px, icons lean toward the cursor (up to 22px) and tilt; rAF-throttled,
+  // rects cached (refreshed on scroll/resize), everything inside one gsap.context
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) return;
-    const layers = Array.from(el.querySelectorAll<HTMLElement>("[data-depth]"));
-    const movers = layers.map((l) => ({
-      depth: Number(l.dataset.depth),
-      x: gsap.quickTo(l, "x", { duration: 0.9, ease: "power3.out" }),
-      y: gsap.quickTo(l, "y", { duration: 0.9, ease: "power3.out" }),
-    }));
-    // soft magnetic pull on the logo tags: near the cursor they lean toward it (up to 16px) and tilt a few degrees
-    const mags = Array.from(el.querySelectorAll<HTMLElement>(".mag")).map((m) => ({
-      m,
-      x: gsap.quickTo(m, "x", { duration: 0.6, ease: "power3.out" }),
-      y: gsap.quickTo(m, "y", { duration: 0.6, ease: "power3.out" }),
-      r: gsap.quickTo(m, "rotation", { duration: 0.6, ease: "power3.out" }),
-    }));
-    const onMove = (e: PointerEvent) => {
-      mags.forEach((g) => {
-        const b = (g.m.parentElement as HTMLElement).getBoundingClientRect();
-        const dx = e.clientX - (b.left + b.width / 2);
-        const dy = e.clientY - (b.top + b.height / 2);
-        const dist = Math.hypot(dx, dy);
-        const k = dist < 200 ? 1 - dist / 200 : 0;
-        g.x(dist ? (dx / dist) * 16 * k : 0);
-        g.y(dist ? (dy / dist) * 16 * k : 0);
-        g.r((dx / 200) * 8 * k);
-      });
-      const r = el.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      movers.forEach((m) => {
-        m.x(nx * m.depth);
-        m.y(ny * m.depth);
-      });
-    };
-    const onLeave = () => {
-      mags.forEach((g) => {
-        g.x(0);
-        g.y(0);
-        g.r(0);
-      });
-    };
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-    };
+    const ctx = gsap.context(() => {
+      const movers = Array.from(el.querySelectorAll<HTMLElement>("[data-depth]")).map((l) => ({
+        depth: Number(l.dataset.depth),
+        x: gsap.quickTo(l, "x", { duration: 1.1, ease: "power3.out" }),
+        y: gsap.quickTo(l, "y", { duration: 1.1, ease: "power3.out" }),
+      }));
+      const mags = Array.from(el.querySelectorAll<HTMLElement>(".mag")).map((m) => ({
+        host: m.parentElement as HTMLElement,
+        cx: 0,
+        cy: 0,
+        x: gsap.quickTo(m, "x", { duration: 0.7, ease: "elastic.out(1, 0.6)" }),
+        y: gsap.quickTo(m, "y", { duration: 0.7, ease: "elastic.out(1, 0.6)" }),
+        r: gsap.quickTo(m, "rotation", { duration: 0.7, ease: "elastic.out(1, 0.6)" }),
+      }));
+      let box = { left: 0, top: 0, width: 1, height: 1 };
+      let dirty = true;
+      let last: PointerEvent | null = null;
+      let raf = 0;
+      const measure = () => {
+        const r = el.getBoundingClientRect();
+        box = { left: r.left, top: r.top, width: r.width, height: r.height };
+        mags.forEach((g) => {
+          const b = g.host.getBoundingClientRect();
+          g.cx = b.left + b.width / 2;
+          g.cy = b.top + b.height / 2;
+        });
+        dirty = false;
+      };
+      const frame = () => {
+        raf = 0;
+        if (!last || !visible.current) return;
+        if (dirty) measure();
+        const nx = (last.clientX - box.left) / box.width - 0.5;
+        const ny = (last.clientY - box.top) / box.height - 0.5;
+        movers.forEach((m) => {
+          m.x(nx * m.depth);
+          m.y(ny * m.depth);
+        });
+        mags.forEach((g) => {
+          const dx = last!.clientX - g.cx;
+          const dy = last!.clientY - g.cy;
+          const dist = Math.hypot(dx, dy);
+          const k = dist < 260 ? 1 - dist / 260 : 0;
+          g.x(dist ? (dx / dist) * 22 * k : 0);
+          g.y(dist ? (dy / dist) * 22 * k : 0);
+          g.r((dx / 260) * 10 * k);
+        });
+      };
+      const onMove = (e: PointerEvent) => {
+        last = e;
+        if (!raf) raf = requestAnimationFrame(frame);
+      };
+      const onLeave = () => {
+        last = null;
+        movers.forEach((m) => {
+          m.x(0);
+          m.y(0);
+        });
+        mags.forEach((g) => {
+          g.x(0);
+          g.y(0);
+          g.r(0);
+        });
+      };
+      const dirtyUp = () => {
+        dirty = true;
+      };
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerleave", onLeave);
+      window.addEventListener("scroll", dirtyUp, { passive: true });
+      window.addEventListener("resize", dirtyUp);
+      return () => {
+        if (raf) cancelAnimationFrame(raf);
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerleave", onLeave);
+        window.removeEventListener("scroll", dirtyUp);
+        window.removeEventListener("resize", dirtyUp);
+      };
+    }, el);
+    return () => ctx.revert();
   }, []);
 
   const active = ENTRIES[i];
@@ -98,7 +148,7 @@ export default function HeroLight() {
   return (
     <section ref={sectionRef} className="hero-light">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div data-depth="-26" className="absolute inset-0">
+        <div data-depth="-56" className="absolute inset-0">
           <div className="drift-a absolute inset-0">
             <Sketch key={active.q} v={0} tail="bl" className="pop bubble absolute left-[5%] top-[16%] hidden lg:block" style={d(0.3)}>
               {active.q}
@@ -108,7 +158,7 @@ export default function HeroLight() {
             </Sketch>
           </div>
         </div>
-        <div data-depth="34" className="absolute inset-0">
+        <div data-depth="64" className="absolute inset-0">
           <div className="drift-b absolute inset-0">
             <Sketch v={1} tail="br" className="pop bubble absolute right-[5%] top-[20%] hidden lg:block" style={d(0.45)}>
               Who handles our content and video?
@@ -124,12 +174,12 @@ export default function HeroLight() {
       </div>
 
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
-        <div data-depth="-14" className="absolute inset-0">
+        <div data-depth="-40" className="absolute inset-0">
           <div className="drift-c absolute inset-0">
             {ENTRIES.map((e, k) => (
-              <span key={e.k} className={`pop logo-tag absolute ${e.pos}`} style={d([1.5, 0.8, 1.15, 0.95, 1.3, 1.1][k])}>
+              <span key={e.k} className={`pop logo-tag absolute ${e.pos}`} style={d([0.2, 0.1, 0.3, 0.15, 0.35, 0.25][k])}>
                 <span className="mag">
-                  <Logo k={e.k} className="h-[46px] w-[46px]" />
+                  <Logo k={e.k} eager className="h-[46px] w-[46px]" />
                 </span>
               </span>
             ))}
@@ -137,11 +187,28 @@ export default function HeroLight() {
         </div>
       </div>
 
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 lg:hidden">
+        {(
+          [
+            ["chatgpt", "left-[6%] top-[3%]"],
+            ["perplexity", "right-[6%] top-[3%]"],
+            ["linkedin", "left-[8%] bottom-[4%]"],
+            ["gmail", "right-[8%] bottom-[4%]"],
+          ] as const
+        ).map(([k, pos], n) => (
+          <span key={k} className={`pop absolute ${pos}`} style={d(0.1 + n * 0.1)}>
+            <Logo k={k} eager className="h-[38px] w-[38px]" />
+          </span>
+        ))}
+      </div>
+
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
         <div aria-hidden="true" className="mb-8 flex flex-col items-center gap-3 lg:hidden">
-          <Sketch v={0} tail="bl" className="bubble">
-            {active.q}
-          </Sketch>
+          <div className="flex min-h-[88px] items-end">
+            <Sketch v={0} tail="bl" className="bubble">
+              {active.q}
+            </Sketch>
+          </div>
           <div className="relative">
             <Sketch v={1} tail="br" className="bubble">
               Bleed AI runs all of it.

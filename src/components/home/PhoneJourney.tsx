@@ -8,7 +8,7 @@ import { FREE_EVERY } from "@/lib/slots";
  * A plain phone frame (our own paper and ink look, no brand marks) that plays the three "How it works" steps as one
  * flow, screen by screen: 1 pick what to build first, 2 the finished free build lands, 3 pick services with the 4th
  * free. Loops every 3.2s only while on screen; the steps beside it light up in sync (data-step on #how-it-works).
- * GSAP slides the track and retargets if the step changes mid-slide. Static HTML shows screen 1; reduced motion keeps it.
+ * GSAP crossfades the screens (new one in while the old one leaves, 280ms overlap, never blank). Static HTML shows screen 1; reduced motion keeps it.
  * Content is only what the page already says: our own post title, the four service names from the tiles.
  */
 const PICKS = ["Article", "LinkedIn post", "AI search check", "Buyer list"];
@@ -27,7 +27,10 @@ export default function PhoneJourney() {
     let timer: ReturnType<typeof setInterval> | null = null;
     const show = (n: number) => {
       i = n;
-      gsap.to(tr, { xPercent: -(100 / 3) * n, duration: 0.55, ease: "power3.out", overwrite: true });
+      el.querySelectorAll<HTMLElement>(".phone-s").forEach((s, k) => {
+        gsap.to(s, { opacity: k === n ? 1 : 0, duration: 0.28, ease: "power1.inOut", overwrite: true });
+        s.style.zIndex = k === n ? "2" : "1";
+      });
       gsap.fromTo(el.querySelectorAll(`[data-screen="${n}"] .pj-in`), { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.07, delay: 0.15 });
       if (section) section.setAttribute("data-step", String(n));
     };
@@ -47,7 +50,7 @@ export default function PhoneJourney() {
     return () => {
       io.disconnect();
       if (timer) clearInterval(timer);
-      gsap.killTweensOf(tr);
+      gsap.killTweensOf(el.querySelectorAll(".phone-s"));
     };
   }, []);
 

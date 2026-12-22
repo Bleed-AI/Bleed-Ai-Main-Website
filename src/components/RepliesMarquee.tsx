@@ -45,7 +45,7 @@ export default function RepliesMarquee({ compact = false }: { compact?: boolean 
             The kind of replies <em>we get.</em>
           </Reveal>
           <Reveal as="p" className="sec-sub" delay={80}>
-            {compact ? "Straight from the inbox, unedited." : "Real responses from real decision-makers - to the cold outreach our system runs. Not edited, not cherry-picked."}
+            {compact ? "Real replies from our campaigns. Names changed for privacy." : "Real responses from real decision-makers - to the cold outreach our system runs. Not edited, not cherry-picked."}
           </Reveal>
 
           <Reveal className="email-marquee">

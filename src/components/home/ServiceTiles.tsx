@@ -73,7 +73,7 @@ export default function ServiceTiles() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="rv mx-auto max-w-[680px] text-center">
           <h2 className="text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[#0E0E10] lg:text-[40px] lg:leading-[48px]">One team for all your needs.</h2>
-          <p className="mt-4 text-[17px] text-[#5B5B66]">Outbound, LinkedIn, articles, AI search, video and replies, all run by the same people.</p>
+          <p className="mt-4 text-[17px] text-[#5B5B66]">Stop hiring a different team for every channel. We run all of it, and you only deal with us.</p>
         </div>
         <div className="mt-14 grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((t, k) => (
