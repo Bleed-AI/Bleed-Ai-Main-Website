@@ -61,7 +61,7 @@ export default function Opening({ who, onNext }: { who: string; onNext: () => vo
           <svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#C4161C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7.2 1.5C6.6 6 7.3 11 7 15.8M1.6 10.6C3.6 12 5.4 13.9 7 16.2 8.5 13.8 10.3 12 12.4 10.7" /></svg>
         </a>
       </div>
-      <p className="wi-what">One finished piece of work for your company. Two minutes to ask, no card.</p>
+      <p className="wi-what">Articles, LinkedIn, AI search and outreach, run for you every month. The first piece is free: two minutes to ask, no card.</p>
       <div className="hero-hand" aria-hidden="true">
         <svg viewBox="0 0 560 578"><path d="M334 572L556 494L3140 3490L2770 3490Z" /></svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}

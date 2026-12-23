@@ -77,7 +77,7 @@ export default function ServiceTiles() {
         </div>
         <div className="mt-14 tiles-grid grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((t, k) => (
-            <a key={t.name} href={t.href} className="tile rv" style={{ "--d": `${(k % 3) * 80}ms`, "--rot": `${t.rot}deg` } as React.CSSProperties}>
+            <a key={t.name} href={t.href} className={`tile rv ${k < 3 ? "is-paper" : ""}`} style={{ "--d": `${(k % 3) * 80}ms`, "--rot": `${t.rot}deg` } as React.CSSProperties}>
               <Sketch v={k} className="sk-fill" />
               <h3>{t.name}</h3>
               <div className="shot" aria-hidden="true">
