@@ -108,13 +108,13 @@ Five of the twelve publish enough to work it out, using their own averages:
 
 </div>
 
-Don't read down the last column as if it were one thing. An interested reply is somebody saying "sure, send it", and most of those never become a meeting. That's why a meeting costs so much more. The use of this table is on a call: ask them which of the two they're counting. (We're not in it. Our price covers LinkedIn and articles as well, so ask us for the same sum on a call.)
+Don't read down the last column as if it were one thing. An interested reply is somebody saying "sure, send it", and most of those never become a meeting. That's why a meeting costs so much more. The use of this table is on a call: ask them which of the two they're counting. (We're not in it. Our price covers LinkedIn and articles as well, so I can't split out the email part, and that makes us one more agency you have to ask. About 3 to 5 in every 1,000 people we email come back interested, so you can start the sum yourself.)
 
 ## Reply rates, from the few who publish them
 
 ![Bar chart of published reply rates. Per email sent: Instantly users 3.43%, OneAway 1.24%, Belkins 0.45%. Per person emailed: BleedAI 1.6% with its best campaign left out, Smartlead median user 0.74%, Sales.co 0.70%.](/images/blog/cold-email-agencies-reply-rates.webp)
 
-You can't rank these against each other, because some divide by emails and some by people. A campaign that sends three emails to each person looks about three times worse when you count per email. OneAway's plans allow two emails a person, so its 1.24% could be close to 2.5% counted our way, and that would put it ahead of us.
+You can't rank these against each other, because some divide by emails and some by people. Instantly and Smartlead aren't agencies either. They're sending tools reporting on their own users, which is the nearest thing to an average anybody prints. A campaign that sends three emails to each person looks about three times worse when you count per email. OneAway's plans allow two emails a person, so its 1.24% could be close to 2.5% counted our way, and that would put it ahead of us.
 
 Ours is on there because it would be cheap to ask everyone else for theirs and hide our own. Between April and December 2026 we emailed about 120,000 people, for clients and for ourselves. 1.9% sent back something a human wrote, and 0.5% were interested. Our best campaign lifts that. Leave it out, which is what the chart does, and it's about 112,000 people, 1.6% and 0.3%. The word interested is decided by our own software. We checked 45 of those replies by hand and about nine in ten were right. I wrote up [what comes back from a cold email](/blog/what-people-reply-to-cold-emails/) separately, and most of it isn't from a person at all.
 
