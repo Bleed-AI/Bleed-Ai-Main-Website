@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { START_API, START_CALENDLY, START_WEBHOOK, type StartSelection } from "./startQuery";
+import { START_API, START_CALENDLY, START_WEBHOOK, isLiveSite, type StartSelection } from "./startQuery";
 
 /**
  * Book a call: a few details, then the calendar. Both the visitor and the team get a copy by email. Used in the popup that
@@ -30,6 +30,7 @@ export default function StartFlow({ selection, page = "" }: { selection: StartSe
     const first = Object.keys(bad)[0];
     if (first) { (e.target as HTMLFormElement).querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus(); return; }
     once.current = true; setSending(true);
+    if (!isLiveSite()) { setCopied(false); setSending(false); setStep("calendar"); return; }
     const body = { mode: "book", name: f.name.trim(), email: f.email.trim(), website: f.website.trim(), note: f.note.trim(), sellsTo: "", selectionLabel: selection.label, lines: selection.lines, priceLabel: "", page, hp: f.hp };
     fetch(START_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, sells_to: "", route: "book", source: `bleedai.com${page}`, outcome: selection.outcome, package: selection.pkg, trial_slots: [], slots: "" }) }).catch(() => {});
     try {

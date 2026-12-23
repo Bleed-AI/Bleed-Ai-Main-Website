@@ -10,7 +10,7 @@ const WORDS = ["marketing", "AI search", "content", "LinkedIn", "outbound", "web
 
 /**
  * The first words of the site, on the same table as the story that follows. The word on the red strip changes by itself; a
- * paper hand draws the red line under the headline once and leaves. Search engines and screen readers get one clean sentence.
+ * paper hand draws the red line under the headline once and leaves. Only the first word is in the page as text, the others are drawn by the stylesheet, so everybody who reads the code gets one clean sentence.
  */
 export default function Opening({ who, onNext }: { who: string; onNext: () => void }) {
   const root = useRef<HTMLDivElement | null>(null);
@@ -44,9 +44,8 @@ export default function Opening({ who, onNext }: { who: string; onNext: () => vo
   return (
     <div ref={root} className="wi-open">
       <h1>
-        <span className="sr-only">The last marketing team you&apos;ll ever hire.</span>
-        <span aria-hidden="true">
-          The last <span className="swap">{WORDS.map((w, k) => <span key={w} data-on={k === i ? "1" : "0"} data-past={k === prev ? "1" : "0"} data-w={k === 0 ? undefined : w}>{k === 0 ? w : null}</span>)}</span>{" "}
+        <span>
+          The last <span className="swap">{WORDS.map((w, k) => <span key={w} aria-hidden={k > 0 || undefined} data-on={k === i ? "1" : "0"} data-past={k === prev ? "1" : "0"} data-w={k === 0 ? undefined : w}>{k === 0 ? w : null}</span>)}</span>{" "}
           <br className="wi-br" />team{" "}
           <span className="hero-end">you&apos;ll ever hire.<svg className="hero-line" viewBox="0 0 400 14" preserveAspectRatio="none"><path pathLength={1} d="M4 9.5C70 4.8 150 3.6 224 5.4 286 6.9 344 7.6 396 4.2" /></svg></span>
         </span>

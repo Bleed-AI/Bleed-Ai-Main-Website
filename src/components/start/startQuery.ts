@@ -7,6 +7,8 @@ export interface StartSelection { outcome: string; pkg: string; label: string; l
 // The address of the calendar event is set in Calendly; its name there is what visitors see.
 export const START_CALENDLY = "https://calendly.com/bleedai/bleedai-start-your-services-or-a-2-week-free-trial";
 export const START_API = "https://calculator.bleedai.com/api/site-start";
+/** Bookings go out from the real site only. A preview or a laptop shows the same steps and sends nothing. */
+export const isLiveSite = () => /(^|\.)bleedai\.com$/.test(window.location.hostname);
 export const START_WEBHOOK = "https://bleedai.app.n8n.cloud/webhook/bleedai-trial";
 
 export const modeForPath = (pathname: string): "book" | null => (/^\/book-call\/?$/.test(pathname) ? "book" : null);
