@@ -187,7 +187,7 @@ Having something real about the person in it mattered more than the length did. 
 
 ## What I'd do this afternoon
 
-Take the last email you sent to a cold list and put it through the counter. Then do the same with the follow-ups, because that's where we were caught.
+Take the last email you sent to a cold list and put it through the counter. Then do the same with the follow-ups, because that's where we were caught. (Before you rewrite five of them, look at [how many follow-ups are worth sending](/blog/how-many-follow-up-emails/). We counted, and got two at most.)
 
 If any of them is over 77 and your list has Microsoft in it, rewrite that one first. Then run one placement test on the new version and read the Google and Microsoft numbers separately, because the average is what fooled us.
 
