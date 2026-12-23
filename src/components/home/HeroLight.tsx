@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
-import { FREE_EVERY, SLOTS, TRIAL } from "@/lib/slots";
+import { SLOTS, TRIAL } from "@/lib/slots";
+import { TAGLINE } from "@/lib/brand";
 import { PenArrow, PenCircle, Sketch } from "./Pen";
 import { Logo, LOGO_PATHS } from "./Logos";
 
@@ -143,6 +144,26 @@ export default function HeroLight() {
     return () => ctx.revert();
   }, []);
 
+  // once, just after the page opens: the paper hand draws the red line under the headline and leaves
+  useEffect(() => {
+    const el = sectionRef.current, hand = el?.querySelector<HTMLElement>(".hero-hand"), line = el?.querySelector<SVGPathElement>(".hero-line path"), end = el?.querySelector<HTMLElement>(".hero-line");
+    if (!el || !hand || !line || !end || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.scrollY > 200) return;
+    line.style.strokeDashoffset = "1";
+    const img = hand.querySelector("img")!; let tl: gsap.core.Timeline | null = null, gone = false;
+    const go = () => {
+      if (gone) return;
+      const a = el.getBoundingClientRect(), b = end.getBoundingClientRect(), k = hand.offsetWidth / 560, x0 = b.left - a.left + 3 - 13 * k, y0 = b.top - a.top + b.height * 0.5 - 13 * k, p = { v: 0 };
+      tl = gsap.timeline({ defaults: { ease: "none" } });
+      tl.set(hand, { autoAlpha: 1, x: x0 + 260, y: y0 + 420, rotation: 12 })
+        .to(hand, { x: x0, y: y0, rotation: 0, duration: 0.5, ease: "steps(6)" })
+        .to(p, { v: 1, duration: 0.75, ease: "steps(9)", onUpdate: () => { line.style.strokeDashoffset = String(1 - p.v); gsap.set(hand, { x: x0 + p.v * (b.width - 6), y: y0 + Math.sin(p.v * 7) * 2.5, rotation: p.v * -3 }); } })
+        .to(hand, { x: "+=280", y: "+=460", rotation: 14, duration: 0.5, ease: "steps(6)" }, "+=0.12")
+        .set(hand, { autoAlpha: 0 });
+    };
+    const t = setTimeout(() => { if (img.complete) go(); else img.addEventListener("load", go, { once: true }); }, 1100);
+    return () => { gone = true; clearTimeout(t); tl?.kill(); line.style.strokeDashoffset = "0"; };
+  }, []);
+
   const active = ENTRIES[i];
 
   return (
@@ -203,6 +224,11 @@ export default function HeroLight() {
         ))}
       </div>
 
+      <div className="hero-hand" aria-hidden="true">
+        <svg viewBox="0 0 560 578"><path d="M334 572L556 494L1500 1590L1130 1590Z" /></svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/paper/hand.webp" alt="" width={560} height={578} />
+      </div>
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
         <div aria-hidden="true" className="mb-8 flex flex-col items-center gap-3 lg:hidden">
           <div className="flex min-h-[88px] items-end">
@@ -219,26 +245,32 @@ export default function HeroLight() {
           </div>
         </div>
         <h1>
+          {/* one clean sentence for search engines and screen readers; the swapping words are only for eyes */}
+          <span className="sr-only">The last marketing team you&apos;ll ever hire.</span>
+          <span aria-hidden="true">
           The last{" "}
           <span className="swap">
             {ENTRIES.map((e, k) => (
-              <span key={e.k} data-on={k === i ? "1" : "0"} data-past={k === prev ? "1" : "0"} aria-hidden={k !== 0}>
-                {e.word}
+              <span key={e.k} data-on={k === i ? "1" : "0"} data-past={k === prev ? "1" : "0"} data-w={k === 0 ? undefined : e.word}>
+                {k === 0 ? e.word : null}
               </span>
             ))}
           </span>{" "}
-          team you&apos;ll ever hire.
+          team{" "}
+          <span className="hero-end">
+            you&apos;ll ever hire.
+            <svg className="hero-line" viewBox="0 0 400 14" preserveAspectRatio="none"><path pathLength={1} d="M4 9.5C70 4.8 150 3.6 224 5.4 286 6.9 344 7.6 396 4.2" /></svg>
+          </span>
+          </span>
         </h1>
-        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#5B5B66]">
-          One team that runs your outbound, LinkedIn, content, AI search and video. {SLOTS.length} services, done for you every month.
-        </p>
+        <p className="pp-sub mt-6 max-w-[600px]">{TAGLINE}</p>
         <div className="mt-9 flex flex-col items-center gap-4">
           <a href={TRIAL.href} data-penn-cta="" className="hl-btn">
             {TRIAL.label}
             <PenArrow className="btn-arrow" />
           </a>
           <a href="/services/" className="hl-link">
-            or see all {SLOTS.length} services and prices
+            or see all {SLOTS.length} services
           </a>
         </div>
       </div>

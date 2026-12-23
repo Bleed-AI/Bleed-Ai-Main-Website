@@ -1,4 +1,6 @@
-import { PaperShell } from "@/components/paper";
+import { FinalCta, PaperShell } from "@/components/paper";
+import Penn from "@/components/penn/Penn";
+import "@/components/home/home.css";
 import HeroLight from "@/components/home/HeroLight";
 import TrustStrip from "@/components/home/TrustStrip";
 import WrittenIn from "@/components/written";
@@ -7,7 +9,6 @@ import ProofBlock from "@/components/home/ProofBlock";
 import HowPrice from "@/components/home/HowPrice";
 import HomeFounder from "@/components/home/HomeFounder";
 import FaqLight from "@/components/home/FaqLight";
-import FinalAsk from "@/components/home/FinalAsk";
 
 // The homepage in the paper style: Sophiya's page of 22 Dec 2026 with the story "Written in", Penn, the client names and the
 // current offer. Title, description and schema come from app/layout.tsx; do not add noindex here.
@@ -24,9 +25,10 @@ export default function Home() {
       <ProofBlock part="video" />
       <div data-penn="how"><HowPrice /></div>
       <ProofBlock part="results" />
-      <div data-penn="founder"><HomeFounder creds={false} short /></div>
+      <div data-penn="founder"><HomeFounder /></div>
       <div data-penn="faq"><FaqLight /></div>
-      <div data-penn="close"><FinalAsk /></div>
+      <div data-penn="close"><FinalCta /></div>
+      <Penn />
     </PaperShell>
   );
 }

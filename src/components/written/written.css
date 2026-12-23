@@ -1,5 +1,5 @@
 /* "Written in" (src/components/written). The stylesheet lays out the FINISHED picture; the script only moves things away and back. */
-.wi { position: relative; margin-top: calc(var(--g) * .7); --sw: 296px; --sh: 40px; }
+.wi { position: relative; margin-top: 64px; --sw: 296px; --sh: 40px; }
 .wi-stick { overflow: clip; overflow-clip-margin: 0px; padding: 72px 0 84px; }
 .wi-grid { display: grid; gap: 28px 44px; }
 .wi-caps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 18px; }

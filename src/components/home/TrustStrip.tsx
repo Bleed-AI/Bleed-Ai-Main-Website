@@ -1,40 +1,43 @@
 import { PenStars } from "./Pen";
 
-// Real profiles from the old hero (HomeHero.tsx). Upwork has no public profile link on the site today.
-// Marks are shown as plain ink (CSS: brightness 0), never in brand colours.
-const BADGES = [
-  { icon: "/images/clutch-icon.svg", name: "Clutch", href: "https://clutch.co/profile/bleed-ai" },
-  { icon: "/images/upwork-icon.svg", name: "Upwork", href: null },
-  { icon: "/images/techr-icon.svg", name: "TechReviewer", href: "https://techreviewer.co/companies/bleed-ai" },
+/** Who worked with us, then what they said in public. Logos in one ink; every company here is quoted further down or was before. */
+const CLIENTS = [
+  { name: "Group Effort", src: "/images/home/clients/group-effort.webp", w: 254, h: 96, show: 38 },
+  { name: "SupporterHub", src: "/images/home/clients/supporterhub.webp", w: 495, h: 72, show: 21 },
+  { name: "More Conversions", src: "/images/home/clients/more-conversions.webp", w: 187, h: 120, show: 44 },
+  { name: "Rebus AI", src: "/images/home/clients/rebus-ai.webp", w: 296, h: 96, show: 32 },
+  { name: "Minute Call" }, { name: "JAMS Media" }, { name: "Umbrella" },
+] as { name: string; src?: string; w?: number; h?: number; show?: number }[];
+const RATINGS = [
+  { icon: "/images/clutch-icon.svg", name: "Clutch", score: "5.0", from: "5 reviews", href: "https://clutch.co/profile/bleed-ai", stars: 5 },
+  { icon: "/images/upwork-icon.svg", name: "Upwork", score: "4.9", from: "70 reviews", href: "https://www.upwork.com/freelancers/~01205b53aeda887582", stars: 5 },
 ];
 
 export default function TrustStrip() {
   return (
-    <section className="relative bg-white pb-12 pt-2 lg:pb-16">
-      <div className="rv mx-auto flex max-w-5xl flex-col items-center gap-4 px-5">
-        <div className="flex flex-col items-center">
-          <span className="text-[13px] font-medium text-[#5B5B66]">Trusted by teams</span>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-3 whitespace-nowrap">
-          {BADGES.map((p, k) => {
-            const inner = (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.icon} alt="" width={20} height={20} className="ink-mark h-5 w-5 shrink-0" />
-                <span className="text-[15px] font-medium text-[#0E0E10]">{p.name}</span>
-                <PenStars delay={k * 200} />
-              </>
-            );
-            return p.href ? (
-              <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="trust-tag inline-flex items-center gap-2.5">
-                {inner}
-              </a>
-            ) : (
-              <span key={p.name} className="trust-tag inline-flex items-center gap-2.5">
-                {inner}
-              </span>
-            );
-          })}
+    <section className="hm-trust" aria-label="Clients and reviews">
+      <div className="pp-in rv">
+        <p className="hm-trust-t">Trusted by teams</p>
+        <ul className="hm-logos">
+          {CLIENTS.map((c) => (
+            <li key={c.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {c.src && <img src={c.src} alt={c.name} width={c.w} height={c.h} style={{ height: c.show, width: "auto" }} />}
+              {!c.src && <span>{c.name}</span>}
+            </li>
+          ))}
+        </ul>
+        <div className="hm-rate">
+          {RATINGS.map((r) => (
+            <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" className="pp-tag">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={r.icon} alt="" width={20} height={20} className="ink-mark" />
+              <span>{r.name}</span>
+              <PenStars />
+              <b>{r.score}</b>
+              <span className="hm-from">from {r.from}</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

@@ -1,0 +1,33 @@
+/* The pricing page's own pieces: the printed month, the size cards, the split sheet. */
+.pl-slot { position: relative; width: min(100%, 430px); margin: 0 auto; }
+.pl-bar { position: relative; z-index: 3; height: 26px; border-radius: 9px 12px 8px 11px; background: #17171A var(--p-grain); box-shadow: 0 8px 14px rgba(40,32,20,.26); }
+.pl-bar::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 5px; border-radius: 3px; background: #000; }
+.pl-clip { overflow: hidden; margin: -14px 10px 0; padding: 0 12px 26px; }
+.pl-rec { position: relative; background: #fff var(--p-grain); padding: 40px 28px 46px; box-shadow: 0 2px 3px rgba(40,32,20,.10), 0 12px 22px rgba(40,32,20,.15); --z: 9px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--z)), 95% 100%, 90% calc(100% - var(--z)), 85% 100%, 80% calc(100% - var(--z)), 75% 100%, 70% calc(100% - var(--z)), 65% 100%, 60% calc(100% - var(--z)), 55% 100%, 50% calc(100% - var(--z)), 45% 100%, 40% calc(100% - var(--z)), 35% 100%, 30% calc(100% - var(--z)), 25% 100%, 20% calc(100% - var(--z)), 15% 100%, 10% calc(100% - var(--z)), 5% 100%, 0 calc(100% - var(--z))); }
+.pl-shadow { filter: drop-shadow(0 7px 8px rgba(40,32,20,.18)); }
+.pl-rec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; font-size: 17px; }
+.pl-rec ul { list-style: none; margin: 18px 0 0; padding: 0; }
+.pl-rec li { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 10px 0; border-top: 1.5px dashed #D9D3C5; font-size: 15px; line-height: 1.4; }
+.pl-rec li b { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 2.5px solid var(--p-ink); margin-top: 4px; padding-top: 14px; }
+.pl-total span { font-size: 15px; } .pl-total strong { font-size: 35px; line-height: 1; letter-spacing: -.035em; font-weight: 700; }
+.pl-rec .pp-stamp { position: absolute; right: 26px; bottom: 98px; font-size: 16px; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .pl-shadow { animation: pl-print 1.9s steps(17) .15s both; }
+  .pl-rec .pp-stamp { animation: pl-stamp .25s steps(3) 2.15s both; }
+}
+@keyframes pl-print { from { translate: 0 -101%; } to { translate: 0 0; } }
+@keyframes pl-stamp { from { opacity: 0; scale: 1.7; } to { opacity: 1; scale: 1; } }
+
+.pl-goals { display: grid; gap: 30px 28px; margin-top: 46px; } @media (min-width: 900px) { .pl-goals { grid-template-columns: repeat(3, 1fr); } }
+.pl-goals .pp-sheet { padding: 28px 26px 26px; } .pl-goals p { margin-top: 10px; font-size: 16px; line-height: 1.58; color: var(--p-grey); }
+.pl-size { display: grid; gap: 26px; margin-top: 44px; } @media (min-width: 900px) { .pl-size { grid-template-columns: 1fr 1.08fr 1fr; align-items: end; } }
+.pl-size .pp-sheet { padding: 28px 26px 30px; } .pl-size h3 { font-size: 19px; font-weight: 600; }
+.pl-price { margin: 10px 0 14px; font-size: 40px; line-height: 1.05; font-weight: 700; letter-spacing: -.04em; } .pl-price small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.3; font-weight: 500; letter-spacing: 0; color: var(--p-grey); }
+.pl-size p.pl-t { font-size: 16px; line-height: 1.58; color: var(--p-grey); margin-bottom: 18px; }
+.pl-in { display: grid; gap: 34px 60px; } @media (min-width: 900px) { .pl-in { grid-template-columns: 1fr 1fr; } }
+.pl-in h3 { font-size: 20px; font-weight: 600; margin-bottom: 18px; }
+.pl-table td:first-child { font-weight: 600; } .pl-table tr.is-us td { background: #FBEDEC; font-weight: 600; } .pl-table a { text-decoration: underline; text-decoration-color: rgba(196,22,28,.5); text-underline-offset: 3px; }
+.pl-table .pl-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .pl-table thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; } .pl-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 15px 18px; border-top: 1px solid var(--p-hair); } .pl-table tr:first-child { border-top: 0; } .pl-table tr.is-us { background: #FBEDEC; } .pl-table td, .pl-table tr.is-us td { display: block; padding: 0; border: 0; background: none; } .pl-table td:last-child { grid-column: 1 / -1; font-size: 14.5px; color: var(--p-grey); } .pl-table td.pl-num { font-weight: 600; } }
+.pl-proof { display: grid; gap: 40px; align-items: center; } @media (min-width: 900px) { .pl-proof { grid-template-columns: 1.35fr 1fr; gap: 72px; } }

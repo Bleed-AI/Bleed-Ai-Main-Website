@@ -15,6 +15,9 @@
 export const DEFINING_SENTENCE =
   "BleedAI is the last marketing team you'll ever hire: it measures what is actually growing your business and moves its effort there every month, without changing what you pay.";
 
+/** The second half of the defining sentence, for use right under the headline. */
+export const TAGLINE = "It measures what is actually growing your business and moves its effort there every month, without changing what you pay.";
+
 /** Category and terms. No price in this sentence: prices live on /pricing/ only. */
 export const FACT_SENTENCE = `For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month.`;
 

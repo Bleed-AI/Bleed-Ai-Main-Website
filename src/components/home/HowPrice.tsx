@@ -1,64 +1,32 @@
-import { FREE_EVERY, MIN_SLOTS, money, priceFor, SLOT_PRICE } from "@/lib/slots";
-import { PenTick, Sketch } from "./Pen";
+import { FREE_BUILD } from "@/lib/offer";
+import { Btn, Steps, TextLink, Ticks } from "@/components/paper/Pieces";
 import PhoneJourney from "./PhoneJourney";
 
 const STEPS = [
-  { n: "1", title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list." },
-  { n: "2", title: "We build it free, you decide", body: "We make it and send it to you. No card. If it is useful, you pick a plan." },
-  { n: "3", title: `Pick ${MIN_SLOTS} or more services. Every ${FREE_EVERY}th one is free.`, body: "Swap any service, any month. Same team, same price." },
+  { title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list." },
+  { title: "We build it free, you decide", body: "We make it and send it to you. No card. If it is useful, we talk about a plan." },
+  { title: "Then one team runs it every month", body: "One plan, one report. Each month the work moves to whatever is bringing you buyers." },
 ];
 
-export default function HowPrice() {
+/** How it works: three steps, a phone that plays them, and the free first build as the gift. */
+export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-white py-[72px] lg:py-[120px]">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.25fr_240px_1fr] lg:gap-10">
-        <div className="order-1 lg:order-none">
-          <h2 className="rv text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[#0E0E10] lg:text-[40px] lg:leading-[48px]">How it works.</h2>
-          <ol className="mt-10 space-y-8">
-            {STEPS.map((s, k) => (
-              <li key={s.n} data-i={k} className="how-step rv flex gap-5" style={{ "--d": `${k * 90}ms` } as React.CSSProperties}>
-                <Sketch as="span" v={k} className="step-n">
-                  {s.n}
-                </Sketch>
-                <div>
-                  <h3 className="text-[19px] font-semibold text-[#0E0E10]">{s.title}</h3>
-                  <p className="mt-1 text-[16px] text-[#5B5B66]">{s.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+    <section id="how-it-works" className="pp-sec">
+      <div className="pp-in hm-how">
+        <div className="hm-how-l">
+          <h2 className="pp-h2 rv">How it works.</h2>
+          <div className="mt-10"><Steps items={STEPS} /></div>
         </div>
-        <div className="order-2 flex justify-center lg:order-none"><PhoneJourney /></div>
-        <Sketch v={2} className="rv price-card order-3 lg:order-none">
-          <div className="usp-big">Every {FREE_EVERY}th service free.</div>
-          <p className="gift-line mt-2 flex items-center gap-2 text-[18px] font-semibold text-[#0E0E10]">
-            (That&apos;s our gift to you)
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C4161C" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M4.2 11.3 C 4.1 14.5, 4.4 17.6, 4.3 20.2 C 8.6 20.5, 15.4 20.4, 19.7 20.1 C 19.6 17.5, 19.8 14.4, 19.7 11.2" />
-              <g className="gift-lid">
-                <path d="M2.8 7.9 C 8 7.6, 16 7.7, 21.3 8 C 21.4 9.2, 21.3 10.3, 21.2 11.4 C 16 11.7, 8 11.6, 2.9 11.3 C 2.7 10.2, 2.7 9, 2.8 7.9 Z" />
-                <path d="M12 7.8 C 11.9 5.5, 12.1 3.5, 12 2.8" />
-                <path d="M12 7.8 C 10 7.6, 7.6 7.2, 7.5 5.4 C 7.5 3.7, 9.9 3.9, 12 7.8 C 14.1 3.9, 16.5 3.7, 16.5 5.4 C 16.4 7.2, 14 7.6, 12 7.8" />
-              </g>
-              <path d="M12 11.4 C 12.1 14.5, 11.9 17.6, 12 20.3" />
-            </svg>
-          </p>
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className="text-[32px] font-semibold leading-none tracking-[-0.03em] text-[#0E0E10]">{money(SLOT_PRICE)}</span>
-            <span className="text-[16px] text-[#5B5B66]">a service, a month</span>
-          </div>
-          <ul className="mt-7 space-y-3 text-[16px] text-[#0E0E10]">
-            {[`From ${money(priceFor(MIN_SLOTS))} a month for ${MIN_SLOTS}`, "Month to month, cancel any time"].map((x) => (
-              <li key={x} className="flex items-center gap-3">
-                <PenTick />
-                {x}
-              </li>
-            ))}
-          </ul>
-          <a href="/pricing/" className="hl-link mt-6 inline-block font-semibold text-[#0E0E10]">
-            See plans and prices
-          </a>
-        </Sketch>
+        <div className="flex justify-center"><PhoneJourney /></div>
+        <div className="pp-sheet hm-gift rv">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/paper/gift.webp" alt="" width={420} height={448} loading="lazy" />
+          <p className="hm-gift-t">Your first build is free.</p>
+          <p className="hm-gift-s">(That&apos;s our gift to you)</p>
+          <div className="mt-6"><Ticks items={["One finished piece, made for your company", "Yours to use, whatever you decide", "No card"]} /></div>
+          <div className="mt-7"><Btn href={FREE_BUILD.href}>{FREE_BUILD.label}</Btn></div>
+          <p className="mt-5 text-[15px]"><TextLink href="/pricing/">What a plan looks like after that</TextLink></p>
+        </div>
       </div>
     </section>
   );
