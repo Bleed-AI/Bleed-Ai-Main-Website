@@ -9,15 +9,15 @@ import "./penn.css";
  * changes mood, and in a few places he says one short line. He is always named as our AI assistant, has nothing to type
  * into, and can be sent away for the visit. He looks at the pointer, leans into the scroll, waves at the free build button
  * when someone reaches for it, and falls asleep when nothing happens. Poses are stepped like stop motion.
- * He keeps still and quiet beside client proof. On phones he only peeks in from the edge and never opens a note himself.
+ * He keeps still and quiet beside client proof. On phones he peeks in at the start and the end only, and never opens a note himself.
  * The motion library loads after the page is idle. Reduced motion: he changes mood, nothing else.
  */
 const NOTES: Record<string, { mood: Mood; line?: string }> = {
   hero: { mood: "waving" },
-  written: { mood: "reading", line: "Keep scrolling. At the end you can write your own name in." },
-  outcomes: { mood: "thinking", line: "Pick the one that hurts most. We can start there." },
+  written: { mood: "reading" },
+  outcomes: { mood: "thinking" },
   testimonials: { mood: "proud" },
-  how: { mood: "happy", line: "Step one is free. Really." },
+  how: { mood: "happy" },
   results: { mood: "reading" },
   founder: { mood: "waving", line: "That's Taha. He's the one you talk to on the call." },
   faq: { mood: "thinking" },
@@ -66,7 +66,7 @@ export default function Penn() {
       const k = (e.target as HTMLElement).dataset.penn!; if (!e.isIntersecting || k === keyRef.current) return;
       keyRef.current = k; setKey(k); hop();
       const line = NOTES[k]?.line; if (line && !phone && !said.current.has(k)) { said.current.add(k); say(line); } else say(null);
-      setAway(phone && k === "written");
+      setAway(phone ? k !== "hero" && k !== "close" : k === "written" && window.innerWidth < 1440);
     }), { rootMargin: "-45% 0px -45% 0px" });
     parts.forEach((p) => io.observe(p));
 
