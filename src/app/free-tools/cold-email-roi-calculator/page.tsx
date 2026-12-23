@@ -1,5 +1,4 @@
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import PaperShell from "@/components/paper-sub/PaperShell";
 import RoiCalculator from "@/components/RoiCalculator";
 import { generateMetadata as genMeta } from "@/lib/seo";
 
@@ -19,11 +18,8 @@ export const metadata = genMeta({
 
 export default function ColdEmailRoiCalculatorPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      {/* .bai-bg + CursorGlow now mounted site-wide in app/layout.tsx */}
-      <Navigation />
+    <PaperShell>
       <RoiCalculator />
-      <Footer />
-    </main>
+    </PaperShell>
   );
 }

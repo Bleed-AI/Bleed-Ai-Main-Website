@@ -82,28 +82,28 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
 
   if (state === "done") {
     return (
-      <div className="rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0b0b14)] p-6 sm:p-8" role="status">
-        <img src="/images/penn/face-celebrating.webp" alt="" width={64} height={64} className="mb-4 h-16 w-16 rounded-full" />
-        <h3 ref={doneRef} tabIndex={-1} className="font-display m-0 text-[24px] font-bold text-white outline-none">{C.doneTitle}</h3>
-        <p className="mb-0 mt-3 text-[15.5px] leading-relaxed text-[#c3c8dc]">{C.doneBody}</p>
+      <div className="ps-card ps-tape" role="status">
+        <svg className="ps-done-mark" viewBox="0 0 44 44" fill="none" stroke="var(--red)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 23 C 13 27, 16 31, 18 35 C 24 24, 30 15, 37 9" /></svg>
+        <h3 ref={doneRef} tabIndex={-1} className="ps-h2 m-0 outline-none" style={{ fontSize: 28, lineHeight: "34px" }}>{C.doneTitle}</h3>
+        <p className="ps-small mb-0 mt-3" style={{ fontSize: 16 }}>{C.doneBody}</p>
         {preview && (
-          <p className="mb-0 mt-3 rounded-xl bg-white/5 px-4 py-3 text-[14px] text-[#9099b8]">
+          <p className="ps-alert mb-0 mt-4" style={{ borderLeftColor: "var(--line-2, #d4d4da)" }}>
             Preview site: nothing was sent. On bleedai.com this goes to the team.
           </p>
         )}
-        <a href={BOOK.href} className="mt-5 inline-block text-[15px] font-semibold text-white underline decoration-[#ff5a52]/60 underline-offset-4 hover:decoration-[#ff5a52]">
+        <a href={BOOK.href} className="hl-link mt-5 inline-flex">
           {C.doneCall}
         </a>
       </div>
     );
   }
 
-  const field = "mt-2 w-full rounded-xl border border-[#2a2a3e] bg-[#0d0d16] px-4 py-3.5 text-[16px] text-white outline-none transition-colors placeholder:text-[#5d6280] focus:border-[#ff5a52]";
-  const lab = "block text-[15px] font-medium text-white";
-  const err = (show: boolean, msg: string) => (show ? <span className="mt-1.5 block text-[14px] text-[#ff6b67]">{msg}</span> : null);
+  const field = "ps-field";
+  const lab = "ps-lab";
+  const err = (show: boolean, msg: string) => (show ? <span className="ps-err">{msg}</span> : null);
 
   return (
-    <form onSubmit={submit} noValidate className={`rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0b0b14)] ${compact ? "p-5 sm:p-6" : "p-6 sm:p-8"}`} aria-label="Get your first build free">
+    <form onSubmit={submit} noValidate className={compact ? "ps-card" : "ps-card ps-tape"} aria-label="Get your first build free">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className={lab}>
           {C.fields.name}
@@ -123,21 +123,14 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
       </label>
       <fieldset className="mt-5 border-0 p-0">
         <legend className={lab}>{C.fields.want}</legend>
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {C.wants.map((w) => (
             <label
               key={w}
-              className={`flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-[15px] leading-snug transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1f6feb] ${
-                f.want === w ? "border-[#ff5a52] bg-[#B1130F]/15 text-white" : "border-[#2a2a3e] text-[#c3c8dc] hover:border-[#4a4f68]"
-              }`}
+              className={`ps-opt ${f.want === w ? "is-on" : ""}`}
             >
               <input type="radio" name="want" value={w} checked={f.want === w} onChange={set("want")} className="peer sr-only" />
-              <span
-                aria-hidden="true"
-                className={`mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${f.want === w ? "border-[#ff5a52]" : "border-[#4a4f68] bg-[#0d0d16]"}`}
-              >
-                {f.want === w && <span className="h-2 w-2 rounded-full bg-[#ff5a52]" />}
-              </span>
+              <span aria-hidden="true" className="ps-radio">{f.want === w && <i />}</span>
               <span>{w}</span>
             </label>
           ))}
@@ -150,15 +143,15 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
       </label>
       <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
       {failed && (
-        <p role="alert" className="mb-0 mt-6 rounded-xl bg-[#B1130F]/15 px-4 py-3 text-[15px] text-[#ffb3b0]">
+        <p role="alert" className="ps-alert">
           That did not reach us. Check your connection and press send again, or book 15 minutes with Taha instead. Everything you typed is still here.
         </p>
       )}
-      <p className="mb-0 mt-6 text-[15px] text-[#c3c8dc]">{C.replyLine}</p>
-      <button type="submit" className="btn-red mt-4 inline-flex w-full items-center justify-center gap-2 disabled:opacity-60 sm:w-auto" disabled={state === "sending"}>
+      <p className="ps-small mb-0 mt-6">{C.replyLine}</p>
+      <button type="submit" className="hl-btn mt-4 w-full sm:w-auto" disabled={state === "sending"}>
         {state === "sending" ? C.sending : C.submit} <span aria-hidden="true">&rarr;</span>
       </button>
-      <p className="mb-0 mt-4 text-[13.5px] text-[#7d84a3]">{C.privacy}</p>
+      <p className="ps-small mb-0 mt-4" style={{ fontSize: 14 }}>{C.privacy}</p>
     </form>
   );
 }

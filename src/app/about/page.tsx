@@ -1,5 +1,6 @@
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import PaperShell from "@/components/paper-sub/PaperShell";
+import { PenArrow } from "@/components/home/Pen";
+import HomeFounder from "@/components/home/HomeFounder";
 import { generateMetadata as genMeta } from "@/lib/seo";
 
 // About page (2026-11-11, Get cited part 2). One location story everywhere, Taha's ruling 2026-11-07:
@@ -28,89 +29,70 @@ const orgJsonLd = {
   sameAs: ["https://www.linkedin.com/company/bleedai", "https://clutch.co/profile/bleed-ai"],
 };
 
+// Facts for people and AI assistants. Same facts as before, said once each (the founding year is in the founder line).
 const facts: [string, string][] = [
   ["What we are", "A done-for-you marketing team for small B2B companies, 2 to 60 people."],
-  ["What we run", "Cold email campaigns with replies handled, LinkedIn outreach and founder posts, articles, and AI search visibility (getting named by ChatGPT, Claude, Perplexity and Google AI)."],
+  ["What we run", "Cold email with replies handled, LinkedIn outreach and founder posts, articles, and AI search visibility (getting named by ChatGPT, Claude, Perplexity and Google AI)."],
   ["How we price it", "$495 a service a month, every 4th service free, month to month, minimum 4 services. Your first build is free."],
   ["Where we are", "We're a Wyoming-registered LLC and the team works remotely."],
-  ["Founded", "2021"],
 ];
 
-const team: { name: string; role: string; line: string }[] = [
-  { name: "Taha Anwar", role: "Founder", line: "Built AI systems and taught them to more than a million students before Bleed AI. Runs strategy, offers and every client's direction." },
-  { name: "Sophiya Imran", role: "Commercial and client strategy", line: "Onboarding, campaign strategy, client reporting and the commercial side." },
-  { name: "Shahwaiz", role: "Infrastructure", line: "Sending domains and mailboxes, deliverability, automations and the systems the campaigns run on." },
+const team: { name: string; role: string }[] = [
+  { name: "Sophiya Imran", role: "Client strategy and the commercial side" },
+  { name: "Shahwaiz", role: "Domains, mailboxes, deliverability and automations" },
 ];
 
 export default function AboutPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
+    <PaperShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
 
-      <section className="relative pt-12 pb-24 lg:pt-16 lg:pb-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-white/85">
-          <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-3">About</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-6">
-            A small team that runs your marketing for you
-          </h1>
-          <p className="text-[17px] leading-[1.75] mb-10">
-            Bleed AI is a done-for-you marketing team for small B2B companies. We pick the services that fit where you are,
-            run them every month, and swap out whatever is not moving for the next best one. AI agents do most of the
-            production; you approve every piece before it goes out.
-          </p>
+      <section className="ps-hero ps-wrap">
+        <h1 className="ps-h1 ps-narrow">A small team that runs your marketing for you</h1>
+        <p className="ps-lead mt-6">
+          Stop hiring a different team for every channel. We run all of it, and you only deal with us. AI agents do the
+          production; you approve every piece before it goes out.
+        </p>
+      </section>
 
-          <dl className="divide-y divide-white/10 border-y border-white/10 mb-14">
+      <HomeFounder creds={false} short />
+
+      <section className="ps-blk ps-wrap">
+        <div className="ps-card ps-tape" style={{ maxWidth: 880 }}>
+          <dl className="ps-facts">
             {facts.map(([k, v]) => (
-              <div key={k} className="grid sm:grid-cols-[180px_1fr] gap-1 sm:gap-6 py-4">
-                <dt className="text-sm uppercase tracking-[0.12em] text-white/45">{k}</dt>
-                <dd className="text-[15px] leading-[1.7] text-white/85">{v}</dd>
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
               </div>
             ))}
           </dl>
-
-          <h2 className="font-display text-2xl font-semibold text-white mb-6">The team</h2>
-          <div className="grid gap-6 mb-14">
-            {team.map((p, i) => (
-              <div key={p.name} className="flex gap-5 items-start rounded-2xl border border-white/10 p-5">
-                {i === 0 ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src="/images/taha-anwar.png" alt="Taha Anwar, founder of Bleed AI" className="w-16 h-16 rounded-full object-cover" />
-                ) : (
-                  <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white/70 font-semibold">
-                    {p.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
-                  </div>
-                )}
-                <div>
-                  <p className="text-white font-semibold">
-                    {p.name} <span className="text-white/45 font-normal">· {p.role}</span>
-                  </p>
-                  <p className="text-[15px] leading-[1.7] text-white/75 mt-1">{p.line}</p>
-                  {i === 0 && (
-                    <a href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer" className="text-sm text-[#ff6b67] hover:underline mt-2 inline-block">
-                      Taha on LinkedIn
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="font-display text-2xl font-semibold text-white mb-4">Where to check us</h2>
-          <ul className="space-y-2 text-[15px] leading-[1.7] mb-14">
-            <li>Pricing, in full: <a className="text-[#ff6b67] hover:underline" href="/pricing/">bleedai.com/pricing</a></li>
-            <li>Client results and video testimonials: <a className="text-[#ff6b67] hover:underline" href="/#results-section">bleedai.com, results</a></li>
-            <li>Reviews: <a className="text-[#ff6b67] hover:underline" href="https://clutch.co/profile/bleed-ai" target="_blank" rel="noopener noreferrer">Clutch</a></li>
-            <li>Company page: <a className="text-[#ff6b67] hover:underline" href="https://www.linkedin.com/company/bleedai" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          </ul>
-
-          <a href="/free-build/" className="inline-block rounded-full bg-[#ff6b67] text-white font-semibold px-6 py-3 hover:opacity-90">
-            Get your first build free
-          </a>
         </div>
       </section>
 
-      <Footer />
-    </main>
+      <section className="ps-blk ps-wrap">
+        <div className="flex flex-wrap gap-4">
+          {team.map((p, i) => (
+            <div key={p.name} className={`ps-card ${i % 2 ? "ps-tilt-b" : "ps-tilt-a"}`} style={{ padding: "18px 22px", maxWidth: 420 }}>
+              <p className="ps-h3 m-0">{p.name}</p>
+              <p className="ps-small m-0 mt-1">{p.role}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="ps-blk ps-wrap ps-last">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="/free-build/" className="hl-btn">
+            Get your first build free
+            <PenArrow className="btn-arrow" />
+          </a>
+          <a className="hl-link" href="/pricing/">Pricing</a>
+          <a className="hl-link" href="/#results-section">Results</a>
+          <a className="hl-link" href="https://clutch.co/profile/bleed-ai" target="_blank" rel="noopener noreferrer">Clutch</a>
+          <a className="hl-link" href="https://www.linkedin.com/company/bleedai" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </section>
+    </PaperShell>
   );
 }
