@@ -1,12 +1,14 @@
 .fig { margin: 0; }
 .fig svg { display: block; width: 100%; height: auto; }
-.on { fill: #17171A; }
+.on { fill: var(--p-red); }
+.mid { fill: #8F8877; }
 .off { fill: #E6E0D3; }
-.fig figcaption { display: flex; gap: 28px; margin-top: 16px; font-size: 16px; }
+.fig figcaption { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 16px; font-size: 16px; }
 .fig figcaption span { display: inline-flex; align-items: center; gap: 10px; }
-.kOn, .kOff { width: 15px; height: 15px; border-radius: 2px; background: #17171A; rotate: 3deg; }
+.kOn, .kMid, .kOff { width: 15px; height: 15px; border-radius: 2px; background: var(--p-red); rotate: 3deg; }
+.kMid { background: #8F8877; }
 .kOff { background: #E6E0D3; rotate: -3deg; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .off { transition: fill .5s calc(500ms + var(--t)); }
-  .fig:not(:global(.in)) .off { fill: #17171A; }
+  .off, .mid { transition: fill .5s calc(500ms + var(--t)); }
+  .fig:not(:global(.in)) .off, .fig:not(:global(.in)) .mid { fill: var(--p-red); }
 }

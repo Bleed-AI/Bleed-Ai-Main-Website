@@ -17,12 +17,12 @@ const num = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 
 // the interested rate is kept in tenths of a percent, so the sums stay exact
 const SLIDERS: { key: Key; label: string; min: number; max: number; step: number; show: (v: number) => string }[] = [
   { key: "people", label: "People you write to each month", min: 750, max: 12500, step: 250, show: num },
-  { key: "reply", label: "Who answer and are interested", min: 2, max: 15, step: 1, show: (v) => `${(v / 10).toFixed(1)}%` },
+  { key: "reply", label: "Who answer and are interested", min: 1, max: 15, step: 1, show: (v) => `${(v / 10).toFixed(1)}%` },
   { key: "book", label: "Of those, who book a meeting", min: 10, max: 50, step: 1, show: (v) => `${v}%` },
   { key: "close", label: "Of those, who become a client", min: 5, max: 45, step: 1, show: (v) => `${v}%` },
   { key: "worth", label: "What one client is worth to you", min: 1000, max: 25000, step: 500, show: usd },
 ];
-const START: Numbers = { people: 3000, reply: 5, book: 25, close: 25, worth: 5000 };
+const START: Numbers = { people: 3000, reply: 3, book: 25, close: 25, worth: 5000 };
 const sums = (n: Numbers) => {
   const replies = (n.people * n.reply) / 1000, meetings = (replies * n.book) / 100, clients = (meetings * n.close) / 100, month = clients * n.worth;
   return { replies, meetings, clients, month, year: month * 12 };

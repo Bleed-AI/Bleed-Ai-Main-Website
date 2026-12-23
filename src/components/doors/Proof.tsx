@@ -17,6 +17,8 @@ export function MartijnVideo() {
           <iframe src={`https://www.youtube-nocookie.com/embed/${VIDEO}?autoplay=1&rel=0`} title="Martijn Versteeg on working with Bleed AI" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
         ) : (
           <a href={`https://www.youtube.com/watch?v=${VIDEO}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setPlay(true); }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <span className={p.photo}><img src="/images/home/client-martijn.webp" alt="" width={260} height={260} loading="lazy" /></span>
             <span className={p.play} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.500C12 7 16 9.300 20 12C15.500 15 11.500 17.300 7 19.500C6.500 14 6.500 9.500 7 4.500Z" /></svg></span>
             <span className={p.who}><b>Martijn Versteeg</b><span>Group Effort. Play the video</span></span>
           </a>
