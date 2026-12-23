@@ -56,7 +56,7 @@ export default function Page() {
       <Months id={ID} title="Eight posts in month one, too." seed={9} />
 
       <Straight title="Your part, and what is out of our hands."
-        need={["A short kickoff call, and any old posts or call recordings that sound like you", "A yes or a change on each post before it goes out", "Your profile connected, or you press post yourself. We agree on that in month one"]}
+        need={["A short kickoff call, and any old posts or call recordings that sound like you", "A yes or a change on each post before it goes out", "Your profile connected, or you press post yourself"]}
         wont={["A number of likes or followers. Good posts go quiet sometimes", "That one post brings a customer. We look at what the whole month did", "That what worked in March works in June. We change the mix when the numbers do"]}
       />
       <GoesWith id={ID} title="Somebody has to see them." line="Buyer network growth puts the people you sell to in front of your posts. Lead magnet posts and engager follow-up turn a reader into a conversation." />

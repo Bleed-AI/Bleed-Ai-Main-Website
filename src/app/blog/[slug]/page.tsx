@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { generateMetadata as buildMeta } from '@/lib/seo';
+import { FOUNDER_ID, generateMetadata as buildMeta, ORG_ID } from '@/lib/seo';
 import { getAllPostSlugs, getPost, getRelatedPosts } from '@/lib/blog';
 import { FinalCta, PaperShell } from '@/components/paper';
 import ArticleBody from '@/components/reading/ArticleBody';
@@ -66,10 +66,13 @@ export default async function BlogPostPage({
     author: {
       '@type': 'Person',
       name: post.author,
-      ...(post.author === 'Taha Anwar' ? { url: 'https://www.linkedin.com/in/taha-outbound' } : {}),
+      ...(post.author === 'Taha Anwar'
+        ? { '@id': FOUNDER_ID, url: 'https://bleedai.com/about/', sameAs: ['https://www.linkedin.com/in/taha-outbound'] }
+        : {}),
     },
     publisher: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: 'BleedAI',
       logo: {
         '@type': 'ImageObject',

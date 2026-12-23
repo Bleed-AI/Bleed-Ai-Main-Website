@@ -68,10 +68,8 @@ export default function LinkedinAuthorityPage() {
       </Section>
 
       <Section id="follow">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
-          <SectionHead title="A like is a small thing. We treat it like one." sub="Most people who react to a post will never buy from you: students, recruiters, friends, other agencies. We look at every one of them and write to the few who could. One short message about the thing they liked, with no pitch in it." />
-          <p className="rv text-[17px] leading-[1.6]"><TextLink href={slotHref("post-engagers")}>See how we pick three people out of twelve</TextLink></p>
-        </div>
+        <SectionHead title="Twelve people liked it. Three get a message." sub="Most people who react to a post will never buy from you: students, recruiters, friends, other agencies. We look at every one of them and write to the few who could. One short message about the thing they liked, with no pitch in it." />
+        <p className="mt-6 text-[17px] leading-[1.6]"><TextLink href={slotHref("post-engagers")}>See how we pick the three</TextLink></p>
       </Section>
 
       <Section id="packages">

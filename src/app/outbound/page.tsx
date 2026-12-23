@@ -22,7 +22,7 @@ const campaigns = [
   { name: "Explainer videos for software founders", sent: "423 people written to, all of whom had just launched something.", got: "48", what: "wrote back" },
 ];
 const quotes = [
-  { q: "I don't need to worry about anything and you actually challenge me which is good.", who: "Martijn Versteeg, Group Effort", from: "on video", href: "https://www.youtube.com/watch?v=ze3G9OwQcUg" },
+  { q: "Communication and speed is super relevant, and those are really good with Bleed. And what I found is I don't need to worry about anything.", who: "Martijn Versteeg, Group Effort", from: "on video", href: "https://www.youtube.com/watch?v=ze3G9OwQcUg" },
   { q: "Great job on the emails boss. I have a letter of intent coming from a big player!", who: "John Speights, JAMS Media", from: "in a message" },
   { q: "They went above and beyond.", who: "Ahmad Jabbir", from: "on Clutch, December 2025", href: "https://clutch.co/profile/bleed-ai" },
 ];

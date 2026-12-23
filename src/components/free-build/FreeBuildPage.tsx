@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Btn, PaperShell, Section, SectionHead, Strip } from "@/components/paper";
 import PaperClock from "@/components/doors/PaperClock";
-import { Scores, VideoPrints } from "@/components/doors/Proof";
+import { JabbirReview, MartijnVideo, Scores, SpeightsMessage } from "@/components/doors/Proof";
 import { ENDING, FREE_BUILD } from "@/lib/offer";
 import { FREE_BUILD_PAGE as C } from "@/lib/free-build";
 import FreeBuildForm from "./FreeBuildForm";
@@ -42,10 +42,7 @@ export default function FreeBuildPage({ path }: { path: string }) {
           <p className="pp-sub mt-5 max-w-[560px]">{C.sub}</p>
         </div>
         <div className={s.word}>
-          <figure>
-            <blockquote>&ldquo;Great job on the emails boss. I have a letter of intent coming from a big player!&rdquo;</blockquote>
-            <figcaption>John Speights, JAMS Media</figcaption>
-          </figure>
+          <JabbirReview plain />
           <Scores />
         </div>
       </header>
@@ -66,13 +63,16 @@ export default function FreeBuildPage({ path }: { path: string }) {
 
       <Section id="catch">
         <div className={s.catch}>
-          <SectionHead title="What's the catch?" />
-          <div className={`${s.say} rv`}>
-            <p>We sell a monthly plan. A finished piece with your company on it shows you what a month of that looks like, so we make one and let you judge.</p>
-            <p>Afterwards we ask for 15 minutes with Taha, and maybe for an honest review. Say no to both and the piece is still yours.</p>
+          <div>
+            <SectionHead title="What's the catch?" />
+            <div className={`${s.say} rv`}>
+              <p>We sell a monthly plan. A finished piece with your company on it shows you what a month of that looks like, so we make one and let you judge.</p>
+              <p>Afterwards we ask for 15 minutes with Taha, and maybe for an honest review. Say no to both and the piece is still yours.</p>
+            </div>
+            <div className="mt-12"><SpeightsMessage /></div>
           </div>
+          <MartijnVideo />
         </div>
-        <VideoPrints />
       </Section>
 
       <section id="final-cta" className="pp-sec" style={{ paddingBottom: "clamp(72px, 9vw, 112px)" }}>
