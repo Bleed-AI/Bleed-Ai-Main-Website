@@ -25,7 +25,7 @@ const CAMPAIGNS = [
       { v: "5.11%", l: "Reply rate" },
       { v: "32.13%", l: "Positive replies" },
     ],
-    image: "https://calculator.bleedai.com/campaign-results/coaching-offer.png",
+    image: "/images/coaching-offer.png",
   },
   {
     title: "Paid events tickets offer",
@@ -52,35 +52,34 @@ const CAMPAIGNS = [
 export default function OutboundProof() {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <section className="px-5 py-16 sm:px-8 sm:py-24">
-      <div className="mx-auto max-w-6xl">
+    <section className="ps-sec">
+      <div className="ps-wrap">
         <SectionHead
-          label="Proof"
           title={
             <>
-              Real campaigns. <em className="hd-em">Real numbers.</em>
+              Real campaigns. <span className="hd-em">Real numbers.</span>
             </>
           }
-          sub="Outbound is where we started. These are screenshots from campaigns we ran, straight from the sending dashboard. Tap one to see it full size."
+          sub="Screenshots from campaigns we ran, straight from the sending dashboard. Tap one to see it full size."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CAMPAIGNS.map((c, i) => (
             <Reveal
               key={c.title}
               delay={i * 70}
-              className="flex flex-col overflow-hidden rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0b0b14)] transition-colors hover:border-[#B1130F]/40"
+              className={`ps-card ps-taped ${i % 2 ? "ps-tilt-b" : "ps-tilt-a"} flex flex-col`}
             >
               <div className="p-5">
-                <div className="text-[13px] font-semibold text-[#c3c8dc]">{c.title}</div>
+                <div className="text-[14px] font-semibold text-[color:var(--sub)]">{c.title}</div>
                 <div className="mt-3 flex items-baseline gap-2">
-                  <span className="font-display text-[44px] font-bold leading-none text-white">{c.opps}</span>
-                  <span className="text-[13px] text-[#9099b8]">opportunities</span>
+                  <span className="text-[44px] font-semibold leading-none tracking-[-0.03em] text-[color:var(--ink)]">{c.opps}</span>
+                  <span className="text-[14px] text-[color:var(--sub)]">opportunities</span>
                 </div>
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/5 pt-3">
+                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[color:var(--border)] pt-3">
                   {c.stats.map((s) => (
                     <div key={s.l}>
-                      <div className="text-[14.5px] font-bold text-white tabular-nums">{s.v}</div>
-                      <div className="text-[10.5px] leading-tight text-[#9099b8]">{s.l}</div>
+                      <div className="text-[14.5px] font-semibold text-[color:var(--ink)] tabular-nums">{s.v}</div>
+                      <div className="text-[11.5px] leading-tight text-[color:var(--sub)]">{s.l}</div>
                     </div>
                   ))}
                 </div>
@@ -88,12 +87,12 @@ export default function OutboundProof() {
               <button
                 type="button"
                 onClick={() => setOpen(c.image)}
-                className="group mt-auto block border-t border-white/5 bg-[#0b0b12] p-3"
+                className="ps-shot group mt-auto"
                 aria-label={`Open the ${c.title} screenshot`}
               >
-                <span className="block overflow-hidden rounded-lg border border-white/10">
+                <span className="block overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.image} alt={`${c.title} campaign dashboard`} loading="lazy" className="h-[120px] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                  <img src={c.image} alt={`${c.title} campaign dashboard`} loading="lazy" width={600} height={120} />
                 </span>
               </button>
             </Reveal>
@@ -102,14 +101,14 @@ export default function OutboundProof() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
-          <button type="button" className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white" aria-label="Close">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[color-mix(in_srgb,var(--ink)_90%,transparent)] p-4" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
+          <button type="button" className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--bg)_15%,transparent)] text-[color:var(--bg)]" aria-label="Close">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={open} alt="Campaign dashboard" className="max-h-[85vh] max-w-full rounded-xl bg-white object-contain" onClick={(e) => e.stopPropagation()} />
+          <img src={open} alt="Campaign dashboard" className="max-h-[85vh] max-w-full rounded-xl bg-[color:var(--bg)] object-contain" onClick={(e) => e.stopPropagation()} />
         </div>
       )}
     </section>

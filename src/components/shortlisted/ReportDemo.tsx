@@ -69,7 +69,7 @@ export default function ReportDemo() {
   const area = `${path} L${pts[pts.length - 1][0].toFixed(1)},${H - pad} L${pad},${H - pad} Z`;
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,#12121b,#0b0b12)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+    <div ref={ref} className="pp-mock overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,#12121b,#0b0b12)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] bg-white/[0.02] px-4 py-3 sm:px-6">
         <div>
           <div className="text-[14px] font-semibold text-white">AI search report, month 6</div>

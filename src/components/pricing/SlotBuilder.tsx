@@ -675,7 +675,7 @@ export default function SlotBuilder() {
   });
 
   return (
-    <section id="builder" ref={sectionRef} className="sec scroll-mt-20 !overflow-visible !pb-28 lg:!pb-20">
+    <section id="builder" ref={sectionRef} className="sec scroll-mt-20">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(177,19,15,0.6),transparent)]" />
       <div className="sec-inner">
         <div className="sec-label">Build your own</div>

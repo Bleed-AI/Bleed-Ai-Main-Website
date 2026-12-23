@@ -63,7 +63,7 @@ export default function LeadMagnetCalc({ onCapture }: { onCapture?: () => void }
   const monthShare = held / ((revenue * 1_000_000) / 12);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,#12121b,#0b0b12)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+    <div className="pp-mock overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,#12121b,#0b0b12)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
       <style>{`
         .lm-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 9999px; background: #eafff6; border: 3px solid #10b981; box-shadow: 0 0 12px rgba(16,185,129,.6); cursor: pointer; }
         .lm-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 9999px; background: #eafff6; border: 3px solid #10b981; cursor: pointer; }

@@ -6,10 +6,8 @@
 // Invented people, labelled Example.
 
 import { useEffect, useState } from "react";
-import SlotChip from "@/components/slots/SlotChip";
 import { slotById } from "@/lib/slots";
 import { SYS_FONT } from "@/components/shortlisted/BrowserFrame";
-import { ExampleTag } from "@/components/shortlisted/ui";
 import { useOnceInView } from "@/components/outbound/useOnceInView";
 
 const PEOPLE = [
@@ -49,29 +47,25 @@ export default function NetworkInvites() {
   return (
     <div ref={ref} className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr]">
       <div>
-        <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff5a52]">Buyer network growth</div>
-        <h2 className="font-display text-[30px] font-bold leading-[1.1] text-white sm:text-[42px]">
-          Your posts only work if <em className="hd-em">buyers see them.</em>
+        <h2 className="ps-h2">
+          Your posts only work if <span className="hd-em">buyers see them.</span>
         </h2>
-        <p className="mt-4 text-[15.5px] leading-relaxed text-[#9099b8] sm:text-[17px]">
+        <p className="ps-sub">
           Most founders post to a network of old classmates, recruiters and vendors. We grow yours with the exact people you sell to, every week, so each post lands in front of a buyer.
         </p>
-        <div className="mt-6 rounded-2xl border border-[#1f1f30] bg-[#0d0d16] p-5">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#9099b8]">Every week</div>
-          <p className="mt-1.5 text-[15px] leading-snug text-white">{s.monthly}.</p>
-          <div className="mt-3">
-            <SlotChip id="network-growth" size="sm" />
-          </div>
+        <div className="ps-sheet mt-8 p-5">
+          <div className="text-[14px] font-semibold text-[color:var(--sub)]">Every week</div>
+          <p className="mt-1.5 text-[16px] leading-snug text-[color:var(--ink)]">{s.monthly}.</p>
         </div>
       </div>
 
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-semibold text-white">What you see on your LinkedIn</span>
-          <ExampleTag>Example</ExampleTag>
+          <span className="text-[14px] font-semibold text-[color:var(--ink)]">What you see on your LinkedIn</span>
+          <span className="ps-ex">Example</span>
         </div>
         <div
-          className="overflow-hidden rounded-xl bg-white text-[#191919] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(0,0,0,0.08)]"
+          className="ps-window overflow-hidden bg-white text-[#191919]"
           style={{ fontFamily: SYS_FONT }}
         >
           <div className="flex items-center justify-between px-4 pb-0 pt-3.5">
@@ -105,7 +99,7 @@ export default function NetworkInvites() {
             })}
           </ul>
         </div>
-        <p className="text-[12.5px] text-white/50">Every invitation goes to someone who fits your buyer. A short note goes with each one.</p>
+        <p className="text-[13px] text-[color:var(--sub)]">Every invitation goes to someone who fits your buyer. A short note goes with each one.</p>
       </div>
     </div>
   );

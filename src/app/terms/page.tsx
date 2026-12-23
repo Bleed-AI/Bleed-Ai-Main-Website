@@ -1,5 +1,8 @@
 import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import FooterCompact from "@/components/FooterCompact";
+import { jakarta } from "../blog/_paper/font";
+import "../home-light.css";
+import "../blog/_paper/paper-sub.css";
 import { generateMetadata as genMeta } from "@/lib/seo";
 
 export const metadata = genMeta({
@@ -21,28 +24,29 @@ const CONTACT_EMAIL = "contact@bleedai.com";
 
 export default function TermsPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
+    <div className={`${jakarta.variable} bai-jakarta`}>
+    <main className="bai bai-light ps relative overflow-x-clip">
+      <Navigation light />
 
-      <section className="relative pt-12 pb-24 lg:pt-16 lg:pb-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-white/85">
-          <div className="mb-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-3">
+      <section className="ps-wrap ps-top ps-end">
+        <div className="ps-legal">
+          <div className="ps-lhead">
+            <p className="k">
               Legal
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-3">
+            <h1 className="ps-h1">
               Terms &amp; Conditions
             </h1>
-            <p className="text-sm text-white/50">
+            <p className="d">
               Last updated: {LAST_UPDATED}
             </p>
           </div>
 
-          <div className="prose-legal space-y-8 text-[15px] leading-[1.75]">
+          <div className="ps-legal-body">
             <p>
               These Terms &amp; Conditions (&quot;Terms&quot;) govern your
               access to and use of the website{" "}
-              <a href="https://bleedai.com/" className="text-[#ff6b67] hover:underline">
+              <a href="https://bleedai.com/">
                 bleedai.com
               </a>{" "}
               (the &quot;Site&quot;) and any marketing, consulting, or outbound
@@ -53,7 +57,7 @@ export default function TermsPage() {
               you do not agree, do not use the Site or Services.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               1. Eligibility
             </h2>
             <p>
@@ -63,7 +67,7 @@ export default function TermsPage() {
               represent and warrant that you meet these requirements.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               2. Our Services
             </h2>
             <p>
@@ -82,10 +86,10 @@ export default function TermsPage() {
               discontinuance.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               3. Engagements &amp; payments
             </h2>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 <strong>Scope &amp; fees:</strong> The scope, fees, and payment
                 schedule for each paid engagement will be set out in your SOW,
@@ -114,11 +118,11 @@ export default function TermsPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               4. Your responsibilities
             </h2>
             <p>You agree to:</p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 Provide accurate, complete, and timely information, materials,
                 assets, approvals, and access needed for us to deliver the
@@ -142,11 +146,11 @@ export default function TermsPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               5. Prohibited use of the Site
             </h2>
             <p>You will not:</p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 Reverse engineer, scrape, harvest, or systematically extract
                 content from the Site.
@@ -168,7 +172,7 @@ export default function TermsPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               6. Intellectual property
             </h2>
             <p>
@@ -178,7 +182,7 @@ export default function TermsPage() {
               by copyright, trademark, and other intellectual-property laws.
               Except as expressly permitted by these Terms or an SOW:
             </p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 We grant you a limited, non-exclusive, non-transferable,
                 revocable license to view the Site for lawful, non-commercial
@@ -195,7 +199,7 @@ export default function TermsPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               7. Testimonials, case studies &amp; publicity
             </h2>
             <p>
@@ -206,7 +210,7 @@ export default function TermsPage() {
               such references from future materials.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               8. No guaranteed results
             </h2>
             <p>
@@ -220,7 +224,7 @@ export default function TermsPage() {
               performance and are not a promise of future results.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               9. Third-party services &amp; links
             </h2>
             <p>
@@ -232,7 +236,7 @@ export default function TermsPage() {
               your own risk and subject to that third party&apos;s terms.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               10. Disclaimers
             </h2>
             <p>
@@ -244,7 +248,7 @@ export default function TermsPage() {
               OR ERROR-FREE OPERATION.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               11. Limitation of liability
             </h2>
             <p>
@@ -270,7 +274,7 @@ export default function TermsPage() {
               TO THE FULLEST EXTENT PERMITTED BY LAW.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               12. Indemnification
             </h2>
             <p>
@@ -284,7 +288,7 @@ export default function TermsPage() {
               or (d) your use of the Site or Services in violation of law.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               13. Confidentiality
             </h2>
             <p>
@@ -297,10 +301,10 @@ export default function TermsPage() {
               received from a third party, or required to be disclosed by law.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               14. Term &amp; termination
             </h2>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 These Terms apply while you use the Site or Services and
                 continue for provisions that by their nature should survive
@@ -319,7 +323,7 @@ export default function TermsPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               15. Governing law &amp; disputes
             </h2>
             <p>
@@ -333,7 +337,7 @@ export default function TermsPage() {
               a claim in your local courts.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               16. Changes to these Terms
             </h2>
             <p>
@@ -344,14 +348,14 @@ export default function TermsPage() {
               constitutes acceptance of the updated Terms.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               17. Miscellaneous
             </h2>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 <strong>Entire agreement:</strong> These Terms, together with
                 our{" "}
-                <a href="/privacy-policy/" className="text-[#ff6b67] hover:underline">
+                <a href="/privacy-policy/">
                   Privacy Policy
                 </a>{" "}
                 and any applicable SOW, constitute the entire agreement between
@@ -377,19 +381,19 @@ export default function TermsPage() {
               </li>
               <li>
                 <strong>Notices:</strong> Legal notices to us must be sent to{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+                <a href={`mailto:${CONTACT_EMAIL}`}>
                   {CONTACT_EMAIL}
                 </a>
                 .
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               18. Contact us
             </h2>
             <p>
               Questions about these Terms? Contact us at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
               .
@@ -398,7 +402,10 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <Footer />
     </main>
+    <div className="bai">
+      <FooterCompact />
+    </div>
+    </div>
   );
 }

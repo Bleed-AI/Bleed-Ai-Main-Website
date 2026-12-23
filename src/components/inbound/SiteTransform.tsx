@@ -201,7 +201,7 @@ export default function SiteTransform() {
 
       <div
         ref={box}
-        className="relative cursor-ew-resize select-none overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95)]"
+        className="pp-mock relative cursor-ew-resize select-none overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.95)]"
         style={{ touchAction: "pan-y" }}
         onPointerDown={(e) => {
           dragging.current = true;

@@ -2,7 +2,7 @@
 const css = `
 @keyframes prPop { 0% { transform: scale(.35); opacity: 0 } 70% { transform: scale(1.08); opacity: 1 } 100% { transform: scale(1) } }
 @keyframes prFlip {
-  0% { transform: perspective(320px) rotateY(180deg) scale(.7); background: rgba(177,19,15,.35); border-color: #B1130F; }
+  0% { transform: perspective(320px) rotateY(180deg) scale(.7); }
   55% { transform: perspective(320px) rotateY(-14deg) scale(1.18); }
   100% { transform: perspective(320px) rotateY(0) scale(1); }
 }
@@ -11,12 +11,12 @@ const css = `
 @keyframes prFlash { 0% { opacity: 0; transform: translateY(6px) } 12% { opacity: 1; transform: none } 85% { opacity: 1 } 100% { opacity: 0; transform: translateY(-6px) } }
 @keyframes prChild { 0% { opacity: 0; transform: translateY(-8px) } 100% { opacity: 1; transform: none } }
 @keyframes prRise { 0% { opacity: 0; transform: translateY(14px) } 100% { opacity: 1; transform: none } }
-@keyframes prGlow { 0% { text-shadow: 0 0 0 rgba(52,211,153,0) } 30% { text-shadow: 0 0 22px rgba(52,211,153,.9); color: #6ee7b7 } 100% { text-shadow: 0 0 0 rgba(52,211,153,0) } }
+@keyframes prGlow { 0% { color: inherit } 30% { color: var(--red, #C4161C) } 100% { color: inherit } }
 @keyframes prBump { 0% { transform: scale(1) } 35% { transform: scale(1.06) } 100% { transform: scale(1) } }
 .pr-pop { animation: prPop .42s cubic-bezier(.2,1.3,.4,1) both; }
 .pr-flip { animation: prFlip .75s cubic-bezier(.2,.9,.3,1.15) both; }
-.pr-ring { position: absolute; inset: -3px; border-radius: 8px; border: 2px solid #34d399; pointer-events: none; animation: prRing .9s ease-out forwards; }
-.pr-spark { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 9999px; background: #34d399; box-shadow: 0 0 8px #34d399; pointer-events: none; animation: prSpark .8s ease-out forwards; }
+.pr-ring { position: absolute; inset: -3px; border-radius: 8px; border: 2px solid var(--red, #C4161C); pointer-events: none; animation: prRing .9s ease-out forwards; }
+.pr-spark { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 9999px; background: var(--red, #C4161C); pointer-events: none; animation: prSpark .8s ease-out forwards; }
 .pr-flash { animation: prFlash 2.2s ease forwards; }
 .pr-child-in { animation: prChild .38s ease-out both; }
 .pr-rise { animation: prRise .5s cubic-bezier(.2,.8,.3,1) both; }

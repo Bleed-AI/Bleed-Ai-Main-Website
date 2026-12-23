@@ -1,5 +1,4 @@
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import PaperShell from "@/components/paper-sub/PaperShell";
 import { generateMetadata as genMeta } from "@/lib/seo";
 
 export const metadata = genMeta({
@@ -14,18 +13,12 @@ const CONTACT_EMAIL = "contact@bleedai.com";
 
 export default function ClientAppPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
+    <PaperShell>
+      <section className="ps-hero ps-wrap ps-last">
+        <div className="ps-narrow">
+          <h1 className="ps-h1 mb-10">The BleedAI client app</h1>
 
-      <section className="relative pt-12 pb-24 lg:pt-16 lg:pb-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-white/85">
-          <div className="mb-10">
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-3">
-              The BleedAI client app
-            </h1>
-          </div>
-
-          <div className="prose-legal space-y-8 text-[15px] leading-[1.75]">
+          <div className="ps-prose">
             <p>
               Every BleedAI client gets a private space at app.bleedai.com
               where they see everything we do for them: the plan and services
@@ -38,7 +31,7 @@ export default function ClientAppPage() {
               their results live in, so their space shows real numbers instead
               of our reports:
             </p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 <strong>Google Calendar</strong> (read only): the meetings we
                 booked for them, and no follow-up to anyone who has already
@@ -60,10 +53,7 @@ export default function ClientAppPage() {
             <p>
               Every connection is the client&apos;s choice, read only, and can
               be removed from the app at any time. How we handle Google data:{" "}
-              <a
-                href="https://bleedai.com/privacy-policy"
-                className="text-[#ff6b67] hover:underline"
-              >
+              <a href="https://bleedai.com/privacy-policy" className="ps-a">
                 Privacy policy
               </a>
               .
@@ -71,15 +61,13 @@ export default function ClientAppPage() {
 
             <p>
               Questions:{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="ps-a">
                 {CONTACT_EMAIL}
               </a>
             </p>
           </div>
         </div>
       </section>
-
-      <Footer />
-    </main>
+    </PaperShell>
   );
 }

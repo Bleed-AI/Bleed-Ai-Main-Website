@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { generateMetadata as buildMeta } from '@/lib/seo';
 import { getAllPosts, lastChanged } from '@/lib/blog';
 import Navigation from '@/components/Navigation';
-import BackgroundOrbs from '@/components/BackgroundOrbs';
-import Footer from '@/components/Footer';
+import FooterCompact from '@/components/FooterCompact';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
+import { jakarta } from './_paper/font';
+import '../home-light.css';
+import './_paper/paper-sub.css';
 
 export const metadata: Metadata = buildMeta({
   title: 'Blog | Insights on AI Outbound & B2B Growth',
@@ -23,91 +25,55 @@ export default function BlogIndexPage() {
   const posts = getAllPosts();
 
   return (
-    <main className="relative overflow-x-clip min-h-screen">
-      <BackgroundOrbs />
-      <Navigation />
+    <div className={`${jakarta.variable} bai-jakarta`}>
+      <main className="bai bai-light ps relative overflow-x-clip min-h-screen">
+        <Navigation light />
 
-      <section className="relative pt-32 pb-16 px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[rgba(177,19,15,0.1)] border border-[rgba(177,19,15,0.2)] mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B1130F]" />
-            <span className="text-xs font-medium tracking-wider uppercase text-[var(--text-secondary)]">
-              Blog
-            </span>
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--text-primary)] mb-5 tracking-tight">
-            Insights on <span className="gradient-text">AI Outbound</span>
-          </h1>
-          <p className="text-[var(--text-secondary)] text-lg max-w-2xl mx-auto leading-relaxed">
+        <section className="ps-wrap ps-top">
+          <h1 className="ps-h1">Insights on AI Outbound</h1>
+          <p className="ps-lede">
             Practical breakdowns of what&apos;s working in B2B prospecting, straight from the campaigns we&apos;re running.
           </p>
-        </div>
-      </section>
+        </section>
 
-      <section className="relative pb-32 px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
+        <section className="ps-wrap ps-end" style={{ paddingTop: 56 }}>
           {posts.length === 0 ? (
-            <div className="text-center py-24 text-[var(--text-muted)]">
+            <div className="ps-card" style={{ padding: 40, textAlign: 'center', color: 'var(--sub)' }}>
               No posts yet. Check back soon.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="ps-grid">
               {posts.map((post) => (
-                <a
-                  key={post.slug}
-                  href={`/blog/${post.slug}/`}
-                  className="group relative flex flex-col rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] overflow-hidden transition-all duration-500 hover:border-[#B1130F]/50 hover:shadow-[0_0_40px_rgba(177,19,15,0.15)] hover:-translate-y-1"
-                >
-                  <div className="relative aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)]">
+                <a key={post.slug} href={`/blog/${post.slug}/`} className="ps-card ps-tape ps-post">
+                  <div className="ps-img">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={post.banner}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-elevated)]/40 to-transparent" />
+                    <img src={post.banner} alt={post.title} width={1200} height={675} loading="lazy" />
                   </div>
-
-                  <div className="flex-1 flex flex-col p-6">
-                    <div className="flex items-center gap-3 text-xs text-[var(--text-muted)] uppercase tracking-wider mb-3">
+                  <div className="ps-pbody">
+                    <div className="ps-pm">
                       <time dateTime={lastChanged(post)}>
                         {lastChanged(post) !== post.date ? 'Updated ' : ''}
                         {formatDate(lastChanged(post))}
                       </time>
-                      <span className="w-1 h-1 rounded-full bg-[var(--text-muted)]" />
-                      <span>{post.author}</span>
                     </div>
-
-                    <h2 className="font-display text-xl font-semibold text-[var(--text-primary)] mb-3 leading-tight group-hover:text-[#B1130F] transition-colors duration-300">
-                      {post.title}
-                    </h2>
-
-                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-5 flex-1">
-                      {post.excerpt}
-                    </p>
-
-                    <div className="flex items-center gap-2 text-sm font-semibold text-[#B1130F]">
+                    <h2>{post.title}</h2>
+                    <span className="ps-more" style={{ marginTop: 'auto' }}>
                       Read article
-                      <svg
-                        className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2}
-                      >
+                      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                       </svg>
-                    </div>
+                    </span>
                   </div>
                 </a>
               ))}
             </div>
           )}
-        </div>
-      </section>
-
-      <Footer />
-      <ScrollToTopButton />
-    </main>
+        </section>
+        <ScrollToTopButton />
+      </main>
+      <div className="bai">
+        <FooterCompact />
+      </div>
+    </div>
   );
 }
