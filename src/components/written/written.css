@@ -127,16 +127,19 @@
     .wi-form { position: absolute; left: 20px; right: 20px; bottom: clamp(8px, 2svh, 22px); z-index: 9; max-width: 520px; margin: 0 auto; }
   }
 }
-@media (max-width: 1023px) and (max-height: 700px) { .wi-because { display: none; } }
+/* a phone with its browser bars showing: one line of heading, no second line, so the cut and the name field stay on screen */
+@media (max-width: 1023px) and (max-height: 760px) { .wi-because { display: none; } .wi-stage { --under: 312px; } }
+@media (max-width: 1023px) and (max-height: 760px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) { .wi-say h2 { font-size: 20px; } .wi-say h2 br { display: none; } .wi-caps { margin-top: 5px; } .wi-caps .wi-s { display: none; } .wi-form label { margin-bottom: 5px; font-size: 14px; } .wi-form .wi-next { margin-top: 4px; } }
 
 /* big screens: the same table, larger */
 @media (min-width: 1360px) and (min-height: 860px) {
   .wi { --sw: 312px; --sh: 46px; } .wi-grid { grid-template-columns: 290px minmax(0, 1fr); column-gap: 30px; }
-  .wi-stage { height: 690px; font-size: 14.6px; } .wi-src { width: 340px; padding: 20px 20px 24px; } .wi-line, .wi-strip { font-size: 14.4px; }
-  .wi-l { left: 8px; top: 176px; } .wi-d { top: 338px; } .wi-empty { top: 176px; width: 318px; }
+  .wi-stage { height: 618px; font-size: 14.6px; } .wi-src { width: 340px; padding: 20px 20px 24px; } .wi-line, .wi-strip { font-size: 14.4px; }
+  .wi-a { top: 20px; } .wi-l { left: 8px; top: 156px; } .wi-d { top: 312px; } .wi-empty { top: 164px; width: 318px; }
   .wi-answer { width: 428px; } .wi-body { padding: 26px 30px 30px; } .wi-body .pp-ask { font-size: 16.5px; } .wi-call { margin-top: 24px; font-size: 18.5px; } .wi-gap { height: 108px; } .wi-rival { height: 66px; font-size: 31px; top: 16px; } .wi-because { font-size: 15px; } .wi-why { gap: 10px; }
-  .wi-chat { width: 320px; bottom: 0; } .wi-sc { width: 196px; } .wi-hand { width: 384px; }
+  .wi-chat { width: 320px; bottom: -6px; } .wi-sc { width: 196px; } .wi-hand { width: 384px; }
 }
+@media (min-width: 1360px) and (min-height: 860px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) { .wi:not([data-beat="0"]) .wi-grid { translate: 0 76px; } }
 /* short laptops: the same table, a little closer together */
 @media (min-width: 1024px) and (max-height: 819px) {
   .wi { --sh: 34px; } .wi-stage { height: 496px; } .wi-foot .hm-logos { margin-top: 8px; } .wi-foot .hm-rate { margin-top: 14px; } .wi-body { padding: 16px 24px 20px; } .wi-call { margin-top: 12px; } .wi-gap { height: 78px; } .wi-rival { height: 50px; top: 10px; } .wi-because { margin-top: 12px; } .wi-why { gap: 7px; }

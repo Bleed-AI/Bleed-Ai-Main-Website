@@ -66,7 +66,7 @@ export default function Penn() {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       let k = (e.target as HTMLElement).dataset.penn!; if (k === "written" && window.scrollY < 120) k = "hero"; if (!e.isIntersecting || k === keyRef.current) return;
       keyRef.current = k; setKey(k); hop();
-      const line = NOTES[k]?.line; if (line && !phone && !said.current.has(k)) { said.current.add(k); say(line); } else say(null);
+      const line = NOTES[k]?.line; if (line && window.innerWidth >= 1640 && !said.current.has(k)) { said.current.add(k); say(line); } else say(null);
       setAway(phone ? k !== "close" : k === "written");
     }), { rootMargin: "-45% 0px -45% 0px" });
     parts.forEach((p) => io.observe(p));
