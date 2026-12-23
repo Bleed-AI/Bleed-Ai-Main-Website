@@ -57,8 +57,8 @@ export default function InboundEnginePage() {
         <div className={i.part}>
           <div><h2>A tool your buyers use, and leave their email for.</h2><p>A contact form asks for something and gives nothing back. A good tool answers a question your buyer already has, with their own numbers. Ours tells people what a cold email campaign could return.</p><p className={i.go}><TextLink href={slotHref("lead-magnet-app")}>Try it, and see what others could build</TextLink></p></div>
           <div className={`${i.show} ${i.rollWrap} rv`}><div className={i.roll}><dl>
-            <div><dt>People written to</dt><dd>3,000</dd></div><div><dt>Interested replies</dt><dd>15</dd></div><div><dt>New customers</dt><dd>0.9 a month</dd></div><div><dt>Worth of one</dt><dd>$5,000</dd></div>
-            <div className={i.sum}><dt>Could return in a year <Example /></dt><dd>$56,250</dd></div>
+            <div><dt>People written to</dt><dd>3,000</dd></div><div><dt>Interested replies</dt><dd>9</dd></div><div><dt>New customers</dt><dd>0.56 a month</dd></div><div><dt>Worth of one</dt><dd>$5,000</dd></div>
+            <div className={i.sum}><dt>Could return in a year <Example /></dt><dd>$33,750</dd></div>
           </dl></div></div>
         </div>
         <div className={i.part}>
