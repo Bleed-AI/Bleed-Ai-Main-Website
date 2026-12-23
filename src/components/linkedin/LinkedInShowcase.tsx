@@ -5,10 +5,8 @@
 // where a buyer who commented gets a follow-up and replies. Invented people and companies, labelled Example.
 
 import { useEffect, useState } from "react";
-import SlotChip from "@/components/slots/SlotChip";
 import LinkedInFeedPost, { DocCarousel } from "@/components/shortlisted/LinkedInFeedPost";
 import { SYS_FONT } from "@/components/shortlisted/BrowserFrame";
-import { ExampleTag } from "@/components/shortlisted/ui";
 import { useOnceInView } from "@/components/outbound/useOnceInView";
 
 const LINES = [
@@ -63,7 +61,7 @@ function MessagingWindow() {
   return (
     <div
       ref={ref}
-      className="flex flex-col overflow-hidden rounded-xl bg-white text-[#191919] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(0,0,0,0.08)]"
+      className="ps-window flex flex-col overflow-hidden bg-white text-[#191919]"
       style={{ fontFamily: SYS_FONT }}
     >
       {/* Conversation header */}
@@ -156,12 +154,13 @@ function MessagingWindow() {
 
 export default function LinkedInShowcase() {
   return (
-    <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10">
+    <div className="ps-wrap grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10">
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-semibold text-white">1. The post, in your voice</span>
-          <ExampleTag>Example post</ExampleTag>
+          <span className="text-[14px] font-semibold text-[color:var(--ink)]">1. The post, in your voice</span>
+          <span className="ps-ex">Example post</span>
         </div>
+        <div className="ps-flat">
         <LinkedInFeedPost
           name="Dana Okafor"
           headline="Founder at Ledgerly | Faster month-end close for growing teams"
@@ -175,20 +174,19 @@ export default function LinkedInShowcase() {
           comments={37}
           reposts={6}
         />
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-white/55">
-          <SlotChip id="linkedin-posts" size="sm" />
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-[13px] text-[color:var(--sub)]">
           <span>8 a month, each with an image, carousel or GIF. Click through the carousel.</span>
         </div>
       </div>
 
       <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-semibold text-white">2. A buyer comments, we follow up</span>
-          <ExampleTag>Example thread</ExampleTag>
+          <span className="text-[14px] font-semibold text-[color:var(--ink)]">2. A buyer comments, we follow up</span>
+          <span className="ps-ex">Example thread</span>
         </div>
         <MessagingWindow />
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-white/55">
-          <SlotChip id="post-engagers" size="sm" />
+        <div className="flex flex-wrap items-center gap-2 text-[13px] text-[color:var(--sub)]">
           <span>Everyone who engages and fits your buyer gets a note like this, then you take the call.</span>
         </div>
       </div>

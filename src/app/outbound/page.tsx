@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import StatsStrip from "@/components/StatsStrip";
-import InfraLine from "@/components/InfraLine";
-import OutcomePackages from "@/components/slots/OutcomePackages";
+import FooterCompact from "@/components/FooterCompact";
+import "../home-light.css";
+import "@/components/outbound/paper-sub.css";
+import TrustStrip from "@/components/home/TrustStrip";
+import HomeMotion from "@/components/home/HomeMotion";
+import PackageSpotlight from "@/components/slots/PackageSpotlight";
 import { RoiBand } from "@/components/home/HomeFinalCta";
 import InboxExample from "@/components/outbound/InboxExample";
-import EmailLineItems from "@/components/outbound/EmailLineItems";
 import CostCalcBand from "@/components/outbound/CostCalcBand";
 import OutboundQuotes from "@/components/outbound/OutboundQuotes";
 import OutboundProof from "@/components/outbound/OutboundProof";
-import { OutcomeHero, PageCta, PageFaq, SectionHead, SwapIns } from "@/components/outbound/OutcomeKit";
+import { OutcomeHero, PageCta, PageFaq, SectionHead } from "@/components/outbound/OutcomeKit";
 import { outcomeById, PRICE_LINE } from "@/lib/slots";
+
+// Paper cut-out theme + homepage upgrade (2026-12-24, branch paper-sub-outbound): shorter page, moving flow, one package card. SEO surface, prices and facts unchanged.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
 
 const OUTCOME = "outbound" as const;
 const outcome = outcomeById(OUTCOME);
@@ -53,112 +58,78 @@ const faqs = [
 
 export default function OutboundPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
+    <div className={`${jakarta.variable} bai-jakarta`}>
+      <main className="bai bai-light relative overflow-x-clip">
+        <Navigation light />
 
-      <OutcomeHero
-        outcome={OUTCOME}
-        name={outcome.name}
-        title={
-          <>
-            Book meetings with <em className="hd-em">buyers you picked.</em>
-          </>
-        }
-        sub="We find the companies showing the signals your best customers showed, reach the people who decide by email and LinkedIn, and handle every reply until a call is on your calendar."
-        points={["Buyers found by signal", "Email and LinkedIn on the same people", "Every reply handled for you"]}
-        buttonLabel={OUTBOUND_LIST}
-        hint="Every campaign sends from its own warmed inboxes, and those take a few weeks to get ready, so we open a few at a time."
-      />
-
-      <StatsStrip />
-
-      {/* Signature: a real looking inbox, next to what the service delivers every month */}
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <SectionHead
-          label="What a campaign looks like"
+        <OutcomeHero
+          outcome={OUTCOME}
           title={
             <>
-              One email. <em className="hd-em">One meeting.</em>
+              Book meetings with <span className="hd-em">buyers you picked.</span>
             </>
           }
-          sub="The email goes out from you to a buyer showing the right signal. When they reply, we answer within minutes and book the call. You just show up."
+          sub="We find the companies showing the signals your best customers showed, reach the people who decide by email and LinkedIn, and handle every reply until a call is on your calendar."
+          buttonLabel={OUTBOUND_LIST}
+          hint="Every campaign sends from its own warmed inboxes, and those take a few weeks to get ready, so we open a few at a time."
         />
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          <div className="min-w-0">
+        <TrustStrip />
+
+        {/* The actual work: the email goes out, the buyer replies, we answer, the meeting lands */}
+        <section className="ps-sec">
+          <SectionHead
+            title={
+              <>
+                One email. <span className="hd-em">One meeting.</span>
+              </>
+            }
+            sub="When a buyer replies, we answer within minutes and book the call. You just show up."
+          />
+          <div className="ps-wrap" style={{ maxWidth: 860 }}>
             <InboxExample />
           </div>
-          <div className="min-w-0 lg:pt-11">
-            <EmailLineItems />
+        </section>
+
+        <OutboundProof />
+        <OutboundQuotes />
+
+        <section id="packages" className="ps-sec scroll-mt-24">
+          <div className="ps-wrap">
+            <SectionHead
+              title={
+                <>
+                  Start with a test. <span className="hd-em">Keep what works.</span>
+                </>
+              }
+              sub={`Test one market on four services, with email and LinkedIn on the same buyers, where the fourth is free. ${PRICE_LINE}.`}
+            />
+            <PackageSpotlight outcome={OUTCOME} showTrial={false} />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Proof */}
-      <OutboundProof />
-      <OutboundQuotes />
-
-      <InfraLine />
-
-      {/* Plans */}
-      <section id="packages" className="scroll-mt-24 px-5 pb-6 pt-16 sm:px-8 sm:pt-24">
-        <div className="mx-auto max-w-7xl">
-          <SectionHead
-            label="Plans"
-            title={
-              <>
-                Start with a test. <em className="hd-em">Keep what works.</em>
-              </>
-            }
-            sub={`Test one market on four services, with email and LinkedIn on the same buyers, where the fourth is free. ${PRICE_LINE}.`}
-          />
-          <OutcomePackages outcome={OUTCOME} showTrial={false} />
-          <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] leading-relaxed text-[#9099b8]">
-            Most clients start on a plan, find the market that bites, then step up to the{" "}
-            <a href="#specialist" className="font-semibold text-white underline decoration-[#B1130F] underline-offset-4 hover:text-[#ff5a52]">
-              Outbound Specialist
-            </a>{" "}
-            plan for several markets and constant tests.
-          </p>
-          <div className="mx-auto max-w-5xl">
-            <SwapIns ids={["direct-mail", "website-visitors", "job-signals", "reactivation"]} />
-          </div>
-        </div>
-      </section>
-
-      {/* Calculators: the ROI calculator moved here from the nav, plus the one-off campaign cost calculator */}
-      <section className="pt-16 sm:pt-24">
-        <div className="px-5 sm:px-8">
-          <SectionHead
-            label="Run the numbers"
-            title={
-              <>
-                What could outbound <em className="hd-em">return for you?</em>
-              </>
-            }
-            sub="Put in your deal size and close rate and see what a campaign could bring back. Or price one campaign on its own."
-          />
-        </div>
-        <div className="mx-auto -mt-10 max-w-5xl [&>section]:pb-4">
+        <section className="ps-sec !px-0">
           <RoiBand />
           <CostCalcBand />
-        </div>
-      </section>
+        </section>
 
-      <PageFaq items={faqs} />
+        <PageFaq items={faqs} />
 
-      <PageCta
-        outcome={OUTCOME}
-        title={
-          <>
-            Outbound email is opening in <em className="hd-em">small groups.</em>
-          </>
-        }
-        sub="Join the list and we tell you when your inboxes are ready."
-        buttonLabel={OUTBOUND_LIST}
-        footnote={false}
-      />
-
-      <Footer />
-    </main>
+        <PageCta
+          outcome={OUTCOME}
+          title={
+            <>
+              Outbound email is opening in <span className="hd-em">small groups.</span>
+            </>
+          }
+          sub="Join the list and we tell you when your inboxes are ready."
+          buttonLabel={OUTBOUND_LIST}
+          footnote={false}
+        />
+        <HomeMotion />
+      </main>
+      <div className="bai">
+        <FooterCompact />
+      </div>
+    </div>
   );
 }

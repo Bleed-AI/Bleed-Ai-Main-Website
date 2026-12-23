@@ -99,14 +99,14 @@ export default function InboxExample() {
   return (
     <div ref={ref} className="relative">
       <div className="mb-3 flex items-center justify-between">
-        <span className="rounded-full border border-[#f59e0b]/50 bg-[#f59e0b]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5b544]">
+        <span className="ps-ex">
           Example
         </span>
         {!reduced && (
           <button
             type="button"
             onClick={() => setRun((r) => r + 1)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#2a2a3e] px-3 py-1 text-[12px] font-semibold text-[#c3c8dc] hover:border-white/30"
+            className="ps-mini"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />
@@ -118,7 +118,7 @@ export default function InboxExample() {
 
       {/* The mail client window */}
       <div
-        className="relative overflow-hidden rounded-xl border border-white/10 bg-white shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.04)]"
+        className="ps-window relative overflow-hidden bg-white"
         style={{ fontFamily: "'Instrument Sans', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" }}
       >
         {/* Title bar */}
@@ -169,7 +169,7 @@ export default function InboxExample() {
               init="SP"
               bg="#7c4dff"
               name="Sam Patel"
-              addr="sam@acmerouting.com"
+              addr="sam@tidewaterrouting.com"
               to="Dana Reyes"
               time="Tue, 9:14 AM"
               note={<Note tone="red">Sent because Northwind just posted a Head of Sales Ops role</Note>}
@@ -199,7 +199,7 @@ export default function InboxExample() {
               init="SP"
               bg="#7c4dff"
               name="Sam Patel"
-              addr="sam@acmerouting.com"
+              addr="sam@tidewaterrouting.com"
               to="Dana Reyes"
               time="11:09 AM"
               show={step >= 3}
@@ -220,7 +220,7 @@ export default function InboxExample() {
                   <span className="text-[17px] font-semibold leading-[30px] text-[#1f1f1f]">14</span>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13.5px] font-semibold text-[#1f1f1f]">Intro call: Northwind x Acme Routing</div>
+                  <div className="truncate text-[13.5px] font-semibold text-[#1f1f1f]">Intro call: Northwind x Tidewater Routing</div>
                   <div className="text-[12px] text-[#5f6368]">Tuesday, 10:00 to 10:20 AM</div>
                 </div>
                 <span className="flex-none rounded-full bg-[#e6f4ea] px-2.5 py-1 text-[11.5px] font-semibold text-[#137333]">Accepted</span>

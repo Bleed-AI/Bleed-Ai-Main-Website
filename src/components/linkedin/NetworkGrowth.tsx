@@ -83,7 +83,7 @@ export default function NetworkGrowth() {
       <div>
         <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#ff5a52]">Buyer network growth</div>
         <h2 className="font-display text-[30px] font-bold leading-[1.1] text-white sm:text-[42px]">
-          Your posts only work if <em className="hd-em">buyers see them.</em>
+          Your posts only work if <span className="hd-em">buyers see them.</span>
         </h2>
         <p className="mt-4 text-[15.5px] leading-relaxed text-[#9099b8] sm:text-[17px]">
           Most founders post to a network of old classmates, recruiters and vendors. We grow yours with the exact people you sell to, every week, so each post lands in front of a buyer.

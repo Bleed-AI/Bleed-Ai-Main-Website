@@ -35,25 +35,24 @@ export default function EmailLineItems() {
 
   return (
     <div className="flex h-full flex-col">
-      <Reveal className="rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0b0b14)] p-5 sm:p-6">
-        <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#ff5a52]">What you get every month</div>
-        <p className="mt-1.5 text-[14px] leading-snug text-[#9099b8]">
+      <Reveal className="ps-sheet p-5 sm:p-7">
+        <div className="ps-h3">What you get every month</div>
+        <p className="ps-body mt-1.5">
           One {email.name.toLowerCase()} service and one {list.name.toLowerCase()} service, {money(SLOT_PRICE)} each.
         </p>
-        <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5">
+        <ul className="m-0 mt-5 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0">
           {items.map((it) => (
             <li key={it.unit} className="min-w-0">
-              <div className="font-display text-[26px] font-bold leading-none text-white tabular-nums sm:text-[30px]">{it.big}</div>
-              <div className="mt-1 text-[13px] font-semibold text-[#eaeef8]">{it.unit}</div>
-              <div className="mt-1 text-[12.5px] leading-snug text-[#9099b8]">{it.body}</div>
+              <div className="text-[26px] font-semibold leading-none tracking-[-0.02em] text-[color:var(--ink)] tabular-nums sm:text-[30px]">{it.big}</div>
+              <div className="mt-1.5 text-[14px] font-semibold text-[color:var(--ink)]">{it.unit}</div>
+              <div className="mt-1 text-[13.5px] leading-snug text-[color:var(--sub)]">{it.body}</div>
             </li>
           ))}
         </ul>
-        <div className="mt-5 border-t border-white/5 pt-4 text-[12.5px] leading-relaxed text-[#9099b8]">
+        <div className="mt-6 border-t border-[color:var(--border)] pt-4 text-[13.5px] leading-relaxed text-[color:var(--sub)]">
           {email.volume}.{topEmails && <> Running outbound at scale? The Outbound Specialist plan goes up to {topEmails} emails a month.</>}
         </div>
       </Reveal>
-
     </div>
   );
 }
