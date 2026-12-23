@@ -65,7 +65,9 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
     const live = LIVE_HOSTS.includes(window.location.hostname);
     if (live) {
       try {
+        const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 12000); // no answer counts as not sent
         const r = await fetch(WEBHOOK, {
+          signal: stop.signal,
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -79,7 +81,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
             selectionLabel: `Free build: ${f.want}`,
             source: `bleedai.com${page || window.location.pathname}`,
           }),
-        });
+        }).finally(() => clearTimeout(limit));
         if (!r.ok) throw new Error(`webhook ${r.status}`);
       } catch {
         // A network failure or a server error means nothing arrived: keep the form and let them send again.
@@ -191,7 +193,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
             </dl>
             {failed && (
               <p role="alert" className={t.failed}>
-                That did not reach us. Check your connection and press send again, or book 15 minutes with Taha instead. Everything you typed is still here.
+                That did not reach us. Check your connection and press send again, or <a className="pp-link" href="/book-call/">book 15 minutes with Taha</a> or email <a className="pp-link" href="mailto:contact@bleedai.com?subject=Free%20build">contact@bleedai.com</a>. Everything you typed is still here.
               </p>
             )}
             {gaps.length > 0 && <p className={t.gaps}>Still missing: {gaps.join(", ")}.</p>}

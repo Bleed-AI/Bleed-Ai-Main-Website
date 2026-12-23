@@ -6,7 +6,7 @@ import gsap from "gsap";
 /**
  * A plain phone frame (our own paper and ink look, no brand marks) that plays the three "How it works" steps as one
  * flow, screen by screen: 1 pick what to build first, 2 the finished free build lands, 3 the month that
- * follows, with more effort on what works. Loops every 3.2s only while on screen; the steps beside it light up in sync (data-step on #how-it-works).
+ * follows, with more effort on what works. Changes every 3.2s while on screen, goes round twice and rests on the report; the steps beside it light up in sync (data-step on #how-it-works).
  * GSAP crossfades the screens (new one in while the old one leaves, 280ms overlap, never blank). Static HTML shows screen 1; reduced motion keeps it.
  * Content is only what the page already says: our own post title and four service names. The month is an example.
  */
@@ -22,7 +22,7 @@ export default function PhoneJourney() {
     const tr = track.current;
     if (!el || !tr || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const section = el.closest("section");
-    let i = 0;
+    let i = 0, turns = 0;
     let timer: ReturnType<typeof setInterval> | null = null;
     const show = (n: number) => {
       i = n;
@@ -36,7 +36,7 @@ export default function PhoneJourney() {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          if (!timer) timer = setInterval(() => show((i + 1) % 3), 3200);
+          if (!timer) timer = setInterval(() => { if (++turns > 5) { if (timer) clearInterval(timer); return; } show((i + 1) % 3); }, 3200);
           if (section && !section.getAttribute("data-step")) section.setAttribute("data-step", "0");
         } else if (timer) {
           clearInterval(timer);

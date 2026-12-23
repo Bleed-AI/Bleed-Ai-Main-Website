@@ -80,7 +80,7 @@ export default function ServiceTiles() {
             <a key={t.name} href={t.href} className="tile rv" style={{ "--d": `${(k % 3) * 80}ms`, "--rot": `${t.rot}deg` } as React.CSSProperties}>
               <Sketch v={k} className="sk-fill" />
               <h3>{t.name}</h3>
-              <div className="shot">
+              <div className="shot" aria-hidden="true">
                 <TileAnim kind={t.kind} />
               </div>
               <p>{t.line}</p>

@@ -25,7 +25,7 @@ const MONTH: [string, string][] = [
 ];
 
 const WHAT = [
-  { t: "What AI and Google read about you", b: "Articles that answer what your buyers ask, and your name on the lists, directories and review pages that Google and AI assistants read." },
+  { t: "What AI and Google read", b: "Articles that answer what your buyers ask, and your name on the lists, directories and review pages that Google and AI assistants read." },
   { t: "A founder people recognise", b: "Your founder in the feed every week. Researched posts, in their own words, seen by a network that is made of buyers." },
   { t: "Messages to the buyers you pick", b: "Email and LinkedIn messages to the buyers you pick, at the moment they have a reason to care. We handle the replies and hand you the ones who want to talk." },
 ];

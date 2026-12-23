@@ -43,7 +43,7 @@ export default function Penn() {
   const say = (line: string | null, ms = 5200) => {
     if (timer.current) clearTimeout(timer.current);
     setNote(line);
-    if (line) timer.current = setTimeout(() => setNote(null), ms);
+    if (line) timer.current = setTimeout(function gone() { if (box.current?.matches(":hover, :focus-within")) timer.current = setTimeout(gone, 1200); else setNote(null); }, ms); // stays while somebody is on it
   };
   const hop = (up = 15) => {
     const gs = g.current, r = rig.current; if (!gs || !r || busy.current) return;
@@ -88,11 +88,11 @@ export default function Penn() {
       last = Date.now(); setCta(true); hop(9); say(CTA, 3600); clearTimeout(off); off = setTimeout(() => setCta(false), 3600);
     };
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerover", onCta, { passive: true }); document.addEventListener("focusin", onCta);
+    document.addEventListener("pointerover", onCta, { passive: true });
     let gone = false; const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
     const load = () => { if (!quiet) import("gsap").then((m) => { if (!gone) g.current = m.gsap; }); };
     if (w.requestIdleCallback) w.requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500);
-    return () => { gone = true; io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", onMove); document.removeEventListener("pointerover", onCta); document.removeEventListener("focusin", onCta); [idle, calm, off].forEach(clearTimeout); if (timer.current) clearTimeout(timer.current); if (raf) cancelAnimationFrame(raf); if (g.current && rig.current) g.current.killTweensOf(rig.current); busy.current = false; };
+    return () => { gone = true; io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("pointermove", onMove); document.removeEventListener("pointerover", onCta); [idle, calm, off].forEach(clearTimeout); if (timer.current) clearTimeout(timer.current); if (raf) cancelAnimationFrame(raf); if (g.current && rig.current) g.current.killTweensOf(rig.current); busy.current = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [here]);
 
@@ -100,8 +100,8 @@ export default function Penn() {
   return (
     <aside ref={box} className="penn-dock" data-away={away ? "1" : "0"} aria-label="Penn, our AI assistant">
       {note && (
-        <div className="penn-note" role="status">
-          <p>{note}</p>
+        <div className="penn-note">
+          <p role="status">{note}</p>
           <button type="button" aria-label="Send Penn away" onClick={() => { setHere(false); try { sessionStorage.setItem("penn-hidden", "1"); } catch {} }}>
             <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M4 4.3C8 8 12 12 16 15.8M15.8 4C12 8.2 8 12 4.2 16" /></svg>
           </button>

@@ -77,7 +77,6 @@
 .hm-jobs figcaption { margin-top: 18px; font-size: 14.5px; color: var(--p-grey); }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .hm-jobs u.is-in { background: #E6E0D3; transition: background .01s calc(.35s + var(--k, 0ms)); } .hm-jobs.in u.is-in { background: var(--p-red); } }
 .hm-trust-below { padding-top: 64px; } @media (min-width: 1024px) { .hm-trust-below { display: none; } }
-@media (prefers-reduced-motion: reduce) { @media (min-width: 1024px) { .wi-foot { padding-top: 34px; } } }
 /* the phone and the small windows are paper too */
 .bai-light .phone { background: #17171A var(--p-grain); border-radius: 27px 31px 28px 33px; padding: 7px; box-shadow: 6px 8px 0 -1px var(--p-paper), 6px 8px 0 0 rgba(40,32,20,.12), var(--p-sh2); } .bai-light .phone-screen { border-radius: 22px 25px 21px 26px; }
 .em-say { flex: 1; min-width: 0; font-size: 10.5px; line-height: 1.35; font-weight: 500; color: #2E2E34; } .em-compose .em-line { height: auto; background: none; font-size: 11px; line-height: 1.45; color: #2E2E34; }
@@ -89,6 +88,6 @@
 
 /* one red button on a screen: everything that is only a picture stays black and white */
 .bai-light .phone { rotate: -2.2deg; } .pj-pick.is-picked { background: #fff; color: #0E0E10; box-shadow: inset 0 0 0 2px #0E0E10; } .pj-cta { background: #F4F1EA; color: #0E0E10; box-shadow: inset 0 0 0 1.5px #0E0E10; }
-.ta-art { background: #fff; } .tile .shot:has(.ta-art) { background: var(--p-paper); padding: 14px 16px 0; } .tile .shot .ta-art { border-radius: 3px 5px 0 0; box-shadow: 0 1px 3px rgba(14,14,16,.24); }
+.ta-art { background: #fff; } .tile .shot:has(.ta-art) { background: var(--p-paper); } .tile .shot .ta-art { inset: 14px 16px 0; height: auto; width: auto; border-radius: 3px 5px 0 0; box-shadow: 0 1px 3px rgba(14,14,16,.24); }
 .swap { margin-left: .1em; }
 .hm-note p img { filter: grayscale(1); } .hm-note p i { background: var(--p-paper) var(--p-grain); color: var(--p-ink); border-radius: 3px 5px 4px 6px; box-shadow: var(--p-sh1); rotate: -3deg; }
