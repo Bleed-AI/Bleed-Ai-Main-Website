@@ -144,7 +144,7 @@ Fully-loaded annual: $18K (subscription) to $60K-$96K (mid-market) to $100K+ (en
 **Pros:**
 - **Meetings in 1-2 weeks.** No 45-day hiring cycle, no 3-month ramp.
 - **Owns infrastructure.** Reputable agencies (BleedAI, Belkins, Martal, CIENCE) send from their own pre-warmed secondary domains, your primary domain reputation stays clean.
-- **De-risks experimentation.** Want to test a new segment? Agency runs a pilot campaign for $683-$5K. Same experiment in-house means hiring an SDR you might not need in 6 months.
+- **De-risks experimentation.** Want to test a new segment? Agency runs a short pilot. Same experiment in-house means hiring an SDR you might not need in 6 months.
 - **No HR overhead.** Sick days, PTO, benefits, comp reviews, terminations, not your problem.
 - **Learning across accounts.** Good agencies see 30+ campaigns per year across industries; that pattern-matching is hard to replicate in-house.
 
@@ -253,8 +253,8 @@ Since this is our blog, here's the honest version:
     <ul style="margin:0;padding-left:1.25rem;color:var(--text-secondary);line-height:1.7">
       <li>You're B2B SaaS, agency, consultancy, or services with <strong style="color:var(--text-primary)">$5K+ LTV</strong> and at least 20K prospects in your TAM</li>
       <li>You want to validate the offer + ICP before committing to a full in-house build</li>
-      <li>You need meetings in <strong style="color:var(--text-primary)">1-2 weeks</strong>, not 4-6 months</li>
-      <li>You want transparent pricing (we publish it via our <a href="https://calculator.bleedai.com/" style="color:#B1130F">cost calculator</a>, no "book a call to learn our rates")</li>
+      <li>You want replies in weeks, not after 4-6 months of hiring and ramp</li>
+      <li>You want to know the price before a call (ours starts from $2,500 a month, month to month)</li>
     </ul>
   </div>
   <div style="padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.05)">
