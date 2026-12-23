@@ -31,7 +31,7 @@ export default function SiteCheck() {
                     <label key={t} data-on={a[i] === v} data-no={!v}><input type="radio" name={`sc${i}`} checked={a[i] === v} onChange={() => setA((p) => p.map((x, k) => (k === i ? v : x)))} />{t}</label>
                   ))}
                 </span>
-                <a href={q.href} className={c.fix} data-show={a[i] === false} tabIndex={a[i] === false ? 0 : -1} aria-hidden={a[i] !== false}>{q.fix}</a>
+                <span className={c.fix} data-show={a[i] === false}>If no: <a href={q.href}>{q.fix.charAt(0).toLowerCase() + q.fix.slice(1)}</a></span>
               </fieldset>
             </li>
           ))}

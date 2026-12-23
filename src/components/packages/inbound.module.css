@@ -10,7 +10,8 @@
 .prints .old { rotate: -2.4deg; filter: saturate(.55); }
 .prints .new { position: absolute; right: 0; bottom: 0; rotate: 1.4deg; box-shadow: var(--p-sh3); }
 /* the calculator's answer on a till roll */
-.roll { width: min(100%, 400px); margin: 0 auto; background: #fff; padding: 26px 30px 34px; box-shadow: var(--p-sh2); rotate: -1.2deg; border-radius: 3px 5px 0 0; clip-path: polygon(-20px -20px, calc(100% + 20px) -20px, calc(100% + 20px) calc(100% - 9px), 96% 100%, 90% calc(100% - 8px), 83% 100%, 76% calc(100% - 7px), 69% 100%, 61% calc(100% - 9px), 54% 100%, 46% calc(100% - 7px), 38% 100%, 30% calc(100% - 8px), 22% 100%, 14% calc(100% - 9px), 7% 100%, -20px calc(100% - 8px)); }
+.rollWrap { filter: drop-shadow(0 1px 1px rgba(40,32,20,.16)) drop-shadow(0 7px 10px rgba(40,32,20,.15)); }
+.roll { width: min(100%, 400px); margin: 0 auto; background: #fff; padding: 26px 30px 34px; rotate: -1.2deg; border-radius: 3px 5px 0 0; clip-path: polygon(-20px -20px, calc(100% + 20px) -20px, calc(100% + 20px) calc(100% - 9px), 96% 100%, 90% calc(100% - 8px), 83% 100%, 76% calc(100% - 7px), 69% 100%, 61% calc(100% - 9px), 54% 100%, 46% calc(100% - 7px), 38% 100%, 30% calc(100% - 8px), 22% 100%, 14% calc(100% - 9px), 7% 100%, -20px calc(100% - 8px)); }
 .roll dl { display: grid; }
 .roll dl div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; font-size: 16.5px; border-bottom: 1px dashed #D9D3C5; font-variant-numeric: tabular-nums; }
 .roll dd { font-weight: 600; }
