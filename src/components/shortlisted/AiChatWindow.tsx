@@ -245,7 +245,7 @@ export default function AiChatWindow({ onStateChange }: { onStateChange?: (s: "b
 
       {/* Window */}
       <div
-        className="overflow-hidden rounded-2xl shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.08)] transition-colors duration-300"
+        className="pp-mock overflow-hidden rounded-2xl shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.08)] transition-colors duration-300"
         style={{ background: k.bg, color: k.text, fontFamily: SYS_FONT }}
       >
         {/* Top bar */}

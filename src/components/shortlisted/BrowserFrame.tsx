@@ -23,7 +23,7 @@ export default function BrowserFrame({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-black/20 bg-white shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.06)] ${className}`}
+      className={`pp-mock overflow-hidden rounded-xl border border-black/20 bg-white shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.06)] ${className}`}
       style={{ fontFamily: SYS_FONT }}
     >
       {/* Tab strip */}
