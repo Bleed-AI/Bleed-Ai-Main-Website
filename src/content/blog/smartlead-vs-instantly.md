@@ -1,255 +1,168 @@
 ---
-title: "Smartlead vs Instantly in 2026: Which Cold Email Tool Wins?"
-excerpt: "Honest 2026 comparison of Smartlead and Instantly, inbox rotation, deliverability, pricing, agency features, and the AI capabilities most teams actually need."
-metaTitle: "Smartlead vs Instantly 2026: Honest Comparison"
-metaDescription: "Smartlead vs Instantly in 2026, inbox rotation, warm-up, deliverability, agency features, pricing. Honest comparison from an outbound agency."
+title: "Smartlead vs Instantly in 2026: What Each One Really Costs"
+excerpt: "For one company the whole bill is about $260 a month on Smartlead and $316 on Instantly. With ten clients who must be kept apart, the sending alone is $384 against $1,070. Prices read on 23 December 2026, plus four things that cost us money in the one we use."
+metaTitle: "Smartlead vs Instantly 2026: Real Prices Compared"
+metaDescription: "Smartlead vs Instantly, prices read 23 December 2026: $94 vs $107 a month for one company, $384 vs $1,070 for ten clients, and what each bills separately."
 keywords:
   - smartlead vs instantly
   - instantly vs smartlead
+  - instantly ai pricing
+  - smartlead pricing
   - best cold email sending platform
   - cold email tools 2026
-  - cold email deliverability platform
-  - cold outbound infrastructure
 banner: "/images/blog/smartlead-vs-instantly.png"
 date: "2026-07-06"
+updated: "2026-12-23"
 author: "Taha Anwar"
 noindex: false
 faqs:
-  - question: "What's the actual difference between Smartlead and Instantly in one sentence?"
-    answer: "Smartlead is the agency-favorite sending platform (sub-accounts, white-label, unlimited inboxes on higher tiers, deeper deliverability tooling). Instantly is the solo/small-team favorite (cleaner UI, built-in B2B lead database, faster to learn). Both do the core job, send from many inboxes, rotate, warm up, track, but they're optimized for different users."
-  - question: "Which one is cheaper?"
-    answer: "Depends on scale. At the entry tier, Smartlead's Base ($39/mo, 6K sends) is slightly cheaper than Instantly's Growth ($47/mo, 5K sends). At mid-volume Smartlead's Pro ($94/mo, 90K sends) matches Instantly's Hypergrowth ($97/mo, 100K sends). At high volume the math splits: Smartlead's Unlimited Smart ($174/mo, 150K sends) is cheaper than Instantly's Light Speed ($358/mo, 500K sends) for teams under 200K/mo, while Instantly's Enterprise tier or Smartlead's Unlimited Prime ($379/mo, 510K sends) covers half-a-million sends. For agencies managing multiple clients, Smartlead wins on cost every time because of sub-account architecture."
-  - question: "Which has better deliverability?"
-    answer: "Neither has a decisive edge in 2026, both offer inbox rotation, warm-up pool integration (or built-in), spam-word checkers, and unibox management. Real deliverability comes 90% from your infrastructure setup (domains, SPF/DKIM/DMARC, warming duration, send volume per inbox) and 10% from the platform. Any deliverability difference between the two is noise compared to bad domain setup."
-  - question: "Do I need the B2B lead database Instantly includes?"
-    answer: "Probably not, and here's why: Instantly's included database is fine for basic prospecting but doesn't compete with dedicated tools like Clay or Apollo for enrichment quality. Serious outbound teams build lists in Clay/Apollo and export to their sender (Smartlead or Instantly). If you're a solo founder testing outbound and want one all-in-one tool, Instantly's DB is convenient. Past that stage, you'll graduate to a dedicated list-building tool anyway."
-  - question: "Is Smartlead really better for agencies?"
-    answer: "Yes, and it's not close. Smartlead was built agency-first: sub-account management, white-label branding, client dashboards, per-client billing, master-account controls. Instantly has been catching up with team features but Smartlead's agency toolkit is 12-18 months ahead. If you're running outbound as a service for multiple clients, Smartlead. If you're running outbound for one company (yours), either works."
-  - question: "What about the AI features both platforms added in 2026?"
-    answer: "Both added AI email writing (generate variants from a prompt), AI subject-line optimization, and AI-powered send-time optimization in late 2025. In practice, both are 'fine', useful for first drafts and A/B variants, not a substitute for a real strategist writing angle-based outreach. Don't pick a platform based on AI features; pick based on the fundamentals (deliverability tooling, inbox management, pricing at your scale)."
+  - question: "What is the difference between Smartlead and Instantly?"
+    answer: "The main difference is what you pay to keep clients apart. Smartlead gives every client a workspace under one account for $29 a month each. Instantly needs a separate subscription for every workspace. For one company sending its own email they do the same job at almost the same price: $94 a month for Smartlead Pro and $107 for Instantly Hypergrowth in December 2026."
+  - question: "How much does Instantly cost?"
+    answer: "Instantly's sending plans are $47 a month (Growth, 5,000 emails), $107 (Hypergrowth, 125,000 emails) and $358 (Light Speed, 500,000 emails), read on 23 December 2026. Lead credits, inbox placement tests and mailboxes are billed separately. Growth with a $47 credit plan and a $47 placement plan comes to $141 a month before mailboxes."
+  - question: "How much does Smartlead cost?"
+    answer: "Smartlead Base is $39 a month for 6,000 emails, Pro is $94 for 90,000, Unlimited Smart is $174 for 150,000 and Unlimited Prime is $379 for 500,000, read on 23 December 2026. Client workspaces are $29 a month each. The API, the CRM and team members start at Pro."
+  - question: "Which is better for an agency, Smartlead or Instantly?"
+    answer: "Smartlead, if your clients log in and must not see each other's campaigns. In December 2026 ten separate clients cost $384 a month on Smartlead Pro and $1,070 on ten Instantly Hypergrowth subscriptions. If clients never log in, one $107 Instantly workspace can hold all of them until you reach its limit of 25,000 stored people."
+  - question: "Which has better deliverability, Smartlead or Instantly?"
+    answer: "We found no independent test that shows a winner. Smartlead and Instantly both include unlimited warm-up and both charge extra for inbox placement tests. Your domains, your list and the length of your email matter more."
+  - question: "Does Instantly include a lead database?"
+    answer: "Not in the sending plans. Instantly's Lead Finder (also called SuperSearch) runs on credits, a separate subscription. The smallest is $9 a month for 150 credits, about 100 verified work emails. The $47 plan has 1,500 credits, about 1,000."
   - question: "Which one does BleedAI use?"
-    answer: "We send with Instantly, for ourselves and for clients. We handle the replies ourselves, so most clients never need a login of their own. For an agency whose clients log in and must not see each other's campaigns, Smartlead's client workspaces are the better fit. The tool matters less than most people think, infrastructure setup and targeting decisions matter more."
+    answer: "Instantly. Some clients have their own Instantly workspace and others run inside ours. We chose it because we handle the replies ourselves, so most clients never need a login."
 ---
 
-<div class="not-prose my-6 p-5 sm:p-6 rounded-2xl border border-[#B1130F]/30 bg-gradient-to-br from-[rgba(177,19,15,0.10)] via-[rgba(177,19,15,0.04)] to-transparent">
-  <div class="text-xs font-semibold tracking-wider uppercase text-[#B1130F] mb-2">TL;DR</div>
-  <ul class="space-y-2 text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-    <li>• <strong class="text-[var(--text-primary)]">Smartlead and Instantly do the same core job</strong>, send cold email from many inboxes, rotate, warm up, track replies. The gap is smaller than the marketing wars suggest.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Instantly wins on:</strong> UX simplicity, built-in B2B lead database, faster onboarding, friendlier pricing at 1-5 inboxes.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Smartlead wins on:</strong> agency features (sub-accounts, white-label), unlimited-inbox economics at scale, deliverability tool depth.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Deliverability difference is basically noise.</strong> Both are competent. Your <em>domain infrastructure setup</em> matters 10x more than which sender you pick.</li>
-    <li>• <strong class="text-[var(--text-primary)]">If you have to pick one</strong> based on business shape: solo/small team = Instantly. Agency managing multiple clients = Smartlead. Enterprise = evaluate both against your specific stack.</li>
-  </ul>
-</div>
+*Rewritten 23 December 2026.*
 
-Every "Smartlead vs Instantly" article online treats these tools like they're deeply, philosophically different, and then picks one as "the winner" based on whichever the author is affiliated with. The reality: they do the same job, differ on a few real dimensions, and the choice matters less than the surrounding infrastructure. But some real differences do exist, and if you're picking a platform for the next 2 years, they're worth understanding.
+We send our own cold email and our clients' through Instantly, so I can tell you what it's like to live with, including the bills I didn't expect. I can't do that for Smartlead. We don't send with it, and what I say about it below comes from its price page, its help centre and people who do.
 
-We're an outbound agency and we send with Instantly, so read this knowing which one we live with. What we say about Smartlead comes from its own pages and its users.
-
-## How we compared these
-
-- **Daily use of Instantly**, for our own campaigns and for clients
-- **2026 pricing pages** as of publication (both companies repriced in early 2026, most articles online are quoting 2024 numbers)
-- **Agency features**, how each handles several clients, per-client reporting, and white-labeling
-
-What we ignored:
-
-- G2 reviews (dominated by users who tried the free tier for a weekend)
-- Vendor case studies (self-selected, cherry-picked)
-- LinkedIn thought-leadership posts about "the future of cold email" (usually written to sell something)
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">The most useful section below is the <a href="#the-60-second-answer" style="color:#B1130F">60-second answer</a>, it collapses this whole comparison into a single decision. The rest is for teams who need to defend the choice in a stack review.</p>
-</div>
+Neither company pays us for this page and none of the links are affiliate links.
 
 ## The 60-second answer
 
-Pick **Instantly** if:
-- You're a solo founder or small team (1-5 users)
-- You want the fastest possible onboarding and cleanest UI
-- You need a built-in B2B lead database and want everything in one tool
-- Your sending volume is under ~50K emails/month
-- You're not running outbound for other clients, just for your own company
+**You send for one company, your own.** They do the same job, and on paper Smartlead is a bit cheaper. If you want the one I can vouch for, that's Instantly, and the worst of it is in the four stories below. Two things would make me choose Smartlead without a trial: a list of more than 25,000 people, because its $174 plan has no limit, or a sales team that lives in Salesforce, because Instantly's own connection ended this month.
 
-Pick **Smartlead** if:
-- You're an agency running outbound for multiple clients
-- You need sub-account architecture, white-labeling, or per-client billing
-- You're at higher sending volume (100K+ emails/month) where unlimited-inbox tiers save real money
-- You want deeper deliverability tooling (advanced spam-checkers, per-domain reputation tracking)
-- Your team has 10+ mailboxes to manage
+**You send for clients, and they log in.** Smartlead. An extra client costs $29 a month there, and on Instantly it costs another $107 subscription if that client can't be allowed to see the others.
 
-**Use neither** if:
-- You're sending fewer than 500 emails per month, you don't need either platform yet; a free Google Workspace + manual outreach is more efficient
-- Your primary domain is what you want to send from, DO NOT (both platforms warn against this, and either way, get your domain infrastructure right first)
+**You send for clients, and they never log in.** Either. One Instantly workspace can hold all of them until you hit its limit of 25,000 stored people. That's more or less how we work.
 
-The rest of this article is the "why" behind those calls.
+**You send fewer than a few hundred emails a month.** Neither, yet. Write them by hand from your normal mailbox and find out if anybody wants what you're selling.
 
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=smartlead.ai&sz=128" alt="Smartlead logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
+## What one company really pays
+
+Say you write to 2,500 new people a month, three emails each. That's 7,500 emails, which needs about 12 mailboxes at a safe 30 a day.
+
+| Every month | Smartlead | Instantly |
+|---|---:|---:|
+| Sending plan | $94 (Pro) | $107 (Hypergrowth) |
+| 2,500 verified work emails | $59 | $97 |
+| Placement tests | $49 | $47 |
+| 12 Google mailboxes on 4 domains | $58 | $65 |
+| **Together** | **$260** | **$316** |
+
+The leads line is Smartlead's $59 add-on against Instantly's 5,000 credit plan, and the mailboxes are what each one sells them for ($4.50 and $5 a month each, plus the domains). You can bring your own list and buy your mailboxes elsewhere, and I'd do both. The sending plan is the only line you can't avoid.
+
+## What living with Instantly has taught us
+
+Since April 2026 we've emailed about 120,000 people through Instantly, for ourselves and for clients. Four things cost us time or money.
+
+**You run out of people before you run out of emails.** The 25,000 people on Instantly's Hypergrowth plan is a standing total. It doesn't reset each month, it counts finished and paused campaigns, and [the same person in two campaigns counts twice](https://help.instantly.ai/en/articles/7918680-uploaded-contacts-limits). Smartlead counts them once. In October we went to load a client's list and had 83 places left. We deleted 742 finished contacts to make room, which can't be undone, and then bought the add-on: $87 a month for 25,000 more. If you plan three emails a person, 25,000 people use 75,000 of your 125,000 emails, so expect to meet this one.
+
+**The lead search cost us far more than its price list says.** [Instantly's help page](https://help.instantly.ai/en/articles/11381241-data-credit-system) puts a verified work email at about 1.5 credits. In August 2026 we ran 138 paid lookups on a hard list of very small companies, got 14 addresses back, and our balance went down by 428. I can't tell you what the other 400 credits bought. After a first small batch the balance hadn't moved, so we ran the rest. The charge shows up a minute or so late. So run twenty lookups, wait five minutes, and read the balance before you run the rest.
+
+**One out of office reply can end your emails to a whole company.** In the campaign options there's a setting that stops everyone at a company once one of them replies. It sounds polite. In August we found it also fires on an out of office message, even with the separate switch for auto-replies set to carry on. In one client's campaigns 18 people had been stopped that way, and 11 of them had been sent one email out of four. Nothing in the dashboard shows it, they just look finished. Unless you really want one reply to stop a whole company, turn it off.
+
+**The average placement score hid our biggest problem.** At the end of August our placement tests came back at 59% to 79% in the inbox, which looks like a normal week. Seven of those tests carried our real email, and not one copy of it reached a Microsoft inbox. You only see that if you open the test and read the results by provider. We wrote up what we found in [how long a cold email should be](/blog/cold-email-length-microsoft-spam/).
+
+We still use it. The sending works and the API is on every paid plan, which matters to us because our own software does the loading and the checking.
+
+## What ten clients cost on Smartlead and on Instantly
+
+![Bar chart of the monthly price to keep clients apart. Only you: $94 on Smartlead, $107 on Instantly. Five clients: $239 against $535. Ten clients: $384 against $1,070.](/images/blog/smartlead-vs-instantly-clients.webp)
+
+| Clients who must not see each other | Smartlead Pro | Instantly, one Hypergrowth each |
+|---:|---:|---:|
+| 0 (only you) | $94 | $107 |
+| 5 | $239 | $535 |
+| 10 | $384 | $1,070 |
+
+Smartlead's $384 shares one pool between all ten clients, 90,000 emails and 30,000 stored people. Instantly's $1,070 buys 125,000 emails and 25,000 people for each of them. Once ten clients have more than 30,000 active people between them, the Smartlead bill is $464 on its Unlimited Smart plan, unless you [archive the ones you've finished with](https://helpcenter.smartlead.ai/en/articles/425), which it doesn't count. If all ten send a lot, the gap closes further.
+
+You'll see other pages, [one of them Instantly's own](https://instantly.ai/blog/instantly-smartlead-user-feedback/), saying extra client workspaces cost nothing there. What's free is a client login. [Instantly's help centre](https://help.instantly.ai/en/articles/8678006-agency-white-labeling) says a client with access to campaigns "will be able to see all campaigns in the workspace", and that if this is a problem you should make separate workspaces, where "each workspace requires its own subscription". It does offer white label, your logo on your own domain, from the $107 plan. A lot of comparison articles still say it doesn't, and so did this one until I checked.
+
+Put in your own numbers:
+
+<div data-site-only="1" class="not-prose" style="margin:1.5rem 0;padding:1.25rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-elevated)" oninput="var q=function(i){return Math.max(0,+(document.getElementById(i).value.replace(/[^0-9]/g,''))||0)},c=q('si-c'),e=q('si-e'),p=q('si-p'),f=function(n){return '$'+n.toLocaleString('en-US')},s=null,i=null;[['Base',39,6000,2000,0],['Pro',94,90000,30000,0],['Unlimited Smart',174,150000,1e12,0],['Unlimited Prime',379,500000,1e12,3]].forEach(function(a){if(e&lt;=a[2]&amp;&amp;p&lt;=a[3]&amp;&amp;!(a[0]==='Base'&amp;&amp;c&gt;0)){var t=a[1]+29*Math.max(0,c-a[4]);if(!s||t&lt;s[1])s=[a[0],t]}});var k=Math.max(1,c),x=e/k,y=p/k;[['Growth',47,5000,1000,0],['Hypergrowth',107,125000,25000,1],['Light Speed',358,500000,100000,1]].forEach(function(a){if(c&gt;0&amp;&amp;!a[4])return;var n=Math.max(0,Math.ceil((x-a[2])/125000),Math.ceil((y-a[3])/25000));if(n===0||a[4]){var t=k*(a[1]+87*n);if(!i||t&lt;i[1])i=[a[0]+(n?' with '+n+' add-on'+(n&gt;1?'s':''):''),t]}});document.getElementById('si-o').innerHTML='&lt;b&gt;Smartlead: '+(s?f(s[1])+' a month&lt;/b&gt; ('+s[0]+(c?', '+c+' client workspace'+(c&gt;1?'s':''):'')+')':'above its largest listed plan&lt;/b&gt;')+'&lt;br&gt;&lt;b&gt;Instantly: '+f(i[1])+' a month&lt;/b&gt; ('+(k&gt;1?k+' x ':'')+i[0]+')'"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0.9rem"><div><label for="si-c" style="display:block;font-size:0.9rem;font-weight:600;color:var(--text-primary);margin-bottom:0.35rem">Clients to keep apart (0 if only you)</label><input id="si-c" inputmode="numeric" value="10" style="width:100%;padding:0.6rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:transparent;color:var(--text-primary);font-size:1rem"></div><div><label for="si-e" style="display:block;font-size:0.9rem;font-weight:600;color:var(--text-primary);margin-bottom:0.35rem">Emails a month, all together</label><input id="si-e" inputmode="numeric" value="80,000" style="width:100%;padding:0.6rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:transparent;color:var(--text-primary);font-size:1rem"></div><div><label for="si-p" style="display:block;font-size:0.9rem;font-weight:600;color:var(--text-primary);margin-bottom:0.35rem">People stored, all together</label><input id="si-p" inputmode="numeric" value="50,000" style="width:100%;padding:0.6rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:transparent;color:var(--text-primary);font-size:1rem"></div></div><p id="si-o" aria-live="polite" style="margin:1rem 0 0;font-size:1rem;line-height:1.7;color:var(--text-primary)"><b>Smartlead: $464 a month</b> (Unlimited Smart, 10 client workspaces)<br><b>Instantly: $1,070 a month</b> (10 x Hypergrowth)</p><p style="margin:0.5rem 0 0;font-size:0.85rem;color:var(--text-muted)">Sending only, paid monthly, prices of 23 December 2026. It splits your emails and people evenly between clients. Leads, placement tests and mailboxes come on top.</p></div>
+
+## Instantly pricing in December 2026
+
+Instantly bills each thing on its own: "Outbound, Data Credits, Inbox Placement, domains, and email accounts", in the words of [its billing page](https://help.instantly.ai/en/articles/13559163-understanding-your-billing-charges). So the $47 you see first is for sending and nothing else.
+
+<div style="overflow-x:auto">
+
+| Instantly plan | Monthly | Paid yearly, per month | Emails a month | People you can store |
+|---|---:|---:|---:|---:|
+| Growth | $47 | $37.60 | 5,000 | 1,000 |
+| Hypergrowth | $107 | $85.58 | 125,000 | 25,000 |
+| Light Speed | $358 | $286.30 | 500,000 | 100,000 |
+
 </div>
 
-## Smartlead.ai: the agency-favorite platform
+Source: [Instantly's price page](https://instantly.ai/pricing), read 23 December 2026.
 
-**What it is:** A cold email sending platform built for scale and agency use. Founded 2022, quickly became the go-to tool for outbound agencies managing multiple clients. Emphasis on unlimited inbox rotation, sub-account management, and deep deliverability tooling.
+Instantly Growth is thinner than it looks. [Its own plan comparison](https://help.instantly.ai/en/articles/7920548-outbound-plans-comparison) says you can preview replies in the inbox there but not answer them, and there are no teammates and no webhooks. Those start at Hypergrowth, which was $97 a month [until early November 2026](https://pricingsaas.com/companies/instantly/diffs/2026W46), when it went to $107 and the CRM was added to it.
 
-**What it does well:**
-- **Unlimited email accounts on Unlimited tiers.** The Unlimited Smart ($174/mo) and Unlimited Prime ($379/mo) tiers connect as many mailboxes as you want with volume caps of 150K-510K sends/month. For teams running 20-100+ mailboxes, this is a massive cost advantage over per-inbox pricing.
-- **Sub-account architecture.** Master account holds many child accounts (one per client). Each child has its own campaigns, mailboxes, analytics, and can even have its own login for the client. This is Smartlead's killer feature for agencies.
-- **White-label option.** On the Unlimited tiers, you can rebrand the platform as your own, clients see "YourAgency Outbound Platform" instead of Smartlead. Not every agency uses this, but when you need it, it's essential.
-- **Advanced deliverability tools.** Per-domain reputation tracking, granular spam-word detection, DKIM/SPF/DMARC health monitoring, unibox with automatic hot-lead flagging.
-- **Warm-up pool.** Uses shared warm-up pool for new mailboxes; effective for the first 30-60 days on new domains.
-- **API + webhook integrations.** Deep enough to build custom automations against; used by many agencies for CRM sync.
+Then the rest of the bill:
 
-**Where it struggles:**
-- **Steeper learning curve.** More options, more menus, more configuration. Solo founders often bounce because "there's just a lot."
-- **UI feels more agency-tool than SaaS-product.** Functional but not beautiful.
-- **No built-in lead database.** You need to bring your own list (from Apollo, Clay, ZoomInfo, wherever). This is fine for agencies, but adds friction for solo founders who want one all-in-one tool.
+| What else you'll probably want | Price | What that buys |
+|---|---:|---|
+| Leads (credits) | $47 a month | About 1,000 verified work emails. A $9 plan has about 100 |
+| Inbox placement tests | $47 a month | Unlimited one-off tests (the first two are free). Tests that repeat by themselves are $97 |
+| Google mailboxes, set up for you | $5 each a month | Plus $15 a year for each domain |
 
-**2026 pricing:**
+A founder on Growth who also buys leads and tests is paying $141 a month before a single mailbox. If you'd rather get the list somewhere else, I compared [Apollo and Clay](/blog/apollo-vs-clay/).
 
-| Tier | Price | What you get |
-|---|---|---|
-| **Base** | $39/mo | 6,000 sends/month, 2,000 verified prospect emails (+$59/mo for prospect add-on) |
-| **Pro** | $94/mo | 90,000 sends/month, 30,000 verified prospect emails (+$59/mo for prospect add-on) |
-| **Unlimited Smart** | $174/mo | 150,000 sends/month, 50,000 verified prospect emails FREE, unlimited email accounts, agency features |
-| **Unlimited Prime** | $379/mo | 510,000 sends/month, 170,000 verified prospect emails FREE, premium features |
+If you're on Salesforce, [the built-in connection ended on 10 December 2026](https://help.instantly.ai/en/articles/18320827-how-to-move-from-instantly-s-salesforce-integration-to-outboundsync-or-zapier). Instantly now points people to OutboundSync or Zapier.
 
-**Best for:** Agencies managing multiple clients, mid-market outbound teams (5+ users, 20+ mailboxes), high-volume senders (100K+ emails/month).
+## Smartlead pricing in December 2026
 
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=instantly.ai&sz=128" alt="Instantly logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
+<div style="overflow-x:auto">
+
+| Smartlead plan | Monthly | Paid yearly, per month | Emails a month | People you can store |
+|---|---:|---:|---:|---:|
+| Base | $39 | $32 | 6,000 | 2,000 |
+| Pro | $94 | $78 | 90,000 | 30,000 |
+| Unlimited Smart | $174 | $144 | 150,000 | No limit |
+| Unlimited Prime | $379 | $315 | 500,000 | No limit |
+
 </div>
 
-## Instantly.ai: the solo/small-team favorite
+Source: [Smartlead's price page](https://www.smartlead.ai/pricing), read 23 December 2026.
 
-**What it is:** A cold email sending platform + B2B lead database + AI features rolled into one. Founded in 2021, exploded in popularity 2023-2024, particularly with solo operators and small teams. Emphasis on simplicity, all-in-one experience, and fast onboarding.
+Smartlead Base ($39 a month) has no API, no CRM, no team members and no client workspaces, so Pro at $94 is where it starts for most companies. Client workspaces are $29 a month each on Pro and Unlimited Smart, and Prime includes three. Every plan connects as many mailboxes as you like.
 
-**What it does well:**
-- **Cleanest UX in the category.** The onboarding is genuinely well-designed; you can send your first campaign in under an hour without watching a tutorial.
-- **Built-in B2B lead database.** 160M+ contacts included on paid plans. Not as deep as Apollo or Clay, but enough for founders getting started who don't want to buy a separate list tool.
-- **Unlimited email accounts on all paid tiers.** Instantly moved to unlimited-inbox pricing across all plans in 2025, a big win for small teams.
-- **AI features baked in.** AI email variants, subject-line optimization, and reply-classification (auto-labels replies as positive/negative/OOO). All decent, not revolutionary.
-- **Solid unibox.** Real-time inbox aggregation across all connected mailboxes; easy to reply from anywhere.
-- **Community and content.** Instantly runs an active YouTube channel + community that produces high-quality tutorials. Great learning resource for beginners.
+Smartlead's lead search is a $59 a month add-on on Base and Pro and included on the two Unlimited plans. Placement tests are extra here too, from $49 a month.
 
-**Where it struggles:**
-- **Weaker agency features.** No true sub-account architecture with client-side logins. Team member seats exist, but managing 5+ separate clients feels clunky compared to Smartlead.
-- **Pricing scales fast at higher tiers.** Base tier is affordable, but the Light Speed tier (which unlocks 500K emails/mo and the SISR system) jumps to $358/mo, pricey for larger teams.
-- **Built-in database quality is inconsistent.** Fine for warm-up-style prospecting; not competitive with a Clay waterfall for high-value ICP work.
-- **Fewer deliverability knobs.** Simpler UI means fewer advanced settings for edge-case deliverability tuning.
+## Which has better deliverability
 
-**2026 pricing:**
+I looked for an independent test of Smartlead against Instantly and didn't find one. Every page that names a winner sells something, and we've never run the same campaign through both, so I won't guess.
 
-| Tier | Price | What you get |
-|---|---|---|
-| **Growth** | $47/mo | Unlimited email accounts, unlimited warmup, 1,000 uploaded contacts, 5,000 emails/month, chat support |
-| **Hypergrowth** | $97/mo | Unlimited email accounts, unlimited warmup, 25,000 uploaded contacts, 100,000 emails/month, premium live support |
-| **Light Speed** | $358/mo | Everything in Hypergrowth + 500,000 emails/month, 100,000 uploaded contacts, SISR System |
-| **Enterprise** | Custom | Everything in Light Speed + 500K+ emails, 100K+ contacts, private deliverability network |
+Warm-up is included and unlimited on both, both can match Google senders to Google inboxes, and both charge for placement tests. Instantly pauses a campaign by default when bounces pass 5%, and on Smartlead you switch that on for each campaign. Smartlead rents you a private sending server for $39 a month on top of your plan, and on Instantly that starts with the $358 plan.
 
-**Best for:** Solo founders, small B2B teams (1-5 users), first-time cold-email senders, teams that value UX and want an all-in-one tool.
+The biggest change we ever measured came from [cutting the length of the email](/blog/cold-email-length-microsoft-spam/), on the same tool and the same domains. Whichever one you pick, send from a separate domain you bought for this and never from your main one, because a bad month of cold email follows the domain around.
 
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Both platforms have converged on features over the past 18 months. Every major capability one has, the other has (or is shipping soon). The <strong style="color:var(--text-primary)">architectural differences</strong>, agency-first (Smartlead) vs solo-first (Instantly), are the durable distinctions.</p>
-</div>
+## What the angry reviews say
 
-## Head-to-head feature comparison
+I read [Smartlead's Trustpilot page](https://www.trustpilot.com/review/smartlead.ai) and [Instantly's](https://www.trustpilot.com/review/instantly.ai) the same morning. Smartlead has 2.7 out of 5 from 154 reviews, half of them one star. Instantly has 1,201 reviews, 27% of them one star, and no score, because Trustpilot has withheld it over "a breach of our guidelines".
 
-| Feature | Smartlead | Instantly |
-|---|---|---|
-| **Unlimited email accounts** | ✅ From Unlimited Smart tier ($174/mo) | ✅ All paid tiers |
-| **Built-in B2B lead database** | ❌ Bring your own | ✅ 160M+ contacts included |
-| **Sub-account architecture (agencies)** | ✅ Native, deep | ⚠️ Team seats only, no true sub-accounts |
-| **White-label option** | ✅ On Unlimited tiers | ❌ Not available |
-| **Inbox rotation across mailboxes** | ✅ Advanced (round-robin, weighted, custom rules) | ✅ Solid (round-robin, weighted) |
-| **Warm-up (built-in)** | ✅ Included | ✅ Included |
-| **AI email generation** | ✅ Included | ✅ Included |
-| **Reply classification (AI)** | ✅ | ✅ |
-| **Unibox / inbox aggregation** | ✅ Advanced (hot-lead flagging) | ✅ Clean, simple |
-| **Deliverability dashboard depth** | ✅ Advanced (per-domain reputation) | ⚠️ Basic |
-| **API + webhooks** | ✅ Extensive | ✅ Good |
-| **UX / learning curve** | ⚠️ Steeper, more menus | ✅ Cleanest in category |
-| **Starting price** | $39/mo | $47/mo |
-| **Best fit** | Agencies, mid-market teams | Solo, small teams |
+Slow support comes up under both, mostly from people who want their money back. [Instantly's terms](https://instantly.ai/terms) say fees are non-refundable and Smartlead says they generally are, so send a real campaign in the free trial before you pay.
 
-## Real cost at different team sizes
+**Buy your domains and mailboxes somewhere you control.** Mailboxes bought through the tool are behind a lot of the angry reviews on both pages. Instantly's help centre says of its pre-warmed ones that it keeps ownership of the domains and is "[unable to transfer them over](https://help.instantly.ai/en/articles/9969215-pre-warmed-domains-accounts)", so the day you leave, they stay.
 
-At 2026 pricing, here's what you'd realistically pay:
+## If you're thinking of switching
 
-| Team profile | Smartlead | Instantly |
-|---|---|---|
-| **Solo founder, 3 inboxes, sending 5K/mo** | $39/mo (Base) | $47/mo (Growth) |
-| **Small team, 10 inboxes, sending 25K/mo** | $94/mo (Pro) | $97/mo (Hypergrowth) |
-| **Mid-market, 30 inboxes, sending 100K/mo** | $94/mo (Pro fits, 90K limit) or $174/mo (Unlimited Smart for headroom) | $97/mo (Hypergrowth, covers 100K) |
-| **High volume, 500K emails/mo** | $379/mo (Unlimited Prime, 510K sends) | $358/mo (Light Speed, 500K emails) |
-| **Agency, 5 clients, 100 inboxes total** | $174/mo (Unlimited Smart, 1 master account with sub-accounts) | Would need 5 separate Hypergrowth seats = $485/mo, no white-label |
-| **Enterprise, 200+ inboxes, 500K+ emails** | $379/mo (Unlimited Prime) | Custom pricing (Enterprise tier) |
+I wouldn't do it to fix bad replies. Look at the list and the offer first.
 
-For single-brand teams, both platforms are competitively priced across the volume tiers, pick on UX + features, not price. The real cost gap shows up for **agencies managing multiple clients**: Smartlead's Unlimited Smart ($174/mo) covers 5+ clients under one master account with sub-account architecture, while Instantly would require 5+ separate seats at $97/mo each ($485/mo) with no true sub-account or white-label support.
+If you do move, your mailboxes need reconnecting and your warm-up starts over in a new pool. I'd run both tools for two or three weeks and move one campaign at a time.
 
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #f59e0b;background:rgba(245,158,11,0.06)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#f59e0b;margin-bottom:0.35rem">💸 The hidden cost</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Neither platform includes the actual sending infrastructure, you still need to buy secondary domains ($10-15/domain/year × 5-10 domains), configure DNS records, warm each mailbox for 14+ days, and monitor per-inbox reputation. That infrastructure work is <strong style="color:var(--text-primary)">$500-$2K/month of real cost or effort</strong> regardless of which platform you pick. Neither tool solves that for you.</p>
-</div>
-
-## The deliverability question
-
-This is the section most "vs" articles fudge because the honest answer is boring: **both platforms have competent deliverability tooling, and the difference between them is smaller than either marketing team wants to admit.**
-
-What actually determines deliverability, in order of impact:
-
-1. **Domain age + reputation**, a 3-month-warmed domain outperforms a 2-week-warmed one by a lot, regardless of platform. Neither Smartlead nor Instantly can compensate for a rushed warm-up.
-2. **DNS records** (SPF, DKIM, DMARC), set correctly, both platforms deliver fine. Set incorrectly, both platforms end up in spam. This is user error, not platform failure.
-3. **Sending volume per mailbox**, 30-50/day is the safe ceiling for established domains in 2026. Whichever platform you pick, respect this. Both allow you to configure daily caps.
-4. **Content quality**, spam-word density, link count, image ratios, personalization depth. Both platforms have spam-word checkers; Smartlead's is slightly more granular but the delta is marginal.
-5. **Platform-specific stuff**, inbox rotation logic, warm-up algorithm, unibox management. Where the platforms actually differ. But this is #5 on the list, not #1.
-
-Translation: **if you're picking a platform primarily for deliverability**, you're optimizing the wrong layer. Fix your domain infrastructure and warming schedule first. Then pick the platform that matches your team shape (agency = Smartlead, solo = Instantly).
-
-## Recommendations by your situation
-
-If you're trying to skip ahead:
-
-| Your situation | Pick | Why |
-|---|---|---|
-| **Solo founder, first cold email campaign ever** | Instantly | Fastest onboarding + built-in DB gets you shipped this week |
-| **Small team (2-5 people), single company outbound** | Instantly | UX simplicity beats agency features you don't need |
-| **Mid-market SaaS, 5-10 SDRs internally, high volume** | Smartlead | Unlimited-inbox pricing wins at scale |
-| **Agency running outbound for 3+ clients** | Smartlead | Sub-accounts + white-label are non-negotiable |
-| **Enterprise sales org, custom stack integration needs** | Evaluate both against your CRM/data stack | The API depth may be the deciding factor |
-| **Budget-constrained, testing outbound viability** | Instantly (start on Growth $47/mo) or Smartlead Base ($39/mo) | Both are cheap entry points; Smartlead slightly cheaper, Instantly has friendlier UI |
-| **You already have a Clay/Apollo list-building workflow** | Either, pick on team shape | The database inside Instantly matters less to you |
-| **You're a solo founder who wants to migrate to an agency in 12 months** | Instantly, then migrate the agency to Smartlead | Simpler transition path |
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Migrating between the two isn't as painful as it sounds, both export/import CSV lists cleanly. You'll lose sequence history and reply threads, but the actual campaign setup takes a day to rebuild. Don't over-index on "picking the right one forever." Pick the one that fits <em>this year</em>.</p>
-</div>
-
-## Where BleedAI fits
-
-Since this is our blog: here's how we actually use these tools when running client campaigns.
-
-- **For sending on client campaigns:** Instantly. Some clients have their own workspace and others run inside ours. We read and answer the replies ourselves, so most of them never need a login.
-- **For solo founders asking us for a tool recommendation before they can afford an agency:** Also Instantly. It's the faster start for one person learning cold email from scratch.
-- **For enrichment + list-building:** Neither. We build lists outside the sending tool and load them in (more in [our Apollo vs Clay article](/blog/apollo-vs-clay/)).
-- **For sending on OUR primary domain:** Never. Neither should you. Send from pre-warmed secondary domains (`getbleedai.com`, `bleedai.io`, etc.) that you're willing to burn if things go sideways.
-
-Our position: **the platform choice is real, but downstream of the bigger decisions.** Get your ICP right. Get your offer right. Get your domain infrastructure right. Then pick Smartlead or Instantly based on team shape. The tool is 20% of the outcome; the strategy is 80%.
-
-## Final thoughts
-
-There's no "wrong" answer between Smartlead and Instantly. Both are good products, both have thousands of paying customers, both are actively improving. The mistake is spending three weeks in Reddit threads and G2 reviews trying to make the "perfect" choice, the platform matters less than what you *do* with it.
-
-If you're a solo founder or small team, install Instantly today, ship a campaign this week, and iterate from there. If you're building an agency, install Smartlead, spend two days learning the sub-account architecture, and never look back. If you're mid-market and unsure, run a 60-day pilot on Instantly, if you hit scale, migrate to Smartlead once the volume math flips.
-
-<div class="not-prose" style="margin:1.5rem 0;padding:1.5rem;border-radius:14px;border:1px solid rgba(177,19,15,0.35);background:linear-gradient(135deg,rgba(177,19,15,0.08),rgba(177,19,15,0.02))">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#B1130F;margin-bottom:0.75rem">The Two Questions</div>
-  <p style="margin:0 0 0.5rem 0;color:var(--text-primary);font-size:1.05rem;line-height:1.55"><strong>1.</strong> <em>"Are we sending for one company (ours), or for multiple clients?"</em></p>
-  <p style="margin:0;color:var(--text-primary);font-size:1.05rem;line-height:1.55"><strong>2.</strong> <em>"How many mailboxes will we be running in year 1?"</em></p>
-  <p style="margin:0.85rem 0 0 0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">One company + &lt;15 mailboxes → Instantly. Multiple clients or 15+ mailboxes → Smartlead. That single filter resolves 90% of the decision.</p>
-</div>
-
-If you're at the stage where the tool-picking question is taking more brain cycles than the offer + ICP question, you're optimizing the wrong layer. Pick the tool, ship the campaign, learn from the replies. The right platform doesn't compensate for the wrong strategy, but the right strategy makes either platform look great.
+Moving the people is easy, it's a CSV out and a CSV in. The history doesn't come with you, so export every reply and every person who said no before you cancel. Otherwise you'll email the no's again from the new tool, and they'll remember.
