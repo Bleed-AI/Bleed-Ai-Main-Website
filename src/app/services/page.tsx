@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { generateMetadata as buildMeta } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import FooterCompact from "@/components/FooterCompact";
 import SlotIndex from "@/components/slot-page/SlotIndex";
+import "../home-light.css";
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = buildMeta({
   title: "Every service",
@@ -13,10 +17,14 @@ export const metadata: Metadata = buildMeta({
 
 export default function ServicesIndexPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
-      <SlotIndex />
-      <Footer />
-    </main>
+    <div className={`${jakarta.variable} bai-jakarta`}>
+      <main className="bai bai-light relative overflow-x-clip">
+        <Navigation light />
+        <SlotIndex />
+      </main>
+      <div className="bai">
+        <FooterCompact />
+      </div>
+    </div>
   );
 }

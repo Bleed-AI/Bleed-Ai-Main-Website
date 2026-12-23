@@ -106,7 +106,7 @@ export default function ServiceSample({
   return (
     <figure className={`ss relative min-w-0 ${still ? "ss-still" : ""} ${className}`}>
       <div className="relative pt-2.5">
-        <span className="absolute left-4 top-0 z-10 rounded-full border border-[#2a2a3e] bg-[#0b0b14] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff9d99]">
+        <span className="sp-exlabel">
           Example
         </span>
         {clip ? (
@@ -118,7 +118,7 @@ export default function ServiceSample({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-3 text-center text-[12px] leading-snug text-[#9099b8]">
+        <figcaption className="sp-small mt-4 text-center">
           {CAPTION[kind]}. Invented company, real format.
         </figcaption>
       )}
@@ -220,7 +220,7 @@ function Avatar({ initials, from, to, size = 40 }: { initials: string; from: str
   return (
     <span
       className="flex flex-shrink-0 items-center justify-center rounded-full font-semibold text-white"
-      style={{ width: size, height: size, fontSize: size * 0.36, background: `linear-gradient(135deg, ${from}, ${to})` }}
+      style={{ width: size, height: size, fontSize: size * 0.36, background: from || to }}
       aria-hidden
     >
       {initials}
@@ -315,7 +315,7 @@ function LiPost() {
       </p>
       {/* carousel slide */}
       <div className="relative mt-3 aspect-[4/3] w-full overflow-hidden bg-[#0f2a4a]">
-        <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_100%_0%,#1e5fa8_0%,#0f2a4a_55%,#0a1a2e_100%)]" />
+        <div className="absolute inset-0 bg-[#0f2a4a]" />
         <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
           <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9cc7f5]">
             <span>Northwind Freight</span>
@@ -668,7 +668,7 @@ function Landing() {
           </span>
           <span className="rounded-full bg-[#1d4ed8] px-3 py-1 text-[11px] font-semibold text-white">Get a quote</span>
         </div>
-        <div className="bg-[radial-gradient(100%_100%_at_100%_0%,#dbeafe_0%,#ffffff_60%)] px-5 pb-5 pt-6">
+        <div className="bg-[#eef5fe] px-5 pb-5 pt-6">
           <div className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#1d4ed8]">Cold chain freight for food brands</div>
           <h4 className="mt-1.5 max-w-[22ch] text-[clamp(20px,5vw,28px)] font-extrabold leading-[1.08]">Refrigerated freight that arrives cold and on time.</h4>
           <p className="mt-2 max-w-[42ch] text-[12.5px] leading-snug text-[#475569]">One partner for every reefer lane in the US. A quote in 2 hours, a named person on every load.</p>
@@ -735,12 +735,12 @@ function App() {
 function Video({ multi = false }: { multi?: boolean }) {
   return (
     <div className="ss-ui ss-shadow overflow-hidden rounded-xl border border-[#2a2a2e] bg-[#0f0f0f] text-white">
-      <div className="relative aspect-video w-full overflow-hidden bg-[radial-gradient(120%_100%_at_0%_0%,#1e3a8a_0%,#0b1220_60%)]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#14234f]">
         <div className="absolute inset-x-0 top-0 max-w-[66%] p-4 sm:p-7">
           <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#93c5fd]">Northwind Freight</div>
           <div className="mt-1 text-[clamp(17px,4.6vw,30px)] font-extrabold leading-[1.05]">How we cut cold chain costs for a snack brand</div>
         </div>
-        <div className="absolute bottom-8 right-3 h-[34%] w-[24%] overflow-hidden rounded-md border-2 border-white/80 bg-[linear-gradient(160deg,#334155,#0f172a)]" aria-hidden>
+        <div className="absolute bottom-8 right-3 h-[34%] w-[24%] overflow-hidden rounded-md border-2 border-white/80 bg-[#1e293b]" aria-hidden>
           <div className="absolute bottom-0 left-1/2 h-[60%] w-[60%] -translate-x-1/2 rounded-t-full bg-[#64748b]" />
           <div className="absolute left-1/2 top-[18%] h-[30%] w-[30%] -translate-x-1/2 rounded-full bg-[#94a3b8]" />
         </div>
@@ -772,7 +772,7 @@ function Video({ multi = false }: { multi?: boolean }) {
             ["LinkedIn clip", "1:10", "1/1"],
           ].map(([l, d], i) => (
             <div key={l} className="ss-in" style={{ animationDelay: `${0.3 + i * 0.3}s` }}>
-              <div className="relative h-[64px] overflow-hidden rounded-md bg-[linear-gradient(160deg,#1e3a8a,#0b1220)]">
+              <div className="relative h-[64px] overflow-hidden rounded-md bg-[#14234f]">
                 <span className="absolute bottom-1 right-1 rounded bg-black/70 px-1 text-[9px]">{d}</span>
               </div>
               <div className="mt-1 truncate text-[11px] text-[#ccc]">{l}</div>
