@@ -254,7 +254,7 @@ Since this is our blog, here's the honest version:
       <li>You're B2B SaaS, agency, consultancy, or services with <strong style="color:var(--text-primary)">$5K+ LTV</strong> and at least 20K prospects in your TAM</li>
       <li>You want to validate the offer + ICP before committing to a full in-house build</li>
       <li>You want replies in weeks, not after 4-6 months of hiring and ramp</li>
-      <li>You want to know the price before a call (ours starts from $2,500 a month, month to month)</li>
+      <li>You want to know the price before a call (ours is on the <a href="/pricing/" style="color:#B1130F">pricing page</a>)</li>
     </ul>
   </div>
   <div style="padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.05)">
