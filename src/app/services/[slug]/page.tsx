@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { generateMetadata as buildMeta } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import SlotPage, { servicePriceSentence } from "@/components/slot-page/SlotPage";
+import SlotPage from "@/components/slot-page/SlotPage";
+import { SERVICE_PAGES } from "@/components/services/pages";
 import { SLOTS } from "@/lib/slots";
 
 export function generateStaticParams() {
@@ -18,8 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!s) return {};
   return buildMeta({
     title: `${s.name}: ${s.title}`,
-    // Price first, as text, so a snippet or an AI answer carries it (campaign-master Notion 41addcc6-efa6-812c).
-    description: `${servicePriceSentence(s)} Every month: ${s.monthly.replace(/\.\s*$/, "")}. ${s.tooltip}`,
+    description: `${s.name} from BleedAI, done for you, month to month. Every month: ${s.monthly.replace(/\.\s*$/, "")}. ${s.tooltip}`,
     path: `/services/${s.id}`,
     noindex: false,
   });
@@ -28,6 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function SlotRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!SLOTS.some((x) => x.id === slug)) notFound();
+  const Own = SERVICE_PAGES[slug];
+  if (Own) return <Own />;
   return (
     <main className="bai relative overflow-x-clip">
       <Navigation />

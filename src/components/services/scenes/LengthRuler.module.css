@@ -1,0 +1,24 @@
+.fig { margin: 0 auto; max-width: 1040px; display: grid; gap: 40px; text-align: left; }
+@media (min-width: 900px) { .fig { grid-template-columns: 1.12fr 1fr; gap: 64px; align-items: center; } }
+.letter { position: relative; background: #fff; padding: 44px 34px 34px; border-radius: 3px 6px 4px 5px; box-shadow: 6px 7px 0 -1px var(--p-paper), 6px 7px 0 0 rgba(40,32,20,.10), var(--p-sh2); rotate: -.7deg; min-height: 420px; }
+.letter { font-size: 16.5px; line-height: 1.72; }
+.bit { display: inline; }
+.para { display: block; margin-top: 1em; }
+.ex { position: absolute; top: 18px; right: 22px; }
+.letter span[data-off="true"] { color: #CFC8B8; text-decoration: line-through; text-decoration-color: rgba(196,22,28,.35); }
+.bit, .para { transition: color .25s; }
+.side { min-width: 0; }
+.out { display: block; }
+.out b { display: block; font-size: clamp(84px, 11vw, 148px); line-height: .92; font-weight: 700; letter-spacing: -.055em; font-variant-numeric: tabular-nums; color: var(--ink); transition: color .2s; }
+.out span { display: block; margin-top: 14px; max-width: 330px; font-size: 19px; line-height: 1.45; }
+.ask { display: block; margin-top: 38px; font-size: 16px; font-weight: 600; }
+/* the ruler */
+.range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 10px 0 0; cursor: grab; background: repeating-linear-gradient(90deg, #A79E8A 0 1px, transparent 1px calc((100% - 34px) / 40)) 17px 100% / calc(100% - 34px) 13px no-repeat, var(--p-paper) var(--p-grain); border-radius: 3px 5px 4px 6px; box-shadow: var(--p-sh1); }
+.range:active { cursor: grabbing; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 62px; background: var(--p-red); border: 0; border-radius: 5px 8px 6px 7px; box-shadow: 0 3px 0 #8f0f14, 0 8px 12px rgba(14,14,16,.2); }
+.range::-moz-range-thumb { width: 34px; height: 62px; background: var(--p-red); border: 0; border-radius: 5px 8px 6px 7px; box-shadow: 0 3px 0 #8f0f14, 0 8px 12px rgba(14,14,16,.2); }
+.range:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 6px; }
+.ticks { display: flex; justify-content: space-between; margin-top: 12px; }
+.ticks button { width: 34px; min-height: 36px; padding: 0; background: none; border: 0; font: inherit; font-size: 15px; color: #6A6558; font-variant-numeric: tabular-nums; cursor: pointer; }
+.ticks button[data-on="true"] { color: var(--p-ink); font-weight: 700; }
+@media (max-width: 899px) { .side { order: -1; } .letter { min-height: 0; padding: 40px 22px 26px; } .letter { font-size: 15px; line-height: 1.62; } }
