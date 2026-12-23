@@ -56,7 +56,13 @@ export default function Penn() {
       .to(r, { scaleY: 1, scaleX: 1, duration: 0.167, ease: "steps(2)" });
   };
 
-  useEffect(() => { try { setHere(sessionStorage.getItem("penn-hidden") !== "1"); } catch { setHere(true); } }, []);
+  // he comes when his picture is there: a face without a body is no welcome
+  useEffect(() => {
+    let off = false; const i = new Image(); i.src = "/images/paper/penn-flat.webp";
+    const come = () => { if (off) return; try { setHere(sessionStorage.getItem("penn-hidden") !== "1"); } catch { setHere(true); } };
+    if (i.complete && i.naturalWidth) come(); else i.onload = come;
+    return () => { off = true; i.onload = null; };
+  }, []);
 
   useEffect(() => {
     if (!here) return;
