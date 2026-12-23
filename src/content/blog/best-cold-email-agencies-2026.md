@@ -94,23 +94,23 @@ You can find out most of what matters before you talk to anyone. We did the firs
 
 <div style="overflow-x:auto">
 
-| On Clutch | Rating | Reviews | Newest we saw |
+| On Clutch | Rating | Reviews | Newest |
 |---|---:|---:|---|
-| [Belkins](https://clutch.co/profile/belkins) | 4.9 | 234 | July 2026 |
-| [CIENCE](https://clutch.co/profile/cience-technologies) | 4.2 | 142 | September 2024 |
-| [Martal](https://clutch.co/profile/martal-group) | 4.8 | 111 | November 2026 |
-| [Leadium](https://clutch.co/profile/leadium) | 5.0 | 91 | December 2026 |
-| [Cleverly](https://clutch.co/profile/cleverly) | 4.2 | 86 | August 2026 |
-| [SalesRoads](https://clutch.co/profile/salesroads) | 4.9 | 69 | September 2026 |
-| [Outbound System](https://clutch.co/profile/outbound-system) | 5.0 | 8 | April 2026 |
-| [OutreachBloom](https://clutch.co/profile/outreachbloom) | 4.9 | 5 | December 2026 |
-| [Sales.co](https://clutch.co/profile/salesco) | 4.4 | 5 | September 2026 |
-| [OneAway](https://clutch.co/profile/oneaway) | 5.0 | 4 | August 2026 |
-| *[BleedAI](https://clutch.co/profile/bleed-ai) (us)* | *5.0* | *5* | *December 2026* |
+| [Belkins](https://clutch.co/profile/belkins) | 4.9 | 234 | Jul 2026 |
+| [CIENCE](https://clutch.co/profile/cience-technologies) | 4.2 | 142 | Sep 2024 |
+| [Martal](https://clutch.co/profile/martal-group) | 4.8 | 111 | Nov 2026 |
+| [Leadium](https://clutch.co/profile/leadium) | 5.0 | 91 | Dec 2026 |
+| [Cleverly](https://clutch.co/profile/cleverly) | 4.2 | 86 | Aug 2026 |
+| [SalesRoads](https://clutch.co/profile/salesroads) | 4.9 | 69 | Sep 2026 |
+| [Outbound System](https://clutch.co/profile/outbound-system) | 5.0 | 8 | Apr 2026 |
+| [OutreachBloom](https://clutch.co/profile/outreachbloom) | 4.9 | 5 | Dec 2026 |
+| [Sales.co](https://clutch.co/profile/salesco) | 4.4 | 5 | Sep 2026 |
+| [OneAway](https://clutch.co/profile/oneaway) | 5.0 | 4 | Aug 2026 |
+| *[BleedAI](https://clutch.co/profile/bleed-ai) (us)* | *5.0* | *5* | *Dec 2026* |
 
 </div>
 
-Read on 23 December 2026. SalesBread and Growth Engine X have no profile where we looked. Four or five reviews, ours included, tell you that a few clients were happy enough to write one. Two hundred tell you what usually happens. An old newest review is a question to ask, and with CIENCE there's a reason to ask it, because the company has changed hands.
+Read on 23 December 2026. "Newest" is the newest review we saw there. SalesBread and Growth Engine X have no profile where we looked. Four or five reviews, ours included, tell you that a few clients were happy enough to write one. Two hundred tell you what usually happens. An old newest review is a question to ask, and with CIENCE there's a reason to ask it, because the company has changed hands.
 
 **Minutes 7 and 8: one result.** Open one case study and see whether it names the client. Then go to that client's own site and check that it exists and sells what the story says. Some of these you can check today: Belkins with [CustomChannels](https://belkins.io/blog/best-cold-email-agencies) (115 appointments in nine months), CIENCE with [Learning Ally](https://www.cience.com/case-studies/learning-ally) (over 60 in four months), Martal with [Website Closers](https://martal.ca/case-studies/website-closers/) (880 meetings in three years). If every story is about "a leading software company", ask for one name.
 
