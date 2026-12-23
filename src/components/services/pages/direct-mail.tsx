@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="their desk" stack art={<Postcard />}
-        sub="A card with their own homepage on the front and a note written to them on the back. This one went to somebody who had said yes to us and then gone quiet." />
+        sub="Their own homepage on the front, a note to them on the back. This one went to somebody who said yes to us and then went quiet." />
 
       <Section id="first-line">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
@@ -36,7 +36,7 @@ export default function Page() {
         need={["The names of the accounts you want most, and what happened with each one so far", "Your yes on the card and on the words", "A booking page, or a person who picks up when the code gets scanned"]}
         wont={["A reply rate. 22 cards are too few to make a number from, so we don't give you one", "The day it arrives. The post decides that", "That it wakes up someone who never heard of you. Start those with an email"]}
       />
-      <GoesWith id={ID} title="By then they should know your name." line="The buyer list says who is worth a card. Email and LinkedIn do the first weeks, and what people answer there gives us the first line." />
+      <GoesWith id={ID} title="By then they should know your name." line="The signal list says who is worth a card. Email and LinkedIn do the first weeks, and what people answer there gives us the first line." />
       <Questions items={[
         { q: "Is it really handwritten?", text: "A machine that holds a pen writes it, with different words on every card. Nobody sits at a desk writing them, and we won't tell your buyers that somebody did." },
         { q: "What does the code do?", text: "It opens your booking page, and it tells us who scanned. Each card has its own." },

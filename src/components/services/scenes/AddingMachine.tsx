@@ -70,7 +70,7 @@ export default function AddingMachine() {
             ))}
           </div>
         </div>
-        <div className={`${c.strip} rv`}>
+        <div className={`${c.out} rv`}><div className={c.strip}>
           <table>
             <caption className="sr-only">The sum, step by step</caption>
             <tbody>
@@ -80,7 +80,7 @@ export default function AddingMachine() {
             </tbody>
           </table>
           <p key={`t${key(9)}`} className={`${c.total} ${cls(9)}`} style={late(9)} aria-live="polite"><b>{usd(s.year)}</b><span>a year in new business</span></p>
-        </div>
+        </div></div>
       </div>
       <figcaption className="sv-src">Honest estimates to sanity-check the opportunity, not a guarantee. <a className="pp-link" href="/free-tools/cold-email-roi-calculator/">Open the full calculator</a></figcaption>
     </figure>
