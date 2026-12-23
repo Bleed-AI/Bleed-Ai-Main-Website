@@ -11,7 +11,7 @@ export const metadata = genMeta({
   noindex: true,
 });
 
-const LAST_UPDATED = "August 1, 2026";
+const LAST_UPDATED = "December 22, 2026";
 const CONTACT_EMAIL = "contact@bleedai.com";
 
 export default function PrivacyPolicyPage() {
@@ -112,7 +112,7 @@ export default function PrivacyPolicyPage() {
               <li>
                 <strong>Cookies and similar technologies:</strong> We and our
                 third-party providers use cookies, local storage, and pixel
-                tags. See Section 6.
+                tags. See Section 8.
               </li>
               <li>
                 <strong>Visitor identification (RB2B):</strong> We use RB2B to
@@ -149,7 +149,7 @@ export default function PrivacyPolicyPage() {
               <li>
                 To send you marketing communications about our services, case
                 studies, and events, where permitted by law. You can opt out at
-                any time (see Section 8).
+                any time (see Section 10).
               </li>
               <li>To perform analytics and understand how the Site is used.</li>
               <li>
@@ -238,11 +238,102 @@ export default function PrivacyPolicyPage() {
             <p>
               Under the CCPA/CPRA, our use of certain analytics and advertising
               cookies may be considered a &quot;sale&quot; or &quot;sharing&quot;
-              of personal information. See Section 9 for how to opt out.
+              of personal information. See Section 10 for how to opt out.
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              6. Mobile Terms &amp; SMS Data Protection
+              6. Google user data in the BleedAI client app
+            </h2>
+            <p>
+              BleedAI runs a private web app for its clients at app.bleedai.com.
+              A client can choose to connect a Google account to it. This
+              section explains exactly what we do with the Google data that
+              connection gives us.
+            </p>
+            <p>
+              <strong>What we access.</strong> Only what the client approves on
+              Google&apos;s own screen, and only with read-only permissions:
+            </p>
+            <ul className="list-disc pl-6 space-y-1.5">
+              <li>
+                Google Calendar events (read only), so we can see which of the
+                meetings we booked for the client are on their calendar and
+                never follow up with someone who has already booked.
+              </li>
+              <li>
+                Google Search Console data (read only) for the website the
+                client picks: which of its pages are indexed, and their search
+                clicks, impressions, position and search queries.
+              </li>
+              <li>
+                Google Analytics reports (read only) for the property the
+                client picks: visits to their website and where those visits
+                came from.
+              </li>
+            </ul>
+            <p>
+              We never create, change or delete anything in the client&apos;s
+              Google account.
+            </p>
+            <p>
+              <strong>How we use it.</strong> Only to show the client, inside
+              their own space in the app, the results of the work we do for
+              them (meetings booked, how our articles perform in search, the
+              visits they bring), and to run that work (for example, not
+              sending a follow-up to someone who already booked). We do not use
+              Google user data for advertising, we do not sell it, and we do
+              not use it to train or improve general AI or machine learning
+              models.
+            </p>
+            <p>
+              <strong>How we store it.</strong> The access tokens Google gives
+              us are stored encrypted (AES-256-GCM) in our database. The
+              figures we read are stored in the client&apos;s own space and are
+              visible only to that client&apos;s users and to the BleedAI team
+              serving them.
+            </p>
+            <p>
+              <strong>Who we share it with.</strong> No one, except: the
+              service providers that host the app and its database (Vercel and
+              Supabase), under contract and only to run the app; and the AI
+              model provider that powers the client&apos;s assistant inside the
+              app (Anthropic), only when the client asks their assistant about
+              these results, and never for training. We may also disclose data
+              when the law requires it.
+            </p>
+            <p>
+              <strong>Keeping and deleting it.</strong> The client can
+              disconnect Google at any time from the Connections page of the
+              app, which deletes the stored tokens and revokes our access with
+              Google; they can also remove access at{" "}
+              <a
+                href="https://myaccount.google.com/permissions"
+                className="text-[#ff6b67] hover:underline"
+              >
+                https://myaccount.google.com/permissions
+              </a>
+              . Figures already shown in their space are deleted within 30 days
+              of a request to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+                {CONTACT_EMAIL}
+              </a>{" "}
+              or when the client relationship ends.
+            </p>
+            <p>
+              <strong>Google&apos;s Limited Use requirements.</strong>{" "}
+              BleedAI&apos;s use and transfer of information received from
+              Google APIs to any other app will adhere to the{" "}
+              <a
+                href="https://developers.google.com/terms/api-services-user-data-policy"
+                className="text-[#ff6b67] hover:underline"
+              >
+                Google API Services User Data Policy
+              </a>
+              , including the Limited Use requirements.
+            </p>
+
+            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+              7. Mobile Terms &amp; SMS Data Protection
             </h2>
             <p>
               No mobile information will be shared with third parties or
@@ -253,7 +344,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              7. Cookies &amp; similar technologies
+              8. Cookies &amp; similar technologies
             </h2>
             <p>
               Cookies are small text files stored on your device. We use them
@@ -276,7 +367,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              8. International transfers
+              9. International transfers
             </h2>
             <p>
               We are a global business and use service providers located in
@@ -288,7 +379,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              9. Your rights &amp; choices
+              10. Your rights &amp; choices
             </h2>
             <p>Depending on where you live, you may have the right to:</p>
             <ul className="list-disc pl-6 space-y-1.5">
@@ -327,7 +418,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              10. Data retention
+              11. Data retention
             </h2>
             <p>
               We keep personal information only for as long as necessary to
@@ -338,7 +429,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              11. Security
+              12. Security
             </h2>
             <p>
               We use administrative, technical, and physical safeguards
@@ -353,7 +444,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              12. Children
+              13. Children
             </h2>
             <p>
               The Site and Services are intended for business users aged 18 and
@@ -363,7 +454,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              13. Third-party links
+              14. Third-party links
             </h2>
             <p>
               The Site may contain links to third-party sites (e.g. YouTube
@@ -374,7 +465,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              14. Changes to this Policy
+              15. Changes to this Policy
             </h2>
             <p>
               We may update this Policy from time to time. When we do, we will
@@ -385,7 +476,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
-              15. Contact us
+              16. Contact us
             </h2>
             <p>
               For any questions, concerns, or requests regarding this Privacy
