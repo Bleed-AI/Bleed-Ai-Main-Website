@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { START_API, START_CALENDLY, START_WEBHOOK, type StartSelection } from "./startQuery";
 
 /**
@@ -14,13 +14,14 @@ export default function StartFlow({ selection, page = "" }: { selection: StartSe
   const [f, setF] = useState<Fields>({ name: "", email: "", website: "", note: "", hp: "" });
   const [step, setStep] = useState<"form" | "calendar">("form");
   const [sending, setSending] = useState(false);
+  const once = useRef(false); // a fast double click must not send twice
   const [copied, setCopied] = useState(true);
   const [errs, setErrs] = useState<Partial<Record<keyof Fields, string>>>({});
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement>) => { setF((p) => ({ ...p, [k]: e.target.value })); if (errs[k]) setErrs((p) => ({ ...p, [k]: undefined })); };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (sending) return;
+    if (once.current) return;
     const bad: typeof errs = {};
     if (!f.name.trim()) bad.name = "Tell us your name.";
     if (!mail.test(f.email)) bad.email = "This needs a full email address.";
@@ -28,7 +29,7 @@ export default function StartFlow({ selection, page = "" }: { selection: StartSe
     setErrs(bad);
     const first = Object.keys(bad)[0];
     if (first) { (e.target as HTMLFormElement).querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus(); return; }
-    setSending(true);
+    once.current = true; setSending(true);
     const body = { mode: "book", name: f.name.trim(), email: f.email.trim(), website: f.website.trim(), note: f.note.trim(), sellsTo: "", selectionLabel: selection.label, lines: selection.lines, priceLabel: "", page, hp: f.hp };
     fetch(START_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, sells_to: "", route: "book", source: `bleedai.com${page}`, outcome: selection.outcome, package: selection.pkg, trial_slots: [], slots: "" }) }).catch(() => {});
     try {

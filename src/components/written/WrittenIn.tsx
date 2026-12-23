@@ -223,7 +223,7 @@ export default function WrittenIn({ first }: { first: Ink }) {
             </ol>
           </div>
 
-          <form className="wi-form" onSubmit={submit} onFocus={jump}>
+          <form className="wi-form" onSubmit={submit} onFocus={() => { jump(); void letters(); }}>
             <label htmlFor="wi-name">See your own name written in</label>
             <div className="wi-row">
               <input id="wi-name" className="pp-input" value={value} onChange={(e) => setValue(cleanName(e.target.value))} placeholder="Your company" autoComplete="organization" maxLength={26} enterKeyHint="go" />
