@@ -27,7 +27,7 @@ export default function Page() {
       </Section>
 
       <Section id="tools">
-        <SectionHead title="Yours answers the question your buyers already ask." sub="Pick the one with a number in the answer. Three made up companies, to show what we mean." />
+        <SectionHead title="Yours answers the question your buyers already ask." sub="Pick the one with a number in the answer. Three invented companies:" />
         <ul className={c.tools}>
           {TOOLS.map((t) => (
             <li key={t.ask} className="rv">
@@ -41,15 +41,15 @@ export default function Page() {
       <Months id={ID} title="A first version in month one." seed={11} />
 
       <Straight title="What we need, and where we stop."
-        need={["The sum you do on the back of an envelope in sales calls. Often that is the tool", "The real numbers behind it, so it doesn't make things up", "Your yes on the first version, and one person who gets the leads"]}
+        need={["The sum you always do on sales calls. Often that is the tool", "The real numbers behind it, so it doesn't make things up", "Your yes on the first version before it goes live"]}
         wont={["A number of leads. That depends on how many people see it", "A tool that always says yes. If the honest answer is \u201cnot worth it for you\u201d, it says so", "An email wall in front of the answer. People see their result first"]}
       />
       <GoesWith id={ID} title="Put it where people already are." line="Inside an article, under a LinkedIn post, or on your homepage. One tool can do all three." />
       <Questions items={[
         { q: "What does a visitor have to leave?", text: "Their email, if they want the full version sent to them. The answer itself shows right away." },
-        { q: "Where does it live?", text: "On your own site. If we can't get in there, it runs on a hosted link that you put behind a button." },
-        { q: "Where do the leads go?", text: "To you by email from the first day it is live. In month two we send them on to the place you work in, like your CRM or a sheet." },
-        { q: "What if we have no idea for a tool?", text: "Then tell us what every buyer wants to know before they sign. We come back with a tool that answers it, and you say yes or no before we build." },
+        { q: "Where does it live?", text: "On your own site, or on a hosted link that you put behind a button." },
+        { q: "Where do the leads go?", text: "To your inbox first. In month two we send them where you work, like your CRM or a sheet." },
+        { q: "What if we have no idea for a tool?", text: "Tell us what every buyer wants to know before they sign. We come back with a tool that answers it, and you say yes or no before we build." },
       ]} />
     </ServiceShell>
   );

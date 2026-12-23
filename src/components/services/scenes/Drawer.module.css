@@ -1,0 +1,55 @@
+.fig { margin: 0; text-align: left; }
+.drawer { position: relative; }
+/* looking down into the drawer */
+.inside { position: relative; margin: 0 14px; height: 396px; overflow: clip; border-radius: 8px 10px 0 0; background: #8E8572 var(--p-grain); box-shadow: inset 0 14px 22px rgba(20,14,6,.45), inset 14px 0 16px -8px rgba(20,14,6,.4), inset -14px 0 16px -8px rgba(20,14,6,.4); }
+.files { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
+.env { position: absolute; left: 50%; top: calc(22px + var(--at) * 62px); width: calc(78% + var(--at) * 5%); height: 190px; translate: -50% 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 12px 18px; border-radius: 4px 6px 3px 3px; background: #fff; box-shadow: 0 -2px 7px rgba(20,14,6,.32); z-index: var(--at); }
+.env:last-child { top: 262px; width: 93%; z-index: 7; }
+.env b { display: block; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+.env span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.4; color: var(--p-grey); }
+.env svg { width: 38px; flex: none; color: var(--p-red); rotate: 2deg; }
+.old { background: #DAD5C9 var(--p-grain); }
+.old b { font-weight: 600; font-size: 20px; color: #45413A; }
+.old span { margin-top: 0; color: #57524A; }
+.old svg { color: #8b8576; width: 30px; }
+/* four empty dividers, one for every month nothing happened */
+.tab { position: absolute; left: 50%; top: calc(164px + var(--at) * 24px); width: calc(86% + var(--at) * 1.5%); height: 190px; translate: -50% 0; z-index: calc(2 + var(--at)); background: #C9BFA8 var(--p-grain); border-radius: 3px 4px 0 0; box-shadow: 0 -1px 5px rgba(20,14,6,.28); }
+.tab span { position: absolute; left: calc(3% + var(--at) * 24%); top: -19px; min-width: 21%; padding: 2px 10px 6px; text-align: center; font-size: 14px; line-height: 1.35; color: #2E2A22; background: #C9BFA8 var(--p-grain); border-radius: 5px 6px 0 0; box-shadow: 0 -2px 3px rgba(20,14,6,.18); }
+
+/* the front of the drawer is the button */
+.panel { position: relative; z-index: 9; display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; height: 150px; padding: 20px 20px 0; border: 0; font: inherit; color: var(--p-ink); cursor: pointer; background: #E3DAC7 var(--p-grain); border-radius: 5px 7px 9px 8px; box-shadow: 0 -7px 12px rgba(20,14,6,.3), inset 0 2px 0 #F2ECDF, 0 9px 0 -2px #B9AF99, 0 20px 28px rgba(40,32,20,.26); }
+.plate { background: #fff; padding: 5px 18px 6px; font-size: 15px; font-weight: 600; box-shadow: 0 0 0 3px #17171A, 0 3px 4px 2px rgba(40,32,20,.3); border-radius: 1px; }
+.pull { width: 132px; height: 25px; background: #17171A; border-radius: 5px 6px 13px 14px; box-shadow: 0 6px 6px rgba(40,32,20,.34); transition: translate .2s; }
+@media (hover: hover) and (pointer: fine) { .panel:hover .pull { translate: 0 3px; } }
+
+@media (min-width: 1024px) { .panel { padding-left: 52%; } }
+
+/* the answer lies on top */
+.reply { position: relative; z-index: 10; width: min(440px, 92%); margin: -52px 0 0 -46px; background: #fff; padding: 24px 28px 28px; border-radius: 3px 6px 4px 5px; box-shadow: 0 2px 2px rgba(40,32,20,.12), 0 16px 32px rgba(40,32,20,.24); rotate: -1.4deg; font-size: 17px; line-height: 1.5; }
+.when { font-size: 14.5px; color: #6A6558; margin-bottom: 12px; }
+.big { margin-top: 8px; font-size: 23px; line-height: 1.4; font-weight: 600; letter-spacing: -.015em; text-wrap: pretty; }
+@media (max-width: 1023px) {
+  .fig { max-width: 560px; margin: 0 auto; }
+  .reply { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .inside { height: 372px; margin: 0 9px; }
+  .env { padding: 11px 13px; width: calc(84% + var(--at) * 4%); }
+  .env:last-child { width: 96%; top: 250px; }
+  .env b { font-size: 21px; } .old b { font-size: 18px; }
+  .tab { top: calc(160px + var(--at) * 22px); width: calc(91% + var(--at) * 1.2%); }
+  .tab span { padding: 2px 4px 6px; min-width: 22%; left: calc(1.5% + var(--at) * 24.6%); }
+  .panel { height: 140px; }
+  .reply { width: 96%; padding: 20px 20px 24px; margin-top: -34px; }
+  .big { font-size: 21px; }
+}
+@media (scripting: none) { .panel { cursor: default; } }
+
+/* shut: the files drop behind the front and the letter stays on top */
+.fig[data-open="false"] .files { translate: 0 104%; }
+@media (prefers-reduced-motion: no-preference) { .files { transition: translate .9s cubic-bezier(.2, .9, .25, 1); } .fig[data-open="false"] .files { transition-duration: .5s; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .fig:not(:global(.in)) .files { translate: 0 104%; }
+  .reply { transition: transform .6s cubic-bezier(.2, 1, .3, 1) .85s, opacity .25s .85s; }
+  .fig:not(:global(.in)) .reply { opacity: 0; transform: translateY(-40px) rotate(5deg); }
+}

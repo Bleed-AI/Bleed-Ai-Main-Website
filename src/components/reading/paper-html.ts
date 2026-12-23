@@ -12,7 +12,7 @@ import type { Element, ElementContent, Root, RootContent } from 'hast';
  * - the first paragraph is marked as the lead, a lone italic first line as a note
  */
 
-const PUBLIC = path.join('C:/Users/taha0/AppData/Local/Temp/rr/mix', 'public');
+const PUBLIC = path.join(process.cwd(), 'public');
 const isEl = (n: unknown): n is Element => !!n && (n as Element).type === 'element';
 const el = (tagName: string, properties: Element['properties'], children: ElementContent[] = []): Element => ({ type: 'element', tagName, properties, children });
 

@@ -1,0 +1,26 @@
+.letter { perspective: 1400px; font-size: 17.5px; line-height: 1.65; rotate: -.6deg; }
+.p1, .mid, .p3 { background: #FFFEFB var(--p-grain); padding: 26px 40px; }
+.p1 { padding-top: 40px; border-radius: 4px 6px 0 0; box-shadow: 0 1px 1px rgba(40,32,20,.10), 0 6px 14px rgba(40,32,20,.10); }
+.mid { box-shadow: inset 0 11px 12px -11px rgba(40,32,20,.34), inset 0 -11px 12px -11px rgba(40,32,20,.2), 0 6px 14px rgba(40,32,20,.10); }
+.p3 { padding-bottom: 42px; border-radius: 0 0 5px 4px; box-shadow: inset 0 11px 12px -11px rgba(40,32,20,.34), 0 2px 2px rgba(40,32,20,.12), 0 14px 26px rgba(40,32,20,.18); }
+.p2, .p3 { transform-origin: 50% 0; }
+.p2 { transform-style: preserve-3d; }
+@media (max-width: 640px) { .letter { font-size: 16.5px; } .p1, .mid, .p3 { padding-left: 22px; padding-right: 22px; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .p2 { transition: transform .75s cubic-bezier(.3, 0, .2, 1) .25s; }
+  .p3 { transition: transform .75s cubic-bezier(.3, 0, .2, 1) .55s; }
+  .letter:not(:global(.in)) .p2 { transform: rotateX(-88deg); }
+  .letter:not(:global(.in)) .p3 { transform: rotateX(120deg); }
+}
+
+.list { list-style: none; margin: 0; padding: 0; font-size: clamp(20px, 2.3vw, 26px); line-height: 1.35; letter-spacing: -.015em; }
+.list li { padding: 15px 0; border-bottom: 1px solid var(--p-hair); }
+.list span { position: relative; display: inline-block; color: #6A6558; }
+.list s { text-decoration: none; }
+.list svg { position: absolute; left: -8px; top: 50%; width: calc(100% + 16px); height: 20px; margin-top: -9px; overflow: visible; }
+.list path { fill: none; stroke: var(--p-red); stroke-width: 3.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.list .keep { border-bottom: 0; padding-top: 24px; font-size: 1.24em; font-weight: 650; line-height: 1.25; text-wrap: balance; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .list span svg { clip-path: inset(-10px 0 -10px 0); transition: clip-path .35s ease-out var(--d); }
+  .list:not(:global(.in)) span svg { clip-path: inset(-10px 100% -10px 0); }
+}

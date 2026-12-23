@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!s) return {};
   return buildMeta({
     title: `${s.name}: ${s.title}`,
-    description: `${s.name} from BleedAI, done for you, month to month. Every month: ${s.monthly.replace(/\.\s*$/, "")}. ${s.tooltip}`,
+    description: `${s.name} from BleedAI${s.status === "soon" ? " (coming soon)" : ""}, done for you, month to month. Every month: ${s.monthly.replace(/\.\s*$/, "")}. ${s.tooltip}`,
     path: `/services/${s.id}`,
     noindex: false,
   });

@@ -1,6 +1,6 @@
 .fig { margin: 0 auto; max-width: 900px; }
 .stage { cursor: pointer; }
-.card { display: grid; gap: 28px; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .face { position: relative; aspect-ratio: 9 / 6; border-radius: 5px 7px 6px 8px; box-shadow: 0 2px 2px rgba(40,32,20,.12), 0 18px 34px rgba(40,32,20,.2); overflow: clip; text-align: left; }
 
 /* front: the desk */
@@ -35,7 +35,7 @@
 
 /* on a phone the card stands up */
 @media (max-width: 700px) {
-  .face { aspect-ratio: 6 / 9.3; }
+  .face { aspect-ratio: auto; min-height: 590px; }
   .laptop { width: 97%; top: 47%; translate: -50% -50%; }
   .cup { width: 31%; bottom: 7%; right: 5%; }
   .sheet { width: 48%; left: -12%; top: -8%; }
@@ -44,7 +44,7 @@
   .msg { padding: 34px 24px 14px; justify-content: flex-start; gap: 16px; }
   .msg img { max-width: 292px; }
   .scan svg { width: 54px; }
-  .addr { padding: 12px 24px 24px; min-height: 172px; }
+  .addr { padding: 16px 24px 26px; min-height: 214px; }
   .addr::before { left: 24px; right: 24px; top: 0; bottom: auto; width: auto; height: 1.5px; }
   .post { width: 158px; right: 18px; top: 12px; }
   .addr li { padding: 7px 0 3px; font-size: 15px; }
