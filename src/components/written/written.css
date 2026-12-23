@@ -61,7 +61,7 @@
 .wi-sc { position: absolute; left: 0; top: 0; width: 176px; aspect-ratio: 420 / 322; z-index: 7; visibility: hidden; filter: drop-shadow(0 8px 7px rgba(40,32,20,.24)); pointer-events: none; }
 .wi-sc img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50.6% 38.6%; }
 .wi-empty { position: absolute; left: 4px; top: 150px; width: 300px; padding: 74px 40px; text-align: center; font-size: 15px; color: #7a7568; border: 2px dashed #CFC7B6; border-radius: 8px 12px 9px 11px; visibility: hidden; }
-.wi-sleeve { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: #19191B; }
+.wi-sleeve { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: #141415; }
 .wi-hand img { position: relative; display: block; width: 100%; height: auto; }
 .wi-hand { position: absolute; left: 0; top: 0; width: 340px; z-index: 8; visibility: hidden; transform-origin: 2% 2%; filter: drop-shadow(-8px 18px 12px rgba(40,32,20,.26)); pointer-events: none; }
 
@@ -142,5 +142,5 @@
 .wi-endcard { padding: 26px 30px 34px; } .wi-endcard .ink { display: block; width: 100%; height: 104px; margin-top: 4px; } .wi-endcard .wi-call { margin-top: 18px; }
 .wi-endline { display: block; width: 100%; height: 9px; fill: none; stroke: var(--p-red); stroke-width: 3; stroke-linecap: round; }
 .wi-endhand { position: absolute; right: -78px; bottom: -118px; width: 190px; filter: drop-shadow(-6px 12px 9px rgba(40,32,20,.24)); }
-.wi-endhand img { position: relative; display: block; width: 100%; height: auto; } .wi-endhand svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #19191B; }
+.wi-endhand img { position: relative; display: block; width: 100%; height: auto; } .wi-endhand svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #141415; }
 @media (max-width: 899px) { .wi-endhand { display: none; } }
