@@ -20,7 +20,7 @@ export default function Kit() {
       <Section width="mid"><PaperTable label="Example table"><table><thead><tr><th>Words</th><th>Microsoft inbox rate</th><th>Google inbox rate</th></tr></thead><tbody><tr><td>58</td><td>89.8%</td><td>79.6% to 98.5%</td></tr><tr><td>173</td><td>0.0%</td><td>79.6% to 98.5%</td></tr></tbody></table></PaperTable></Section>
       <Section width="text"><Prose><h2>Prose for articles and legal pages</h2><p>Long text sits at eighteen pixels with a comfortable line. Links look <a href="/blog/">like this</a>.</p><ul><li>One</li><li>Two</li></ul><blockquote>A callout is a piece of cream paper.</blockquote></Prose></Section>
       <Section width="mid"><Frame src="/images/email-thread-1.png" alt="A reply thread" width={900} height={500} tape tilt={-0.6} caption="A picture on a white frame with a caption." /></Section>
-      <Section tone="ink" width="mid" seed={5}><Quote by="Martijn Versteeg" role="Group Effort">Over 100 opportunities in December alone.</Quote><div className="mt-8"><Btn href="/#results-section" plain>See the results</Btn></div></Section>
+      <Section tone="ink" width="mid" seed={5}><Quote by="Martijn Versteeg" role="Group Effort">I don&apos;t need to worry about anything.</Quote><div className="mt-8"><Btn href="/#results-section" plain>See the results</Btn></div></Section>
       <Section width="text"><SectionHead title="Questions" align="center" /><div className="mt-8"><Faq items={[{ q: "Is there a contract?", text: "No. Month to month, cancel any time." }, { q: "What is the free first build?", text: "One finished piece of work made for your company." }]} /></div></Section>
       <FinalCta />
     </PaperShell>

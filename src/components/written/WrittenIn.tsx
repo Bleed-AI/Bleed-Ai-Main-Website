@@ -27,7 +27,7 @@ const FPS = 12;
 const TIP = { x: 13, y: 13, w: 560 }; // where the marker tip sits in hand.webp
 const AT = [0, 0.05, 0.27, 0.48, 0.68]; // share of the scroll where each beat starts
 
-type Scene = { tl: gsap.core.Timeline; labels: number[]; ctx: gsap.Context };
+type Scene = { tl: gsap.core.Timeline; labels: number[]; ctx: gsap.Context; ink: [number, number]; sway: (w: number) => void };
 
 export default function WrittenIn({ first }: { first: Ink }) {
   const root = useRef<HTMLElement | null>(null);
@@ -75,7 +75,8 @@ export default function WrittenIn({ first }: { first: Ink }) {
     const st = stage.current; if (!st) return;
     scene.current?.ctx.revert();
     const S = st.getBoundingClientRect(), labels: number[] = [];
-    let tl!: gsap.core.Timeline;
+    let tl!: gsap.core.Timeline, ink0 = 0, ink1 = 0;
+    const sway = (w: number) => { placeHand(w); gsap.set(".wi-hand", { rotation: Math.sin(w * 34) * 1.6 }); };
     const ctx = gsap.context(() => {
       const rel = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left - S.left, y: r.top - S.top, w: r.width, h: r.height }; };
       const sources = gsap.utils.toArray<HTMLElement>(".wi-src"), strips = gsap.utils.toArray<HTMLElement>(".wi-strip"), theirs = gsap.utils.toArray<HTMLElement>(".wi-theirs");
@@ -114,20 +115,21 @@ export default function WrittenIn({ first }: { first: Ink }) {
         labels.push(c1 + 0.98);
       });
       // the hand takes the competitor's name off and writes yours
-      const t4 = labels[3] + 0.1, W = 1.1 + Math.min(1.7, inkRef.current.total / 11000);
+      const t4 = labels[3] + 0.1, hush = 0.45, W = 1.1 + Math.min(1.7, inkRef.current.total / 11000);
       if (small) tl.to(sources, { y: S.height + 260, rotation: "+=10", duration: 0.45, stagger: 0.05, ease: "power2.in" }, t4);
       tl.to(rival, { x: small ? 90 : 170, y: S.height, rotation: 34, duration: 0.6, ease: "power2.in" }, t4).set(rival, { autoAlpha: 0 }, t4 + 0.6);
       const from = { v: 1 };
-      tl.set(hand, { autoAlpha: 1 }, t4 + 0.5)
-        .fromTo(from, { v: 1 }, { v: 0, duration: 0.5, ease: "power3.out", onUpdate: () => { placeHand(0); gsap.set(hand, { x: `+=${from.v * 320}`, y: `+=${from.v * 420}`, rotation: from.v * 12 }); } }, t4 + 0.5)
-        .fromTo(clock.current, { w: 0 }, { w: 1, duration: W, onUpdate: () => { placeHand(clock.current.w); gsap.set(hand, { rotation: Math.sin(clock.current.w * 34) * 1.6 }); } }, t4 + 1.05);
-      const t5 = t4 + 1.05 + W;
+      tl.set(hand, { autoAlpha: 1 }, t4 + 0.6 + hush)
+        .fromTo(from, { v: 1 }, { v: 0, duration: 0.5, ease: "power3.out", onUpdate: () => { placeHand(0); gsap.set(hand, { x: `+=${from.v * 320}`, y: `+=${from.v * 420}`, rotation: from.v * 12 }); } }, t4 + 0.6 + hush)
+        .fromTo(clock.current, { w: 0 }, { w: 1, duration: W, onUpdate: () => sway(clock.current.w) }, t4 + 1.15 + hush);
+      ink0 = t4 + 1.15 + hush; ink1 = ink0 + W;
+      const t5 = ink1;
       tl.to(hand, { x: `+=${small ? 150 : 210}`, y: `+=${small ? 330 : 420}`, rotation: 10, duration: 0.6, ease: "power2.in" }, t5 + 0.1).set(hand, { autoAlpha: 0 }, t5 + 0.7)
         .fromTo(".wi-under", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, t5 + 0.02)
         .to(chat, { autoAlpha: 1, duration: 0.05 }, t5 + 0.5).to(chat, { y: 0, rotation: 1.8, duration: 0.45, ease: "power3.out" }, t5 + 0.5);
       labels.push(t5 + 1);
     }, st);
-    scene.current = { tl, labels, ctx };
+    scene.current = { tl, labels, ctx, ink: [ink0, ink1], sway };
     clock.current.w = 0; pen(0);
     const t = labels[beatRef.current]; clock.current.t = t; tl.time(t);
     if (beatRef.current === 4) pen(1);
@@ -137,7 +139,9 @@ export default function WrittenIn({ first }: { first: Ink }) {
     const sc = scene.current; if (!sc) return;
     const to = sc.labels[k], gap = Math.abs(to - clock.current.t), back = to < clock.current.t;
     gsap.killTweensOf(clock.current, "t");
-    gsap.to(clock.current, { t: to, duration: gap / (back ? 3.4 : gap > 3.6 ? 2 : 1), ease: "none", onUpdate: () => { sc.tl.time(Math.round(clock.current.t * FPS) / FPS); }, onComplete: () => { sc.tl.time(to); } });
+    gsap.to(clock.current, { t: to, duration: gap / (back ? 3.4 : gap > 3.6 ? 2 : 1), ease: "none", onUpdate: () => { // paper moves in steps, the pen runs smooth
+      const t = clock.current.t; sc.tl.time(Math.round(t * FPS) / FPS);
+      if (t > sc.ink[0] && t < sc.ink[1]) sc.sway((t - sc.ink[0]) / (sc.ink[1] - sc.ink[0])); }, onComplete: () => { sc.tl.time(to); } });
   }, []);
 
   // read ?for= once, and load the alphabet only when it is needed
@@ -161,7 +165,7 @@ export default function WrittenIn({ first }: { first: Ink }) {
     beatRef.current = again ? 4 : beatRef.current; build();
     if (!again) return;
     const sc = scene.current!, hand = $(".wi-hand"), patch = $(".wi-patch");
-    const start = sc.labels[3] + 0.1 + 0.5; clock.current.t = start; pen(0);
+    const start = sc.ink[0] - 0.56; clock.current.t = start; pen(0);
     gsap.set(".wi-rival", { autoAlpha: 0 });
     gsap.fromTo(patch, { autoAlpha: 1, y: -46, rotation: -7 }, { y: 0, rotation: -0.6, duration: 0.34, ease: "steps(4)", onComplete: () => { gsap.set(hand, { autoAlpha: 1 }); play(4); } });
   }, [ink, build, play, pen, $]);

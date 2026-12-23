@@ -1,0 +1,72 @@
+/* the headline's last words with the red line, and the hand that draws it */
+.hero-light.hero-light { min-height: min(640px, calc(100svh - 250px)); padding-bottom: 40px; overflow: visible; z-index: 2; }
+@media (max-width: 1023px) { .hero-light.hero-light { min-height: 0; padding-bottom: 74px; } }
+.hero-end { position: relative; display: inline-block; white-space: nowrap; }
+.hero-line { position: absolute; left: 1%; bottom: -.24em; width: 98%; height: .19em; overflow: visible; fill: none; stroke: var(--p-red); stroke-width: 5; stroke-linecap: round; } .hero-line path { vector-effect: non-scaling-stroke; stroke-dasharray: 1 2; }
+.hero-hand { position: absolute; left: 0; top: 0; z-index: 20; width: 250px; visibility: hidden; pointer-events: none; transform-origin: 2% 2%; filter: drop-shadow(-6px 14px 10px rgba(40,32,20,.24)); }
+.hero-hand img { position: relative; display: block; width: 100%; height: auto; } .hero-hand svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #19191B; }
+@media (max-width: 1023px) { .hero-hand { width: 170px; } }
+
+/* Homepage parts (23 Dec 2026). Shared pieces are in app/paper.css, the hero and tiles in app/home-light.css. */
+.swap > span[data-w]::before { content: attr(data-w); }
+.hm-trust { padding: 0; }
+.hm-trust-t { text-align: center; font-size: 14px; font-weight: 500; color: var(--p-grey); }
+.hm-logos { list-style: none; margin: 14px auto 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 40px; max-width: 1000px; }
+.hm-logos li { display: flex; align-items: center; gap: 9px; opacity: .78; font-size: 17px; font-weight: 600; letter-spacing: -.015em; white-space: nowrap; }
+.hm-rate { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hm-rate .pp-tag { font-size: 15px; padding: 9px 15px; transition: translate .15s; } .hm-rate b { font-weight: 700; } .hm-from { color: var(--p-grey); }
+@media (hover: hover) and (pointer: fine) { .hm-rate a:hover { translate: 0 -2px; } }
+@media (max-width: 640px) { .hm-logos { gap: 16px 26px; } .hm-logos li { font-size: 15px; } .hm-logos img { scale: .86; } }
+
+.hm-videos { margin-top: 48px; display: grid; gap: 34px 28px; }
+@media (min-width: 860px) { .hm-videos { grid-template-columns: repeat(3, 1fr); } }
+.hm-video { margin: 0; padding: 14px 14px 22px; display: flex; flex-direction: column; }
+.hm-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--p-paper2); overflow: hidden; border-radius: 2px; }
+.hm-thumb button, .hm-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: none; }
+.hm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hm-play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; display: grid; place-items: center; background: var(--p-red); border-radius: 48% 52% 47% 53%; box-shadow: 0 3px 0 #8f0f14, 0 8px 14px rgba(14,14,16,.3); transition: scale .15s; }
+@media (hover: hover) and (pointer: fine) { .hm-thumb button:hover .hm-play { scale: 1.08; } }
+.hm-video blockquote { margin: 18px 8px 0; font-size: 16px; line-height: 1.55; color: #2E2E34; }
+.hm-video figcaption { margin: auto 8px 0; padding-top: 16px; font-size: 14.5px; color: var(--p-grey); } .hm-video figcaption b { display: block; color: var(--p-ink); font-size: 15.5px; }
+.hm-pull { margin: 76px auto 0; text-align: center; }
+.hm-pull blockquote { max-width: 17em; margin: 0 auto; text-wrap: balance; font-size: clamp(31px, 4.9vw, 62px); line-height: 1.14; font-weight: 600; letter-spacing: -.032em; } .hm-pull blockquote span { color: var(--p-red); }
+.hm-pull figcaption { margin-top: 18px; font-size: 16px; color: var(--p-grey); }
+
+.hm-how { display: grid; gap: 52px 44px; align-items: center; }
+@media (min-width: 1024px) { .hm-how { grid-template-columns: minmax(0, 1.2fr) 220px minmax(0, .98fr); } }
+.hm-gift { padding: 30px 30px 30px; }
+.hm-gift > img { display: block; width: 148px; height: auto; margin: -92px auto 14px -8px; filter: drop-shadow(0 12px 10px rgba(40,32,20,.2)); }
+.hm-gift-t { font-size: clamp(27px, 2.9vw, 35px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; color: var(--p-red); text-wrap: balance; }
+.hm-gift-s { margin-top: 8px; font-size: 18px; font-weight: 600; }
+@media (max-width: 1023px) { .hm-gift { margin-top: 56px; } }
+.pj-row { font-weight: 600; font-size: 12px; } .pj-row u { display: block; height: 11px; margin-top: 5px; background: #17171A; border-radius: 2px 4px 3px 2px; } .pj-row u.is-top { background: var(--p-red); }
+.pj-move { margin-top: auto; background: #fff; box-shadow: var(--p-sh1); border-radius: 3px 7px 4px 6px; padding: 10px 12px; font-weight: 700; font-size: 12px; }
+
+.hm-camps { margin-top: 44px; display: grid; gap: 32px 28px; }
+@media (min-width: 900px) { .hm-camps { grid-template-columns: repeat(3, 1fr); } .hm-camp.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 360px) 1fr; column-gap: 44px; } .hm-camp.is-wide > * { grid-column: 1; } .hm-camp.is-wide > .hm-hill { grid-column: 2; grid-row: 1 / 6; height: 100%; min-height: 230px; margin: 0; align-self: stretch; } .hm-camp.is-wide .hm-big b { font-size: 92px; } .hm-camp.is-wide details[open] { grid-column: 1 / -1; } }
+.hm-camp { padding: 24px 24px 20px; display: flex; flex-direction: column; }
+.hm-big { margin-top: 10px; font-size: 17px; font-weight: 600; } .hm-big b { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.045em; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.hm-camp-t { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--p-grey); }
+.hm-hill { position: relative; height: 104px; margin-top: 18px; border-bottom: 2px solid var(--p-ink); }
+.hm-hill svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hm-back { fill: #E9C9C6; transform: translate(7px, -7px); } .hm-front { fill: var(--p-red); filter: drop-shadow(0 -1px 2px rgba(80,10,12,.35)); }
+.hm-when { margin-top: 9px; font-size: 14px; color: #6A6558; }
+.hm-camp details { margin-top: 12px; border-top: 1px solid var(--p-hair); }
+.hm-camp summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(196,22,28,.5); text-underline-offset: 4px; list-style: none; } .hm-camp summary::-webkit-details-marker { display: none; }
+.hm-camp details img { width: 100%; height: auto; display: block; box-shadow: var(--p-sh1); border-radius: 2px; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hm-hill svg { clip-path: inset(100% 0 -2px 0); transition: clip-path 1s steps(11) .25s; } .hm-camp.in .hm-hill svg { clip-path: inset(-20px -12px -2px -4px); }
+}
+
+.hm-notes { list-style: none; margin: 46px 0 0; padding: 0; display: grid; gap: 28px; }
+@media (min-width: 700px) { .hm-notes { grid-template-columns: 1fr 1fr; } } @media (min-width: 1024px) { .hm-notes { grid-template-columns: repeat(3, 1fr); } }
+.hm-note { position: relative; background: #fff; rotate: var(--rot); border-radius: var(--p-cut); box-shadow: 4px 5px 0 -1px var(--p-paper), 4px 5px 0 0 rgba(40,32,20,.10), var(--p-sh2); padding: 24px 24px 20px; display: flex; flex-direction: column; }
+.hm-note blockquote { font-size: 18px; line-height: 1.5; font-weight: 500; letter-spacing: -.008em; }
+.hm-note p { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 14.5px; color: var(--p-grey); } .hm-note p b { display: block; color: var(--p-ink); font-size: 15px; }
+.hm-note p img, .hm-note p i { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; } .hm-note p i { display: grid; place-items: center; background: #17171A; color: #fff; font-style: normal; font-size: 13.5px; font-weight: 600; }
+
+.hm-founder { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 860px) { .hm-founder { grid-template-columns: 372px 1fr; gap: 72px; } }
+.hm-founder .pp-frame { max-width: 420px; } .hm-founder .pp-frame img { aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 30%; }
+.hm-lead { margin-top: 18px; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.36; font-weight: 600; letter-spacing: -.016em; max-width: 24em; text-wrap: pretty; }
+.hm-founder .pp-sub { margin-top: 16px; max-width: 34em; }

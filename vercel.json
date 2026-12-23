@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "bleed-ai-main-website.vercel.app"
+        }
+      ],
+      "destination": "https://bleedai.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/services/consultation",
       "destination": "/book-call",
       "permanent": true
@@ -58,6 +69,46 @@
     {
       "source": "/slots/:path*/",
       "destination": "/services/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/pilot-campaign",
+      "destination": "/outbound/",
+      "permanent": true
+    },
+    {
+      "source": "/pilot-campaign/",
+      "destination": "/outbound/",
+      "permanent": true
+    },
+    {
+      "source": "/evergreen-campaign",
+      "destination": "/outbound/",
+      "permanent": true
+    },
+    {
+      "source": "/evergreen-campaign/",
+      "destination": "/outbound/",
+      "permanent": true
+    },
+    {
+      "source": "/infrastructure-setup",
+      "destination": "/outbound/",
+      "permanent": true
+    },
+    {
+      "source": "/infrastructure-setup/",
+      "destination": "/outbound/",
+      "permanent": true
+    },
+    {
+      "source": "/consultation",
+      "destination": "/book-call/",
+      "permanent": true
+    },
+    {
+      "source": "/consultation/",
+      "destination": "/book-call/",
       "permanent": true
     }
   ]
