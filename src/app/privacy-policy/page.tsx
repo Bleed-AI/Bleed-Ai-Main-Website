@@ -1,5 +1,8 @@
 import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import FooterCompact from "@/components/FooterCompact";
+import { jakarta } from "../blog/_paper/font";
+import "../home-light.css";
+import "../blog/_paper/paper-sub.css";
 import { generateMetadata as genMeta } from "@/lib/seo";
 
 export const metadata = genMeta({
@@ -16,29 +19,30 @@ const CONTACT_EMAIL = "contact@bleedai.com";
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
+    <div className={`${jakarta.variable} bai-jakarta`}>
+    <main className="bai bai-light ps relative overflow-x-clip">
+      <Navigation light />
 
-      <section className="relative pt-12 pb-24 lg:pt-16 lg:pb-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-white/85">
-          <div className="mb-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-white/40 mb-3">
+      <section className="ps-wrap ps-top ps-end">
+        <div className="ps-legal">
+          <div className="ps-lhead">
+            <p className="k">
               Legal
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight mb-3">
+            <h1 className="ps-h1">
               Privacy Policy
             </h1>
-            <p className="text-sm text-white/50">
+            <p className="d">
               Last updated: {LAST_UPDATED}
             </p>
           </div>
 
-          <div className="prose-legal space-y-8 text-[15px] leading-[1.75]">
+          <div className="ps-legal-body">
             <p>
               This Privacy Policy explains how <strong>Bleed AI</strong>{" "}
               (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) collects,
               uses, discloses, and protects information when you visit{" "}
-              <a href="https://bleedai.com/" className="text-[#ff6b67] hover:underline">
+              <a href="https://bleedai.com/">
                 bleedai.com
               </a>{" "}
               (the &quot;Site&quot;), engage with our marketing, or become a
@@ -50,7 +54,7 @@ export default function PrivacyPolicyPage() {
               described here. If you do not agree, please do not use the Site.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               1. Who we are
             </h2>
             <p>
@@ -63,21 +67,21 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               You can reach us at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
               .
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               2. Information we collect
             </h2>
             <p>We collect the following categories of information:</p>
 
-            <h3 className="font-display text-lg font-semibold text-white mt-6 mb-2">
+            <h3>
               a) Information you give us
             </h3>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 Contact information you submit through forms, calendars, or
                 email (e.g. name, work email, phone, company, role, message
@@ -99,10 +103,10 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
 
-            <h3 className="font-display text-lg font-semibold text-white mt-6 mb-2">
+            <h3>
               b) Information collected automatically
             </h3>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 <strong>Usage &amp; device data:</strong> IP address, approximate
                 location (derived from IP), browser and device type, operating
@@ -123,7 +127,7 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
 
-            <h3 className="font-display text-lg font-semibold text-white mt-6 mb-2">
+            <h3>
               c) Information from third parties
             </h3>
             <p>
@@ -133,10 +137,10 @@ export default function PrivacyPolicyPage() {
               information consistent with this Policy and applicable law.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               3. How we use your information
             </h2>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>To provide, operate, and improve the Services.</li>
               <li>
                 To respond to inquiries, schedule calls, and deliver
@@ -159,7 +163,7 @@ export default function PrivacyPolicyPage() {
               <li>
                 To detect, investigate, and prevent fraud, abuse, or unlawful
                 activity, and to enforce our{" "}
-                <a href="/terms/" className="text-[#ff6b67] hover:underline">
+                <a href="/terms/">
                   Terms &amp; Conditions
                 </a>
                 .
@@ -170,11 +174,11 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               4. Legal bases (EU/UK visitors)
             </h2>
             <p>If GDPR or UK GDPR applies to you, we rely on the following:</p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 <strong>Contract:</strong> to provide services you have engaged
                 us for.
@@ -196,18 +200,18 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               5. Who we share information with
             </h2>
             <p>
               We do not sell personal information for money. We share
               information only as described below:
             </p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 <strong>Service providers &amp; sub-processors</strong> who help
                 us run our business, including:
-                <ul className="list-[circle] pl-6 mt-1.5 space-y-1">
+                <ul>
                   <li>Hosting &amp; deployment (e.g. Vercel).</li>
                   <li>Analytics (e.g. Google Analytics).</li>
                   <li>Visitor identification (RB2B).</li>
@@ -241,7 +245,7 @@ export default function PrivacyPolicyPage() {
               of personal information. See Section 10 for how to opt out.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               6. Google user data in the BleedAI client app
             </h2>
             <p>
@@ -254,7 +258,7 @@ export default function PrivacyPolicyPage() {
               <strong>What we access.</strong> Only what the client approves on
               Google&apos;s own screen, and only with read-only permissions:
             </p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>
                 Google Calendar events (read only), so we can see which of the
                 meetings we booked for the client are on their calendar and
@@ -308,13 +312,13 @@ export default function PrivacyPolicyPage() {
               Google; they can also remove access at{" "}
               <a
                 href="https://myaccount.google.com/permissions"
-                className="text-[#ff6b67] hover:underline"
+               
               >
                 https://myaccount.google.com/permissions
               </a>
               . Figures already shown in their space are deleted within 30 days
               of a request to{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>{" "}
               or when the client relationship ends.
@@ -325,14 +329,14 @@ export default function PrivacyPolicyPage() {
               Google APIs to any other app will adhere to the{" "}
               <a
                 href="https://developers.google.com/terms/api-services-user-data-policy"
-                className="text-[#ff6b67] hover:underline"
+               
               >
                 Google API Services User Data Policy
               </a>
               , including the Limited Use requirements.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               7. Mobile Terms &amp; SMS Data Protection
             </h2>
             <p>
@@ -343,14 +347,14 @@ export default function PrivacyPolicyPage() {
               parties.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               8. Cookies &amp; similar technologies
             </h2>
             <p>
               Cookies are small text files stored on your device. We use them
               to:
             </p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>Keep the Site secure and functional (strictly necessary).</li>
               <li>
                 Remember your preferences (e.g. theme selection stored in local
@@ -366,7 +370,7 @@ export default function PrivacyPolicyPage() {
               cookies.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               9. International transfers
             </h2>
             <p>
@@ -378,11 +382,11 @@ export default function PrivacyPolicyPage() {
               Clauses and, where applicable, the UK addendum.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               10. Your rights &amp; choices
             </h2>
             <p>Depending on where you live, you may have the right to:</p>
-            <ul className="list-disc pl-6 space-y-1.5">
+            <ul>
               <li>Access the personal information we hold about you.</li>
               <li>Correct or update inaccurate or incomplete information.</li>
               <li>
@@ -405,7 +409,7 @@ export default function PrivacyPolicyPage() {
             </ul>
             <p>
               To exercise any of these rights, email us at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
               . We will respond within the time frame required by applicable
@@ -417,7 +421,7 @@ export default function PrivacyPolicyPage() {
               data-protection authority.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               11. Data retention
             </h2>
             <p>
@@ -428,7 +432,7 @@ export default function PrivacyPolicyPage() {
               or anonymize it.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               12. Security
             </h2>
             <p>
@@ -437,13 +441,13 @@ export default function PrivacyPolicyPage() {
               transmission or storage is 100% secure, and we cannot guarantee
               absolute security. Please protect your own account credentials
               and notify us immediately at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>{" "}
               if you suspect unauthorized use.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               13. Children
             </h2>
             <p>
@@ -453,7 +457,7 @@ export default function PrivacyPolicyPage() {
               information, please contact us and we will delete it.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               14. Third-party links
             </h2>
             <p>
@@ -464,7 +468,7 @@ export default function PrivacyPolicyPage() {
               policies.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               15. Changes to this Policy
             </h2>
             <p>
@@ -475,13 +479,13 @@ export default function PrivacyPolicyPage() {
               become effective constitutes acceptance of the updated Policy.
             </p>
 
-            <h2 className="font-display text-2xl font-semibold text-white mt-10 mb-3">
+            <h2>
               16. Contact us
             </h2>
             <p>
               For any questions, concerns, or requests regarding this Privacy
               Policy or your personal information, contact us at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#ff6b67] hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
               .
@@ -490,7 +494,10 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <Footer />
     </main>
+    <div className="bai">
+      <FooterCompact />
+    </div>
+    </div>
   );
 }
