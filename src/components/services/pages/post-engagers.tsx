@@ -21,7 +21,7 @@ export default function Page() {
 
       <Section id="week">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <SectionHead title="What happens every week." sub="A like is a small thing, so the first message is small too: one question about the post they liked, and no link." />
+          <SectionHead title="What happens every week" sub="The first message is one question about the post they liked, without a link." />
           <Steps items={[
             { title: "We list everyone who liked or commented", body: "Month one also goes back over your recent posts." },
             { title: "We look each of them up", body: "What they do, for what kind of company, how big it is and where." },

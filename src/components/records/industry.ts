@@ -34,7 +34,7 @@ type Base = {
 export type Industry = Base & (
   | { scene: "book"; folders: Folder[]; count: CountText }
   | { scene: "permits"; permit: PermitText; count: CountText }
-  | { scene: "pad"; planner: Plan[]; facts: Part[][] }
+  | { scene: "pad"; planner: Plan[]; slip: Part[] }
   | { scene: "board"; route: Route; stops: Stop[]; count: CountText }
-  | { scene: "release"; log: Release[]; sizes: Size[]; facts: Part[][] }
+  | { scene: "release"; log: Release[]; sizes: Size[]; slip: Part[] }
 );

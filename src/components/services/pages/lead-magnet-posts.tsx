@@ -8,10 +8,10 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="into leads" art={<TearFlyer />}
-        sub="Three posts a month, each giving away something your buyers want enough to ask for." />
+        sub="Three posts a month that give away something your buyers want enough to ask for." />
 
       <Section id="chain">
-        <SectionHead title="From a post to a conversation, in four steps." sub="A like tells you a little. Somebody who asks for your checklist has told you what they are working on this week." />
+        <SectionHead title="From a post to a conversation" sub="A like tells you a little. Somebody who asks for your checklist has told you what they are working on this week." />
         <p className="mt-7"><Tag>Example</Tag></p>
         <SlipChain />
       </Section>

@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="every week" art={<CardHand />}
-        sub="Eight posts a month in your own voice, each with something in it people didn't know." />
+        sub="Eight posts a month in your own voice, with something in them people didn't know." />
 
       <Section id="words">
         <div className="grid items-start gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
@@ -35,7 +35,7 @@ export default function Page() {
       </Section>
 
       <Section id="wall">
-        <SectionHead title="Eleven of the 25 pieces we've published since November." sub="Tests, a how-to, a few opinions, and video next to plain text. All on our founder's profile. Yours would come from your market and your numbers." />
+        <SectionHead title="Eleven of the 25 pieces we've published since November." sub="Tests, a how-to, a few opinions, and video next to plain text, all on our founder's profile. Two of them look like they disagree: length decides if Outlook lets an email in, and once it is in, short and long got about the same replies. Yours would come from your market and your numbers." />
         <Clippings />
       </Section>
 
@@ -45,10 +45,10 @@ export default function Page() {
             <SectionHead title="How it ends up sounding like you." sub="We learn your voice from your past posts, from recordings of your calls, and from a short kickoff. Then your best lines go in close to how you said them." />
           </div>
           <div className="rv">
-            <p className="text-[19px] leading-[1.6] text-[#55555F]">&ldquo;Yeah so, honestly, most food brands <Mark>book every lane the same way</Mark>, like the frozen stuff and the stuff that&apos;s just chilled. And then they come to us and go, <Mark>why is this so expensive?</Mark>&rdquo;</p>
+            <p className="text-[19px] leading-[1.6] text-[#55555F]">&ldquo;Yeah so, honestly, most companies we take over <Mark>have never tested a backup</Mark>, like, they have one, it runs every night. And then something breaks and they go, <Mark>wait, it&apos;s empty?</Mark>&rdquo;</p>
             <p className="mt-2 text-[14.5px] text-[#6A6558]">Dana, talking to a customer</p>
-            <p className="mt-9 text-[clamp(25px,3vw,35px)] font-bold leading-[1.18] tracking-[-.028em]">Most food brands <Mark>book every lane the same way</Mark>. Then they ask us <Mark>why it&apos;s so expensive.</Mark></p>
-            <p className="mt-3 text-[14.5px] text-[#6A6558]">How her post opens. An example: Dana and her freight company are made up.</p>
+            <p className="mt-9 text-[clamp(25px,3vw,35px)] font-bold leading-[1.18] tracking-[-.028em]">Most companies <Mark>have never tested a backup</Mark>. They find out <Mark>it&apos;s empty</Mark> on the day they need it.</p>
+            <p className="mt-3 text-[14.5px] text-[#6A6558]">How her post opens. An example: Dana and her IT firm are made up.</p>
           </div>
         </div>
       </Section>

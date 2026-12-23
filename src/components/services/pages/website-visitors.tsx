@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="visiting your site" stack art={<VisitorBook />}
-        sub="Most people look around and leave without a word. This would tell you which companies they came from, and which of them are worth a message. It isn't open yet, so the book below is an example." />
+        sub="Most visitors look around and leave. This would tell you which companies they came from, and which of them are worth a message. It isn't open yet, so the book below is an example." />
 
       <Section id="badge">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -16,7 +16,7 @@ export default function Page() {
             <SectionHead title="What a visit can tell you." />
             <div className="mt-6 grid gap-5 text-[17px] leading-[1.6]">
               <p><b className="font-semibold">What we give you:</b> the company, where it is, which pages it opened and how often it came back.</p>
-              <p><b className="font-semibold">What we leave out:</b> who was sitting there. Some tools claim to know that. You find out when they tell you, in a form, a booking or a reply. And some visits can&apos;t be matched to a company at all.</p>
+              <p><b className="font-semibold">What we leave out:</b> who was sitting there. Some tools name the person too. We use one on our own site for visitors in the US, as our privacy page says. For clients we stop at the company. And some visits can&apos;t be matched to a company at all.</p>
               <p>So the message goes to the person who most likely handles this at that company. It talks about their work, and it doesn&apos;t pretend to know who clicked.</p>
             </div>
           </div>

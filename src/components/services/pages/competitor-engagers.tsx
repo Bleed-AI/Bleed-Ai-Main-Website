@@ -21,12 +21,12 @@ export default function Page() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <div className="order-last grid gap-0 lg:order-first">
             <Sheet tone="cream" tilt={-1.2} className="rv max-w-[430px] !p-6">
-              <p className="flex flex-wrap justify-between gap-x-4 text-[14px] text-[#6A6558]"><span>Sam, under a competitor&apos;s post</span><Example>Example</Example></p>
-              <p className="mt-2 text-[17px] leading-[1.5]">Does anyone cover Colorado in summer? We keep getting two different quotes for the same lane.</p>
+              <p className="flex flex-wrap justify-between gap-x-4 text-[14px] text-[#6A6558]"><span>Leah, under a competitor&apos;s post</span><Example>Example</Example></p>
+              <p className="mt-2 text-[17px] leading-[1.5]">Does anyone know why two payroll firms quote us so differently for the same 60 people?</p>
             </Sheet>
             <Sheet tape="right" tilt={0.7} className="rv z-[1] -mt-3 ml-auto w-[calc(100%-22px)] max-w-[500px] !p-7" style={{ "--d": "160ms" } as React.CSSProperties}>
-              <p className="flex flex-wrap justify-between gap-x-4 text-[14px] text-[#6A6558]"><span>Our first message to Sam</span><Example>Example</Example></p>
-              <p className="mt-3 text-[17px] leading-[1.6]">Hi Sam, you asked about Colorado cover last week. The two quotes are usually one with a second driver and one without. Is it for the Denver site? I can tell you which one you need.</p>
+              <p className="flex flex-wrap justify-between gap-x-4 text-[14px] text-[#6A6558]"><span>Our first message to Leah</span><Example>Example</Example></p>
+              <p className="mt-3 text-[17px] leading-[1.6]">Hi Leah, you asked why two payroll quotes for 60 people were so far apart. One of them usually leaves out the year end work. Do you have people in more than one state? Then I can tell you which one to trust.</p>
             </Sheet>
           </div>
           <SectionHead title="We write about what they said." sub="A comment tells us what to say. The message picks up their question and leaves the competitor out of it. You approve the messages before the first one goes out." />
@@ -35,11 +35,11 @@ export default function Page() {
 
       <Fit id={ID}
         need={["The names your buyers follow, competitors first","Who you want to reach: company size, country, job","You approve the first messages"]}
-        wont={["Replies. A like is a small thing, and many people never answer","That every competitor is worth it. If the wrong people are under their posts, we tell you and pick another"]}
+        wont={["Replies. Many people who liked a post never answer","That every competitor is worth it. If the wrong people are under their posts, we tell you and pick another"]}
         line="Post engager follow-up, which does the same with the people under your own posts, and LinkedIn posts, which give them something to read."
       />
       <Questions items={[
-        { q: "What do you say in the first message?", text: "Something about the subject they were talking about, so it makes sense even to someone who has forgotten the post. We don't open with “I saw you liked”." },
+        { q: "What do you say in the first message?", text: "One question about the subject of the post they were on. It has to make sense even to someone who has forgotten the post." },
         { q: "What if my competitors don't post on LinkedIn?", text: "Then we use the people your buyers follow: an investor, a writer, a well-known founder in your field. That is what we did in the run on this page." },
         { q: "Will my competitor find out?", text: "They might. We never name them, but the people we write to see it's from you, and some will say so." },
         { q: "Where do the email addresses come from?", text: "We look each one up and check it before anything is sent. If an address doesn't pass, we don't email that person." },

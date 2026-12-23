@@ -4,9 +4,24 @@
 .get h2 { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
 .ask { margin-top: 20px; font-size: 15.5px; line-height: 1.55; color: var(--p-grey); max-width: 380px; }
 .box { background: #fff; padding: 12px; border-radius: 4px 7px 5px 8px; box-shadow: 7px 8px 0 -1px var(--p-paper), 7px 8px 0 0 rgba(40,32,20,.12), var(--p-sh3); }
-.frame { display: block; width: 100%; border: 0; border-radius: 2px; background: #0a0a0a; }
+.stage { position: relative; overflow: hidden; border-radius: 2px; background: var(--p-paper) var(--p-grain); }
+.frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #0a0a0a; }
+/* the sheet that holds the place while the tool loads */
+.wait { position: absolute; inset: 0; padding: clamp(28px, 6vw, 60px); }
+.wait p { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -.028em; }
+.wait span { display: block; margin-top: 10px; font-size: 17px; color: var(--p-grey); }
+.wait div { margin-top: 40px; display: grid; gap: 18px; max-width: 460px; }
+.wait i { height: 50px; background: #fff; border: 1.5px solid #CFC8B8; border-radius: 5px 7px 6px 8px; }
+.wait b { width: 190px; height: 52px; margin-top: 8px; border-radius: 8px 12px 9px 11px; background: #D9D1BF; }
+@media (scripting: enabled) {
+  .frame { opacity: 0; transition: opacity .35s; animation: show 0s 14s forwards; }
+  .ready .frame { opacity: 1; }
+  .ready .wait { visibility: hidden; transition: visibility 0s .4s; }
+}
+@keyframes show { to { opacity: 1; } }
+@media (scripting: none) { .wait { display: none; } }
 .alt { margin-top: 16px; font-size: 15px; color: var(--p-grey); }
 .next { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; border-top: 2px solid var(--p-ink); padding-top: 24px; }
 .next p { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; font-weight: 600; letter-spacing: -.018em; max-width: 30em; text-wrap: balance; }
 @media (min-width: 980px) { .hero { grid-template-columns: 1fr 1.45fr; gap: 64px; } }
-@media (max-width: 640px) { .box { margin: 0 -8px; padding: 7px; } }
+@media (max-width: 640px) { .box { padding: 7px; } }

@@ -9,7 +9,7 @@ const ROWS: { n: string; keep: number; what: string }[] = [
   { n: "54", keep: 47, what: "were independent and about our kind of work" },
   { n: "28", keep: 35, what: "authors we could look up by name" },
   { n: "20", keep: 27, what: "had an email address that checked out" },
-  { n: "18", keep: 21, what: "got a letter from us" },
+  { n: "18", keep: 21, what: "got an email from us" },
 ];
 
 export default function CutStrip() {

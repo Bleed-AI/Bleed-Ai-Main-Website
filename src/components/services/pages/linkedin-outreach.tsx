@@ -22,13 +22,13 @@ export default function Page() {
       </Section>
 
       <Section id="answer" tone="paper" seed={11}>
-        <SectionHead title="Then somebody asks you something real." sub="This one came into our inbox in December. They wanted to know how to show up when buyers ask ChatGPT, and the answer says what to do first and what can wait." />
+        <SectionHead title="Then somebody asks you something." sub="This one came into our inbox in December. They wanted to know how to show up when buyers ask ChatGPT, and the answer says what to do first and what can wait." />
         <FiveMinutes />
       </Section>
 
       <Section id="pace">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <SectionHead title="Slow at first, on purpose." sub="It's your profile and your name, so we are careful with it. Requests start low while the account warms, go up over the first weeks and stay inside the weekly limit LinkedIn sets. From month two it runs at full pace." />
+          <SectionHead title="We start slowly." sub="It's your profile and your name, so we are careful with it. Requests start low while the account warms, go up over the first weeks and stay inside the weekly limit LinkedIn sets. From month two it runs at full pace." />
           <WeekPace />
         </div>
       </Section>

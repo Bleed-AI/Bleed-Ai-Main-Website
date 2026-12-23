@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Btn, PaperShell, Section, SectionHead, Strip } from "@/components/paper";
 import PaperClock from "@/components/doors/PaperClock";
-import { MartijnVideo, Scores, SpeightsMessage } from "@/components/doors/Proof";
+import { AlbertoVideo, MartijnVideo, Scores } from "@/components/doors/Proof";
 import { ENDING, FREE_BUILD } from "@/lib/offer";
 import { FREE_BUILD_PAGE as C } from "@/lib/free-build";
 import FreeBuildForm from "./FreeBuildForm";
@@ -68,7 +68,7 @@ export default function FreeBuildPage({ path }: { path: string }) {
               <p>We sell a monthly plan. A finished piece with your company on it shows you what a month of that looks like, so we make one and let you judge.</p>
               <p>Afterwards we ask for 15 minutes with Taha, and maybe for an honest review. Say no to both and the piece is still yours.</p>
             </div>
-            <div className="mt-12"><SpeightsMessage /></div>
+            <div className="mt-12"><AlbertoVideo /></div>
           </div>
           <MartijnVideo />
         </div>

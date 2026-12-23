@@ -19,10 +19,10 @@
 .means .no { flex: none; }
 @media (min-width: 900px) {
   .page { grid-template-columns: 1fr 1.12fr; gap: 56px; }
-  .sheet { padding: 40px 38px 34px; }
+  .sheet { padding: 44px 30px 34px 34px; }
+  .notes { padding-top: 38px; }
   .title { font-size: 28px; }
-  .release li { padding: 8px 0; grid-template-columns: 78px 1fr; }
-  .hit { font-size: 19px !important; }
+  .release li { padding: 8px 0; grid-template-columns: 74px 1fr; }
 }
 /* the pen marks three lines, then the emails arrive next to the page */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

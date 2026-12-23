@@ -5,7 +5,7 @@ import c from "./lead-magnet-app.module.css";
 
 const ID = "lead-magnet-app";
 const TOOLS = [
-  { who: "A freight company", ask: "Are you overpaying on this lane?", asks: "Where it goes, how many loads a month, what you pay now.", know: "which lanes they run, how often, and the price you have to beat." },
+  { who: "A staffing firm", ask: "What does an empty chair cost you?", asks: "Which job, what it pays, how many weeks it has been open.", know: "which jobs they can't fill, for how long, and what they pay." },
   { who: "An IT support firm", ask: "What does one hour of downtime cost you?", asks: "How many people can't work, and how often it happened this year.", know: "how big they are and how badly their current support is doing." },
   { who: "A heating and cooling contractor", ask: "Repair it or replace it?", asks: "The age of the unit, what broke, what the last repair cost.", know: "who is about to buy a new one, and roughly when." },
 ];

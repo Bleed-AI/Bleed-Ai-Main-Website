@@ -13,6 +13,12 @@
 .video blockquote { margin-top: 30px; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.32; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
 .video figcaption { margin-top: 12px; font-size: 15.5px; color: var(--p-grey); }
 
+/* the second video on a page: smaller, with a quieter quote */
+.small .screen { rotate: .7deg; }
+.small .play { left: 18px; top: 18px; width: 54px; height: 54px; } .small .play svg { width: 27px; }
+.small .who { left: 18px; bottom: 14px; max-width: 48%; } .small .who b { font-size: 17px; }
+.small blockquote { margin-top: 22px; font-size: 18.5px; line-height: 1.5; font-weight: 500; letter-spacing: -.005em; text-wrap: pretty; }
+
 /* a message, as it came in */
 .message { margin: 0; }
 .message blockquote { background: var(--p-paper) var(--p-grain); border-radius: 18px 20px 19px 4px; padding: 22px 26px 24px; font-size: 19px; line-height: 1.5; box-shadow: var(--p-sh1); }
@@ -29,8 +35,8 @@
 /* two scores */
 .scores { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 34px; }
 .scores a { display: inline-flex; align-items: center; gap: 13px; min-height: 48px; color: inherit; text-decoration: none; }
-.scores b { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-.scores a > span { display: grid; font-size: 15px; line-height: 1.35; color: var(--p-grey); }
+.scores b { flex: none; white-space: nowrap; font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.scores a > span { display: grid; min-width: 0; font-size: 15px; line-height: 1.35; color: var(--p-grey); }
 .scores u { color: var(--p-ink); font-weight: 600; text-decoration-color: rgba(196,22,28,.55); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .scores a:hover u { color: var(--p-red); }
 @media (prefers-reduced-motion: reduce) { .play { transition: none; } }

@@ -45,7 +45,7 @@ export default function BookCall() {
             <figcaption><b>Taha Anwar</b><span>Founder. He takes the call himself.</span></figcaption>
           </figure>
           <div className={s.bio}>
-            <p>Before Bleed AI he built AI systems and taught them to more than a million students. Today he runs strategy for every client.</p>
+            <p>Before Bleed AI he built AI systems and taught AI to more than a million students. Today he runs strategy for every client.</p>
             <p><a href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer" className="pp-link">Taha on LinkedIn</a></p>
           </div>
           <div className={s.scores}><Scores /></div>

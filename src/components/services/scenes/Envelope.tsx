@@ -29,7 +29,7 @@ export default function Envelope() {
         <span className={c.front} aria-hidden="true" />
         <figcaption className={c.cap}>
           <strong>Six days from a first reply to a pricing question.</strong>
-          <span>Excerpts from one of our own cold email threads, with a US cybersecurity company, October 2026. One short note from us and three automatic follow-ups are not shown.</span>
+          <span>Excerpts from one of our own cold email threads, with a US cybersecurity company, October 2026. Not every message is shown.</span>
         </figcaption>
       </div>
     </figure>

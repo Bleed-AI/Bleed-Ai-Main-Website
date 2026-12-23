@@ -4,15 +4,15 @@ import c from "./SlipChain.module.css";
 /** Four slips on one red thread: the post, a comment, the sheet that gets sent, the conversation. All of it is an example with made up people. */
 const STEPS: { h: string; does: ReactNode; slip: ReactNode; kind: string }[] = [
   {
-    h: "The post", kind: "post", does: "Says what the free thing is and who it helps. We write it, you say yes.",
-    slip: <><b>Dana, Lakeside Freight</b><p>Before we quote a food brand we go through the same checklist every time. I put it on one page.</p><p>Comment CHECKLIST and I&apos;ll send it to you.</p></>,
+    h: "The post", kind: "post", does: "Says what the free thing is and who it helps. We write it and you approve it.",
+    slip: <><b>Dana, Lakeside IT</b><p>Before we take over a company&apos;s IT we ask the same nine questions. I put them on one page.</p><p>Comment CHECKLIST and I&apos;ll send it to you.</p></>,
   },
-  { h: "The comment", kind: "comment", does: "Somebody asks for it, in public. Now you know who wants it.", slip: <><b>Priya, Harbor Pantry</b><p>Checklist please! We&apos;re picking new carriers right now.</p></> },
+  { h: "The comment", kind: "comment", does: "Somebody asks for it, in public. Now you know who wants it.", slip: <><b>Priya, office manager</b><p>CHECKLIST please</p></> },
   {
     h: "The sheet", kind: "sheet", does: "Everyone who comments gets it, whoever they are.",
-    slip: <><b>Before you sign a carrier</b><ul><li>Who pays when a load arrives warm?</li><li>How often do they log the temperature?</li><li>Which of your lanes run half empty?</li></ul></>,
+    slip: <><b>Before you sign with an IT firm</b><ul><li>Who picks up at 2 a.m.?</li><li>When was a backup last tested?</li><li>What do you get back when you leave?</li></ul></>,
   },
-  { h: "The conversation", kind: "talk", does: "The ones who fit your buyer get a question back. From there it's yours, or we keep it going.", slip: <><p>Which line on it is the sore one for you?</p><p>The warm loads, honestly. We argued about that again last week.</p></> },
+  { h: "The conversation", kind: "talk", does: "The ones who fit your buyer get a question back. From there it's yours, or we keep it going.", slip: <><p>Which one made you ask for it?</p><p>Probably the backups. Why?</p></> },
 ];
 
 export default function SlipChain() {
@@ -28,7 +28,7 @@ export default function SlipChain() {
           </li>
         ))}
       </ol>
-      <figcaption className="sv-src">An example. Dana, Priya and both of their companies are made up.</figcaption>
+      <figcaption className="sv-src">An example. Dana, Priya and Lakeside IT are made up.</figcaption>
     </figure>
   );
 }

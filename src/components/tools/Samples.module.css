@@ -1,0 +1,38 @@
+.wrap { position: relative; margin: 34px 0 0; max-width: 440px; }
+.wrap figcaption { margin: 0 4px 9px; text-align: right; }
+.paper { position: relative; background: #fff; border-radius: 3px 6px 4px 5px; box-shadow: var(--p-sh2); font-size: 16px; line-height: 1.5; }
+.paper p, .paper dl { margin: 0; }
+.name { font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+
+/* the email, with the pen's notes beside each part */
+.mail { padding: 22px 0 24px 24px; rotate: -.7deg; background: linear-gradient(#0000 calc(50% - .5px), #EDE8DD calc(50% - .5px), #EDE8DD calc(50% + .5px), #0000 calc(50% + .5px)), #fff; }
+.part { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 16px; align-items: start; }
+.part + .part { margin-top: 14px; }
+.part:first-child { padding-bottom: 13px; border-bottom: 1px solid var(--p-hair); }
+.part b { font-weight: 650; }
+.note { position: relative; padding: 1px 0 0 15px; font-size: 14.5px; line-height: 1.35; font-weight: 600; color: var(--p-red); }
+.note::before { content: ""; position: absolute; left: 0; top: 2px; bottom: -1px; width: 7px; border: 2px solid var(--p-red); border-left: 0; border-radius: 0 6px 7px 0; }
+
+/* an index card */
+.card { padding: 20px 24px 12px; background: var(--p-paper) var(--p-grain); rotate: .8deg; }
+.card .name { padding-bottom: 12px; border-bottom: 2.5px solid var(--p-red); }
+.card dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid #DCD5C6; }
+.card dl > div:last-child { border-bottom: 0; }
+.card dt { font-size: 15px; color: var(--p-grey); } .card dd { margin: 0; font-weight: 600; }
+
+/* the setup slip: four domains with three inboxes in each */
+.slip { padding: 22px 24px 14px; rotate: -.6deg; }
+.domains { list-style: none; margin: 18px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.domains svg { display: block; width: 100%; height: auto; fill: var(--p-paper); stroke: var(--p-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.domains .slots { stroke: var(--p-red); stroke-width: 5; fill: none; }
+.sums > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 14px; padding: 9px 0; border-top: 1px solid var(--p-hair); }
+.sums dt { color: var(--p-grey); } .sums dd { margin: 0; min-width: 78px; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+/* one sentence before and after */
+.fix { padding: 20px 24px 24px; rotate: .5deg; }
+.label { font-size: 14.5px; color: var(--p-grey); }
+.bad { margin-top: 4px !important; font-size: 18px; line-height: 1.6; }
+.bad del { text-decoration: line-through; text-decoration-color: var(--p-red); text-decoration-thickness: 2px; color: var(--p-ink); }
+.fix .bad + .label { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--p-hair); }
+.good { margin-top: 4px !important; font-size: 18px; line-height: 1.5; font-weight: 600; }
+@media (max-width: 640px) { .mail { padding-left: 18px; } .part { grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; } }

@@ -13,7 +13,7 @@
 .what { grid-column: 1 / -1; }
 .what b { display: block; font-weight: 600; }
 .to { grid-row: 3; font-size: 15.5px; color: #45454D; }
-.by { grid-row: 3; }
+.by { grid-row: 3; display: inline-flex; }
 .clip { background: #fff var(--p-grain); color: #1E1E22; border-radius: 0 0 5px 4px; padding: 4px 14px 20px; font-size: 17.5px; line-height: 1.58; text-wrap: pretty; }
 @media (hover: hover) { .strip:hover .what b { color: var(--p-red2); } }
 @media (min-width: 860px) {

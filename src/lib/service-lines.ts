@@ -22,7 +22,7 @@ export const LINES: Record<string, Line> = {
   "competitor-engagers": { month: "Every week we find the people engaging with your competitors' posts and write to the ones who fit, on LinkedIn and by email.", larger: "more competitors, and more people each week", months: [
     ["We pick the competitors with you", "We list who is under their posts and keep the ones who fit", "You approve the messages and the first ones go out"],
     ["New people every week", "We handle the replies"],
-    ["Competitors whose crowd never answers go, others come in"]] },
+    ["We swap out the competitors whose crowd never answers"]] },
   video: { month: "One video of 10 to 12 minutes a month. We find the idea, write the script, record the screen and edit. You spend about 10 minutes reading the script.", months: [
     ["You approve the topic and the script", "One finished video"],
     ["The second video, on the next topic"],
@@ -57,7 +57,7 @@ export const LINES: Record<string, Line> = {
     ["The next page"]] },
   "email-campaign": { month: "One campaign: 1,500 emails a month to about 750 buyers you pick, two each. We answer everyone who writes back.", months: [
     ["We agree your buyer and your offer", "You approve the list and every email", "We set up the sending. New inboxes warm up for about 2 weeks first", "The first emails go out"],
-    ["1,500 emails", "The angle that got replies stays, the weak one goes"],
+    ["1,500 emails", "We drop the angle that got no replies"],
     ["1,500 emails", "A new group or a new angle, tested next to the one that works", "Calls booked, counted against what was sent"]] },
   "buyer-list": { month: "Up to 4,000 people a month, found through the signs your best customers showed before they bought.", larger: "markets that are harder to find", months: [
     ["We work out with you what your best buyers had in common", "Up to 4,000 people, checked, and approved by you"],
@@ -67,7 +67,7 @@ export const LINES: Record<string, Line> = {
     ["We connect your profile", "You approve the list and the messages", "Requests start low and rise week by week"],
     ["Full pace, inside LinkedIn's weekly limit", "We answer replies, or pass them to you"],
     ["The same pace, aimed at the kind of people who accepted and answered"]] },
-  "direct-mail": { month: "A card or a letter to the accounts you want most, each with its own first line.", cost: "printing and postage", months: [
+  "direct-mail": { month: "A card or a letter to the accounts you want most, with a first line written for each one.", cost: "printing and postage", months: [
     ["We pick the accounts with you", "You approve the card", "The first ones go out once you say so"],
     ["The next batch, timed with the emails they get"],
     ["The same, for accounts that opened or answered somewhere else"]] },
@@ -75,7 +75,7 @@ export const LINES: Record<string, Line> = {
   "job-signals": { month: "Every week we find companies whose new hires or job ads show they need you, and write to them.", months: [
     ["We agree which hires and which job ads matter", "The first weekly list", "You approve the messages"],
     ["A fresh list every week, and an email to each company on it"],
-    ["The signs that led to replies stay, the others go"]] },
+    ["We drop the signs that led to no replies"]] },
   reactivation: { month: "We clean your old list and write to it again.", months: [
     ["Your old list comes in and we check it", "You approve the emails", "They go out, and we handle the replies"],
     ["A follow-up to the ones who didn't answer"],

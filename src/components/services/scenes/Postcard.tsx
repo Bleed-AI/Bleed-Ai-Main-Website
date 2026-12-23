@@ -38,6 +38,7 @@ export default function Postcard() {
   return (
     <figure className={c.fig}>
       <div className={`${c.stage} rv`} onClick={turn}>
+        <span className={c.behind} aria-hidden="true"><svg viewBox="0 0 90 90"><rect x="8" y="8" width="74" height="74" rx="3" fill="#C4161C" /><path d="M45 24c10 13 17 21 17 30a17 17 0 0 1-34 0c0-9 7-17 17-30z" fill="#fff" /></svg></span>
         <div className={c.card} data-back={back}>
           <div className={`${c.face} ${c.front}`}>
             <span className={c.sheet} aria-hidden="true" />

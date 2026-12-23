@@ -88,7 +88,6 @@
   .torn { max-width: 420px; }
 }
 @media (max-width: 640px) {
-  .ticket { margin-left: -8px; margin-right: -8px; }
   .main { padding: 26px 20px 36px; }
   .stub { padding: 38px 20px 28px; }
   .hole { top: 18px; right: 18px; width: 22px; height: 22px; }
@@ -102,4 +101,6 @@
   .done { margin: 0; min-height: 0; }
 }
 /* a faint first piece, so the stub never starts empty */
-.blank { position: relative; overflow: hidden; } .ghost { position: absolute; inset: 0; opacity: .17; pointer-events: none; } .blank p { position: relative; z-index: 1; }
+.blank { position: relative; overflow: hidden; } .ghost { position: absolute; inset: 0; opacity: .15; pointer-events: none; text-align: left; }
+/* the words sit on a slip of their own, so nothing faint runs behind them */
+.blank p { position: relative; z-index: 1; align-self: end; max-width: 240px; text-wrap: balance; background: #fff; color: var(--p-ink); padding: 11px 16px 12px; border-radius: var(--p-cut); box-shadow: var(--p-sh1); rotate: -1deg; }

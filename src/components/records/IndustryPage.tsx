@@ -17,11 +17,12 @@ import Words from "./Words";
 import type { Industry, Part } from "./industry";
 import c from "./IndustryPage.module.css";
 
-function Facts({ items }: { items: Part[][] }) {
-  return <Section id="facts" width="text"><div className={`${c.facts} rv`}>{items.map((parts, i) => <p key={i}><Words parts={parts} /></p>)}</div></Section>;
+/** A footnote on its own slip, taped to the section whose date it explains. */
+function Slip({ parts, white }: { parts: Part[]; white?: boolean }) {
+  return <aside className={`${c.slip} ${white ? c.white : ""} rv`}><span aria-hidden="true" className="pp-tape is-left" /><p><Words parts={parts} /></p></aside>;
 }
 
-/** Every industry has its own opening object and its own order under it. `wide` puts the object below the words instead of beside them. */
+/** Every industry has its own opening object and its own order under it. `wide` gives the object the full width under a short heading. */
 function pageOf(d: Industry): { wide: boolean; scene: ReactNode; rest: ReactNode } {
   switch (d.scene) {
     case "book":
@@ -54,9 +55,8 @@ function pageOf(d: Industry): { wide: boolean; scene: ReactNode; rest: ReactNode
         scene: <DeadlinePad items={d.moments} />,
         rest: (
           <>
-            <Section id="planner" tone="paper" seed={8}><SectionHead title={d.second} /><WallPlanner items={d.planner} /></Section>
+            <Section id="planner" tone="paper" seed={8}><SectionHead title={d.second} /><WallPlanner items={d.planner} /><Slip parts={d.slip} white /></Section>
             <FullEmail e={d.email} at="center" />
-            <Facts items={d.facts} />
           </>
         ),
       };
@@ -79,8 +79,7 @@ function pageOf(d: Industry): { wide: boolean; scene: ReactNode; rest: ReactNode
         rest: (
           <>
             <FullEmail e={d.email} tone="paper" at="left" />
-            <Section id="who"><SectionHead title={d.second} /><TeamSizes items={d.sizes} /></Section>
-            <Facts items={d.facts} />
+            <Section id="who"><SectionHead title={d.second} /><TeamSizes items={d.sizes} /><Slip parts={d.slip} /></Section>
           </>
         ),
       };
@@ -90,23 +89,34 @@ function pageOf(d: Industry): { wide: boolean; scene: ReactNode; rest: ReactNode
 export default function IndustryPage({ data }: { data: Industry }) {
   const { wide, scene, rest } = pageOf(data);
   const [before, after] = data.title.split(data.on);
+  const title = <>{before}<Strip>{data.on}</Strip>{after}</>;
+  const actions = <><Btn href={`${FREE_BUILD.href}?outcome=outbound`}>Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink></>;
+  const example = (
+    <>
+      <div className={`${c.say} ${wide ? c.label : ""}`}>
+        <p><b>{data.seller.say}</b> {data.seller.from}</p>
+        <Example>Example, all names made up</Example>
+      </div>
+      {scene}
+    </>
+  );
   return (
     <PaperShell>
-      <PageHero
-        stack={wide}
-        title={<>{before}<Strip>{data.on}</Strip>{after}</>}
-        sub={<>{data.sub}<span className="mt-3 block"><Words parts={data.inTrade} /></span></>}
-        actions={<><Btn href={`${FREE_BUILD.href}?outcome=outbound`}>Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink></>}
-        art={
-          <div>
-            <div className={`${c.say} ${wide ? c.mid : ""}`}>
-              <p><b>{data.seller.say}</b> {data.seller.from}</p>
-              <Example>Example, all names made up</Example>
+      {wide ? (
+        <header className={`pp-in ${c.open}`}>
+          <div className={c.top}>
+            <h1 className="pp-h1">{title}</h1>
+            <div>
+              <p className="pp-sub">{data.sub}</p>
+              <div className={c.actions}>{actions}</div>
             </div>
-            {scene}
           </div>
-        }
-      />
+          {example}
+          <p className={c.trade}><Words parts={data.inTrade} /></p>
+        </header>
+      ) : (
+        <PageHero title={title} sub={<>{data.sub}<span className="mt-3 block"><Words parts={data.inTrade} /></span></>} actions={actions} art={<div>{example}</div>} />
+      )}
       {rest}
       <FinalCta />
     </PaperShell>

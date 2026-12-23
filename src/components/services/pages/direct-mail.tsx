@@ -12,7 +12,7 @@ export default function Page() {
 
       <Section id="first-line">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
-          <SectionHead title="The first line is about them." sub="Same offer, same machine, another first line on every card. We took it from the last thing each person had asked us for. If we can't write that line for someone, they don't get a card." />
+          <SectionHead title="The first line is about them." sub="The offer was the same on every card and the first line was not. We took it from the last thing each person had asked us for. If we can't write that line for someone, they don't get a card." />
           <CardStack />
         </div>
       </Section>
@@ -20,7 +20,7 @@ export default function Page() {
       <Section id="when">
         <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <div className="lg:order-2">
-            <SectionHead title="Mail goes last, and to very few." />
+            <SectionHead title="Mail goes last." />
             <div className="mt-5 grid gap-4 text-[17px] leading-[1.6]">
               <p>We would never open with it. Email and LinkedIn find out who cares. A card is for the ones who cared once and went quiet, and for the handful of companies you would get on a plane for.</p>
               <p>For our own cards we went through <b className="font-semibold">653</b> people who had gone quiet. <b className="font-semibold">34</b> were still worth writing to after our checks, and <b className="font-semibold">22</b> got one.</p>
