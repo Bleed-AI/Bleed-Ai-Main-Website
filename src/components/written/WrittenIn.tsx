@@ -156,8 +156,8 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
     gsap.killTweensOf(clock.current, "t");
     gsap.to(clock.current, { t: to, duration: gap / (back ? 3.4 : gap > 3.6 ? 2 : 1), ease: "none", onUpdate: () => { // paper moves in steps, the pen runs smooth
       const t = clock.current.t; sc.tl.time(Math.round(t * FPS) / FPS);
-      if (t > sc.ink[0] && t < sc.ink[1]) sc.sway((t - sc.ink[0]) / (sc.ink[1] - sc.ink[0])); }, onComplete: () => { sc.tl.time(to); } });
-  }, []);
+      if (t > sc.ink[0] && t < sc.ink[1]) sc.sway((t - sc.ink[0]) / (sc.ink[1] - sc.ink[0])); }, onComplete: () => { sc.tl.time(to); if (k === LAST) pen(1); } }); // the last stroke is finished, not left at the last step
+  }, [pen]);
 
   // read ?for= once, and load the alphabet only when it is needed
   const letters = useCallback(async () => (alpha.current ??= (await import("@/components/ink/alphabet.json")).default as unknown as Alphabet), []);
