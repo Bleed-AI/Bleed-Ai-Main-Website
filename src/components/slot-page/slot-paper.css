@@ -1,0 +1,73 @@
+/* Services pages, paper cut-out theme (STYLE-GUIDE-PAPER.md). Scoped under .bai.bai-light; loads after home-light.css.
+   Gap rule: each section owns only its top gap (--g). */
+.bai.bai-light .sp-hero { padding: 104px 20px 0; }
+.bai.bai-light .sp-sec { padding: var(--g) 20px 0; }
+.bai.bai-light .sp-sec.sp-last { padding-bottom: 96px; }
+.bai.bai-light .sp-in { max-width: 1152px; margin: 0 auto; padding: 0; }
+@media (min-width: 640px) { .bai.bai-light .sp-hero, .bai.bai-light .sp-sec { padding-left: 32px; padding-right: 32px; } }
+@media (max-width: 760px) { .bai.bai-light .sp-hero { padding-top: 88px; } .bai.bai-light .sp-sec.sp-last { padding-bottom: 64px; } }
+
+.bai.bai-light .sp-h1 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.12; font-size: 40px; color: var(--ink); }
+.bai.bai-light .sp-h1 .sp-em { color: var(--red); }
+@media (min-width: 1024px) { .bai.bai-light .sp-h1 { font-size: 56px; line-height: 64px; } }
+.bai.bai-light .sp-h1.sp-h1-s { font-size: 34px; line-height: 40px; }
+@media (min-width: 1024px) { .bai.bai-light .sp-h1.sp-h1-s { font-size: 48px; line-height: 56px; } }
+.bai.bai-light .sp-h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 36px; font-size: 30px; color: var(--ink); }
+@media (min-width: 1024px) { .bai.bai-light .sp-h2 { font-size: 40px; line-height: 48px; } }
+.bai.bai-light .sp-h2s { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; font-size: 28px; color: var(--ink); }
+@media (min-width: 640px) { .bai.bai-light .sp-h2s { font-size: 34px; } }
+.bai.bai-light .sp-h3 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; font-size: 18px; color: var(--ink); }
+.bai.bai-light .sp-sub { font-size: 17px; line-height: 1.6; color: var(--sub); }
+.bai.bai-light .sp-small { font-size: 14px; line-height: 1.5; color: var(--sub); }
+.bai.bai-light .sp-label { font-size: 15px; font-weight: 600; color: var(--sub); margin-bottom: 6px; }
+.bai.bai-light .sp-red { color: var(--red); }
+
+/* paper pieces */
+.bai.bai-light .sp-card { background: var(--card2); border-radius: 3px 6px 4px 5px; box-shadow: 5px 6px 0 -1px var(--paper), 5px 6px 0 0 var(--ink-a10, rgba(14,14,16,.10)), var(--sh2); padding: 26px 24px; min-width: 0; }
+.bai.bai-light .sp-card.sp-flat { box-shadow: var(--sh1); }
+.bai.bai-light .sp-paper { background: var(--paper); border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); padding: 16px 18px; min-width: 0; }
+.bai.bai-light .sp-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.2; padding: 6px 12px; border-radius: 3px 7px 4px 6px; box-shadow: var(--sh1); text-decoration: none; }
+.bai.bai-light .sp-tag-red { color: var(--red); }
+.bai.bai-light .sp-tag-on { background: var(--red); color: var(--on-red, #fff); }
+.bai.bai-light .sp-tag-soon { background: var(--card2); color: var(--sub); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; box-shadow: none; border: 1px solid var(--paper-line, #D9D5CC); }
+.bai.bai-light .sp-btn2 { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 28px; background: var(--card2); color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 8px 12px 9px 11px; box-shadow: 0 3px 0 var(--paper-line, #D9D5CC), 0 8px 12px var(--ink-a12, rgba(14,14,16,.12)); transition: scale 150ms cubic-bezier(0.22, 1, 0.36, 1); }
+.bai.bai-light .sp-btn2:active { scale: .97; translate: 0 2px; box-shadow: 0 1px 0 var(--paper-line, #D9D5CC), 0 3px 6px var(--ink-a12, rgba(14,14,16,.12)); transition-duration: 80ms; }
+@media (hover: hover) and (pointer: fine) { .bai.bai-light .sp-btn2:hover { background: var(--paper); } }
+.bai.bai-light .sp-link { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: underline; text-decoration-color: var(--border2); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+@media (hover: hover) and (pointer: fine) { .bai.bai-light .sp-link:hover { text-decoration-color: var(--red); } }
+.bai.bai-light a.sp-tag:focus-visible, .bai.bai-light .sp-link:focus-visible, .bai.bai-light .sp-btn2:focus-visible, .bai.bai-light .sp-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* catalogue tile */
+.bai.bai-light .sp-tile { position: relative; display: flex; flex-direction: column; height: 100%; color: var(--ink); text-decoration: none; padding: 28px 24px 22px; }
+.bai.bai-light .sp-tile::before { content: ""; position: absolute; z-index: 2; top: -9px; left: 50%; width: 72px; height: 20px; margin-left: -36px; background: var(--tape, rgba(244,241,234,.92)); rotate: -2.5deg; box-shadow: 0 1px 2px var(--ink-a16, rgba(14,14,16,.16)); }
+.bai.bai-light .sp-tile.sp-r1 { rotate: -.6deg; } .bai.bai-light .sp-tile.sp-r2 { rotate: .5deg; } .bai.bai-light .sp-tile.sp-r3 { rotate: -.3deg; }
+.bai.bai-light .sp-tile { transition: translate .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .bai.bai-light .sp-tile:hover { translate: 0 -3px; } }
+.bai.bai-light .sp-go { margin-left: auto; font-weight: 600; font-size: 14px; color: var(--red); }
+.bai.bai-light .sp-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.bai.bai-light .sp-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* free box in the meter, and the example tag on mocks */
+.bai.bai-light .sp-box { display: flex; align-items: center; justify-content: center; width: 40px; height: 28px; border-radius: 3px 6px 4px 5px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--red); color: transparent; box-shadow: var(--sh1); }
+.bai.bai-light .sp-box.sp-free { background: var(--card2); color: var(--red); box-shadow: 0 0 0 1.5px var(--red) inset, var(--sh1); }
+.bai.bai-light .sp-exlabel { position: absolute; left: 12px; top: -2px; z-index: 10; background: var(--paper); color: var(--sub); font-size: 11px; font-weight: 600; letter-spacing: .02em; padding: 3px 9px; border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); }
+.bai.bai-light .ss .ss-shadow { box-shadow: var(--sh2); }
+.bai.bai-light .ss-ui { border-radius: 5px 8px 6px 7px; }
+.bai.bai-light .ss-clip { border-radius: 5px 8px 6px 7px; }
+
+/* tooltip on chips */
+.bai.bai-light .sp-tip { position: absolute; z-index: 40; top: 100%; margin-top: 8px; display: block; width: 260px; max-width: calc(100vw - 40px); background: var(--card2); color: var(--sub); text-align: left; font-size: 13px; line-height: 1.4; padding: 12px; border-radius: 3px 6px 4px 5px; box-shadow: var(--sh2); pointer-events: none; }
+.bai.bai-light .sp-tip b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+
+.bai.bai-light .sp-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: var(--sub); }
+.bai.bai-light .sp-crumb a { color: var(--sub); text-decoration: underline; text-decoration-color: var(--border2); text-underline-offset: 3px; min-height: 24px; }
+.bai.bai-light .sp-ul { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; font-weight: 600; color: var(--ink); }
+.bai.bai-light .sp-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; }
+.bai.bai-light .sp-list svg { flex: none; margin-top: 3px; width: 16px; height: 16px; color: var(--red); }
+.bai.bai-light .sp-final { text-align: center; }
+.bai.bai-light .sp-gift { stroke: var(--red); }
+.bai.bai-light .sp-proof { padding-top: 0; }
+.bai.bai-light .sp-more > summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; list-style: none; }
+.bai.bai-light .sp-more > summary::-webkit-details-marker { display: none; }
+.bai.bai-light .sp-in .price-card { padding: 34px 32px; }
+@media (prefers-reduced-motion: reduce) { .bai.bai-light .sp-tile, .bai.bai-light .sp-btn2 { transition: none; } .bai.bai-light .sp-tile:hover { translate: none; } }
