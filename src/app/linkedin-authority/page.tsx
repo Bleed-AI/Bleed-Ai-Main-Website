@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Btn, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
+import { Btn, Example, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
+import PaperCrowd from "@/components/services/scenes/PaperCrowd";
 import WeekPlanner from "@/components/packages/WeekPlanner";
 import p from "@/components/packages/packages.module.css";
 import l from "@/components/packages/linkedin.module.css";
@@ -59,13 +61,31 @@ export default function LinkedinAuthorityPage() {
       </Section>
 
       <Section id="network" tone="paper" seed={9}>
-        <SectionHead title="Your posts only work if buyers see them." sub="If your network is mostly old classmates, recruiters and vendors, the right people never see a word. So we invite 150 to 200 of your buyers a week, from your own profile." />
-        <p className="mt-6 max-w-[640px] text-[17px] leading-[1.6]">On our own profile, people who had posted something recently said yes more than twice as often as people who hadn't. So we check who is awake on LinkedIn before we send an invite. <TextLink href={slotHref("network-growth")}>See all 495 invites and who said yes</TextLink></p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+          <div>
+            <SectionHead title="Your posts only work if buyers see them." sub="If your network is mostly old classmates, recruiters and vendors, the right people never see a word. So we invite 150 to 200 of your buyers a week, from your own profile." />
+            <p className="mt-6 max-w-[560px] text-[17px] leading-[1.6]">People who had posted something recently said yes to us more than twice as often as people who hadn&apos;t. So we check who is awake on LinkedIn before we send an invite. <TextLink href={slotHref("network-growth")}>See all 495 invites and who said yes</TextLink></p>
+          </div>
+          <figure className="rv" style={{ "--crowd": "#fff" } as CSSProperties}>
+            <PaperCrowd id="authority" total={100} red={21} cols={20} seed={4} label="100 figures, 21 of them red." />
+            <figcaption className="mt-5 text-[16.5px] leading-[1.45]">Of every 100 people we invited from our founder&apos;s profile, about <b className="font-semibold">21 said yes</b>. September and October 2026.</figcaption>
+          </figure>
+        </div>
       </Section>
 
       <Section id="follow">
-        <SectionHead title="Most people who like a post will never buy." sub="They are students, recruiters, friends and other agencies. We look at every one of them and write to the few who could buy: one short message about the thing they liked, with no pitch in it." />
-        <p className="mt-6 text-[17px] leading-[1.6]"><TextLink href={slotHref("post-engagers")}>See how we pick them</TextLink></p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+          <div className="order-last lg:order-first">
+            <div className={`${l.post} rv`} style={{ rotate: "-.7deg" }}>
+              <p>hey [first name], saw you liked the post on cold email length. curious, is most of your list on Outlook or Google? that one answer changes how long your emails can be.</p>
+              <p className={l.more}><Example>Example of the kind of message we write</Example></p>
+            </div>
+          </div>
+          <div>
+            <SectionHead title="Most people who like a post will never buy." sub="They are students, recruiters, friends and other agencies. We look at every one of them and write to the few who could buy: one short message about the thing they liked, with no pitch in it." />
+            <p className="mt-6 text-[17px] leading-[1.6]"><TextLink href={slotHref("post-engagers")}>See how we pick them</TextLink></p>
+          </div>
+        </div>
       </Section>
 
       <Section id="packages">

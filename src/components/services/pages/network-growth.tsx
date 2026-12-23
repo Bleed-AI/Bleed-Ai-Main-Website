@@ -36,13 +36,14 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} look="grow" seed={15} />
-
       <Fit id={ID}
         need={["Your profile connected, so every invite comes from you","You approve the list and tell us who to leave alone","A profile that says what you do. People look before they accept"]}
         wont={["An acceptance rate. Ours was 20.8%, and yours depends on your market and your profile","That a new connection is a lead. They can see your posts now, and the rest takes time"]}
         line="LinkedIn posts. A new connection can see what you post, so there should be something to read. LinkedIn outreach uses the same weekly limit, so on one profile we split it."
       />
+
+      <Months id={ID} look="grow" seed={15} />
+
       <Questions items={[
         { q: "Can this get my account restricted?", text: "LinkedIn limits how many invitations you can send and doesn't publish the number. We start slowly, build up over the first weeks and keep inside the weekly limit. Nobody outside LinkedIn can promise you more than that." },
         { q: "Do you write a note with every invite?", text: "Only if your account allows it. Without LinkedIn Premium a profile can send just a few invites with a note each month. In our own test a plain line did about as well as a personal one, so we put the work into the list." },

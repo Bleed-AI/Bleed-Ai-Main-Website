@@ -21,6 +21,8 @@
 .sv-notes { margin-top: 40px; display: grid; gap: 8px; font-size: 16px; line-height: 1.55; color: var(--p-grey); max-width: 720px; }
 .sv-notes b { color: var(--p-ink); font-weight: 600; }
 
+@media (max-width: 430px) { .sv-ai-search .pp-h1 { font-size: 33px; } }
+
 /* the first three months, drawn as the thing the page is about */
 .sv-plan { list-style: none; margin: 54px 0 0; padding: 0; display: grid; gap: 38px 30px; align-items: start; }
 .sv-plan > li { position: relative; rotate: var(--rot, 0deg); }

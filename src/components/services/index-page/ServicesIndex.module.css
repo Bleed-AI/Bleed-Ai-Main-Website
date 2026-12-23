@@ -6,7 +6,7 @@
 .f0 { rotate: -27deg; } .f1 { rotate: -14deg; } .f2 { rotate: 24deg; background: var(--p-paper) !important; }
 .f3 { rotate: 13deg; translate: 2% -13%; background: var(--p-red) !important; color: #fff; }
 .f4 { rotate: -1.500deg; }
-.f4 img { object-position: 30% 60%; }
+.f4 img { object-position: 13% 60%; }
 
 .wants { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0 56px; }
 .wants a { display: grid; gap: 4px; padding: 20px 0; border-top: 1px solid var(--p-hair); color: inherit; text-decoration: none; }
