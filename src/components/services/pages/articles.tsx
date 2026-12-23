@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="quoted by AI" stack art={<LengthRuler />}
-        sub="Two a month, on your own site, each one answering a question your buyers really type. The numbers below come from one of ours. Go on, drag it." />
+        sub="Two a month, on your own site, each one answering a question your buyers really type. The numbers below come from one of ours. Go on, drag the ruler." />
 
       <Section id="inside">
         <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">

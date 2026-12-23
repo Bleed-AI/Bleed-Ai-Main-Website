@@ -1,0 +1,21 @@
+.wall { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 16px; align-items: center; }
+.clip { position: relative; min-width: 0; filter: drop-shadow(0 1px 1px rgba(40,32,20,.16)) drop-shadow(0 6px 8px rgba(40,32,20,.12)); }
+.paper { rotate: var(--r); background: #FDFCF9; padding: 26px 18px 16px; clip-path: polygon(0 2%, 21% 0, 48% 1.5%, 77% .3%, 100% 2.4%, 99.2% 31%, 100% 64%, 99% 98%, 70% 100%, 41% 98.6%, 12% 100%, .8% 98%, 0 66%, .9% 33%); }
+.clip:nth-child(3n) .paper { clip-path: polygon(1% 0, 34% 1.6%, 66% 0, 99% 1.4%, 100% 40%, 98.8% 72%, 100% 100%, 63% 98.4%, 30% 100%, 0 98.2%, 1.2% 58%, 0 27%); }
+.clip[data-look="cream"] .paper { background: #EFEADF var(--p-grain); }
+.clip[data-look="ink"] .paper { background: #17171A var(--p-grain); color: #F4F1EA; }
+.clip[data-look="red"] .paper { background: var(--p-red) var(--p-grain); color: #fff; }
+.t { font-weight: 700; letter-spacing: -.022em; line-height: 1.18; font-size: 17px; text-wrap: balance; }
+.on { margin-top: 14px; font-size: 14px; line-height: 1.3; opacity: .78; }
+.clip[data-s="3"] { grid-column: span 2; } .clip[data-s="3"] .t { font-size: 31px; line-height: 1.08; letter-spacing: -.032em; }
+.pin { position: absolute; top: 3px; left: 50%; width: 15px; height: 15px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #E8585C 0 18%, var(--p-red) 42%, #8f0f14); box-shadow: 1px 4px 3px rgba(40,32,20,.32); }
+.clip[data-look="red"] .pin { background: radial-gradient(circle at 36% 32%, #6a6a70 0 18%, #26262A 42%, #0E0E10); }
+@media (min-width: 900px) {
+  .wall { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 34px 26px; }
+  .clip, .clip[data-s="3"] { grid-column: span var(--w); }
+  .paper { padding: 34px 26px 22px; }
+  .t { font-size: 20px; }
+  .clip[data-s="2"] .t { font-size: 28px; line-height: 1.14; letter-spacing: -.028em; }
+  .clip[data-s="3"] .t { font-size: 56px; line-height: 1.02; letter-spacing: -.04em; }
+  .clip[data-s="3"] .paper { padding: 46px 40px 30px; }
+}

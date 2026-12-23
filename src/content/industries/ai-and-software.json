@@ -1,38 +1,48 @@
 {
   "title": "Outbound for AI and software",
+  "on": "AI and software",
   "buyers": "SaaS and AI products that already have paying customers and want more of the right accounts.",
+  "sub": "For companies that sell to software teams. Release notes, job pages and funding news say what a company needs next, so we read them.",
+  "scene": "release",
+  "moments": [
+    { "when": "New", "who": "Single sign-on and user roles", "what": "They want bigger customers now.", "to": "Head of revenue", "by": "Email", "line": "Saw single sign-on went live. Is that for a deal you already have, or for the ones you want?" },
+    { "when": "New", "who": "The app in German and French", "what": "They are opening two markets at once.", "to": "VP of sales", "by": "LinkedIn", "line": "You launched German and French on the same day. Who's selling in the two markets, or is that the open job?" },
+    { "when": "Fixed", "who": "14 small things", "what": "Nothing here for us.", "to": "", "by": "", "line": "" },
+    { "when": "Jobs", "who": "Our first salesperson, reports to the founder", "what": "The founder still does the selling.", "to": "Founder", "by": "Email", "line": "You're hiring your first salesperson. What are they supposed to sell to in week one?" }
+  ],
+  "cards": "A startup and a platform don't buy in the same week.",
   "segments": [
     {
       "name": "Early stage SaaS",
-      "signal": "A fresh raise, a product launch, or a first sales hire",
-      "who_signs": "Founder or Head of Growth",
+      "when": "They raise money, launch a product or make a first sales hire.",
+      "signs": "Founder or head of growth",
       "doors": ["Email", "LinkedIn", "Phone"],
-      "sample_rows": [
-        { "company": "Flowstate AI", "signal": "Seed raise", "who": "Founder" },
-        { "company": "Pointer Labs", "signal": "Product launch", "who": "Head of Growth" },
-        { "company": "Cadence HQ", "signal": "First sales hire", "who": "Founder" }
+      "rows": [
+        { "who": "Scheduling app, 8 people", "what": "Raised a seed round", "to": "Founder" },
+        { "who": "Design feedback tool, 14 people", "what": "Launched a second product", "to": "Head of growth" },
+        { "who": "Payroll software, 20 people", "what": "First sales hire", "to": "Founder" }
       ]
     },
     {
       "name": "Scaling B2B platforms",
-      "signal": "Opening a new segment, hiring AEs, or launching a new module",
-      "who_signs": "VP of Sales or Head of Revenue",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Gridwork", "signal": "New segment", "who": "VP Sales" },
-        { "company": "Northbeam Data", "signal": "Hiring AEs", "who": "Head of Revenue" },
-        { "company": "Loophole Inc", "signal": "New module", "who": "VP Sales" }
+      "when": "They open a new market, hire salespeople or launch a new module.",
+      "signs": "VP of sales or head of revenue",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Field service platform, 150 people", "what": "Now selling to hospitals too", "to": "VP of sales" },
+        { "who": "Data platform, 90 people", "what": "Hiring 6 account executives", "to": "Head of revenue" },
+        { "who": "Procurement software, 200 people", "what": "New contracts module", "to": "VP of sales" }
       ]
     },
     {
       "name": "AI tooling and infra",
-      "signal": "A model release, a big funding round, or a go-to-market hire",
-      "who_signs": "Founder or Head of GTM",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Tensor Forge", "signal": "Model release", "who": "Founder" },
-        { "company": "Vectorly", "signal": "Series B raise", "who": "Head of GTM" },
-        { "company": "Prompt Stack", "signal": "New GTM hire", "who": "Founder" }
+      "when": "They release a model, close a big round or hire for go-to-market.",
+      "signs": "Founder or head of go-to-market",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Speech model company, 25 people", "what": "Released a new model", "to": "Founder" },
+        { "who": "Vector database, 60 people", "what": "Raised a Series B", "to": "Head of go-to-market" },
+        { "who": "Prompt testing tool, 11 people", "what": "First marketing hire", "to": "Founder" }
       ]
     }
   ]

@@ -1,49 +1,88 @@
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import Testimonials from "@/components/Testimonials";
-import FreeBuildForm from "./FreeBuildForm";
+import type { CSSProperties, ReactNode } from "react";
+import { Btn, PaperShell, Section, SectionHead, Strip } from "@/components/paper";
+import PaperClock from "@/components/doors/PaperClock";
+import { Scores, VideoPrints } from "@/components/doors/Proof";
+import { ENDING, FREE_BUILD } from "@/lib/offer";
 import { FREE_BUILD_PAGE as C } from "@/lib/free-build";
+import FreeBuildForm from "./FreeBuildForm";
+import s from "./FreeBuildPage.module.css";
 
-/**
- * The free build page, served at /free-build/ and at the old /trial/ address (cold emails and old posts link there).
- * The 2 free weeks are retired (Taha 2026-12-16 and 2026-12-17, campaign-master direction-2026-12 DECISIONS #18 #33 #75).
- * Same dark look as the rest of the live site; the client testimonials stay under the form as proof.
- * The old trial page is in git history (main, 39697bd and earlier).
- */
+const Sheet = ({ x, y, r = 0, red }: { x: number; y: number; r?: number; red?: boolean }) => (
+  <g transform={`rotate(${r} ${x + 34} ${y + 46})`}>
+    <path d={`M${x} ${y + 1}l68-1l1 92l-69 .8z`} className={s.sheet} />
+    <path d={`M${x + 10} ${y + 15}c14-.8 30 .8 46 0M${x + 10} ${y + 25}c9 .6 18-.6 28 0`} className={s.bold} />
+    <path d={`M${x + 10} ${y + 40}h48v20h-48z`} fill={red ? "#C4161C" : "#EAE5DA"} />
+    <path d={`M${x + 10} ${y + 70}c16-.6 32 .6 48 0M${x + 10} ${y + 80}c12 .5 24-.5 36 0`} className={s.thin} />
+  </g>
+);
+
+// one drawing per step, in the order of the words in lib/free-build.ts
+const DRAWN: ReactNode[] = [
+  <svg key="a" viewBox="20 0 140 130" aria-hidden="true">
+    <path d="M22 56l68-34l68 34z" className={s.flap} />
+    <Sheet x={56} y={12} r={-3} />
+    <path d="M22 56l68 40l68-40l.6 66l-137 .8z" className={s.env} /><path d="M23 121l52-38M157 121l-52-38" className={s.fold} />
+  </svg>,
+  <div key="b" className={s.clock}><PaperClock small parts={[0, 15]} /></div>,
+  <svg key="c" viewBox="26 2 128 126" aria-hidden="true"><Sheet x={36} y={22} r={-9} /><Sheet x={74} y={17} r={5} red /></svg>,
+  <svg key="d" viewBox="22 4 134 126" aria-hidden="true">
+    <path d="M88 126l1-116" className={s.post} />
+    <path d="M52 20l84-1l18 15l-18 16l-84 .6z" className={s.signRed} /><path d="M70 35.500c18-.8 36 .8 54 0" stroke="#fff" strokeWidth="4" />
+    <path d="M124 64l-82 .6l-18 15l18 16l82-.6z" className={s.sign} /><path d="M50 80c18-.8 38 .8 58 0" className={s.bold} />
+  </svg>,
+];
+
+/** The page behind every "Get your first build free" button, served at /free-build/ and at /trial/. */
 export default function FreeBuildPage({ path }: { path: string }) {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
-      <section className="px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-8">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
-          <div className="min-w-0">
-            <div className="sec-label">First build free</div>
-            <h1 className="font-display text-[38px] font-bold leading-[1.06] text-white sm:text-[56px]">
-              {C.headline} <em className="hd-em">{C.headlineEm}</em>
-            </h1>
-            <p className="mt-5 max-w-lg text-[16.5px] leading-relaxed text-[#c3c8dc]">{C.sub}</p>
-            <h2 className="mt-10 text-[12px] font-bold uppercase tracking-[0.14em] text-[#ff5a52]">{C.afterTitle}</h2>
-            <ol className="mt-4 list-none space-y-5 p-0">
-              {C.after.map((a, i) => (
-                <li key={a.name} className="flex gap-4">
-                  <span className="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B1130F]/50 bg-[#1a0d10] text-[15px] font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="m-0 text-[16.5px] font-semibold text-white">{a.name}</p>
-                    <p className="m-0 mt-0.5 text-[15px] leading-relaxed text-[#9099b8]">{a.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div className="min-w-0">
-            <FreeBuildForm page={path} />
+    <PaperShell>
+      <header className={`pp-in ${s.top}`}>
+        <div>
+          <h1 className="pp-h1">{C.headline} <Strip>{C.headlineEm}</Strip></h1>
+          <p className="pp-sub mt-5 max-w-[560px]">{C.sub}</p>
+        </div>
+        <div className={s.word}>
+          <figure>
+            <blockquote>&ldquo;Great job on the emails boss. I have a letter of intent coming from a big player!&rdquo;</blockquote>
+            <figcaption>John Speights, JAMS Media</figcaption>
+          </figure>
+          <Scores />
+        </div>
+      </header>
+
+      <div className={`pp-in ${s.desk}`}><FreeBuildForm page={path} /></div>
+
+      <Section id="after" tone="paper" seed={17}>
+        <SectionHead title={C.afterTitle} />
+        <ol className={s.steps}>
+          {C.after.map((a, i) => (
+            <li key={a.name} className="rv" style={{ "--d": `${i * 90}ms` } as CSSProperties}>
+              <span className={s.drawn}>{DRAWN[i]}</span>
+              <div><h3>{a.name}</h3><p>{a.body}</p></div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="catch">
+        <div className={s.catch}>
+          <SectionHead title="What's the catch?" />
+          <div className={`${s.say} rv`}>
+            <p>We sell a monthly plan. A finished piece with your company on it shows you what a month of that looks like, so we make one and let you judge.</p>
+            <p>Afterwards we ask for 15 minutes with Taha, and maybe for an honest review. Say no to both and the piece is still yours.</p>
           </div>
         </div>
+        <VideoPrints />
+      </Section>
+
+      <section id="final-cta" className="pp-sec" style={{ paddingBottom: "clamp(72px, 9vw, 112px)" }}>
+        <div className="pp-in is-text rv flex flex-col items-center text-center">
+          <h2 className="pp-h2">{ENDING.title}</h2>
+          <p className="pp-sub mt-3">{ENDING.sub}</p>
+          <div className="mt-8"><Btn href="#ticket">{FREE_BUILD.label}</Btn></div>
+          <p className="mt-5 text-[15.5px] text-[#55555F]"><a href="/book-call/" className="pp-link">or book a call</a></p>
+        </div>
       </section>
-      <Testimonials />
-      <Footer />
-    </main>
+    </PaperShell>
   );
 }

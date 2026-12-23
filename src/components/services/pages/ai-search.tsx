@@ -9,19 +9,19 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="AI recommends you" stack art={<AnswerBoard />}
-        sub="Every month we ask ChatGPT, Claude, Perplexity and Google's AI what your buyers ask them, and show you who they name. This is the first one we did, on ourselves." />
+        sub="Every month we ask ChatGPT, Claude, Perplexity and Google's AI what your buyers ask them, and show you who they name. This is a real board, for companies that sell what we sell." />
 
       <Section id="reads">
-        <SectionHead title="Each assistant reads a different internet." sub="We also save every page they quote. In that first reading ChatGPT leaned on Reddit, and Claude never touched it. So a fix that works for one can do nothing for another." />
+        <SectionHead title="Each assistant reads a different internet." sub="We also save every page they quote. In that reading ChatGPT leaned on Reddit, and Claude never touched it. So a fix that works for one can do nothing for another." />
         <Shelves />
         <p className="sv-src">Share of the pages each assistant cited, 3 November 2026. The largest four kinds are shown. <TextLink href="/blog/ai-search-citation-study-2026/">The full study</TextLink></p>
       </Section>
 
       <Section id="fix" tone="paper" seed={8}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHead title="Then you get a fix list, in order." sub="Ours came out of the same reading. Yours will look different, but it will be this specific." />
+          <SectionHead title="Then you get a fix list, in order." sub="This is ours, from the same reading. Yours will look different, but it will be this specific." />
           <ol className="grid gap-0 text-[17.5px] leading-[1.55]">
-            {["Get onto the 54 independent lists the assistants quote for our kind of work.", "Claim the review profiles they read, and keep them current.", "Answer the community threads that keep coming up. Properly, as a person.", "Write one page for each question where nobody named us. That was all 20."].map((t, i) => (
+            {["Get onto the 54 independent lists the assistants quote for our kind of work.", "Claim the review profiles they read, and keep them current.", "Answer the community threads that keep coming up. Properly, as a person.", "Write one page for each question we want to be the answer to, with real numbers in it."].map((t, i) => (
               <li key={t} className="rv flex gap-6 border-t border-[#D9D3C5] py-5 first:border-t-0 first:pt-1"><b className="w-8 flex-none text-[30px] font-bold leading-none tracking-[-.03em] text-[#C4161C]">{i + 1}</b><span>{t}</span></li>
             ))}
           </ol>

@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
+import { Btn, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
+import WeekPlanner from "@/components/packages/WeekPlanner";
+import p from "@/components/packages/packages.module.css";
+import l from "@/components/packages/linkedin.module.css";
+import { FREE_BUILD, PRICING_LINK } from "@/lib/offer";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import OutcomePackages from "@/components/slots/OutcomePackages";
-import LinkedInShowcase from "@/components/linkedin/LinkedInShowcase";
-import NetworkInvites from "@/components/linkedin/NetworkInvites";
-import SwapInServices from "@/components/linkedin/SwapInServices";
-import { OutcomeHero, PageCta, PageFaq, SectionHead } from "@/components/outbound/OutcomeKit";
-import { MIN_SLOTS, outcomeById, PRICE_LINE, unitLabel } from "@/lib/slots";
+import { outcomeById, slotById, slotHref } from "@/lib/slots";
+import "@/components/services/services.css";
 
-// Round 2 (2026-10-30): visitor words are package, plan and service, never slot. The examples are a real
-// looking LinkedIn feed post, a LinkedIn message thread and the invitations page, not diagrams.
-
-const OUTCOME = "linkedin-authority" as const;
-const outcome = outcomeById(OUTCOME);
+const outcome = outcomeById("linkedin-authority");
+const DOOR = `${FREE_BUILD.href}?outcome=linkedin-authority`;
 
 export const metadata: Metadata = buildMeta({
   title: `${outcome.name}: ${outcome.title}`,
@@ -24,111 +20,80 @@ export const metadata: Metadata = buildMeta({
 });
 
 const faqs = [
-  {
-    q: "Will it sound like me?",
-    a: "Yes. We learn your voice from your past posts, your calls and a short kickoff, and every post is written to sound like you on a good day. If a line does not sound like you, it does not go out.",
-  },
-  {
-    q: "Do I approve every post?",
-    a: "Yes. You see each post before it is published and can edit or drop it. Nothing goes out under your name without your yes.",
-  },
-  {
-    q: "Will it look automated?",
-    a: "No. Posts are written for your market, with designed images and carousels, not templates. Connection requests and follow-ups go to people who fit your buyer, at a careful pace, with notes written for them.",
-  },
-  {
-    q: "What does it need from me?",
-    a: "One short call to start, so we learn your voice and your buyer. After that, about 10 minutes a week to approve posts, and someone to take the conversations we hand you.",
-  },
-  {
-    q: "Is my LinkedIn account safe?",
-    a: "We stay well under LinkedIn's limits and ramp up slowly, the way a careful person would.",
-  },
-  {
-    q: "What if LinkedIn is not working for us?",
-    a: "Then we swap it. Each service is a full service on its own, and any of them can change at the start of a month, to articles, AI search or outbound, without a new contract.",
-  },
+  { q: "Will it sound like me?", text: "Yes. We learn your voice from your past posts, your calls and a short kickoff. If a line does not sound like you, it does not go out." },
+  { q: "Do I approve every post?", text: "Yes. You see each post before it is published and can edit or drop it. Nothing goes out under your name without your yes." },
+  { q: "Will it look automated?", text: "No. Posts are written for your market, with designed images and carousels. Invites and follow-ups go to people who fit your buyer, at a careful pace." },
+  { q: "What does it need from me?", text: "One short call to start, so we learn your voice and your buyer. After that, about 10 minutes a week to approve posts, and someone to take the conversations we hand you." },
+  { q: "Is my LinkedIn account safe?", text: "We start slowly, build up over the first weeks and keep inside LinkedIn's weekly limit." },
+  { q: "What if LinkedIn is not working for us?", text: "Then we move the effort. Any part of the month can change at the start of the next one, to articles, AI search or outbound, without a new contract." },
 ];
+const more = ["competitor-engagers", "video", "video-repurpose", "smart-engagement"];
 
 export default function LinkedinAuthorityPage() {
   return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
-
-      <OutcomeHero
-        outcome={OUTCOME}
-        name={outcome.name}
-        title={
-          <>
-            Become the known name <em className="hd-em">on LinkedIn.</em>
-          </>
-        }
-        sub="Buyers in your market know your name before you ever pitch them. We write the posts, grow a network made of buyers, and follow up everyone who engages."
-        points={["Posts in your voice, approved by you", "A network made of buyers", "Every engager who fits, followed up"]}
+    <PaperShell>
+      <PageHero stack
+        title={<>Become the <Strip>known name</Strip> on LinkedIn.</>}
+        sub="Buyers in your market know your name before you ever pitch them. We write the posts, grow a network made of buyers, and follow up the people who engage. This is what a week looks like."
+        actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=linkedin-authority">or book a call</TextLink></>}
+        art={<WeekPlanner />}
       />
 
-      {/* Signature: the post and the follow-up, as they look on LinkedIn */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20">
-        <SectionHead
-          label="What it looks like"
-          title={
-            <>
-              Posts your buyers read. <em className="hd-em">Replies you can take.</em>
-            </>
-          }
-          sub="We research what your market is reacting to, write the post in your voice and design the carousel. When a buyer comments, they get a follow-up, and the conversation lands with you."
-        />
-        <LinkedInShowcase />
-      </section>
-
-      {/* Network growth */}
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-6xl">
-          <NetworkInvites />
+      <Section id="posts">
+        <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+          <div>
+            <SectionHead title="Posts your buyers read. Replies you can take." sub="Before we write anything we look at what your market is reacting to this month, and what your competitors keep repeating. Then we find the thing you know that they don't." />
+            <p className="mt-6 text-[17px] leading-[1.6]">This one is ours. We ran a test, wrote down what happened and cut it into seven slides. <TextLink href={slotHref("linkedin-posts")}>Flip through it</TextLink></p>
+          </div>
+          <article className={`${l.post} rv`}>
+            <header>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/taha-headshot.jpg" alt="" width={46} height={46} loading="lazy" /><p><b>Taha Anwar</b><span>2 November 2026</span></p>
+            </header>
+            <p>Google didn&apos;t care at all. Every length landed somewhere between 79.6% and 98.5%.</p>
+            <p>Microsoft is a completely different story, because somewhere between 77 and 89 words the inbox rate just falls off a cliff and it never really comes back after that.</p>
+            <p>And it wasn&apos;t the salesy words either, which is what we suspected first.</p>
+            <p className={l.more}><a href="https://www.linkedin.com/posts/taha-outbound_your-cold-email-is-probably-too-long-for-activity-7523029411617583106-JMbo" target="_blank" rel="noopener noreferrer" className="pp-link">Read the post on LinkedIn</a></p>
+          </article>
         </div>
-      </section>
+      </Section>
 
-      {/* Packages */}
-      <section id="packages" className="scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-6xl">
-          <SectionHead
-            label="Plans"
-            title={
-              <>
-                Pick a plan. <em className="hd-em">Swap any service.</em>
-              </>
-            }
-            sub={`Start with ${unitLabel(MIN_SLOTS)}, and the fourth is free. ${PRICE_LINE}.`}
-          />
-          <OutcomePackages outcome={OUTCOME} />
-          <SwapInServices
-            ids={["competitor-engagers", "video", "video-repurpose", "smart-engagement"]}
-            note={
-              <>
-                Want cold messages sent to buyers who have never seen you? That is LinkedIn outreach, and it lives in{" "}
-                <a href="/outbound/" className="font-semibold text-white underline decoration-[#B1130F] underline-offset-4 hover:text-[#ff8a86]">
-                  Outbound
-                </a>
-                .
-              </>
-            }
-          />
+      <Section id="network" tone="paper" seed={9}>
+        <SectionHead title="Your posts only work if buyers see them." sub="If your network is mostly old classmates, recruiters and vendors, the right people never see a word. So we add 150 to 200 of your buyers a week, from your own profile." />
+        <div className={l.two}>
+          <div className="rv"><b>24.2%</b><p>said yes when they had posted something recently</p></div>
+          <div className="rv"><b>11.1%</b><p>said yes when they had not</p></div>
         </div>
-      </section>
+        <p className="mt-8 max-w-[640px] text-[17px] leading-[1.6]">We measured that on invites from our own profile in autumn 2026. So we look at who is awake on LinkedIn before we spend an invite. <TextLink href={slotHref("network-growth")}>How we grow a network</TextLink></p>
+      </Section>
 
-      <PageFaq items={faqs} />
+      <Section id="follow">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          <SectionHead title="A like is a small thing. We treat it like one." sub="Most people who react to a post will never buy from you: students, recruiters, friends, other agencies. We look at every one of them and write to the few who could. One short message about the thing they liked, with no pitch in it." />
+          <p className="rv text-[17px] leading-[1.6]"><TextLink href={slotHref("post-engagers")}>See how we pick three people out of twelve</TextLink></p>
+        </div>
+      </Section>
 
-      <PageCta
-        outcome={OUTCOME}
-        title={
-          <>
-            Be the name they <em className="hd-em">already know.</em>
-          </>
-        }
-        sub="Your first build is free: a post in your voice, written for you to judge. You approve everything."
-      />
+      <Section id="packages">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+          <div className="lg:order-2">
+            <SectionHead title="What a month is made of." sub="The mix changes when your numbers say so." />
+            <p className="mt-6 text-[16.5px] leading-[1.6]">We can also bring in {more.map((id, i) => <span key={id}>{i > 0 && (i === more.length - 1 ? " or " : ", ")}<TextLink href={slotHref(id)}>{slotById(id).name.toLowerCase()}</TextLink></span>)}. Want cold messages sent to buyers who have never seen you? That is <TextLink href="/outbound/">Outbound</TextLink>.</p>
+            <p className="mt-4 text-[16.5px] leading-[1.6]">Month to month. <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
+          </div>
+          <div className={`${p.slipWrap} rv`}>
+            <div className={p.slip}><ul>
+              <li><b>8</b><span>posts, researched, written in your voice and designed</span></li>
+              <li><b>600+</b><span>invites to people who buy what you sell, 150 to 200 a week once your account is warmed up</span></li>
+              <li><b>4</b><span>rounds of follow-ups, one a week, to people who reacted</span></li>
+              <li><b>1</b><span>finished video, 10 to 12 minutes, or your competitors&apos; audience followed up instead</span></li>
+            </ul></div>
+          </div>
+        </div>
+      </Section>
 
-      <Footer />
-    </main>
+      <Section id="faq" width="text"><SectionHead title="The things people ask first." align="center" /><div className="mt-8"><Faq schema items={faqs} /></div></Section>
+      <FinalCta link={{ href: "/book-call/?outcome=linkedin-authority", label: "or book a call" }} />
+    </PaperShell>
   );
 }

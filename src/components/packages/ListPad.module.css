@@ -1,0 +1,17 @@
+.wrap { width: min(100%, 460px); margin: 0 auto; }
+.pad { position: relative; background: #fff; border-radius: 3px 5px 4px 6px; padding: 54px 30px 34px; rotate: 1.4deg; box-shadow: 0 7px 0 -3px #FBF9F5, 0 8px 1px -3px rgba(40,32,20,.2), 0 13px 0 -6px #FBF9F5, 0 14px 2px -6px rgba(40,32,20,.2), var(--p-sh3); }
+.bind { position: absolute; left: 0; right: 0; top: 0; height: 30px; background: var(--p-red) var(--p-grain); border-radius: 3px 5px 0 0; }
+.bind::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; border-bottom: 2px dotted #D9D3C5; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-size: 17px; font-weight: 600; }
+.list { list-style: none; margin: 14px 0 0; padding: 0; counter-reset: n; }
+.list li { counter-increment: n; display: flex; align-items: center; gap: 16px; min-height: 66px; border-bottom: 1.5px solid #E4E0D7; font-size: 21px; font-weight: 500; letter-spacing: -.01em; color: #6A6558; }
+.list li::before { content: counter(n) "."; font-size: 16px; font-weight: 600; color: #A79E8A; }
+.list .you { min-height: 104px; border-bottom: 0; }
+.you :global(svg.ink) { display: block; width: calc(100% - 30px); height: 84px; overflow: visible; }
+.form { margin: 34px 4px 0; }
+.form label { display: block; font-size: 15.5px; font-weight: 600; margin-bottom: 9px; }
+.form > div { display: flex; gap: 12px; align-items: center; }
+.form input { flex: 1; min-width: 0; }
+.form button { flex: none; }
+@media (max-width: 480px) { .pad { padding-left: 22px; padding-right: 22px; } .list li { font-size: 19px; } }
+@media (scripting: none) { .form { display: none; } }

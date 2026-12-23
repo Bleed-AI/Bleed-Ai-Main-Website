@@ -1,0 +1,21 @@
+.fig { margin: 0; text-align: left; }
+.sheet { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 3px 6px 4px 5px; box-shadow: 6px 7px 0 -1px var(--p-paper), 6px 7px 0 0 rgba(40,32,20,.10), var(--p-sh2); display: grid; }
+.day { padding: 0 14px 22px; min-width: 0; }
+.day h3 { margin: 0 -14px 16px; padding: 15px 16px 13px; font-size: 16.5px; font-weight: 600; background: var(--p-paper) var(--p-grain); border-bottom: 1px solid #DDD6C7; }
+.slip { position: relative; padding: 15px 15px 16px; border-radius: 3px 5px 3px 4px; rotate: var(--rot); box-shadow: var(--p-sh1); font-size: 14.5px; line-height: 1.45; background: #fff; }
+.slip + .slip { margin-top: 16px; }
+.slip b { display: block; font-size: 15.5px; line-height: 1.32; font-weight: 600; letter-spacing: -.006em; }
+.slip span { display: block; margin-top: 6px; color: var(--p-grey); }
+.post { background: #17171A var(--p-grain); color: #fff; padding-top: 22px; min-height: 176px; display: flex; flex-direction: column; }
+.post b { font-size: 18px; line-height: 1.26; letter-spacing: -.015em; }
+.post span { margin-top: auto; padding-top: 16px; color: #BDB8AD; }
+.list { background: repeating-linear-gradient(#fff 0 25px, #E4E0D7 25px 26px); box-shadow: var(--p-sh1), inset 3px 0 0 #E9C6C3; padding-left: 18px; }
+.list b, .list span { line-height: 26px; margin-top: 0; }
+.list { padding-top: 0; padding-bottom: 8px; }
+.note { background: var(--p-paper2) var(--p-grain); }
+.you { background: var(--p-red) var(--p-grain); color: #fff; }
+.you b { font-size: 19px; letter-spacing: -.015em; }
+.you span { color: #FBE3E1; }
+@media (min-width: 1000px) { .sheet { grid-template-columns: repeat(5, minmax(0, 1fr)); } .day + .day { border-left: 1px solid var(--p-hair); } .day { min-height: 420px; } }
+@media (min-width: 640px) and (max-width: 999px) { .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .post { min-height: 140px; } }

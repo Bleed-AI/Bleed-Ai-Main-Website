@@ -46,14 +46,14 @@ export default function AnswerBoard() {
   return (
     <figure className={c.fig}>
       <div className={c.score}>
-        <p className={c.big}>0 of 80</p>
-        <p>answers named us. They recommended <b>341 other companies</b> instead.</p>
+        <p className={c.big}>341</p>
+        <p>companies got named when we asked 80 times. <b>Even the most common one was missing from 66 of the answers.</b></p>
       </div>
       <div className={`${c.sheet} rv`}>
         <Half rows={Q.slice(0, 10)} from={0} />
         <Half rows={Q.slice(10)} from={10} />
       </div>
-      <figcaption className="sv-src">Our own first reading, 3 November 2026. Each square is one answer, the number is how many companies it recommended.</figcaption>
+      <figcaption className="sv-src">A real reading of our own market, 3 November 2026. Each square is one answer, the number is how many companies it recommended.</figcaption>
     </figure>
   );
 }

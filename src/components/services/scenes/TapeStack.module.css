@@ -1,0 +1,8 @@
+.pile { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.tape { position: relative; margin-left: var(--x); margin-right: calc(5% - var(--x)); rotate: var(--r); display: flex; align-items: center; min-height: 92px; padding: 13px 16px 13px 38px; background: #17171A var(--p-grain); border-radius: 4px 6px 5px 5px; box-shadow: inset 0 2px 0 rgba(255,255,255,.09), inset 0 -3px 0 rgba(0,0,0,.45), 0 2px 2px rgba(40,32,20,.18), 0 9px 14px rgba(40,32,20,.15); }
+.tape:nth-child(2) { background-color: #2A2A2E; }
+/* the ribbed grip at the end of the box */
+.tape::before { content: ""; position: absolute; left: 14px; top: 16px; bottom: 16px; width: 11px; background: repeating-linear-gradient(90deg, #4a4a50 0 2px, transparent 2px 4.5px); }
+.label { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; align-self: stretch; align-content: center; background: var(--p-paper) var(--p-grain); border-top: 5px solid var(--p-red); border-radius: 2px 3px 2px 3px; padding: 9px 16px 11px; }
+.label b { font-size: 17px; line-height: 1.32; font-weight: 600; letter-spacing: -.01em; }
+.label time { font-size: 14px; color: #6A6558; }

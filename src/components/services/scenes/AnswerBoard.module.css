@@ -1,8 +1,8 @@
 .fig { margin: 0 auto; max-width: 1088px; text-align: left; }
 .score { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 28px; margin-bottom: 26px; }
-.score p:last-child { font-size: 19px; line-height: 1.45; max-width: 340px; padding-bottom: 8px; }
+.score p:last-child { font-size: 19px; line-height: 1.45; max-width: 430px; padding-bottom: 8px; }
 .score b { font-weight: 600; }
-.big { font-size: clamp(64px, 10vw, 132px); line-height: .92; font-weight: 700; letter-spacing: -.055em; color: var(--p-red); white-space: nowrap; }
+.big { font-size: clamp(84px, 12vw, 156px); line-height: .92; font-weight: 700; letter-spacing: -.055em; color: var(--p-red); white-space: nowrap; }
 .sheet { background: #fff; border-radius: 3px 6px 4px 5px; box-shadow: 6px 7px 0 -1px var(--p-paper), 6px 7px 0 0 rgba(40,32,20,.10), var(--p-sh2); padding: 20px 26px 24px; display: grid; gap: 0 56px; }
 .table { width: 100%; border-collapse: collapse; }
 .table thead th { padding: 6px 3px 12px; width: 44px; }

@@ -1,38 +1,49 @@
 {
   "title": "Outbound for healthcare",
+  "on": "healthcare",
   "buyers": "Clinics, practices and medtech teams that already have paying patients or customers and want more of the right ones.",
+  "sub": "For companies that sell to clinics, dentists and medtech teams. We write to the person who signs, in the week something changes there.",
+  "scene": "book",
+  "moments": [
+    { "when": "Mon", "who": "Dental group, 6 locations", "what": "adds 3 chairs", "to": "Owner dentist", "by": "Email", "line": "Three more chairs is a lot more phone calls. Is the front desk ready for that, or is it next month's problem?" },
+    { "when": "Tue", "who": "Family clinic, 2 locations", "what": "signs the lease on a third", "to": "Practice owner", "by": "Post", "line": "Saw the third location opens in March. Who picks up the phone there until you've hired?" },
+    { "when": "Wed", "who": "Children's practice, 9 doctors", "what": "still looking for front desk staff", "to": "Operations lead", "by": "Email", "line": "The front desk job has been up for five weeks. What happens to the calls in the meantime?" },
+    { "when": "Thu", "who": "Heart monitor maker, 45 people", "what": "files a device with the FDA", "to": "Head of regulatory", "by": "LinkedIn", "line": "Congrats on the filing. When the FDA comes back with questions, who pulls the documents together on your side?" },
+    { "when": "Fri", "who": "Orthodontist, 3 locations", "what": "switches booking software", "to": "Office manager", "by": "Phone", "line": "Three locations moving to new booking software at once is brave. Which one goes first?" }
+  ],
+  "cards": "Who buys in healthcare, and when to write.",
   "segments": [
     {
       "name": "Healthcare practices",
-      "signal": "Opening a new location or hiring front office staff",
-      "who_signs": "Practice Owner or Operations Lead",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Lakeside Family Care", "signal": "Opening 2 locations", "who": "Practice Owner" },
-        { "company": "Summit Pediatrics", "signal": "Hiring front desk", "who": "Operations Lead" },
-        { "company": "Harbor Health Group", "signal": "New service line", "who": "Clinic Director" }
+      "when": "They open a new location, add a service or look for front office staff.",
+      "signs": "Practice owner or operations lead",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Family clinic, 2 locations", "what": "Opening a third", "to": "Practice owner" },
+        { "who": "Children's practice, 9 doctors", "what": "Hiring front desk staff", "to": "Operations lead" },
+        { "who": "Physio group, 4 locations", "what": "Adding sports injuries", "to": "Clinic director" }
       ]
     },
     {
       "name": "Dental front office",
-      "signal": "Adding chairs, hiring, or switching practice software",
-      "who_signs": "Owner Dentist or Office Manager",
+      "when": "They add chairs, hire, or switch practice software.",
+      "signs": "Owner dentist or office manager",
       "doors": ["Email", "LinkedIn", "Phone"],
-      "sample_rows": [
-        { "company": "Bright Smile Dental", "signal": "Adding 3 chairs", "who": "Owner Dentist" },
-        { "company": "Cedar Dental Co", "signal": "New office manager", "who": "Office Manager" },
-        { "company": "Maple Orthodontics", "signal": "Switching software", "who": "Owner Dentist" }
+      "rows": [
+        { "who": "Dental group, 6 locations", "what": "Adding 3 chairs", "to": "Owner dentist" },
+        { "who": "Family dentist, 1 location", "what": "New office manager", "to": "Office manager" },
+        { "who": "Orthodontist, 3 locations", "what": "Switching booking software", "to": "Owner dentist" }
       ]
     },
     {
       "name": "Medtech regulatory",
-      "signal": "A submission, a new RA or QA hire, or fresh funding",
-      "who_signs": "Head of Regulatory or VP Quality",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Nuvia Devices", "signal": "510(k) submission", "who": "Head of Regulatory" },
-        { "company": "Corval Medical", "signal": "Hiring RA lead", "who": "VP Quality" },
-        { "company": "Aria Diagnostics", "signal": "Series B raise", "who": "Head of Regulatory" }
+      "when": "They file a device, hire for regulatory or quality, or raise money.",
+      "signs": "Head of regulatory or VP of quality",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Heart monitor maker, 45 people", "what": "Filed a 510(k) with the FDA", "to": "Head of regulatory" },
+        { "who": "Surgical tool maker, 120 people", "what": "Hiring a regulatory lead", "to": "VP of quality" },
+        { "who": "Blood test startup, 30 people", "what": "Raised a Series B", "to": "Head of regulatory" }
       ]
     }
   ]

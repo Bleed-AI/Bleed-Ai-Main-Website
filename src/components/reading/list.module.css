@@ -1,0 +1,62 @@
+/* ===== The article list ===== */
+
+/* ---- the front page, on a pile of older ones ---- */
+.desk { padding-top: clamp(28px, 4vw, 52px); }
+.pile { position: relative; }
+.under1, .under2 { position: absolute; inset: 6px 0 -8px; background: var(--p-paper2) var(--p-grain); border-radius: 3px 5px 4px 3px; box-shadow: var(--p-sh1); }
+.under1 { rotate: -1.1deg; }
+.under2 { rotate: .75deg; background: #FBF9F5 var(--p-grain); }
+.front { position: relative; container-type: inline-size; background: var(--p-paper) var(--p-grain); border-radius: 3px 5px 4px 3px; box-shadow: var(--p-sh2); padding: 26px 20px 28px; }
+.mast { font-weight: 700; letter-spacing: -.045em; line-height: 1.04; font-size: 14.6cqi; }
+.mast :global(.pp-strip) { rotate: -1deg; border-radius: .05em .1em .06em .09em; }
+.dateline { margin-top: 20px; padding: 10px 0; border-top: 3px solid var(--p-ink); border-bottom: 1px solid var(--p-ink); display: grid; gap: 4px; font-size: 15px; line-height: 1.45; color: #45423B; }
+.dateline a { display: inline-flex; align-items: center; font-weight: 600; color: var(--p-ink); text-decoration: underline; text-decoration-color: rgba(196,22,28,.55); text-underline-offset: 3px; min-height: 32px; }
+.lead { position: relative; margin-top: 26px; display: grid; gap: 24px; }
+.lead h2 { font-size: 30px; line-height: 1.13; font-weight: 650; letter-spacing: -.028em; text-wrap: balance; }
+.lead h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.lead:hover h2 a { text-decoration: underline; text-decoration-color: var(--p-red); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.leadLine { margin-top: 16px; font-size: 17.5px; line-height: 1.58; color: #33333A; text-wrap: pretty; }
+.meta { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: #6A6558; }
+.leadPicture { display: block; }
+.leadPicture img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(40,32,20,.10); }
+@media (min-width: 720px) {
+  .front { padding: 36px 44px 44px; }
+  .mast { font-size: 8.35cqi; white-space: nowrap; }
+  .dateline { grid-template-columns: 1fr auto auto; gap: 28px; align-items: center; }
+}
+@media (min-width: 960px) {
+  .lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: center; margin-top: 36px; }
+  .lead h2 { font-size: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .under1, .under2 { animation: fan .9s cubic-bezier(.2, 1.1, .4, 1) .25s backwards; }
+  @keyframes fan { from { rotate: 0deg; } }
+}
+
+/* ---- the rest, by subject ---- */
+.shelf + .shelf { margin-top: 84px; }
+.shelfHead h2 { font-size: 27px; line-height: 1.2; font-weight: 650; letter-spacing: -.022em; }
+.shelfHead p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: #55555F; text-wrap: pretty; }
+.rows { margin: 22px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--p-ink); }
+.row { position: relative; display: grid; gap: 14px; padding: 26px 0 28px; border-bottom: 1px solid #D9D3C5; }
+.row:last-child { border-bottom: 0; }
+.row h3 { font-size: 21px; line-height: 1.28; font-weight: 650; letter-spacing: -.018em; text-wrap: balance; }
+.row h3 a::after { content: ""; position: absolute; inset: 0; }
+.row:hover h3 a { text-decoration: underline; text-decoration-color: var(--p-red); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.line { margin-top: 9px; font-size: 16.5px; line-height: 1.55; color: #45454D; text-wrap: pretty; }
+.row .meta { margin-top: 10px; }
+.figure { display: block; font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.thumb { width: 168px; height: auto; background: #fff; padding: 5px; border-radius: 3px 5px 4px 3px; box-shadow: var(--p-sh1); rotate: -1.2deg; }
+.row:nth-child(even) .thumb { rotate: 1deg; }
+@media (min-width: 720px) {
+  .row { grid-template-columns: 176px minmax(0, 1fr); gap: 34px; padding: 32px 0 34px; }
+  .row h3 { font-size: 23px; }
+  .figure { font-size: 52px; }
+  .figure[data-long] { font-size: 43px; }
+  .thumb { width: 176px; margin-top: 3px; }
+}
+@media (min-width: 1024px) {
+  .shelf { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 56px; }
+  .shelfHead { position: sticky; top: 96px; align-self: start; padding-top: 26px; }
+  .rows { margin-top: 0; }
+}

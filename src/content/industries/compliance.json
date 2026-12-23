@@ -1,38 +1,47 @@
 {
   "title": "Outbound for compliance",
+  "on": "compliance",
   "buyers": "Compliance, risk and audit teams that already serve clients and want more of the right accounts.",
+  "sub": "For companies that sell to compliance, risk and audit teams. Their year runs on deadlines, so the date decides when we write and when we stay quiet.",
+  "scene": "pad",
+  "moments": [
+    { "when": "90", "who": "Food manufacturer, 3 plants", "what": "They have read the new rule and found the gaps.", "to": "Chief compliance officer", "by": "Email", "line": "The new labelling rule applies in 90 days. Do you know yet which of your suppliers it touches?", "status": "Write now" },
+    { "when": "60", "who": "Hospital group, 5 sites", "what": "The audit has a date and they advertise for a risk lead.", "to": "Head of risk", "by": "LinkedIn", "line": "Saw you're looking for a risk lead. Who prepares the audit until that person starts?", "status": "Write now" },
+    { "when": "30", "who": "Medical device maker, 80 people", "what": "Whoever is going to help them is already in the building.", "to": "Nobody yet", "by": "", "line": "We hold this one, and write the week after the audit, when the list of findings is fresh.", "status": "Wait" }
+  ],
+  "cards": "Consultants, software makers and the risk team inside.",
   "segments": [
     {
       "name": "Compliance consultancies",
-      "signal": "A new regulation dropping, winning a client, or hiring consultants",
-      "who_signs": "Managing Partner or Practice Lead",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Clearline Advisory", "signal": "New reg in market", "who": "Managing Partner" },
-        { "company": "Sentinel Risk Group", "signal": "Won a client", "who": "Practice Lead" },
-        { "company": "Axiom Compliance", "signal": "Hiring consultants", "who": "Managing Partner" }
+      "when": "A new regulation lands, they win a client or they hire consultants.",
+      "signs": "Managing partner or practice lead",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Privacy advisers, 12 people", "what": "New rule in their market", "to": "Managing partner" },
+        { "who": "Food safety consultants, 30 people", "what": "Won a supermarket chain", "to": "Practice lead" },
+        { "who": "Export control advisers, 18 people", "what": "Hiring 3 consultants", "to": "Managing partner" }
       ]
     },
     {
       "name": "RegTech and audit tools",
-      "signal": "A product launch, fresh funding, or a new head of sales",
-      "who_signs": "VP of Sales or Founder",
+      "when": "They launch a product, raise money or bring in a new head of sales.",
+      "signs": "VP of sales or founder",
       "doors": ["Email", "LinkedIn", "Phone"],
-      "sample_rows": [
-        { "company": "Verifly Systems", "signal": "Product launch", "who": "VP Sales" },
-        { "company": "Audit Loop", "signal": "Series A raise", "who": "Founder" },
-        { "company": "Comply Grid", "signal": "New sales lead", "who": "VP Sales" }
+      "rows": [
+        { "who": "Identity check software, 40 people", "what": "Launched a second product", "to": "VP of sales" },
+        { "who": "Audit trail software, 16 people", "what": "Raised a Series A", "to": "Founder" },
+        { "who": "Policy training platform, 55 people", "what": "New head of sales", "to": "VP of sales" }
       ]
     },
     {
       "name": "In-house risk teams",
-      "signal": "A new framework to adopt, an audit cycle, or a risk lead hire",
-      "who_signs": "Head of Risk or Chief Compliance Officer",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Meridian Finance", "signal": "New framework", "who": "Head of Risk" },
-        { "company": "Northpeak Bank", "signal": "Audit cycle", "who": "Chief Compliance Officer" },
-        { "company": "Granite Insurance", "signal": "New risk lead", "who": "Head of Risk" }
+      "when": "They have a new framework to adopt, an audit coming or a risk lead to hire.",
+      "signs": "Head of risk or chief compliance officer",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Food manufacturer, 3 plants", "what": "New framework to adopt", "to": "Chief compliance officer" },
+        { "who": "Hospital group, 5 sites", "what": "Audit in 60 days", "to": "Head of risk" },
+        { "who": "Regional airline, 900 people", "what": "Hiring a risk lead", "to": "Head of risk" }
       ]
     }
   ]

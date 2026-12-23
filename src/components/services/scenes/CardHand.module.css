@@ -1,0 +1,65 @@
+/* Default: a row of seven cards that scrolls. With scripting they become one hand of cards. */
+.fig { margin: 0; min-width: 0; text-align: left; --cw: 340px; --ch: 430px; }
+.hold { border-radius: 6px; }
+.deck { list-style: none; margin: 0; padding: 6px 4px 18px; display: flex; gap: 16px; overflow-x: auto; }
+.card { flex: none; width: var(--cw); height: var(--ch); display: flex; flex-direction: column; padding: 28px 26px 20px; border-radius: 9px 12px 10px 13px; background: #fff; color: var(--p-ink); box-shadow: 0 0 0 1px rgba(40,32,20,.07), 0 1px 1px rgba(40,32,20,.12), 0 6px 14px rgba(40,32,20,.14); }
+.card[data-look="cream"] { background: var(--p-paper) var(--p-grain); }
+.card[data-look="red"] { background: var(--p-red) var(--p-grain); color: #fff; }
+.card[data-look="ink"] { background: #17171A var(--p-grain); color: #F4F1EA; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.foot { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 18%, transparent); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.title { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.title b { font-weight: 700; color: var(--p-red); }
+.card[data-look="ink"] .title b { color: #F0686C; }
+.head { font-size: 23px; line-height: 1.22; font-weight: 700; letter-spacing: -.02em; margin-bottom: 16px; }
+.low { margin-top: 16px; font-size: 17px; line-height: 1.5; }
+.num { font-size: 72px; line-height: .95; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.card[data-look="red"] .num { font-size: 104px; margin-left: -4px; }
+.card[data-look="cream"] .num { font-size: 60px; color: var(--p-red); }
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ladder li { position: relative; display: flex; justify-content: space-between; align-items: center; height: 36px; padding: 0 2px 0 12px; font-size: 16px; }
+.ladder i { position: absolute; inset: 0 auto 0 0; width: calc(3px + var(--w) * .78); background: var(--p-paper2) var(--p-grain); border-radius: 2px 4px 3px 2px; }
+.ladder li:nth-child(-n+2) i { background: var(--p-red); }
+.ladder li:nth-child(-n+2) span { color: #fff; }
+.ladder span, .ladder b { position: relative; font-weight: 600; font-variant-numeric: tabular-nums; }
+.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 17px; line-height: 1.4; }
+.todo li { padding-left: 24px; position: relative; }
+.todo li::before { content: ""; position: absolute; left: 0; top: .62em; width: 13px; height: 3px; background: var(--p-red); border-radius: 2px; rotate: -3deg; }
+
+.cap { display: grid; gap: 10px; margin-top: 20px; font-size: 14.5px; line-height: 1.5; color: #6A6558; }
+.turn { display: none; align-items: center; gap: 10px; }
+.turn button { width: 52px; height: 46px; display: grid; place-items: center; background: #fff; border: 0; border-radius: 6px 9px 7px 8px; box-shadow: 0 3px 0 #cfc9bb, 0 6px 10px rgba(14,14,16,.10), inset 0 0 0 1px #E4E0D7; cursor: pointer; transition: translate .12s, background-color .15s; }
+.turn button:hover { background: #FBF9F5; }
+.turn button:active { translate: 0 2px; }
+.turn svg { width: 24px; height: 14px; fill: none; stroke: var(--p-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.turn span { margin-left: 6px; font-size: 16px; color: var(--p-ink); font-variant-numeric: tabular-nums; }
+
+@media (scripting: enabled) {
+  .deck { position: relative; display: block; height: calc(var(--ch) + 46px); padding: 0; overflow: visible; }
+  .card { --at: translate(calc(var(--p) * var(--sx, 17px)), calc(var(--p) * var(--p) * .9px)) rotate(calc(-2.5deg + var(--p) * var(--sr, 2.8deg))); position: absolute; left: 8px; top: 16px; z-index: var(--z); transform-origin: 38% 118%; transform: var(--at); user-select: none; }
+  .card[data-top] { cursor: grab; touch-action: pan-y; transform: translateX(var(--dx, 0px)) rotate(-2.5deg); }
+  .card[data-held] { cursor: grabbing; }
+  .turn { display: flex; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .5s cubic-bezier(.3,1.1,.45,1); }
+  .card[data-held] { transition: none; }
+  .deck[data-fresh] .card { animation: spread .75s .15s cubic-bezier(.3,1.1,.45,1) backwards; }
+  .card[data-move="back0"] { animation: goBack0 .62s cubic-bezier(.45,.05,.35,1); }
+  .card[data-move="back1"] { animation: goBack1 .62s cubic-bezier(.45,.05,.35,1); }
+  .card[data-move="front0"] { animation: goFront0 .62s cubic-bezier(.45,.05,.35,1); }
+  .card[data-move="front1"] { animation: goFront1 .62s cubic-bezier(.45,.05,.35,1); }
+}
+@keyframes spread { from { transform: rotate(-2.5deg); } }
+@keyframes goBack0 { 0% { transform: translateX(var(--dx, 0px)) rotate(-2.5deg); z-index: 9; } 45% { transform: translateX(calc(var(--side) * 88%)) translateY(-14px) rotate(calc(var(--side) * 17deg)); z-index: 9; } 46% { z-index: 0; } 100% { z-index: 0; } }
+@keyframes goBack1 { 0% { transform: translateX(var(--dx, 0px)) rotate(-2.5deg); z-index: 9; } 45% { transform: translateX(calc(var(--side) * 88%)) translateY(-14px) rotate(calc(var(--side) * 17deg)); z-index: 9; } 46% { z-index: 0; } 100% { z-index: 0; } }
+@keyframes goFront0 { 0% { transform: translate(calc(6 * 21px), 32px) rotate(16deg); z-index: 0; } 50% { transform: translateX(88%) translateY(-14px) rotate(17deg); z-index: 0; } 51% { z-index: 9; } 100% { z-index: 9; } }
+@keyframes goFront1 { 0% { transform: translate(calc(6 * 21px), 32px) rotate(16deg); z-index: 0; } 50% { transform: translateX(88%) translateY(-14px) rotate(17deg); z-index: 0; } 51% { z-index: 9; } 100% { z-index: 9; } }
+
+@media (min-width: 1100px) { .fig { --cw: 368px; --ch: 460px; } .title { font-size: 38px; } }
+@media (max-width: 560px) {
+  .fig { --cw: min(272px, 72vw); --ch: 366px; }
+  .card { padding: 22px 20px 16px; --sx: 6px; --sr: 1.35deg; }
+  .title { font-size: 28px; } .head { font-size: 20px; margin-bottom: 12px; } .num { font-size: 56px; } .card[data-look="red"] .num { font-size: 76px; } .card[data-look="cream"] .num { font-size: 46px; }
+  .low { font-size: 16px; } .todo { font-size: 15.5px; gap: 11px; } .ladder { gap: 6px; } .ladder li { height: 32px; font-size: 15px; }
+}

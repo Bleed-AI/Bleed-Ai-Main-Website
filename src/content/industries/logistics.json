@@ -1,38 +1,49 @@
 {
   "title": "Outbound for logistics",
+  "on": "logistics",
   "buyers": "Freight, warehousing and supply chain teams that already move volume and want more of the right shippers.",
+  "sub": "For companies that sell to freight, warehousing and supply chain teams. A new lane, a new dock or a new head of purchasing goes up on our board the day we see it, and somebody there gets a letter.",
+  "scene": "board",
+  "moments": [
+    { "when": "Today", "who": "Freight broker, 30 people", "what": "Opens a Dallas to Atlanta lane", "to": "VP of sales", "by": "Email", "line": "Saw you're running Dallas to Atlanta now. Are the trucks coming back full yet?" },
+    { "when": "Today", "who": "Trucking company, 60 trucks", "what": "Hires 3 sales reps", "to": "Owner", "by": "Phone", "line": "" },
+    { "when": "1 day", "who": "Warehouse for online shops, 2 sites", "what": "Adds 12 dock doors", "to": "Operations director", "by": "Post", "line": "" },
+    { "when": "2 days", "who": "Furniture maker, 1 plant", "what": "New head of purchasing", "to": "Head of purchasing", "by": "LinkedIn", "line": "" },
+    { "when": "3 days", "who": "Car parts maker, 3 plants", "what": "Expands the second plant", "to": "VP of supply chain", "by": "Email", "line": "" }
+  ],
+  "cards": "Brokers, warehouses and the companies that hire them.",
   "segments": [
     {
       "name": "Freight and brokerage",
-      "signal": "Opening a new lane, adding carriers, or hiring sales reps",
-      "who_signs": "VP of Sales or Owner",
+      "when": "They open a lane, add carriers or hire sales reps.",
+      "signs": "VP of sales or owner",
       "doors": ["Email", "LinkedIn", "Phone"],
-      "sample_rows": [
-        { "company": "Midline Freight", "signal": "New lane added", "who": "VP Sales" },
-        { "company": "Cargo Bridge Co", "signal": "Hiring reps", "who": "Owner" },
-        { "company": "Trailport Logistics", "signal": "Adding carriers", "who": "Operations Lead" }
+      "rows": [
+        { "who": "Freight broker, 30 people", "what": "New lane, Dallas to Atlanta", "to": "VP of sales" },
+        { "who": "Trucking company, 60 trucks", "what": "Hiring 3 sales reps", "to": "Owner" },
+        { "who": "Cold freight carrier, 140 trucks", "what": "Adding carriers", "to": "Operations lead" }
       ]
     },
     {
       "name": "Warehousing and 3PL",
-      "signal": "Opening a new facility, winning a big account, or adding dock space",
-      "who_signs": "Operations Director or GM",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Northgate Warehousing", "signal": "New facility", "who": "Operations Director" },
-        { "company": "Pallet Point 3PL", "signal": "Won an account", "who": "GM" },
-        { "company": "Dockside Fulfillment", "signal": "Adding dock space", "who": "Operations Director" }
+      "when": "They open a building, win a big account or add dock space.",
+      "signs": "Operations director or general manager",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Warehouse for online shops, 2 sites", "what": "Adding 12 dock doors", "to": "Operations director" },
+        { "who": "Cold storage company, 4 sites", "what": "Won a grocery chain", "to": "General manager" },
+        { "who": "Returns warehouse, 1 site", "what": "Opening a second building", "to": "Operations director" }
       ]
     },
     {
       "name": "Supply chain teams",
-      "signal": "New funding, a plant expansion, or a head of procurement hire",
-      "who_signs": "Head of Procurement or VP Supply Chain",
-      "doors": ["Email", "LinkedIn", "Direct mail"],
-      "sample_rows": [
-        { "company": "Vertex Supply", "signal": "Plant expansion", "who": "VP Supply Chain" },
-        { "company": "Orbit Components", "signal": "Raised a round", "who": "Head of Procurement" },
-        { "company": "Lattice Manufacturing", "signal": "New procurement lead", "who": "Head of Procurement" }
+      "when": "They raise money, expand a plant or hire a head of procurement.",
+      "signs": "Head of procurement or VP of supply chain",
+      "doors": ["Email", "LinkedIn", "Post"],
+      "rows": [
+        { "who": "Car parts maker, 3 plants", "what": "Expanding the second plant", "to": "VP of supply chain" },
+        { "who": "Battery startup, 70 people", "what": "Raised a round", "to": "Head of procurement" },
+        { "who": "Furniture maker, 1 plant", "what": "New head of purchasing", "to": "Head of purchasing" }
       ]
     }
   ]

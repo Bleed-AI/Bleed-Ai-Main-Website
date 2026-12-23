@@ -1,0 +1,17 @@
+.clock { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 1px 1px rgba(40,32,20,.18)) drop-shadow(0 12px 18px rgba(40,32,20,.17)); }
+.face { fill: #fff; }
+.hour { stroke: var(--p-ink); stroke-width: 5; stroke-linecap: round; }
+.min { stroke: #B9B09C; stroke-width: 2.4; stroke-linecap: round; }
+.slice { fill: var(--p-red); stroke: #fff; stroke-width: 5; stroke-linejoin: round; }
+.short { stroke: var(--p-ink); stroke-width: 13; stroke-linecap: round; fill: none; }
+.long { transform-origin: 200px 200px; rotate: 90deg; stroke: var(--p-ink); stroke-width: 9; stroke-linecap: round; }
+.pin { fill: #fff; stroke: var(--p-ink); stroke-width: 7; }
+.small .hour { stroke-width: 9; } .small .slice { stroke-width: 0; } .small .long { stroke-width: 15; } .small .short { stroke-width: 19; } .small .pin { r: 15; stroke-width: 10; }
+
+/* the long hand runs the quarter once, the slices appear behind it */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .long { transition: rotate 1.5s .35s cubic-bezier(.45,.05,.3,1); }
+  .slice { transition: opacity .3s; transition-delay: calc(.55s + var(--i) * .3s); }
+  :global(.rv):not(:global(.in)) .long { rotate: 0deg; }
+  :global(.rv):not(:global(.in)) .slice { opacity: 0; }
+}

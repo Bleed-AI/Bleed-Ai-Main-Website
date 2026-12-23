@@ -1,0 +1,12 @@
+/* lines in a cash book: a big number, what it counts, and a slip of paper for every hundred people written to */
+.book { list-style: none; margin: 56px 0 0; padding: 0; border-top: 2px solid var(--p-ink); }
+.line { display: grid; gap: 6px 28px; padding: 24px 0 26px; border-bottom: 1px solid #CFC8B8; }
+.num { font-size: clamp(84px, 13vw, 168px); line-height: .84; font-weight: 700; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.line:nth-child(1) .num { color: var(--p-red); }
+.what { font-size: 21px; line-height: 1.35; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+.from { margin-top: 3px; font-size: 16.5px; line-height: 1.5; color: var(--p-grey); }
+.slips { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-end; }
+.slips i { width: 9px; height: 7px; background: #CDC3AD; border-radius: 1px; }
+.slips i:nth-child(3n) { rotate: 7deg; } .slips i:nth-child(5n + 1) { rotate: -9deg; }
+@media (min-width: 900px) { .line { grid-template-columns: 350px minmax(0, 1fr) 334px; align-items: end; padding: 30px 0 28px; } }
+@media (max-width: 899px) { .num { margin-bottom: 8px; } .slips { margin-top: 12px; } }

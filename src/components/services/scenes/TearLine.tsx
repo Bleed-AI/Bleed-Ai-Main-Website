@@ -1,0 +1,55 @@
+"use client";
+
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import c from "./TearLine.module.css";
+
+/**
+ * Two printed pages on top of each other. The old one lies on top and is torn along its right edge; drag the tear to see more
+ * of either page. The tear sits at --t percent of the width. Without scripts it rests at 54, so both pages show.
+ */
+type Page = { src: string; alt: string; name: string; date: string };
+
+/** The same rough edge every time: how far each point is bitten in from the right, top to bottom. */
+function edge(seed: number, amp: number, inset: number) {
+  let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const out: string[] = [];
+  let x = inset;
+  for (let y = 0; y <= 100; y += 1.6 + r() * 2.2) { x = Math.max(0, Math.min(inset + amp, x + (r() - 0.5) * amp)); out.push(`calc(100% - ${x.toFixed(1)}px) ${y.toFixed(1)}%`); }
+  return `polygon(0 0, ${out.join(", ")}, calc(100% - ${inset}px) 100%, 0 100%)`;
+}
+const PRINT = edge(811, 9, 13), FIBRE = edge(4177, 8, 2);
+
+export default function TearLine({ before, after }: { before: Page; after: Page }) {
+  const stage = useRef<HTMLDivElement | null>(null);
+  const [t, setT] = useState(54);
+  const [mode, setMode] = useState<"rest" | "drag" | "go">("rest");
+  const at = (e: PointerEvent) => { const b = stage.current!.getBoundingClientRect(); setT(Math.round(Math.max(0, Math.min(100, ((e.clientX - b.left) / b.width) * 100)) * 10) / 10); };
+  return (
+    <figure className={`${c.fig} rv`} data-mode={mode} style={{ "--t": t } as CSSProperties}>
+      <div className={c.table}>
+        <div ref={stage} className={c.stage}
+          onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); setMode("drag"); at(e); }}
+          onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) at(e); }}
+          onPointerUp={() => setMode("go")} onPointerCancel={() => setMode("go")}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={c.page} src={after.src} alt={after.alt} width={1440} height={900} draggable={false} />
+          <div className={`${c.mover} ${c.shade}`} style={{ clipPath: FIBRE }} aria-hidden="true" />
+          <div className={`${c.mover} ${c.fibre}`} style={{ clipPath: FIBRE }} aria-hidden="true" />
+          <div className={c.mover} style={{ clipPath: PRINT }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={`${c.page} ${c.back}`} src={before.src} alt={before.alt} width={1440} height={900} draggable={false} />
+          </div>
+        </div>
+        <div className={`${c.mover} ${c.rail}`} aria-hidden="true">
+          <span className={c.grip}><svg viewBox="0 0 34 16"><path d="M9.5 2.2C7.2 3.9 4.6 6 2.4 8 4.9 9.8 7.3 11.7 9.8 13.8M24.5 2C26.9 4 29.3 5.8 31.7 8 29.3 9.9 26.8 11.8 24.3 14" /></svg></span>
+        </div>
+      </div>
+      <figcaption className={c.foot}>
+        <button type="button" onClick={() => { setMode("go"); setT(100); }}><b>{before.name}</b><span>{before.date}</span></button>
+        <input type="range" aria-label="Move the tear between the old page and the new one" min={0} max={100} step={1} value={t} onChange={(e) => { setMode("drag"); setT(+e.target.value); }}
+          aria-valuetext={`${Math.round(t)} percent old page, ${100 - Math.round(t)} percent new page`} className={c.range} />
+        <button type="button" onClick={() => { setMode("go"); setT(0); }}><b>{after.name}</b><span>{after.date}</span></button>
+      </figcaption>
+    </figure>
+  );
+}

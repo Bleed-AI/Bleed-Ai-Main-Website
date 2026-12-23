@@ -1,0 +1,27 @@
+.wrap { position: relative; max-width: 480px; margin: 0 auto; }
+.win { position: relative; z-index: 2; background: #fff; border-radius: 6px 9px 4px 6px; box-shadow: 0 1px 1px rgba(40,32,20,.12), 0 8px 18px rgba(40,32,20,.12); }
+.bar { display: flex; gap: 7px; padding: 13px 16px; background: var(--p-paper) var(--p-grain); border-radius: 6px 9px 0 0; }
+.bar i { width: 10px; height: 10px; border-radius: 50%; background: #CFC8B8; }
+.body { display: grid; grid-template-columns: 92px 1fr; gap: 22px; padding: 22px 24px 18px; }
+.menu { display: grid; align-content: start; gap: 13px; }
+.menu b { height: 13px; background: var(--p-paper2); border-radius: 2px 4px 3px 3px; }
+.menu b:nth-child(1) { width: 88%; background: var(--p-red); } .menu b:nth-child(2) { width: 70%; } .menu b:nth-child(3) { width: 82%; } .menu b:nth-child(4) { width: 58%; }
+.main { display: grid; gap: 11px; }
+.line { width: 100%; height: 116px; margin-bottom: 6px; overflow: visible; }
+.grid { stroke: var(--p-hair); fill: none; vector-effect: non-scaling-stroke; }
+.rise { stroke: var(--p-red); stroke-width: 4; fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.main span { height: 9px; background: #EFECE4; border-radius: 2px; } .main span:last-child { width: 62%; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 24px; height: 16px; }
+.slots i { height: 4px; border-radius: 4px; background: #3A352B; opacity: .5; }
+/* the three cards hang out of the slots under the window */
+.cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 24px; margin-top: -26px; }
+.card { background: var(--p-paper) var(--p-grain); border-radius: 2px 2px 6px 5px; box-shadow: var(--p-sh2); padding: 40px 20px 18px; rotate: var(--t); transform-origin: 50% 0; }
+.card svg { display: block; width: 100%; height: auto; fill: none; stroke: var(--p-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.card svg .dot { fill: #CFC8B8; stroke: none; } .card svg .red { fill: var(--p-red); stroke: none; } .card svg .fill { fill: #CFC8B8; stroke: none; }
+.card svg .redLine { stroke: var(--p-red); stroke-width: 3.4; }
+@media (max-width: 480px) { .body { grid-template-columns: 62px 1fr; gap: 16px; padding: 18px 16px 14px; } .cards, .slots { padding-left: 16px; padding-right: 16px; gap: 14px; } .card { padding: 36px 14px 14px; } .line { height: 92px; } }
+/* each card slides up into its slot */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .7s cubic-bezier(.3,1.2,.4,1), opacity .3s; transition-delay: var(--d); }
+  .wrap:not(:global(.in)) .card { transform: translateY(70px) rotate(5deg); opacity: 0; }
+}

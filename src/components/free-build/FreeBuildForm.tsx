@@ -1,33 +1,42 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Arrow } from "@/components/paper";
 import { BOOK } from "@/lib/slots";
-import { FREE_BUILD_PAGE as C } from "@/lib/free-build";
+import { FREE_BUILD_PAGE as C, readLink, siteName } from "@/lib/free-build";
+import { PickArt, Piece } from "./BuildArt";
+import t from "./Ticket.module.css";
 
-// The free build door (Taha 2026-12-16, DECISIONS #18 #33): who you are, your site, what you want built.
-// It records the ask in our CRM and Slack through the site's existing start webhook (route "free_build").
-// No automatic email goes to the visitor: a person on the team writes back (the old start API sent a
-// "plan" or "trial" email, which is wrong for this offer).
+// The free build form, drawn as a job ticket: the wide part is filled in, the stub shows the picked piece with the
+// visitor's company on it, and after sending the stub is what stays.
 // Only bleedai.com sends. On a preview or local host nothing leaves the page, so reviewers can click through.
 const WEBHOOK = "https://bleedai.app.n8n.cloud/webhook/bleedai-trial";
 const LIVE_HOSTS = ["bleedai.com", "www.bleedai.com"];
 
 type F = { name: string; email: string; website: string; want: string; note: string; hp: string };
 
-export default function FreeBuildForm({ page = "", compact = false }: { page?: string; compact?: boolean }) {
+export default function FreeBuildForm({ page = "" }: { page?: string }) {
   const [f, setF] = useState<F>({ name: "", email: "", website: "", want: "", note: "", hp: "" });
   const [state, setState] = useState<"form" | "sending" | "done">("form");
   const [preview, setPreview] = useState(false);
   const [touched, setTouched] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [from, setFrom] = useState({ company: "", outbound: false });
   const doneRef = useRef<HTMLHeadingElement>(null);
 
-  // On a phone the confirmation is shorter than the form it replaces, so it can land above the screen: bring it into view and focus it.
+  // The confirmation is shorter than the form it replaces, so it can land above the screen: bring it into view and focus it.
   useEffect(() => {
     if (state !== "done" || !doneRef.current) return;
     doneRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
     doneRef.current.focus({ preventScroll: true });
   }, [state]);
+
+  // A link can bring a company name and a choice. Anything already typed wins.
+  useEffect(() => {
+    const l = readLink(window.location.search);
+    setFrom({ company: l.company, outbound: l.outbound });
+    setF((p) => ({ ...p, want: p.want || l.want, note: p.note || l.note }));
+  }, []);
 
   const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setF((p) => ({ ...p, [k]: e.target.value }));
@@ -37,6 +46,7 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched(true);
+    if (!ready) document.getElementById(!f.want ? "fb-want-0" : !f.website.trim() ? "fb-website" : !f.name.trim() ? "fb-name" : "fb-email")?.focus();
     if (!ready || state === "sending") return;
     if (f.hp) {
       setState("done");
@@ -80,85 +90,117 @@ export default function FreeBuildForm({ page = "", compact = false }: { page?: s
     setState("done");
   };
 
+  const picked = C.wants.indexOf(f.want);
+  const company = from.company || siteName(f.website);
+  const size = company.length > 34 ? t.small : company.length > 20 ? t.mid : "";
+  const piece = picked < 0
+    ? <div className={t.blank}><p>Pick a piece and it lands here, with your name on it.</p></div>
+    : <div key={picked} className={t.laid}><Piece i={picked} company={company} name={f.name.trim()} /></div>;
+
   if (state === "done") {
     return (
-      <div className="rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0b0b14)] p-6 sm:p-8" role="status">
-        <img src="/images/penn/face-celebrating.webp" alt="" width={64} height={64} className="mb-4 h-16 w-16 rounded-full" />
-        <h3 ref={doneRef} tabIndex={-1} className="font-display m-0 text-[24px] font-bold text-white outline-none">{C.doneTitle}</h3>
-        <p className="mb-0 mt-3 text-[15.5px] leading-relaxed text-[#c3c8dc]">{C.doneBody}</p>
-        {preview && (
-          <p className="mb-0 mt-3 rounded-xl bg-white/5 px-4 py-3 text-[14px] text-[#9099b8]">
-            Preview site: nothing was sent. On bleedai.com this goes to the team.
-          </p>
-        )}
-        <a href={BOOK.href} className="mt-5 inline-block text-[15px] font-semibold text-white underline decoration-[#ff5a52]/60 underline-offset-4 hover:decoration-[#ff5a52]">
-          {C.doneCall}
-        </a>
+      <div className={`${t.ticket} ${t.done}`} role="status">
+        <div className={t.after}>
+          <h3 ref={doneRef} tabIndex={-1} className="pp-h2 outline-none">{C.doneTitle}</h3>
+          <p className="pp-sub mt-4">{C.doneBody}</p>
+          <p className="mt-4 text-[17px]">We write to <b className={t.wrap}>{f.email.trim()}</b>.</p>
+          {preview && <p className={t.preview}>Preview site: nothing was sent. On bleedai.com this goes to the team.</p>}
+          <p className="mt-7 text-[16.5px]"><a href={BOOK.href} className="pp-link">{C.doneCall}</a></p>
+        </div>
+        <div className={`${t.stubShadow} ${t.torn}`}>
+          <div className={t.stub}>
+            <p className={t.stubFor}>First build for <b className={t.wrap}>{company}</b></p>
+            {piece}
+            <span className={t.sent} aria-hidden="true">Sent</span>
+          </div>
+        </div>
       </div>
     );
   }
 
-  const field = "mt-2 w-full rounded-xl border border-[#2a2a3e] bg-[#0d0d16] px-4 py-3.5 text-[16px] text-white outline-none transition-colors placeholder:text-[#5d6280] focus:border-[#ff5a52]";
-  const lab = "block text-[15px] font-medium text-white";
-  const err = (show: boolean, msg: string) => (show ? <span className="mt-1.5 block text-[14px] text-[#ff6b67]">{msg}</span> : null);
+  const err = (id: string, show: boolean, msg: string) => (show ? <span id={id} className="pp-err">{msg}</span> : null);
+  const miss = { want: touched && !f.want, site: touched && !f.website.trim(), name: touched && !f.name.trim(), email: touched && !emailOk };
+  const gaps = [miss.want && "what we build", miss.site && "your website", miss.name && "your name", miss.email && (f.email.trim() ? "a working email" : "your email")].filter(Boolean) as string[];
 
   return (
-    <form onSubmit={submit} noValidate className={`rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0b0b14)] ${compact ? "p-5 sm:p-6" : "p-6 sm:p-8"}`} aria-label="Get your first build free">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className={lab}>
-          {C.fields.name}
-          <input className={field} value={f.name} onChange={set("name")} autoComplete="name" required aria-invalid={touched && !f.name.trim()} />
-          {err(touched && !f.name.trim(), "Your name, please.")}
-        </label>
-        <label className={lab}>
-          {C.fields.email}
-          <input className={field} type="email" value={f.email} onChange={set("email")} autoComplete="email" required aria-invalid={touched && !emailOk} />
-          {err(touched && !emailOk, "An email we can reply to.")}
-        </label>
-      </div>
-      <label className={`${lab} mt-5`}>
-        {C.fields.website}
-        <input className={field} value={f.website} onChange={set("website")} placeholder="yourcompany.com" autoComplete="url" required aria-invalid={touched && !f.website.trim()} />
-        {err(touched && !f.website.trim(), "Your site, so we can read it first.")}
-      </label>
-      <fieldset className="mt-5 border-0 p-0">
-        <legend className={lab}>{C.fields.want}</legend>
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-          {C.wants.map((w) => (
-            <label
-              key={w}
-              className={`flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-[15px] leading-snug transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#1f6feb] ${
-                f.want === w ? "border-[#ff5a52] bg-[#B1130F]/15 text-white" : "border-[#2a2a3e] text-[#c3c8dc] hover:border-[#4a4f68]"
-              }`}
-            >
-              <input type="radio" name="want" value={w} checked={f.want === w} onChange={set("want")} className="peer sr-only" />
-              <span
-                aria-hidden="true"
-                className={`mt-[3px] flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px] ${f.want === w ? "border-[#ff5a52]" : "border-[#4a4f68] bg-[#0d0d16]"}`}
-              >
-                {f.want === w && <span className="h-2 w-2 rounded-full bg-[#ff5a52]" />}
-              </span>
-              <span>{w}</span>
+    <form id="ticket" onSubmit={submit} noValidate className={t.ticket} aria-label="Get your first build free">
+      <span className={t.notch} aria-hidden="true" /><span className={t.notch} aria-hidden="true" />
+      <div className={t.mainShadow}>
+        <div className={t.main}>
+          <span className={t.hole} aria-hidden="true" />
+          <p className={t.head}>First build for <span className={`${t.who} ${company ? size : t.empty}`}>{company || "your company"}</span></p>
+
+          {from.outbound && (
+            <p className={t.slip}><span className="pp-tape is-left" aria-hidden="true" /><b>Email outbound opens in small groups.</b> Send this ticket and you are on the list for the next one. Your free build comes either way.</p>
+          )}
+
+          <fieldset className={t.set} aria-describedby={miss.want ? "fb-want-e" : undefined}>
+            <legend>{C.fields.want}</legend>
+            {err("fb-want-e", miss.want, "Pick one. If you're not sure, pick the last one.")}
+            <div className={t.picks}>
+              {C.wants.map((w, i) => (
+                <label key={w} className={`${t.pick} ${f.want === w ? t.on : ""}`}>
+                  <input type="radio" id={`fb-want-${i}`} name="want" value={w} checked={f.want === w} onChange={set("want")} className="sr-only" />
+                  <span className={t.art}><PickArt i={i} /></span>
+                  <span className={t.words}>
+                    <span className={t.box} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.500 12.500C6.500 14.500 8.500 17 10 20C12.500 13 16.500 7 22.500 2.500" /></svg></span>
+                    <span>{w}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className={t.fields}>
+            <label className={`pp-field ${t.wide}`} htmlFor="fb-website">
+              {C.fields.website}
+              <input id="fb-website" className="pp-input" value={f.website} onChange={set("website")} placeholder="yourcompany.com" autoComplete="url" inputMode="url" autoCapitalize="none" spellCheck={false} required aria-invalid={miss.site} aria-describedby={miss.site ? "fb-website-e" : undefined} />
+              {err("fb-website-e", miss.site, "Your site, so we can read it first.")}
             </label>
-          ))}
+            <label className="pp-field" htmlFor="fb-name">
+              {C.fields.name}
+              <input id="fb-name" className="pp-input" value={f.name} onChange={set("name")} autoComplete="name" required aria-invalid={miss.name} aria-describedby={miss.name ? "fb-name-e" : undefined} />
+              {err("fb-name-e", miss.name, "Your name, please.")}
+            </label>
+            <label className="pp-field" htmlFor="fb-email">
+              {C.fields.email}
+              <input id="fb-email" className="pp-input" type="email" value={f.email} onChange={set("email")} autoComplete="email" required aria-invalid={miss.email} aria-describedby={miss.email ? "fb-email-e" : undefined} />
+              {err("fb-email-e", miss.email, "An email we can reply to.")}
+            </label>
+            <label className={`pp-field ${t.wide}`} htmlFor="fb-note">
+              {C.fields.note}
+              <textarea id="fb-note" className={`pp-input ${t.note}`} value={f.note} onChange={set("note")} maxLength={1200} rows={3} />
+            </label>
+          </div>
+          <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
         </div>
-        {err(touched && !f.want, "Pick one. If you're not sure, pick the last one.")}
-      </fieldset>
-      <label className={`${lab} mt-5`}>
-        {C.fields.note}
-        <textarea className={`${field} min-h-[96px] resize-y`} value={f.note} onChange={set("note")} maxLength={1200} />
-      </label>
-      <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
-      {failed && (
-        <p role="alert" className="mb-0 mt-6 rounded-xl bg-[#B1130F]/15 px-4 py-3 text-[15px] text-[#ffb3b0]">
-          That did not reach us. Check your connection and press send again, or book 15 minutes with Taha instead. Everything you typed is still here.
-        </p>
-      )}
-      <p className="mb-0 mt-6 text-[15px] text-[#c3c8dc]">{C.replyLine}</p>
-      <button type="submit" className="btn-red mt-4 inline-flex w-full items-center justify-center gap-2 disabled:opacity-60 sm:w-auto" disabled={state === "sending"}>
-        {state === "sending" ? C.sending : C.submit} <span aria-hidden="true">&rarr;</span>
-      </button>
-      <p className="mb-0 mt-4 text-[13.5px] text-[#7d84a3]">{C.privacy}</p>
+      </div>
+
+      <div className={t.stubShadow}>
+        <div className={t.stub}>
+          <div className={t.stick}>
+            <div className={t.spot}>{piece}</div>
+            <dl className={t.facts}>
+              <div><dt>You get</dt><dd>One finished piece</dd></div>
+              <div><dt>You pay</dt><dd>Nothing</dd></div>
+              <div><dt>We reply</dt><dd>Within one working day</dd></div>
+            </dl>
+            {failed && (
+              <p role="alert" className={t.failed}>
+                That did not reach us. Check your connection and press send again, or book 15 minutes with Taha instead. Everything you typed is still here.
+              </p>
+            )}
+            {gaps.length > 0 && <p className={t.gaps}>Still missing: {gaps.join(", ")}.</p>}
+            <button type="submit" className={`pp-btn ${t.send}`} disabled={state === "sending"}>
+              {state === "sending" ? C.sending : C.submit} <Arrow />
+            </button>
+            <noscript><p className={t.gaps}>This form needs JavaScript. Without it, email contact@bleedai.com with your website and what you want built.</p></noscript>
+            <p className={t.fine}>{C.replyLine} {C.privacy}</p>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/bleed-ai-logo-ink.svg" alt="" width={104} height={38} className={t.maker} />
+        </div>
+      </div>
     </form>
   );
 }

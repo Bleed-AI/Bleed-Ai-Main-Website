@@ -14,7 +14,7 @@ const TESTED: [words: number, inbox: string][] = [[54, "85.2%"], [58, "89.8%"], 
 // Six pieces of 54, 4, 19, 7, 69 and 20 words, so every tested length ends on a finished sentence.
 
 export default function LengthRuler() {
-  const [i, setI] = useState(TESTED.length - 1);
+  const [i, setI] = useState(1);
   const [words, inbox] = TESTED[i], rate = parseFloat(inbox);
   return (
     <figure className={c.fig}>
@@ -27,7 +27,7 @@ export default function LengthRuler() {
           <b>{inbox}</b>
           <span>of our {words} word emails reached a Microsoft inbox</span>
         </output>
-        <label htmlFor="len" className={c.ask}>Make the letter shorter</label>
+        <label htmlFor="len" className={c.ask}>Now make the letter longer</label>
         <input id="len" type="range" min={0} max={TESTED.length - 1} step={1} value={i} onChange={(e) => setI(+e.target.value)} aria-valuetext={`${words} words, ${inbox} reached the inbox`} className={c.range} />
         <div className={c.ticks} aria-hidden="true">{TESTED.map(([w], k) => <button type="button" tabIndex={-1} key={w} data-on={k === i} onClick={() => setI(k)}>{w}</button>)}</div>
         <noscript><p className="sv-src">{TESTED.map(([w, r]) => `${w} words: ${r}`).join(", ")}.</p></noscript>
