@@ -11,7 +11,7 @@ export default function Page() {
         sub="One recording becomes a YouTube video, clips and posts, each written for its channel." />
 
       <Section id="recording">
-        <SectionHead title="A recording gets the same scissors." sub="This one of ours was 4 minutes 20 long. We marked nine chapters for the full version and cut two vertical shorts out of it. The strip is drawn to scale." />
+        <SectionHead title="We cut recordings the same way." sub="This one of ours was 4 minutes 20 long. We marked nine chapters for the full version and cut two vertical shorts out of it. The strip is drawn to scale." />
         <div className="mt-14">
           <ReelCuts>
             <h3 className="pp-h3 mb-5">What comes with every cut</h3>
@@ -23,7 +23,7 @@ export default function Page() {
       <Months id={ID} look="film" seed={9} />
 
       <Fit id={ID}
-        need={["Your footage: a demo, a webinar, a talk, or the monthly video we make with you","You approve every cut","The channels your buyers really use, even if it's only one"]}
+        need={["Your footage: a demo, a webinar, a talk, or the monthly video we make with you","You approve every cut","The channels your buyers use, even if it's only one"]}
         wont={["Views on every channel. Some will do nothing, and by month three the best one gets more cuts","The same number of cuts every time. A recording with two good moments gives you two good shorts"]}
         line="Video, if you have no recording yet. We make one with you every month and this takes it from there."
       />

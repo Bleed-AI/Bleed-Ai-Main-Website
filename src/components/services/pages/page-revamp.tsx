@@ -17,13 +17,13 @@ export default function Page() {
         <RedPen src={`${PIC}/before-close.webp`} width={940} height={620} alt="The middle of the old homepage with four red loops on it: around the headline, the word system, a covered line and the button."
           notes={[
             { at: [166, 118], loops: ["M206 84C330 60 660 58 752 108 806 160 776 268 676 304 540 328 320 324 226 288 146 240 140 118 258 72"],
-              was: "Any agency could put its logo above this headline and nobody would notice.", now: "\u201cThe last marketing team you'll ever hire.\u201d You can disagree with it, so at least it says something." },
+              was: "Any agency could put its logo above this headline and nobody would notice.", now: "\u201cThe last marketing team you'll ever hire.\u201d It is a claim you can hold us to." },
             { at: [174, 344], loops: ["M330 330C350 318 392 320 402 336 404 352 372 360 346 356 326 352 324 338 344 326", "M218 232C300 226 400 230 492 224"],
-              was: "It says \u201csystem\u201d twice and never says what you get.", now: "the line under the headline says what we do all month: measure what grows your business and move the effort there." },
+              was: "It says \u201csystem\u201d twice and never says what you get.", now: "the line under it says what we do all month. We measure what brings you customers and put the work there." },
             { at: [738, 426], loops: ["M708 414C684 408 658 396 634 378M652 376C645 376 638 376 631 376 633 383 635 389 638 396", "M708 440C694 448 682 458 670 472M671 456C670 463 669 469 667 476 674 475 681 474 688 472"],
-              was: "Two promises nobody believes from a stranger. We stopped making them, so we taped over them here.", now: "one finished piece of work, free, before you pay anything." },
+              was: "Two promises you would not believe from a stranger. We stopped making them, so we taped over them here.", now: "one finished piece of work, free, before you pay anything." },
             { at: [290, 426], loops: ["M336 398C420 384 560 386 606 402 626 420 618 446 590 454 500 464 380 462 344 450 322 436 324 408 352 394"],
-              was: "Dark blue, a glow, a glowing button. Swap the logo and it is any AI startup of that year.", now: "white paper, black type, one red button. You spot it as ours in an email, a post or a page." },
+              was: "Dark blue, a glow, a glowing button. Every AI startup looked like this that year.", now: "white paper, black type, one red button. You spot it as ours in an email, a post or a page." },
           ]} />
       </Section>
 

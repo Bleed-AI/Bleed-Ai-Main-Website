@@ -11,10 +11,10 @@ const SIZES = sizes as unknown as Record<string, [number, number] | undefined>;
 const FIRST: Record<ThemeId, string> = { linkedin: "linkedin-posts", website: "ai-search", outbound: "email-campaign" };
 /** Where the small pictures look: zoom, then the point to keep, across and down in percent. */
 const CROP: Record<string, [number, number, number]> = {
-  "lead-magnet-posts": [1.12, 45, 25], "post-engagers": [1.85, 100, 12], "network-growth": [1.55, 100, 100], "competitor-engagers": [1.1, 50, 0],
-  video: [1.95, 96, 18], "video-repurpose": [1.75, 82, 8], "smart-engagement": [1.8, 4, 62], articles: [1.55, 100, 24], citations: [1.3, 0, 92],
-  "lead-magnet-app": [1.8, 96, 84], "page-revamp": [1.45, 45, 16], "buyer-list": [1.15, 40, 60], "linkedin-outreach": [2.05, 2, 26],
-  "direct-mail": [1.4, 52, 28], "website-visitors": [1.75, 6, 22], "job-signals": [1.35, 8, 92], reactivation: [1.12, 50, 70],
+  "lead-magnet-posts": [1.12, 45, 25], "post-engagers": [2.5, 72, 10], "network-growth": [2.4, 100, 100], "competitor-engagers": [1.1, 50, 0],
+  video: [2.3, 92, 40], "video-repurpose": [2.7, 72, 70], "smart-engagement": [1.5, 12, 40], articles: [1.55, 100, 24], citations: [2.2, 0, 100],
+  "lead-magnet-app": [2.2, 96, 90], "page-revamp": [2, 48, 20], "buyer-list": [1.7, 20, 78], "linkedin-outreach": [2.3, 2, 26],
+  "direct-mail": [1.4, 52, 28], "website-visitors": [2.3, 5, 30], "job-signals": [1.7, 10, 74], reactivation: [1.12, 50, 70],
 };
 const PILE = ["direct-mail", "citations", "ai-search", "job-signals", "linkedin-posts"];
 

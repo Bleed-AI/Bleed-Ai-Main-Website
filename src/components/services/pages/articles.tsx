@@ -7,20 +7,20 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="quoted by AI" stack art={<LengthRuler />}
-        sub="Two a month, on your own site, each one answering a question your buyers really type." />
+        sub="Two articles a month on your own site. Each answers a question your buyers type." />
 
       <Section id="inside">
         <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHead title="That took a real test." sub="We sent six emails, from 54 to 173 words, to a panel of 84 test inboxes. Gmail didn't care about length. Microsoft did. Those are our own numbers, and that gives people a reason to quote the page." />
+            <SectionHead title="Where those numbers come from" sub="We sent six emails, from 54 to 173 words, to a panel of 84 test inboxes. They are our own, and that gives people a reason to quote the page." />
             <p className="mt-6 text-[17px] leading-[1.6]"><TextLink href="/blog/cold-email-length-microsoft-spam/">Read the whole article</TextLink></p>
           </div>
           <Sheet tape="right" tilt={0.6} className="rv !p-7 sm:!p-9">
             <h3 className="pp-h3">What goes into every article we make for you</h3>
             <ol className="mt-5 grid gap-5 text-[16.5px] leading-[1.6]">
               <li><b className="font-semibold">A question with a buyer behind it.</b> We take it from what people search, what they ask ChatGPT, and what your own customers ask you before they sign.</li>
-              <li><b className="font-semibold">Something only you can say.</b> Your numbers, your cases, your opinion. If you have none written down, we get them out of you in a short call.</li>
-              <li><b className="font-semibold">A piece people can use.</b> A slider, a calculator, a table to copy. It keeps people on the page.</li>
+              <li><b className="font-semibold">Something only you can say,</b> like a number from your own work. If you have none written down, we get them out of you in a short call.</li>
+              <li><b className="font-semibold">A piece people can use,</b> like the ruler at the top of this page.</li>
               <li><b className="font-semibold">Every source, linked.</b> A buyer can check it, and so can an assistant that is deciding what to quote.</li>
             </ol>
           </Sheet>

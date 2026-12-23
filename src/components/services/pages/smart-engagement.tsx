@@ -16,7 +16,7 @@ export default function Page() {
         <p className="mt-10 max-w-[640px] text-[17px] leading-[1.6]">One brings a number from <TextLink href="/blog/ai-search-citation-study-2026/">our own study</TextLink>, the other picks a side and says why. There is no link and no pitch in either.</p>
       </Section>
 
-      <Months id={ID} look="strips" seed={11} />
+      <Months id={ID} look="thread" seed={11} />
 
       <Fit id={ID}
         need={["The people you want to be seen by: buyers, partners, the names your market follows","A few opinions you really hold. Without them every comment sounds the same","You approve the drafts before any comment goes out"]}

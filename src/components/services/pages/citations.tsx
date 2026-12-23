@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="sites AI reads" stack art={<div className="mx-auto max-w-[1000px]"><CutStrip /></div>}
-        sub="ChatGPT repeats what a few pages say. We find those pages, find the person who runs each one, and give them a good reason to add you." />
+        sub="ChatGPT repeats what a few pages say. We find those pages and the person behind each one, and write to them with a reason to add you." />
 
       <Section id="letter">
         <div className="grid items-start gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
@@ -16,12 +16,12 @@ export default function Page() {
             <p className="mt-1 text-[17px] font-semibold">A small B2B fit for your AI search roundup</p>
             <div className="mt-6 grid gap-4 text-[16.5px] leading-[1.65]">
               <p>Your roundup of agencies helping brands appear in AI search answers is the kind of list AI assistants cite when buyers ask who can help small B2B companies show up in ChatGPT, Perplexity and Google AI Overviews.</p>
-              <p>BleedAI fits the small-B2B focus with done-for-you AI search visibility and other monthly marketing services; I can send a ready-to-paste blurb if useful.</p>
+              <p>[...]</p>
               <p>One relevant data point: in BleedAI&apos;s AI search study, 80 answers to 20 small-B2B buyer questions recommended 300+ providers, with no provider appearing in more than 14 answers. I can send the numbers if useful.</p>
             </div>
           </Sheet>
           <div>
-            <SectionHead title="One of the 18 letters, as we sent it." sub="It says which question their page gets quoted for, and gives them a number they can use whether or not they add us." />
+            <SectionHead title="One of the 18 emails, as we sent it" sub="It says why their list matters to AI and offers them a number for it. The number is from our November reading, the first 80 answers. By December we had asked 400." />
             <dl className="mt-10 grid gap-6">
               {[["18", "editors written to"], ["4", "wrote back"], ["2", "pages list us today"]].map(([n, t], i) => (
                 <div key={t} className="rv flex items-center gap-5">

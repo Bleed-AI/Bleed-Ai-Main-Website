@@ -24,12 +24,12 @@ const Out = ({ href, children }: { href: string; children: React.ReactNode }) =>
 const timeline = [
   { when: "1", label: "Month", get: ["Your 20 buyer questions agreed with you, and a first reading before anything goes live", "Your first articles and 8 LinkedIn posts live", "Your site checked so Google, Bing and AI crawlers can read it"], not: "Any AI mention yet. It is too early." },
   { when: "2 to 3", label: "Months", get: ["Articles indexed, and showing up in Google for long, specific questions", "First mentions on your narrow questions become possible", "Emails out to the lists and roundups AI reads"], not: "Being named for broad \u201cbest X\u201d questions. Those take longer." },
-  { when: "6", label: "Month", get: ["A measured trend across all 20 questions and 4 assistants", "More sites mentioning you", "A clear read on which parts earn their place, so we can move the effort"], not: "Being \u201cthe\u201d recommendation by a set date. Nobody controls that." },
+  { when: "6", label: "Month", get: ["A measured trend across all 20 questions and 4 assistants", "More sites mentioning you", "You see which parts are working, so we can move the effort"], not: "Being \u201cthe\u201d recommendation by a set date. The assistants decide that." },
 ];
 
 const faqs = [
   { q: "Will it sound like me?", text: "Yes. We learn your voice from your past posts, emails and a short call, and you approve every post before it goes out." },
-  { q: "How much of my time does it take?", text: "About 10 minutes a week to read and approve things, and one short call to start. The first two weeks take a little more." },
+  { q: "How much of my time does it take?", text: "One short call to start, then about 10 minutes in a normal week to read and approve things. A week with a new article takes longer, maybe half an hour." },
   { q: "Is AI writing it?", text: "Mostly, yes. AI agents do most of the production. You approve every piece of content before it goes live." },
   { q: "Will Google penalise this content?", text: "Not for being made with AI. Google says it rewards quality content however it is produced. What it does act against is lots of pages that add nothing, so we publish a few in-depth articles, each answering a real buyer question with its sources." },
   { q: "Do I need a new website?", text: "No. We publish the articles on your site, or set up a blog if you don't have one, and make small fixes so AI crawlers can read it. If you want the homepage rebuilt too, we can add that." },
@@ -51,13 +51,13 @@ export default function ShortlistedPage() {
       />
 
       <Section id="answer" tone="ink" seed={5}>
-        <SectionHead title="Your buyers already asked. Were you in the answer?" />
+        <SectionHead title="Half of software buyers now start with AI." />
         <dl className={p.stats}>
           <div className="rv"><dt>of B2B software buyers start their research in an AI chatbot more often than on Google.</dt><dd>51%</dd><dd className={p.src}><Out href="https://learn.g2.com/g2-2026-ai-search-insight-report">G2 survey</Out>, March 2026, 1,076 buyers</dd></div>
           <div className="rv"><dt>say an AI chatbot led them to choose a different vendor than they expected.</dt><dd>69%</dd><dd className={p.src}>The same G2 survey</dd></div>
           <div className="rv"><dt>notice a vendor in an AI answer because it closely matches their use case. Only 7% because they recognise the name.</dt><dd>53%</dd><dd className={p.src}><Out href="https://www.semrush.com/blog/how-ai-shapes-b2b-buying/">Semrush survey</Out>, spring 2026, 519 US B2B professionals who use AI at work</dd></div>
         </dl>
-        <p className="mt-12 max-w-[640px] text-[18px] leading-[1.6]">What gets a small company in is a page that describes its work in the words buyers use for their problem, somewhere AI reads.</p>
+        <p className="mt-12 max-w-[640px] text-[18px] leading-[1.6]">A small company gets in with a page that describes its work in the buyer&apos;s own words, on a site AI reads.</p>
       </Section>
 
       <Section id="how">
@@ -77,7 +77,7 @@ export default function ShortlistedPage() {
             { big: "36 pages", t: "is what ChatGPT pulls up for an answer. It shows three. We counted that over 180 answers and wrote it up.", href: "/blog/what-sources-does-chatgpt-use/", l: "Read the article", cls: "", rot: -0.6 },
             { big: "18 of 20", t: "AI answers about SEO articles named the same company. For winning back old customers the best was 6, so that place is still open.", href: "/services/ai-search/", l: "See the whole board", cls: p.red, rot: 0.8 },
             { big: "18", t: "emails to editors, picked from 1,501 pages the assistants found.", href: "/services/citations/", l: "Read one of them", cls: p.cream, rot: -0.7 },
-            { big: "7 slides", t: "turned that email test into a post for LinkedIn.", href: "/services/linkedin-posts/", l: "Flip through them", cls: "", rot: 0.5 },
+            { big: "7 slides", t: "turned our email length test into a post for LinkedIn.", href: "/services/linkedin-posts/", l: "Flip through them", cls: "", rot: 0.5 },
           ].map((x) => <li key={x.href} className="rv"><a href={x.href} className={`${p.piece} ${x.cls}`} style={{ "--rot": `${x.rot}deg` } as CSSProperties}><b>{x.big}</b><p>{x.t}</p><span>{x.l}</span></a></li>)}
         </ul>
       </Section>
@@ -99,13 +99,13 @@ export default function ShortlistedPage() {
       <Section id="packages">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
           <div>
-            <SectionHead title="What a month is made of." sub="If the reading says one of these is not helping, we move that effort to one that is." />
+            <SectionHead title="What a month is made of." sub="This is the monthly plan, pointed at one goal. Any part can be swapped for another next month." />
             <p className="mt-6 text-[16.5px] leading-[1.6]">Month to month, and you keep everything we make. <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
           </div>
           <div className={`${p.slipWrap} rv`}>
             <div className={p.slip}>
               <ul>
-                <li><b>2</b><span>in-depth articles on your site, each with something to use in it</span></li>
+                <li><b>2</b><span>in-depth articles on your site, each with a tool or a table in it</span></li>
                 <li><b>8</b><span>LinkedIn posts in your voice, designed and ready</span></li>
                 <li><b>40</b><span>outlets written to, roughly, picked from the pages AI quotes</span></li>
                 <li><b>80</b><span>AI answers read: your 20 questions, on 4 assistants, with a fix list</span></li>

@@ -20,7 +20,7 @@ const Clip = () => <svg className={c.clip} viewBox="0 0 34 84" aria-hidden="true
 export default function ClippedNotes() {
   const [swapped, setSwapped] = useState(false);
   const [bot, setBot] = useState(false);
-  const verdict = bot ? (swapped ? "Swapped, and it makes no difference. They would fit under any post on LinkedIn." : "Nothing wrong at first sight. Now swap them.") : swapped ? "Now neither makes sense. Each was written for one post." : "Each one only works where it is. Swap them and see.";
+  const verdict = bot ? (swapped ? "Swapped, and it makes no difference. They would fit under any post on LinkedIn." : "Nothing wrong at first sight. Now swap them.") : swapped ? "Now neither makes sense. Each was written for one post." : "Try it.";
   return (
     <figure className={`${c.fig} rv`}>
       <div className={c.table}>

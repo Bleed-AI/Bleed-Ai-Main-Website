@@ -98,23 +98,6 @@
       ]
     }
   ],
-  "facts": [
-    [
-      "The dates are public. The Federal Register, the US government's book of new rules, is online by 6 a.m. from Monday to Friday, except on federal holidays. A document that changes a rule has to say on which date the change starts. ",
-      {
-        "label": "Open the Federal Register",
-        "href": "https://www.govinfo.gov/app/collection/fr"
-      }
-    ],
-    [
-      "If you would rather read a real thread than an example, there is one from October with a US cybersecurity company on the ",
-      {
-        "label": "email campaign page",
-        "href": "/services/email-campaign/"
-      },
-      "."
-    ]
-  ],
   "email": {
     "title": "The email Ruth gets.",
     "from": "Ines, Ashdown Audit Software",
@@ -123,7 +106,7 @@
     "body": [
       "Hi Ruth,",
       "Five hospitals with five ways of filing things, and an audit on 12 March. I used to do that job, so I can guess what your January looks like.",
-      "I'm with Fernhill now. Our software asks every site for the documents it owes you and keeps after the late ones.",
+      "I'm with Ashdown now. Our software asks every site for the documents it owes you and keeps after the late ones.",
       "I could load your five sites this week and show you on Friday what's missing. If it tells you nothing new, that's good news too.",
       "Ines"
     ],
@@ -138,7 +121,14 @@
         "label": "LinkedIn outreach",
         "href": "/services/linkedin-outreach/"
       },
-      " for people who have just changed jobs."
+      " for people who have just changed jobs. The first of those pages has a real thread to read, from October with a US cybersecurity company."
     ]
-  }
+  },
+  "slip": [
+    "Where that day comes from: the Federal Register, the US government's book of new rules. It is online by 6 a.m. from Monday to Friday, except on federal holidays, and a document that changes a rule has to say when the change starts. ",
+    {
+      "label": "Open the Federal Register",
+      "href": "https://www.govinfo.gov/app/collection/fr"
+    }
+  ]
 }

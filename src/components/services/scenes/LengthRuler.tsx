@@ -17,9 +17,16 @@ export default function LengthRuler() {
   const [i, setI] = useState(1);
   const [words, inbox] = TESTED[i], rate = parseFloat(inbox);
   return (
-    <figure className={c.fig}>
+    <figure className={`${c.page} rv`}>
+      <header className={c.top}>
+        <p className={c.url}>bleedai.com/blog/cold-email-length-microsoft-spam</p>
+        <p className={c.title}>How Long Should a Cold Email Be? We Found a Cliff at Microsoft</p>
+        <p className={c.by}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/taha-headshot.jpg" alt="" width={34} height={34} />Taha Anwar, 31 October 2026, 12 min read</p>
+        <p className={c.lead}>We sent emails of six lengths to a panel of 84 test inboxes. Gmail let nearly all of them in. Drag the ruler and see what Microsoft did.</p>
+      </header>
+      <div className={c.fig}>
       <div className={c.letter}>
-        <span className={c.ex}><Example>Example letter</Example></span>
+        <span className={c.ex}><Example>Example email</Example></span>
         {LETTER.map((t, k) => <span key={k} data-off={k > i} className={k > 3 ? c.para : c.bit}>{t} </span>)}
       </div>
       <div className={c.side}>
@@ -32,6 +39,8 @@ export default function LengthRuler() {
         <div className={c.ticks} aria-hidden="true">{TESTED.map(([w], k) => <button type="button" tabIndex={-1} key={w} data-on={k === i} onClick={() => setI(k)}>{w}</button>)}</div>
         <noscript><p className="sv-src">{TESTED.map(([w, r]) => `${w} words: ${r}`).join(", ")}.</p></noscript>
       </div>
+      </div>
+      <figcaption className={c.end}>One of our own articles, with the piece people play with. <a className="pp-link" href="/blog/cold-email-length-microsoft-spam/">Read all of it</a></figcaption>
     </figure>
   );
 }

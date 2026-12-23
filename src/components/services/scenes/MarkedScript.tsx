@@ -21,15 +21,15 @@ export default function MarkedScript() {
   return (
     <figure className={`${c.sheet} rv`}>
       <span aria-hidden="true" className="pp-tape is-right" />
-      <figcaption><b>How we cut cold chain costs for a snack brand</b><Example>Example script</Example></figcaption>
+      <figcaption><b>How a lab got its reports out on time</b><Example>Example script</Example></figcaption>
       <dl className={c.rows}>
-        <div className={c.cols} aria-hidden="true"><span>You read</span><span>People see</span></div>
-        <div><dt>&ldquo;Every July, a snack brand we work with lost chocolate to the heat.&rdquo;</dt><dd>The loading dock at noon</dd></div>
+        <div className={c.cols} aria-hidden="true"><span>The voice says</span><span>People see</span></div>
+        <div><dt>&ldquo;Every month, a lab we work with sent its reports three days late.&rdquo;</dt><dd>A calendar with three days crossed out</dd></div>
         <div>
-          <dt><del className={c.cut}>&ldquo;We implemented a revised pickup protocol.&rdquo;</del> <Pen id="pen-a" from={500} text="We moved the pickup to sunrise" className={c.big} /></dt>
-          <dd>Your route planner, on your own screen</dd>
+          <dt><del className={c.cut}>&ldquo;We implemented a revised approval workflow.&rdquo;</del> <Pen id="pen-a" from={500} text="We took out two signatures" className={c.big} /></dt>
+          <dd>Your own approval screen</dd>
         </div>
-        <div><dt>&ldquo;The trucks were fine. It was the dock.&rdquo;</dt><dd>The same dock, empty<Pen id="pen-b" from={1100} text="use my photo" className={c.small} /></dd></div>
+        <div><dt>&ldquo;The next batch went out on the second.&rdquo;</dt><dd>The sent folder<Pen id="pen-b" from={1100} text="use my screen" className={c.small} /></dd></div>
       </dl>
     </figure>
   );

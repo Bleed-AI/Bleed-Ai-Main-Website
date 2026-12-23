@@ -4,7 +4,6 @@
 .head h1 :global(.pp-strip) { padding-bottom: .11em; }
 .cal { margin-top: 30px; } .who { margin-top: 48px; }
 @media (min-width: 1000px) { .cal { margin-top: 4px; } .who { margin-top: 44px; } }
-@media (max-width: 480px) { .cal { margin-left: -12px; margin-right: -12px; } }
 
 .photo { position: relative; margin: 0; width: min(100%, 340px); background: #fff; padding: 11px 11px 16px; border-radius: 3px 5px 4px 3px; box-shadow: var(--p-sh2); rotate: -1.3deg; }
 .photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: 2px; }

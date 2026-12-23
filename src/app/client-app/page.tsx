@@ -15,11 +15,11 @@ const CONTACT_EMAIL = "contact@bleedai.com";
 export default function ClientAppPage() {
   return (
     <PaperShell>
-      <div className="mx-auto grid max-w-[1152px] gap-x-20 gap-y-10 px-5 pb-[clamp(88px,10vw,140px)] pt-[clamp(48px,7vw,92px)] sm:px-8 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)]">
+      <div className="mx-auto grid max-w-[1152px] grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-10 px-5 pb-[clamp(88px,10vw,140px)] pt-[clamp(48px,7vw,92px)] sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]">
         <div data-doc="head" className="lg:col-start-1">
           <h1 className="pp-h1">The BleedAI client app</h1>
         </div>
-        <div className="mx-auto w-full max-w-[480px] lg:sticky lg:top-[108px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-2">
+        <div className="mx-auto w-full max-w-[520px] lg:sticky lg:top-[108px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-2">
           <AppWindow />
         </div>
         <div data-doc="body" className="lg:col-start-1">

@@ -41,8 +41,6 @@ const checks: { big: string; where: string; href: string; note: string }[] = [
   { big: "5.0", where: "Clutch", href: CLUTCH, note: "From 5 reviews. The newest is five stars from DeelFlows, 21 December 2026." },
   { big: "4.9", where: "Upwork", href: UPWORK, note: "From 70 reviews on Taha's own profile, going back years. Many are about the AI work he did before." },
   { big: "Top 2026", where: "TechReviewer", href: "https://techreviewer.co/companies/bleed-ai", note: "On their 2026 lists of top digital, email and social media marketing agencies." },
-  { big: "Results", where: "Campaign numbers and client videos", href: "/#results-section", note: "Dashboards from campaigns we ran, and three clients on camera." },
-  { big: "Company page", where: "LinkedIn", href: "https://www.linkedin.com/company/bleedai", note: "What we are working on this week." },
 ];
 
 /** Two things from their desks, cut from paper, until there are photos. */
@@ -81,25 +79,25 @@ export default function AboutPage() {
             <span className={s.thing}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/taha-headshot.jpg" alt="" width={96} height={96} loading="lazy" className={s.face} /></span>
             <h3>Taha Anwar</h3>
             <p className={s.role}>Founder</p>
-            <p>Built AI systems and taught them to more than a million students before Bleed AI. Runs strategy, offers and every client&apos;s direction. <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="pp-link">Taha on LinkedIn</a></p>
+            <p>Built AI systems and taught AI to more than a million students before Bleed AI. Decides with you what we aim at. <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="pp-link">Taha on LinkedIn</a></p>
           </li>
           <li className="rv">
             <span className={s.thing} aria-hidden="true"><Notepad /></span>
             <h3>Sophiya Imran</h3>
             <p className={s.role}>Commercial and client strategy</p>
-            <p>Your onboarding, your campaign strategy and the report you read every month.</p>
+            <p>Your onboarding, the plan for each month and the report you read.</p>
           </li>
           <li className="rv">
             <span className={s.thing} aria-hidden="true"><Mailboxes /></span>
             <h3>Shahwaiz</h3>
             <p className={s.role}>Infrastructure</p>
-            <p>The sending domains, the mailboxes, the automations, and the reason your main domain never gets touched.</p>
+            <p>The sending domains, the mailboxes and the automations. He keeps your main domain out of it.</p>
           </li>
           <li className={`rv ${s.ai}`}>
             <span className={s.thing}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/penn/cut-reading.webp" alt="" width={110} height={110} loading="lazy" /></span>
             <h3>Penn</h3>
             <p className={s.role}>AI, not a person</p>
-            <p>Our software for replies. He reads every answer to our own campaigns, day and night, looks up who wrote it and writes back.</p>
+            <p>Our software for replies. He reads the replies to our campaigns and our clients&apos; campaigns, looks up who wrote, and writes the answer. A client can ask to see it first.</p>
           </li>
         </ul>
       </Section>
@@ -128,16 +126,13 @@ export default function AboutPage() {
       <Section id="check">
         <SectionHead title="Check us before you talk to us." sub="Everything here sits on somebody else's site or shows the raw numbers." />
         <ul className={s.checks}>
-          {checks.map((c) => (
+          {checks.filter((c) => /\d/.test(c.big)).map((c) => (
             <li key={c.where} className="rv">
-              <a href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <b className={/\d/.test(c.big) ? s.num : ""}>{c.big}</b>
-                <span className={s.where}>{c.where}</span>
-                <span className={s.note}>{c.note}</span>
-              </a>
+              <a href={c.href} target="_blank" rel="noopener noreferrer"><b className={s.num}>{c.big}</b><span className={s.where}>{c.where}</span><span className={s.note}>{c.note}</span></a>
             </li>
           ))}
         </ul>
+        <p className="mt-10 text-[17px] leading-[1.7]">Also: <TextLink href="/#results-section">dashboards from campaigns we ran, and three clients on camera</TextLink>. And <TextLink href="https://www.linkedin.com/company/bleedai">our LinkedIn page</TextLink>, for what we are working on this week.</p>
       </Section>
 
       <FinalCta />

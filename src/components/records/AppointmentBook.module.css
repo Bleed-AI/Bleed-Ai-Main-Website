@@ -1,7 +1,10 @@
-.book { position: relative; min-width: 0; margin: 0 auto; max-width: 1020px; border: 0; padding: 10px; display: grid; text-align: left; background: #17171A var(--p-grain); border-radius: 8px 10px 9px 11px; box-shadow: 0 2px 2px rgba(40,32,20,.14), 0 18px 34px rgba(40,32,20,.20); }
+.book { position: relative; isolation: isolate; min-width: 0; margin: 0 auto 16px; max-width: 1030px; border: 0; padding: 0; display: grid; text-align: left; }
+/* the cover shows as a thin edge, the pages under the open ones as a stack of cream lines at the sides and the bottom */
+.book::before { content: ""; position: absolute; z-index: -1; inset: -3px -15px -16px; background: var(--p-red2) var(--p-grain); border-radius: 5px 6px 8px 9px; box-shadow: 0 2px 3px rgba(40,32,20,.22), 0 20px 34px rgba(40,32,20,.20); }
+.book::after { content: ""; position: absolute; z-index: -1; inset: 0; background: #fff; border-radius: 2px 2px 4px 4px; box-shadow: 2px 2px 0 #F7F3EA, -2px 2px 0 #F7F3EA, 3px 3px 0 #C9BFA9, -3px 3px 0 #C9BFA9, 5px 5px 0 #F4EFE4, -5px 5px 0 #F4EFE4, 6px 6px 0 #C9BFA9, -6px 6px 0 #C9BFA9, 8px 8px 0 #F1EBDE, -8px 8px 0 #F1EBDE, 9px 9px 0 #C0B59D, -9px 9px 0 #C0B59D, 11px 11px 0 #EDE6D7, -11px 11px 0 #EDE6D7; }
 .left, .right { position: relative; min-width: 0; background: #fff; }
-.left { border-radius: 3px 3px 0 0; padding: 22px 0 10px; }
-.right { padding: 22px 20px 30px; border-radius: 0 0 3px 3px; background: linear-gradient(#E9E4D8, #fff 26px); }
+.left { border-radius: 2px 2px 0 0; padding: 22px 0 10px; }
+.right { padding: 22px 20px 30px; border-radius: 0 0 4px 4px; background: linear-gradient(#E9E4D8, #fff 26px); }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; color: #6A6558; }
 .head b { margin-right: 6px; font-size: 21px; font-weight: 600; letter-spacing: -.015em; color: var(--p-ink); }
 .left .head { padding: 0 20px 14px; }
@@ -25,11 +28,11 @@
 @media (hover: hover) { .row:not(.empty):hover .day { color: var(--p-red); } }
 
 @media (min-width: 860px) {
-  .book { grid-template-columns: 1.08fr 1fr; padding: 14px 16px; }
-  .left { border-radius: 4px 0 0 4px; padding: 34px 0 20px; background: linear-gradient(270deg, #E3DDCF, #fff 46px); }
+  .book { grid-template-columns: 1.08fr 1fr; }
+  .left { border-radius: 2px 0 0 4px; padding: 34px 0 20px; background: linear-gradient(270deg, #E3DDCF, #fff 46px); }
   .left .head { padding: 0 34px 20px; }
   .row { grid-template-columns: 64px 1fr; min-height: 72px; padding: 12px 44px 12px 34px; }
-  .right { border-radius: 0 4px 4px 0; padding: 34px 38px 34px 50px; background: linear-gradient(90deg, #DDD6C6, #fff 46px); overflow: hidden; }
+  .right { border-radius: 0 2px 4px 0; padding: 34px 38px 34px 50px; background: linear-gradient(90deg, #DDD6C6, #fff 46px); overflow: hidden; }
   .panes { margin-top: 26px; }
   .rules { display: block; position: absolute; inset: 96px 0 0 0; background: repeating-linear-gradient(transparent 0 43px, var(--p-hair) 43px 44px); }
   .ribbon { display: block; z-index: 2; top: -4px; left: 15px; width: 17px; height: 78%; background: var(--p-red); box-shadow: 1px 2px 3px rgba(40,32,20,.3); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); }

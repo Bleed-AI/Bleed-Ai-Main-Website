@@ -33,7 +33,7 @@ const path: { t: string; p: string; ids: string[] }[] = [
   { t: "A call lands in your calendar", p: "You get the conversation so far, so you never start cold.", ids: [] },
 ];
 const levels = [
-  { name: "Focused", mail: "Up to 6,000", markets: "One, worked deep", tests: "2 new ones a month" },
+  { name: "Focused", mail: "Up to 6,000", markets: "One, in depth", tests: "2 new ones a month" },
   { name: "Scaled", mail: "Up to 12,000", markets: "Two or three at once", tests: "4 running every month" },
   { name: "Full engine", mail: "Up to 25,000", markets: "Several at once", tests: "A new angle every week" },
 ];
@@ -56,7 +56,7 @@ export default function OutboundPage() {
       />
 
       <Section id="proof">
-        <SectionHead title="Two more campaigns we ran." sub="Results are far apart, and yours will land somewhere else again. Interested means a reply from someone who wanted the next step, counted in the tool that sent the emails." />
+        <SectionHead title="Two more campaigns we ran." sub="Results are far apart, and yours will be different again. Interested means a reply from someone who wanted the next step, counted in the tool that sent the emails." />
         <div className={o.ledger}>
           {campaigns.map((c) => <div key={c.name} className={`${o.row} rv`}><h3>{c.name}</h3><p>{c.sent}</p><b>{c.got}<small>{c.what}</small></b></div>)}
         </div>
@@ -72,11 +72,11 @@ export default function OutboundPage() {
         <div className={o.quotes}>
           {quotes.map((x) => <figure key={x.who} className="rv"><blockquote>&ldquo;{x.q}&rdquo;</blockquote><figcaption>{x.who}, {x.href ? <a href={x.href} target="_blank" rel="noopener noreferrer" className="pp-link">{x.from}</a> : x.from}</figcaption></figure>)}
         </div>
-        <p className="mt-12 text-[16.5px]"><TextLink href="/#results-section">Watch three clients talk about it on camera</TextLink></p>
+        <p className="mt-12 text-[16.5px]"><a href="/#results-section" className={o.watch}>{/* eslint-disable-next-line @next/next/no-img-element */}{["martijn", "alberto", "ahmad"].map((n) => <img key={n} src={`/images/home/client-${n}.webp`} alt="" width={56} height={56} loading="lazy" />)}<span>Watch three clients talk about it on camera</span></a></p>
       </Section>
 
       <Section id="how">
-        <SectionHead title="What happens to one buyer." sub="Every campaign is this, a few hundred times a month." />
+        <SectionHead title="What happens to one buyer." sub="A campaign does this a few hundred times a month." />
         <ol className={o.path}>
           {path.map((s) => (
             <li key={s.t} className="rv"><i aria-hidden="true" /><h3>{s.t}</h3><p>{s.p}</p>{s.ids.length > 0 && <p className={o.with}>{s.ids.map((id) => <a key={id} href={slotHref(id)} className="pp-link">{slotById(id).name}</a>)}</p>}</li>
@@ -96,9 +96,9 @@ export default function OutboundPage() {
         <div className={o.ways}>
           <div>
             <h3>Test one market</h3>
-            <p>One market, worked by email and LinkedIn for a clear read on whether it bites.</p>
+            <p>One market, worked by email and LinkedIn, to find out if that market answers.</p>
             <Ticks items={["1,500 emails a month to about 750 buyers you picked", "The list behind it, built on signals", "LinkedIn requests and messages to the same people", "Fresh hires and job posts, reached every week", "Every reply handled and followed up"]} />
-            <p className="mt-6 !mb-0">At the rates of the campaigns on this page, 750 people bring back somewhere between 4 and 35 who are interested. A new market can do worse, so look at the first month as a test.</p>
+            <p className="mt-6 !mb-0">At the rates of the campaigns on this page, 750 people bring back somewhere between 4 and 35 who are interested. A new market can do worse, so look at the first month as a test. This is the monthly plan pointed at one goal, and any part can be swapped for another next month.</p>
           </div>
           <div id="specialist" className="scroll-mt-24">
             <h3>Outbound Specialist</h3>

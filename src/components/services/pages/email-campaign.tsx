@@ -1,4 +1,4 @@
-import { Quote, Section, SectionHead } from "@/components/paper";
+import { Section, SectionHead } from "@/components/paper";
 import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import Envelope from "../scenes/Envelope";
 import WarmUp from "../scenes/WarmUp";
@@ -18,7 +18,7 @@ export default function Page() {
         sub="1,500 emails a month to about 750 buyers you pick, two each. We write them with you, send them and answer whoever writes back." />
 
       <Section id="book">
-        <SectionHead title="Three campaigns we ran, and what came back." sub="They are far apart, and yours will land somewhere else again. Who you write to and what you offer them decide most of it, so those are the two things we keep testing." />
+        <SectionHead title="Three campaigns we ran" sub="They are far apart, and yours will differ too. Who you write to and what you offer them decide most of it, so those are the two things we keep testing." />
         <ol className={c.book}>
           {BOOK.map((b) => (
             <li key={b.n} className={`${c.line} rv`}>
@@ -29,10 +29,6 @@ export default function Page() {
           ))}
         </ol>
         <p className="sv-src max-w-[660px]">Counted by the sending tool. One slip of paper is 100 people. Interested means they answered and wanted to hear more, which is still a long way from a signed deal.</p>
-      </Section>
-
-      <Section id="client">
-        <Quote by="John Speights" role="JAMS Media">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
       </Section>
 
       <Section id="setup">

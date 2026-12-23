@@ -139,15 +139,6 @@
       ]
     }
   ],
-  "facts": [
-    [
-      "New money is public in the US. A company that raises privately under Regulation D has 15 days after the first sale to file a notice with the SEC, and the data from those notices goes online. ",
-      {
-        "label": "Read the rule at the SEC",
-        "href": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice"
-      }
-    ]
-  ],
   "email": {
     "title": "Tess writes to a CTO.",
     "from": "Tess, Northmoor Security",
@@ -178,5 +169,12 @@
       },
       "."
     ]
-  }
+  },
+  "slip": [
+    "A founder who has just raised money is easy to spot in the US. After a private raise under Regulation D the company has 15 days from the first sale to file a notice with the SEC, and the data goes online. ",
+    {
+      "label": "Read the rule at the SEC",
+      "href": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice"
+    }
+  ]
 }

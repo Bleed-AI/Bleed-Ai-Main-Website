@@ -11,10 +11,15 @@ const Visits = () => (
   <svg viewBox="0 0 80 80"><path d="M11 68.4C31 67.6 50 68.6 70 67.8" /><path className={c.fill} d="M17 67V52.6L27.6 52V67.2Z" /><path className={c.fill} d="M35 67.2V39.4L46 38.8V67Z" /><path className={c.red} d="M53.4 67V17.4L64.4 16.6V67.2Z" /></svg>
 );
 
-/** The app as the client meets it: a post waits for a yes. The calendar, search and visits cards hang from the window. One picture for a screen reader. */
+const TABS = [{ name: "Calendar", art: <Calendar /> }, { name: "Search Console", art: <Search /> }, { name: "Analytics", art: <Visits /> }];
+
+/** The app as the client meets it: a post waits for a yes, with the three connected tools as tabs behind it. One picture for a screen reader. */
 export default function AppWindow() {
   return (
-    <div className={`${c.wrap} rv`} role="img" aria-label="Example of the client app: a LinkedIn post waiting for the client, with the buttons Approve and Change">
+    <div className={`${c.wrap} rv`} role="img" aria-label="Example of the client app: a LinkedIn post waiting for the client, with the buttons Approve and Change. Behind it three tabs: Calendar, Search Console and Analytics.">
+      <div className={c.tabs}>
+        {TABS.map((t, i) => <span key={t.name} style={{ "--d": `${200 + i * 130}ms` } as CSSProperties}>{t.art}{t.name}</span>)}
+      </div>
       <div className={c.win}>
         <div className={c.bar}><b>Waiting for your yes</b><span>Example</span></div>
         <div className={c.post}>
@@ -23,12 +28,6 @@ export default function AppWindow() {
           <p className={c.text}>Then I went on holiday for a week. Here is what the team changed while I was gone, and what I left that way.</p>
           <div className={c.buttons}><span className={c.yes}>Approve</span><span className={c.change}>Change</span></div>
         </div>
-        <div className={c.slots}><i /><i /><i /></div>
-      </div>
-      <div className={c.cards}>
-        {[<Calendar key="c" />, <Search key="s" />, <Visits key="v" />].map((x, i) => (
-          <div key={i} className={c.card} style={{ "--d": `${200 + i * 160}ms`, "--t": `${[-1.6, 1.1, -0.8][i]}deg` } as CSSProperties}>{x}</div>
-        ))}
       </div>
     </div>
   );

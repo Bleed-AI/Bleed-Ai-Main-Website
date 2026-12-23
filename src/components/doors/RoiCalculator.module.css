@@ -45,13 +45,14 @@
 
 .peek { display: none; }
 @media (max-width: 959px) {
-  .peek { position: sticky; z-index: 3; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -8px; padding: 10px 16px; background: #fff; color: var(--p-ink); border-radius: 5px 8px 6px 7px; box-shadow: 0 2px 0 #B9B09C, 0 10px 22px rgba(0,0,0,.45); font-size: 15px; }
+  .peek { position: fixed; z-index: 40; left: 20px; right: 20px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; opacity: 0; visibility: hidden; pointer-events: none; background: #fff; color: var(--p-ink); border-radius: 5px 8px 6px 7px; box-shadow: 0 2px 0 #B9B09C, 0 10px 22px rgba(0,0,0,.45); font-size: 15px; }
+  .shown { opacity: 1; visibility: visible; }
+  .high { top: 70px; bottom: auto; }
   .peek b { font-size: 26px; letter-spacing: -.03em; color: var(--p-red); font-variant-numeric: tabular-nums; }
   .body { padding: 34px 32px 24px; }
 }
 @media (max-width: 560px) {
-  .machine { margin: 0 -10px; }
-  .body { padding: 28px 18px 10px; }
+  .body { padding: 28px 18px 10px; row-gap: 26px; }
   .feed { height: 72px; padding-left: 14px; } .feed svg { width: 92px; margin-right: -64px; }
   .top { align-items: center; } .row p { margin-top: 2px; } .top label { font-size: 16.5px; } .cash input { width: 112px; font-size: 19px; }
   .tape { padding: 30px 20px 40px; } .total b { font-size: 58px; } .total .wide { font-size: 44px; }

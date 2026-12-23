@@ -35,6 +35,7 @@ export default function Page() {
       <Questions items={[
         { q: "Do I have to be on camera?", text: "No. The film at the top of this page has no camera in it at all. Your part is reading the script and sharing your screen." },
         { q: "What if I don't like the script?", text: "Cross it out and we rewrite it. We don't start the edit until you have said yes to the topic and the script, and you approve the finished video before it goes live." },
+        { q: "Whose voice is in it?", text: "We agree that before the first one. It can be yours, recorded at your desk, or a voice we bring." },
         { q: "What would mine be about?", text: "Something your buyers already ask before they sign. We bring the topic with the reason we picked it, and you can swap it." },
         { q: "Can I get more than one a month?", text: "Yes, in a larger plan. From month three we make more of the format that did best." },
       ]} />

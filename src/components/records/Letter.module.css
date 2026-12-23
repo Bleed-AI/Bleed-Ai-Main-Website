@@ -1,5 +1,5 @@
 .slip { position: relative; text-align: left; color: var(--p-ink); background: var(--p-paper) var(--p-grain); border-radius: var(--p-cut); box-shadow: var(--p-sh2); padding: 20px 22px 24px; }
 .to { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; font-size: 15.5px; font-weight: 600; line-height: 1.4; }
 .to > span:first-child { font-weight: 400; color: #6A6558; }
-.by { margin-left: auto; color: #3A3A42; }
+.by { display: inline-flex; margin-left: auto; color: #3A3A42; }
 .line { margin-top: 12px; font-size: 17.5px; line-height: 1.58; color: #1E1E22; text-wrap: pretty; }

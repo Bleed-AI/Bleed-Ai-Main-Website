@@ -9,12 +9,12 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="they change" art={<WantAds />}
-        sub="A company that posts a job has just told everyone what it needs. We read those posts every week, keep the ones that point at what you sell, and write to them that same week." />
+        sub="A company that posts a job has just told everyone what it needs. We read those posts every week and write to the companies that need what you sell, while the job is still open." />
 
       <Section id="front-desk">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.12fr] lg:gap-20">
           <div>
-            <SectionHead title="Best of all is a job your product already does." sub="For a dental software company we looked for UK practices hiring a receptionist or somebody for the front desk. In 30 days there were plenty." />
+            <SectionHead title="Best of all is a job your product already does." sub="For a dental software company we looked for UK practices hiring a receptionist or somebody for the front desk. This is one month." />
             <dl className={c.facts}>
               <div><dt>jobs posted</dt><dd>121</dd></div>
               <div><dt>employers that had just decided to pay for front desk help</dt><dd>105</dd></div>

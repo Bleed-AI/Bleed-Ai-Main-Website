@@ -11,12 +11,12 @@ export const TOOLS: Tool[] = [
     next: { line: "When you have the profile, we can find the people who fit it.", href: "/services/buyer-list/", label: "See how we build a list" },
   },
   {
-    id: "cold-email-domain-calculator", app: "cold-email-domain-calculator", name: "Cold email domain calculator", on: "domain calculator",
+    id: "cold-email-domain-calculator", app: "cold-email-domain-calculator", name: "Cold email domain calculator", on: "calculator",
     title: "Cold Email Domain Calculator | Free Setup Tool",
     description: "Enter your monthly outreach volume and get your exact domain count, inbox setup, warmup timeline, and DNS records with 2026 pricing.",
     sub: "Say how many emails you want to send a month. It works out how many domains and inboxes that takes, so your main domain stays out of it.",
     gives: ["How many domains and inboxes", "A warm-up plan before you send", "The DNS records to set", "What it costs to run"],
-    next: { line: "Outlook also filters long emails. We tested where the line is.", href: "/blog/cold-email-length-microsoft-spam/", label: "Read the length test" },
+    next: { line: "When the domains are ready, somebody has to run them.", href: "/outbound/", label: "See how we run outbound" },
   },
   {
     id: "cold-email-generator", app: "cold-email-generator", name: "Cold email generator", on: "generator",
@@ -24,7 +24,7 @@ export const TOOLS: Tool[] = [
     description: "Enter your business and a buying signal. Get a ready-to-send cold email built around that specific trigger, not a template. Free tool by BleedAI.",
     sub: "Tell it what you sell and one true thing about the person you are writing to. It writes the email around that.",
     gives: ["A subject line", "An opener about them", "A short body", "One question at the end"],
-    next: { line: "Keep it short. In our test the 54 word version reached most Outlook inboxes and the 173 word one reached none.", href: "/blog/cold-email-length-microsoft-spam/", label: "Read the length test" },
+    next: { line: "Keep it short. In our test the 54 word version reached most Outlook inboxes and the 173 word one reached none. It is about getting in: once there, both got about the same replies.", href: "/blog/cold-email-length-microsoft-spam/", label: "Read the length test" },
   },
   {
     id: "cold-email-spam-checker", app: "cold-email-spam-checker", name: "Cold email spam checker", on: "spam checker",

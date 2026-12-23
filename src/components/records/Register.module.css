@@ -8,6 +8,10 @@
 .figures dt { margin-top: 10px; max-width: 360px; font-size: 17.5px; line-height: 1.5; color: #3A3A42; }
 .all dd { font-size: clamp(84px, 24vw, 112px); }
 .part dd { font-size: clamp(56px, 15vw, 72px); color: var(--p-red); }
+/* room for the tail of the comma above the caption */
+.scale .all dd, .stack .all dd { padding-bottom: .2em; }
+.stack { gap: 26px; }
+.tail .lead { margin-top: 0; }
 /* the strip is the whole count, the red end is its real share */
 .bar { height: 30px; background: var(--p-paper2) var(--p-grain); border-radius: 2px 5px 3px 4px; box-shadow: var(--p-sh1); }
 .bar i { display: block; height: 100%; background: var(--p-red); border-radius: 2px 0 0 4px; }
@@ -19,9 +23,9 @@
   .scale .figures { grid-template-columns: 1.4fr 1fr; gap: 30px 60px; align-items: end; }
   .scale .all dd { font-size: min(190px, 15.5vw); } .scale .part { grid-row: 1; grid-column: 2; } .scale .part dd { font-size: 104px; }
   .scale .bar { grid-column: 1 / -1; height: 40px; }
-  .stack .figures { order: -1; grid-template-columns: 1fr auto; gap: 60px; align-items: end; }
+  .stack .figures { grid-template-columns: 1fr auto; gap: 60px; align-items: end; }
   .stack .all dd { font-size: min(232px, 17.5vw); } .stack .part dd { font-size: 92px; }
   .stack .part dt { max-width: 270px; }
-  .stack .words { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; align-items: baseline; }
-  .stack .words .lead { margin-top: 0; } .stack .words .src { grid-column: 2; }
+  .tail { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; align-items: baseline; margin-top: 14px; }
+  .tail .src { margin-top: 0; }
 }

@@ -46,7 +46,7 @@ export function ServiceHero({ id, on, sub, art, stack }: { id: string; on: strin
   );
 }
 
-export type Look = "cal" | "film" | "tabs" | "press" | "post" | "ruler" | "pins" | "receipt" | "sheet" | "grow" | "strips";
+export type Look = "cal" | "film" | "tabs" | "press" | "post" | "ruler" | "pins" | "receipt" | "sheet" | "grow" | "strips" | "thread";
 const TILT = [-0.6, 0.5, -0.4];
 
 export function CostNote({ id }: { id: string }) {

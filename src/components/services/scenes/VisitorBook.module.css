@@ -1,6 +1,9 @@
 .fig { margin: 0 auto; max-width: 1080px; text-align: left; }
 /* an open book: cover, two pages, the fold in the middle */
-.book { position: relative; display: grid; background: #FFFEFB var(--p-grain); border-radius: 7px 9px 8px 10px; box-shadow: 0 0 0 9px #17171A, 0 4px 0 9px #000, 0 26px 40px 6px rgba(40,32,20,.3); }
+.book { position: relative; isolation: isolate; display: grid; margin: 0 0 16px; }
+/* the cover shows as a thin edge, the pages under the open ones as a stack of cream lines at the sides and the bottom */
+.book::before { content: ""; position: absolute; z-index: -1; inset: -3px -15px -16px; background: var(--p-red2) var(--p-grain); border-radius: 5px 6px 8px 9px; box-shadow: 0 2px 3px rgba(40,32,20,.22), 0 20px 34px rgba(40,32,20,.20); }
+.book::after { content: ""; position: absolute; z-index: -1; inset: 0; background: #FFFEFB var(--p-grain); border-radius: 2px 2px 4px 4px; box-shadow: 2px 2px 0 #F7F3EA, -2px 2px 0 #F7F3EA, 3px 3px 0 #C9BFA9, -3px 3px 0 #C9BFA9, 5px 5px 0 #F4EFE4, -5px 5px 0 #F4EFE4, 6px 6px 0 #C9BFA9, -6px 6px 0 #C9BFA9, 8px 8px 0 #F1EBDE, -8px 8px 0 #F1EBDE, 9px 9px 0 #C0B59D, -9px 9px 0 #C0B59D, 11px 11px 0 #EDE6D7, -11px 11px 0 #EDE6D7; }
 .left { position: relative; padding: 26px 18px 30px; }
 .title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 0 0 14px; font-size: 21px; line-height: 1.3; font-weight: 650; letter-spacing: -.02em; border-bottom: 3px double #A79E8A; }
 .lines { list-style: none; margin: 0; padding: 0; }

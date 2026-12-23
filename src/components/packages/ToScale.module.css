@@ -9,8 +9,11 @@
 .key b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .ink, .redKey { width: 13px; height: 13px; border-radius: 2px; background: #17171A; rotate: -4deg; translate: 0 1px; }
 .redKey { background: var(--p-red); }
-.back { position: absolute; right: 8%; bottom: 9%; width: 30.7%; height: 27.1%; background: #17171A var(--p-grain); border-radius: 2px 4px 3px 5px; box-shadow: 0 3px 5px rgba(14,14,16,.3), 0 14px 22px rgba(40,32,20,.24); rotate: -4deg; }
-.yes { position: absolute; right: 7%; bottom: 9%; width: 74.6%; height: 74.5%; display: grid; place-items: center; background: var(--p-red) var(--p-grain); color: #fff; border-radius: 3px 2px 4px 2px; font-size: clamp(24px, 3.6vw, 46px); font-weight: 700; letter-spacing: -.05em; box-shadow: 0 2px 4px rgba(0,0,0,.4); rotate: 5deg; }
+.back, .yes { position: absolute; color: #fff; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; font-size: clamp(22px, 3.1vw, 40px); line-height: 1; }
+.back { right: 14%; bottom: 21%; width: 30.7%; height: 27.1%; padding: 3% 3.4%; background: #17171A var(--p-grain); border-radius: 2px 4px 3px 5px; box-shadow: 0 3px 5px rgba(14,14,16,.3), 0 14px 22px rgba(40,32,20,.24); rotate: -4deg; }
+.yes { right: 6%; bottom: 8.5%; width: 22.9%; height: 20.2%; display: grid; place-items: center; background: var(--p-red) var(--p-grain); border-radius: 3px 2px 4px 2px; box-shadow: 0 2px 4px rgba(0,0,0,.36), 0 10px 16px rgba(40,32,20,.22); rotate: 3deg; }
+/* a faint field of people on the big sheet */
+.sheet::before { content: ""; position: absolute; inset: 41% 7.5% 27% 7.5%; background: radial-gradient(circle at 50% 50%, #D3CAB6 0 1.7px, transparent 2.1px) 0 0 / 9px 9px; opacity: .85; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .back { transition: translate .6s cubic-bezier(.3,1.35,.5,1) .35s, opacity .25s .35s; } .yes { transition: scale .45s cubic-bezier(.3,1.5,.5,1) .85s, opacity .2s .85s; }
   .fig:not(:global(.in)) .back { translate: 26px -40px; opacity: 0; } .fig:not(:global(.in)) .yes { scale: 1.5; opacity: 0; }

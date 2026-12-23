@@ -14,7 +14,7 @@ export default function Page() {
       <Section id="reads">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <div>
-            <SectionHead title="ChatGPT pulls up 36 pages and shows three." sub="That was the average over 180 answers in December 2026. Plenty of reports count the whole pile. We keep the two apart, so you know which pages your buyer really saw." />
+            <SectionHead title="ChatGPT pulls up 36 pages and shows three." sub="That was the average over 180 answers in December 2026. Plenty of reports count the whole pile. We keep the two apart, so you know which pages your buyer saw." />
             <p className="mt-5 text-[17.5px] leading-[1.6]">78% of the links it did show went to the website of a company it was recommending. So your own pages are the first thing we fix.</p>
             <p className="mt-5 text-[17px]"><TextLink href="/blog/what-sources-does-chatgpt-use/">What was in the pile</TextLink></p>
           </div>
@@ -24,9 +24,9 @@ export default function Page() {
 
       <Section id="fix" tone="paper" seed={8}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHead title="Then you get a fix list, in order." sub="Yours names the pages and the questions. This is the order we work in." />
+          <SectionHead title="Then you get a fix list." sub="Yours names the pages and the questions. This is the order we work in." />
           <ol className="grid gap-0 text-[17.5px] leading-[1.55]">
-            {["Pick the one job you want to be named for. If a company already owns it, go narrower.", "Let their crawlers in. Some sites turn them away at the firewall and nobody there knows.", "Say on your own pages what you do, who it's for and what it costs, in sentences somebody could repeat.", "Get onto the lists and articles that keep coming up for that job."].map((t, i) => (
+            {["Pick the one job you want to be named for. If a company already owns it, go narrower.", "Let their crawlers in. Some sites turn them away at the firewall, and the owner often has no idea.", "Say on your own pages what you do, who it's for and what it costs, in sentences somebody could repeat.", "Get onto the lists and articles that keep coming up for that job."].map((t, i) => (
               <li key={t} className="rv flex gap-6 border-t border-[#D9D3C5] py-5 first:border-t-0 first:pt-1"><b className="w-8 flex-none text-[30px] font-bold leading-none tracking-[-.03em] text-[#C4161C]">{i + 1}</b><span>{t}</span></li>
             ))}
           </ol>
@@ -46,7 +46,7 @@ export default function Page() {
       <Months id={ID} look="ruler" seed={14} />
 
       <Fit id={ID}
-        need={["A look at the 20 questions before we fix them. You know how your buyers talk","The names of the competitors you lose deals to","Someone who can change a line in your site's settings, if AI crawlers are blocked"]}
+        need={["A look at the 20 questions before we start. You know how your buyers talk","The names of the competitors you lose deals to","Someone who can change a line in your site's settings, if AI crawlers are blocked"]}
         wont={["That AI names you for a broad “best company for X” question by a certain date","That the answers stay the same. They change, so we ask every month"]}
         line="Articles and Get cited. The reading shows where you are missing, and those two change it."
       />

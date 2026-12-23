@@ -49,10 +49,10 @@ export default function ListPad({ first }: { first: Ink }) {
     <div className={c.wrap}>
       <div className={c.pad} ref={pad}>
         <div className={c.bind} aria-hidden="true" />
-        <div className={c.top}><p>Freight bill audit, who to call</p><Example /></div>
+        <div className={c.top}><p>IT support for 40 people, who to call</p><Example /></div>
         <ol className={c.list}>
-          <li>Harborline Audit</li>
-          <li>Two Rivers Freight Review</li>
+          <li>Northlake IT</li>
+          <li>Two Rivers Support</li>
           <li className={c.you}><InkName ink={ink} id={`pad-${id}`} label={ink.text} /></li>
         </ol>
       </div>

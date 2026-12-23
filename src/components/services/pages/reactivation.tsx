@@ -12,7 +12,7 @@ export default function Page() {
 
       <Section id="letter">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <SectionHead title="What we wrote in October." sub="It is about a plan for their own product, and it ends on a question you can answer in one word. We don't write &ldquo;just checking in&rdquo;, because nobody knows what to say to that." />
+          <SectionHead title="What we wrote in October." sub="It is about a plan for their own product, and it ends on a question you can answer in one word. We don't write &ldquo;just checking in&rdquo;, because there is nothing to say to that." />
           <FoldedLetter panels={[
             <p key="1">Last note from me on this, [first name].</p>,
             <p key="2">Quick reframe before I close this out. The 8 in the strategy for [product] are not a to-do list. Each one is a campaign we would run for you end to end, so you could test five or six different buyer angles at once and see which actually lands, without staffing any of it yourself.</p>,
