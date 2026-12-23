@@ -2,48 +2,118 @@
   "title": "Outbound for construction",
   "on": "construction",
   "buyers": "Contractors, builders and trades that already win work and want a steady pipeline of the right projects.",
-  "sub": "For companies that sell to contractors, trades and developers. Permits, zoning votes and public bids are on record, so your letter can be there before they start calling around.",
   "scene": "permits",
-  "moments": [
-    { "form": "Building permit", "when": "Tuesday", "who": "Heating and cooling contractor, 40 people", "what": "Second yard, two buildings", "status": "Approved", "to": "Owner", "by": "Email", "line": "Saw the second yard got its permit. Are you staffing it from the first one, or hiring?" },
-    { "form": "Zoning decision", "when": "Monday", "who": "Developer, about 5 projects a year", "what": "Apartment building, 84 homes", "status": "Approved", "to": "Development director", "by": "LinkedIn", "line": "The zoning vote went your way on Monday. Is the list of contractors still open, or is it settled?" },
-    { "form": "Bid result", "when": "Thursday", "who": "General contractor, 120 people", "what": "School extension, 14 classrooms", "status": "Awarded", "to": "VP of operations", "by": "Email", "line": "You won the school job and you're looking for two project managers in the same month. Which one starts first?" }
+  "sub": "For companies that sell to contractors, trades and developers. Permits and zoning votes are on record, so your email can be there before they start calling around.",
+  "inTrade": [
+    "If you're a contractor yourself, the same records show us who is about to need one."
   ],
-  "cards": "Contractors, trades and developers each have their own week.",
-  "register": { "big":"2,379","text":"building permits were issued by the City of Chicago in November 2026, and 108 of them were for new construction. Each one is online with the address, the work and the names on it.","counted":"Counted in the city's open data on 23 December 2026.","link":{"href":"https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu","label":"Open the permit list"}},
-  "segments": [
+  "seller": {
+    "say": "Say you rent site cranes.",
+    "from": "These emails come from Dale at Hookblock Crane Hire."
+  },
+  "moments": [
     {
-      "name": "General contractors",
-      "when": "They win a bid, break ground or hire project managers.",
-      "signs": "Owner or VP of operations",
-      "doors": ["Email", "LinkedIn", "Phone"],
-      "rows": [
-        { "who": "General contractor, 120 people", "what": "Won a school extension", "to": "VP of operations" },
-        { "who": "Home builder, 35 people", "what": "Broke ground on 22 homes", "to": "Owner" },
-        { "who": "Bridge and road contractor, 300 people", "what": "Hiring 2 project managers", "to": "VP of operations" }
-      ]
+      "form": "Building permit",
+      "when": "Tuesday",
+      "who": "General contractor, 45 people",
+      "what": "Car park, four levels",
+      "status": "Approved",
+      "to": "Site manager",
+      "by": "Email",
+      "line": "Four levels of car park is a lot of precast, and somebody has to lift it. We rent cranes by the week, driver included. If you tell me the heaviest piece, I can tell you today which one you need and when it's free."
     },
     {
-      "name": "Specialty trades",
-      "when": "They add a crew, buy equipment or open a second yard.",
-      "signs": "Owner or operations manager",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Electrical contractor, 28 people", "what": "Adding a crew", "to": "Owner" },
-        { "who": "Heating and cooling contractor, 40 people", "what": "Second yard approved", "to": "Owner" },
-        { "who": "Plumbing company, 60 people", "what": "Bought 9 vans", "to": "Operations manager" }
-      ]
+      "form": "Zoning decision",
+      "when": "Monday",
+      "who": "Developer, about 5 projects a year",
+      "what": "Apartment building, 84 homes",
+      "status": "Approved",
+      "to": "Development director",
+      "by": "LinkedIn",
+      "line": "I rent out cranes, so I'm early. Your 84 homes got through on Monday and I know there's no contractor yet. When there is one, I'd like to be on the list they get from you. I've added what we usually put on a site that size."
     },
     {
-      "name": "Developers",
-      "when": "They announce a project, raise a fund or get zoning approved.",
-      "signs": "Development director or principal",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Developer, about 5 projects a year", "what": "Zoning approved for 84 homes", "to": "Development director" },
-        { "who": "Warehouse developer, 3 states", "what": "Announced a new park", "to": "Principal" },
-        { "who": "Student housing developer", "what": "Raised a fund", "to": "Development director" }
-      ]
+      "form": "Bid result",
+      "when": "Thursday",
+      "who": "General contractor, 60 people",
+      "what": "School extension, 14 classrooms",
+      "status": "Awarded",
+      "to": "Operations manager",
+      "by": "Email",
+      "line": "The school job has to lift in the summer break, like every other school job in the county. Our mobile cranes go out by the day and July is filling up. Give me your steel date and I'll hold one for you until you've made up your mind."
     }
-  ]
+  ],
+  "second": "What a permit says to somebody who rents cranes.",
+  "permit": {
+    "form": "Building permit",
+    "status": "Approved",
+    "boxes": [
+      {
+        "label": "Work",
+        "value": "New office block, five floors",
+        "note": "Tall enough for a tower crane. A permit for a shop sign goes straight in the bin."
+      },
+      {
+        "label": "Address",
+        "value": "Harlow Street, on the corner",
+        "note": "Buses run past two sides, so room to lift will be on somebody's mind."
+      },
+      {
+        "label": "Contractor",
+        "value": "General contractor, 120 people",
+        "note": "We find the project manager behind the name and check that the email address works."
+      },
+      {
+        "label": "Issued",
+        "value": "Tuesday",
+        "note": "The crane gets booked soon after this, so Dale's email goes out the same week."
+      }
+    ]
+  },
+  "count": {
+    "look": "scale",
+    "title": "One city, one month.",
+    "lead": "Each permit is online, with the address and the names on it.",
+    "figures": [
+      {
+        "n": "2,379",
+        "text": "building permits were issued by the City of Chicago in November 2026"
+      },
+      {
+        "n": "108",
+        "text": "of them were for new construction, and those are the ones we'd read for Dale"
+      }
+    ],
+    "note": "Counted in the city's open data on 23 December 2026.",
+    "link": {
+      "label": "Open the permit list",
+      "href": "https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu"
+    }
+  },
+  "email": {
+    "title": "The email about Harlow Street.",
+    "from": "Dale, Hookblock Crane Hire",
+    "to": "Martin, project manager at the contractor",
+    "subject": "Crane for Harlow Street",
+    "body": [
+      "Hi Martin,",
+      "Five floors, with buses on two sides. I don't think a mobile crane gets you there, and nobody will thank you for closing that road twice a week.",
+      "I rent out tower cranes with the operator. One is on a job ten minutes away until 6 March, which saves you most of the transport.",
+      "Send me the site plan and I'll draw where it could stand. If somebody already has the job, just say so.",
+      "Dale"
+    ],
+    "services": [
+      "The permits come in as a ",
+      {
+        "label": "Signal list",
+        "href": "/services/buyer-list/"
+      },
+      ", and an ",
+      {
+        "label": "Email campaign",
+        "href": "/services/email-campaign/"
+      },
+      " does the writing."
+    ]
+  }
 }

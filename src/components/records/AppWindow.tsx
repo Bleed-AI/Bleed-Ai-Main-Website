@@ -11,18 +11,17 @@ const Visits = () => (
   <svg viewBox="0 0 80 80"><path d="M11 68.4C31 67.6 50 68.6 70 67.8" /><path className={c.fill} d="M17 67V52.6L27.6 52V67.2Z" /><path className={c.fill} d="M35 67.2V39.4L46 38.8V67Z" /><path className={c.red} d="M53.4 67V17.4L64.4 16.6V67.2Z" /></svg>
 );
 
-/** A paper app window with three tools slotted into it: a calendar, a search result and a bar chart. Decoration, so it carries no words. */
+/** The app as the client meets it: a post waits for a yes. The calendar, search and visits cards hang from the window. One picture for a screen reader. */
 export default function AppWindow() {
   return (
-    <div className={`${c.wrap} rv`} aria-hidden="true">
+    <div className={`${c.wrap} rv`} role="img" aria-label="Example of the client app: a LinkedIn post waiting for the client, with the buttons Approve and Change">
       <div className={c.win}>
-        <div className={c.bar}><i /><i /><i /></div>
-        <div className={c.body}>
-          <div className={c.menu}><b /><b /><b /><b /></div>
-          <div className={c.main}>
-            <svg className={c.line} viewBox="0 0 300 120" preserveAspectRatio="none"><path className={c.grid} d="M0 30H300M0 62H300M0 94H300" /><path className={c.rise} pathLength={1} d="M4 104C40 100 62 92 92 94 128 96 146 66 180 62 214 58 232 34 296 14" /></svg>
-            <span /><span /><span />
-          </div>
+        <div className={c.bar}><b>Waiting for your yes</b><span>Example</span></div>
+        <div className={c.post}>
+          <p className={c.meta}><i /><span><b>LinkedIn post</b>Goes out on Thursday</span></p>
+          <p className={c.title}>I answered every support ticket myself until customer number ten</p>
+          <p className={c.text}>Then I went on holiday for a week. Here is what the team changed while I was gone, and what I left that way.</p>
+          <div className={c.buttons}><span className={c.yes}>Approve</span><span className={c.change}>Change</span></div>
         </div>
         <div className={c.slots}><i /><i /><i /></div>
       </div>

@@ -21,6 +21,7 @@
 .tabs input:focus-visible + span { outline: 2px solid var(--p-ink); outline-offset: 3px; }
 @media (hover: hover) { .tabs label:hover input:not(:checked) + span { background-color: var(--p-paper2); } }
 .notes { display: grid; margin-top: 22px; }
+.slip { rotate: -.6deg; }
 .note { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .35s var(--ease-out, ease), visibility 0s .25s; }
 .set:has([data-i="0"]:checked) [data-l="0"], .set:has([data-i="1"]:checked) [data-l="1"], .set:has([data-i="2"]:checked) [data-l="2"] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
 /* day 91 is torn off when the pad comes into view */

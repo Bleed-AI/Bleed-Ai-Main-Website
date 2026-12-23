@@ -2,50 +2,121 @@
   "title": "Outbound for logistics",
   "on": "logistics",
   "buyers": "Freight, warehousing and supply chain teams that already move volume and want more of the right shippers.",
-  "sub": "For companies that sell to freight, warehousing and supply chain teams. A new lane, a new dock or a new head of purchasing goes up on our board the day we see it.",
   "scene": "board",
-  "moments": [
-    { "when": "Today", "who": "Freight broker, 30 people", "what": "Opens a Dallas to Atlanta lane", "to": "VP of sales", "by": "Email", "line": "Saw you're running Dallas to Atlanta now. Do the trucks come back full?" },
-    { "when": "Today", "who": "Trucking company, 60 trucks", "what": "Hires 3 sales reps", "to": "Owner", "by": "LinkedIn", "line": "" },
-    { "when": "1 day", "who": "Warehouse for online shops, 2 sites", "what": "Adds 12 dock doors", "to": "Operations director", "by": "Email", "line": "" },
-    { "when": "2 days", "who": "Furniture maker, 1 plant", "what": "New head of purchasing", "to": "Head of purchasing", "by": "LinkedIn", "line": "" },
-    { "when": "3 days", "who": "Car parts maker, 3 plants", "what": "Expands the second plant", "to": "VP of supply chain", "by": "Email", "line": "" }
+  "sub": "For companies that sell to freight, warehousing and supply chain teams. A new lane goes up on our board the day we see it, and the first email goes out that week.",
+  "inTrade": [
+    "If you run the trucks yourself, we write to shippers for you instead."
   ],
-  "cards": "Brokers, warehouses and the companies that hire them.",
-  "register": { "big":"11,954","text":"new entries went into the US government's register of truck and bus companies in November 2026, and 807 of them list five vehicles or more. The register shows the company, the fleet size and a phone number.","counted":"Counted in the Department of Transportation's open data on 23 December 2026.","link":{"href":"https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2","label":"Open the register"}},
-  "segments": [
+  "seller": {
+    "say": "Say you find return loads.",
+    "from": "These emails come from Marek at Fullback Loads."
+  },
+  "moments": [
     {
-      "name": "Freight and brokerage",
-      "when": "They open a lane, add carriers or hire sales reps.",
-      "signs": "VP of sales or owner",
-      "doors": ["Email", "LinkedIn", "Phone"],
-      "rows": [
-        { "who": "Freight broker, 30 people", "what": "New lane, Dallas to Atlanta", "to": "VP of sales" },
-        { "who": "Trucking company, 60 trucks", "what": "Hiring 3 sales reps", "to": "Owner" },
-        { "who": "Cold freight carrier, 140 trucks", "what": "Adding carriers", "to": "Operations lead" }
+      "when": "Today",
+      "who": "Freight broker, 30 people",
+      "what": "opens a Dallas to Atlanta lane",
+      "to": "Head of operations",
+      "by": "Email",
+      "line": "Dallas to Atlanta is easy to fill going out. It's the way back that hurts. I find loads for that direction, only from shippers I've checked, and my cut comes out of the load. There are two next Thursday that would fit a dry van. Want one as a test?"
+    },
+    {
+      "when": "1 day",
+      "who": "Trucking company, 60 trucks",
+      "what": "adds 8 trucks",
+      "to": "Owner",
+      "by": "LinkedIn",
+      "line": "Eight more trucks, eight more ways to drive home empty. I match trucks with freight going back their way. Give me one of the eight for a month, and if the return trips don't pay for the diesel we leave it there."
+    },
+    {
+      "when": "2 days",
+      "who": "Cold freight carrier, 140 trucks",
+      "what": "wins a grocery chain",
+      "to": "Operations lead",
+      "by": "Email",
+      "line": "Refrigerated trucks are hard to fill on the way back because so few shippers want one. We keep a list of growers who do. Congrats on the grocery contract, by the way. Tell me which depots you'll run from and I'll send you the growers close by."
+    }
+  ],
+  "second": "The way back is what Marek sells.",
+  "route": {
+    "from": "Dallas",
+    "to": "Atlanta",
+    "out": "Going out, full",
+    "back": "Coming back, empty"
+  },
+  "stops": [
+    {
+      "who": "The broker with the new lane",
+      "text": "Has customers going out and a list of drivers asking what comes next.",
+      "to": "Head of operations",
+      "by": [
+        "Email",
+        "LinkedIn"
       ]
     },
     {
-      "name": "Warehousing and 3PL",
-      "when": "They open a building, win a big account or add dock space.",
-      "signs": "Operations director or general manager",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Warehouse for online shops, 2 sites", "what": "Adding 12 dock doors", "to": "Operations director" },
-        { "who": "Cold storage company, 4 sites", "what": "Won a grocery chain", "to": "General manager" },
-        { "who": "Returns warehouse, 1 site", "what": "Opening a second building", "to": "Operations director" }
+      "who": "The owner of the trucks",
+      "text": "Pays for the diesel in both directions.",
+      "to": "Owner",
+      "by": [
+        "LinkedIn",
+        "Post"
       ]
     },
     {
-      "name": "Supply chain teams",
-      "when": "They raise money, expand a plant or hire a head of procurement.",
-      "signs": "Head of procurement or VP of supply chain",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Car parts maker, 3 plants", "what": "Expanding the second plant", "to": "VP of supply chain" },
-        { "who": "Battery startup, 70 people", "what": "Raised a round", "to": "Head of procurement" },
-        { "who": "Furniture maker, 1 plant", "what": "New head of purchasing", "to": "Head of purchasing" }
+      "who": "The warehouse at the far end",
+      "text": "Watches empty trailers leave the yard every day.",
+      "to": "Operations director",
+      "by": [
+        "Email",
+        "Post"
       ]
     }
-  ]
+  ],
+  "count": {
+    "look": "stack",
+    "title": "New on the register in one month.",
+    "lead": "The register shows the company and how many vehicles it runs.",
+    "figures": [
+      {
+        "n": "11,954",
+        "text": "new entries went into the US government's register of truck and bus companies in November 2026"
+      },
+      {
+        "n": "807",
+        "text": "of them list five vehicles or more, and that is where we'd start for Marek"
+      }
+    ],
+    "note": "Counted in the Department of Transportation's open data on 23 December 2026.",
+    "link": {
+      "label": "Open the register",
+      "href": "https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2"
+    }
+  },
+  "email": {
+    "title": "Luis has a truck in Atlanta on Thursday.",
+    "from": "Marek, Fullback Loads",
+    "to": "Luis, owner of a trucking company",
+    "subject": "Thursday, Atlanta back to Dallas",
+    "body": [
+      "Hi Luis,",
+      "I have 18 pallets of floor tiles in Marietta that need to be in Fort Worth by Saturday. You opened Dallas to Atlanta last week, so I thought of you.",
+      "That's what I do at Fullback Loads. I find freight for trucks that would otherwise go home empty, and my share comes out of the load.",
+      "It needs one dry van on Thursday. If you want it, tell me by tomorrow noon and I'll send the paperwork.",
+      "Marek"
+    ],
+    "services": [
+      "New lanes are found with a ",
+      {
+        "label": "Signal list",
+        "href": "/services/buyer-list/"
+      },
+      ", and an ",
+      {
+        "label": "Email campaign",
+        "href": "/services/email-campaign/"
+      },
+      " tells the owners about Marek."
+    ]
+  }
 }

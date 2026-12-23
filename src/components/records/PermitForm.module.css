@@ -1,0 +1,16 @@
+.form { margin-top: 48px; background: #fff; border: 2px solid #2b2b30; border-radius: 2px 4px 3px 3px; box-shadow: 7px 8px 0 -1px var(--p-paper), 7px 8px 0 0 rgba(40,32,20,.12), var(--p-sh2); rotate: -.35deg; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 20px 20px 18px; }
+.head b { font-size: clamp(26px, 4vw, 38px); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; }
+.boxes { margin: 0; display: grid; }
+.boxes > div { border-top: 2px solid #2b2b30; padding: 13px 20px 22px; }
+.boxes dt { font-size: 15px; color: #6A6558; }
+.boxes dd { margin: 3px 0 0; }
+.boxes dd b { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.32; }
+.boxes dd span { display: block; margin-top: 12px; max-width: 430px; font-size: 17px; line-height: 1.5; font-weight: 500; color: var(--p-red2); }
+@media (min-width: 860px) {
+  .head { padding: 28px 36px 26px; }
+  .boxes { grid-template-columns: 1.14fr 1fr; }
+  .boxes > div { padding: 18px 36px 32px; }
+  .boxes > div:nth-child(odd) { border-right: 2px solid #2b2b30; }
+  .boxes dd b { font-size: 25px; }
+}

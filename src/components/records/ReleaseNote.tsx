@@ -1,25 +1,36 @@
 import type { CSSProperties } from "react";
-import { Example } from "@/components/paper";
 import Letter from "./Letter";
-import type { Moment } from "./industry";
+import type { Moment, Release } from "./industry";
 import c from "./ReleaseNote.module.css";
 
-/** A page of release notes read with a red pen: what each line says about the company, and the letter it leads to. */
-export default function ReleaseNote({ items }: { items: Moment[] }) {
+/** A page of release notes read with a red pen. The dull lines stay grey, the marked ones carry the number of the email next to the page. */
+export default function ReleaseNote({ log, items }: { log: Release[]; items: Moment[] }) {
   return (
     <div className={`${c.page} rv`}>
-      <span className={c.sheet} aria-hidden="true" />
-      <p className={c.head}><b>Release notes 4.0</b><Example /></p>
-      <p className={c.side}>What we read in it</p>
-      {items.map((m, i) => (
-        <div key={m.who} className={`${c.item} ${m.line ? "" : c.quiet}`} style={{ "--d": `${350 + i * 260}ms` } as CSSProperties}>
-          <p className={c.log}><span>{m.when}</span><span className={c.pen}>{m.who}</span></p>
-          <div className={c.note}>
-            <p className={c.means}>{m.what}</p>
-            {m.line && <Letter m={m} />}
+      <div className={c.sheet}>
+        <p className={c.title}>Release notes</p>
+        {log.map((r) => (
+          <div key={r.version} className={c.release}>
+            <p className={c.version}><b>{r.version}</b> {r.when}</p>
+            <ul>
+              {r.lines.map((l) => (
+                <li key={l.text} className={l.mark ? c.hit : undefined}>
+                  <span className={c.tag}>{l.tag}</span>
+                  <span><span className={c.text}>{l.text}</span>{l.mark ? <i className={c.no}>{l.mark}</i> : null}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
+      <ol className={c.notes}>
+        {items.map((m, i) => (
+          <li key={m.who} style={{ "--d": `${250 + i * 200}ms` } as CSSProperties}>
+            <p className={c.means}><i className={c.no}>{i + 1}</i>{m.what}</p>
+            <Letter m={m} />
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
