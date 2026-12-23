@@ -97,30 +97,28 @@ export default function AboutPage() {
             <span className={s.thing}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/penn/cut-reading.webp" alt="" width={110} height={110} loading="lazy" /></span>
             <h3>Penn</h3>
             <p className={s.role}>AI, not a person</p>
-            <p>Our software for replies. He reads the replies to our campaigns and our clients&apos; campaigns, looks up who wrote, and writes the answer. A client can ask to see it first.</p>
+            <p>Our software for replies. He reads the replies to our campaigns and our clients&apos; campaigns, looks up who wrote, and writes the answer. A client can ask to see each answer before it goes out.</p>
           </li>
         </ul>
       </Section>
 
       <Section id="how" tone="paper" seed={7}>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <SectionHead title="An engineer started this." sub="Bleed AI began in 2021 as an AI workshop: computer vision, custom software, courses. Our older reviews are about that work. Marketing came later, and we built it the same way, as systems we can measure and fix." />
+          <SectionHead title="An engineer started this." sub="Bleed AI began in 2021 as an AI workshop: computer vision, custom software, courses. Our older reviews are about that work. Marketing came later, and we built it the same way, so that we can measure each part and fix it." />
           <dl className={s.split}>
             <div className="rv"><dt>The machines</dt><dd>do most of the production: the research, the first drafts, the designs, the sending, the counting.</dd></div>
             <div className="rv"><dt>We</dt><dd>decide what is worth doing this month, set the direction, and stop what isn&apos;t working.</dd></div>
-            <div className="rv"><dt>You</dt><dd>approve every piece of content before it goes live. Around ten minutes a week.</dd></div>
+            <div className="rv"><dt>You</dt><dd>approve every piece of content before it goes live. About 10 minutes in a normal week.</dd></div>
           </dl>
         </div>
       </Section>
 
       <Section id="facts">
-        <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
         <SectionHead title="The plain facts" />
         <dl className={s.facts}>
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           <div><dt>Bleed AI Academy</dt><dd>Our old teaching arm, same founder. The computer vision lessons you may find online are ours.</dd></div>
         </dl>
-        </div>
       </Section>
 
       <Section id="check">

@@ -45,7 +45,7 @@ export default function ServicesIndex() {
     <PaperShell>
       <PageHero
         title={<>Pick your services. <Strip>Swap any</Strip> of them, any month.</>}
-        sub="Twenty kinds of work, one team and one monthly plan. You don't need to know which ones you need: we start with the few that fit and change the mix every month."
+        sub="Twenty kinds of work, eighteen of them open today, with one team and one monthly plan. You don't need to know which ones you need: we start with the few that fit and change the mix every month."
         actions={<><Btn href={FREE_BUILD.href}>{FREE_BUILD.label}</Btn><TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></>}
         art={<div className={c.fan} aria-hidden="true">{PILE.map((id, i) => <span key={id} className={c[`f${i}`]}><b>{SLOTS.find((s) => s.id === id)!.name}</b><Thumb id={id} eager /></span>)}</div>}
       />

@@ -28,7 +28,7 @@ export default function NoteBet() {
       </ul>
       <div className={c.say}>
         <p className={c.hint} aria-hidden="true">Pick the group you would bet on. Both flaps open.</p>
-        <p className={c.verdict} aria-live="polite">About the same, so no winner. Read on 22 October 2026, before the last few yeses came in.</p>
+        <p className={c.verdict} aria-live="polite">About the same, so no winner. Read on 22 October 2026. A few more people said yes after that, which is how the whole campaign ended at 20.8%.</p>
       </div>
     </div>
   );

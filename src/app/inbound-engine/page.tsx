@@ -56,9 +56,9 @@ export default function InboundEnginePage() {
           </div>
         </div>
         <div className={i.part}>
-          <div><h2>A tool your buyers use, and leave their email for.</h2><p>A good tool answers a question your buyer already has, with their own numbers. Ours tells people what a cold email campaign could return.</p><p className={i.go}><TextLink href={slotHref("lead-magnet-app")}>Try it, and see what others could build</TextLink></p></div>
+          <div><h2>A tool your buyers want to use.</h2><p>A good tool answers a question your buyer already has, with their own numbers. Yours can ask for an email before the full answer. Ours is open to anyone, and tells people what a cold email campaign could return.</p><p className={i.go}><TextLink href={slotHref("lead-magnet-app")}>Try it, and see what others could build</TextLink></p></div>
           <div className={`${i.show} ${i.rollWrap} rv`}><div className={i.roll}><dl>
-            <div><dt>People written to</dt><dd>3,000</dd></div><div><dt>Interested replies</dt><dd>9</dd></div><div><dt>New customers</dt><dd>7 a year</dd></div><div><dt>Worth of one</dt><dd>$5,000</dd></div>
+            <div><dt>People written to</dt><dd>3,000</dd></div><div><dt>Interested replies</dt><dd>9</dd></div><div><dt>New customers</dt><dd>about 7 a year</dd></div><div><dt>Worth of one</dt><dd>$5,000</dd></div>
             <div className={i.sum}><dt>Could return in a year <Example /></dt><dd>$33,750</dd></div>
           </dl></div></div>
         </div>
@@ -82,7 +82,7 @@ export default function InboundEnginePage() {
       <Section id="packages">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
           <div>
-            <SectionHead title="What a month is made of." sub="This is the monthly plan, pointed at one goal. Any part can be swapped for another next month. With all four running it is a larger plan." />
+            <SectionHead title="What a month is made of." sub="This is the monthly plan, pointed at one goal, and any part can be swapped for another next month. All four at once is the larger plan on our pricing page." />
             <p className="mt-6 text-[16.5px] leading-[1.6]">When it makes more sense for you, we bring in <TextLink href={slotHref("ai-search")}>AI search tracking</TextLink>, <TextLink href={slotHref("citations")}>Get cited</TextLink> or <TextLink href={slotHref("website-visitors")}>Website visitors</TextLink>.</p>
             <p className="mt-4 text-[16.5px] leading-[1.6]">Month to month, and you own everything we make. <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
           </div>

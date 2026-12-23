@@ -29,8 +29,8 @@ const quotes = [
 const path: { t: string; p: string; ids: string[] }[] = [
   { t: "Something changes at a company", p: "They hire a head of sales, open a site, post the exact job your product does, or come back to your pricing page.", ids: ["job-signals", "website-visitors"] },
   { t: "We find the person who decides", p: "A name, a role and an address that has been checked. You go through the list before anyone hears from us.", ids: ["buyer-list"] },
-  { t: "They get a short email that says why now", p: "Two emails at most if they don't answer, short enough for Outlook to let them in. The same person sees you on LinkedIn that week.", ids: ["email-campaign", "linkedin-outreach"] },
-  { t: "We handle what comes back", p: "Questions, \u201cnot now\u201d, \u201csend me more\u201d. We answer in your voice, follow up, and wake up the ones who went quiet months ago.", ids: ["reactivation", "direct-mail"] },
+  { t: "They get a short email that says why now", p: "Two emails at most, short enough for Outlook to let them in. The same person sees you on LinkedIn that week.", ids: ["email-campaign", "linkedin-outreach"] },
+  { t: "We handle what comes back", p: "Questions, \u201cnot now\u201d, \u201csend me more\u201d. Penn, our AI, writes each answer in your voice, and you can see every one before it goes if you want. Then we wake up the ones who went quiet months ago.", ids: ["reactivation", "direct-mail"] },
   { t: "A call lands in your calendar", p: "You get the conversation so far, so you never start cold.", ids: [] },
 ];
 const levels = [

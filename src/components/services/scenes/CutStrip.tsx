@@ -23,7 +23,7 @@ export default function CutStrip() {
               <p className={c.label}><b>{r.n}</b> <span>{r.what}</span></p>
               <div className={c.lane} aria-hidden="true">
                 <span className={`${c.kept} ${last ? c.red : ""}`}><i>{PRINT}</i></span>
-                {i > 0 && <span className={c.off}><i>{PRINT.slice(40)}</i></span>}
+                {i > 0 && <span className={c.off}>{i === 1 && <i>{PRINT.slice(PRINT.indexOf("reply.io"))}</i>}</span>}
               </div>
             </li>
           );

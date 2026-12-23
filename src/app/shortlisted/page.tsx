@@ -46,7 +46,7 @@ export default function ShortlistedPage() {
     <PaperShell>
       <PageHero
         title={<>When your buyers ask ChatGPT who to hire, be on the <span className="whitespace-nowrap"><Strip>list</Strip>.</span></>}
-        sub="Shortlisted is the monthly work that gives ChatGPT, Claude, Perplexity and Google's AI good reasons to recommend you, and puts you in front of the same buyers on LinkedIn. Done for you, about 10 minutes a week of your time."
+        sub="Shortlisted is the monthly work that gives ChatGPT, Claude, Perplexity and Google's AI good reasons to recommend you, and puts you in front of the same buyers on LinkedIn. Done for you, about 10 minutes of your time in a normal week."
         actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=shortlisted">or book a call</TextLink><ButtonNote /></>}
         art={<ListPad first={first} />}
       />
@@ -108,7 +108,7 @@ export default function ShortlistedPage() {
               <ul>
                 <li><b>2</b><span>in-depth articles on your site, each with a tool or a table in it</span></li>
                 <li><b>8</b><span>LinkedIn posts in your voice, designed and ready</span></li>
-                <li><b>40</b><span>outlets written to, roughly, picked from the pages AI quotes</span></li>
+                <li><b>40</b><span>outlets written to at most, picked from the pages AI quotes</span></li>
                 <li><b>80</b><span>AI answers read: your 20 questions, on 4 assistants, with a fix list</span></li>
               </ul>
             </div>

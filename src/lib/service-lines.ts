@@ -23,7 +23,7 @@ export const LINES: Record<string, Line> = {
     ["We pick the competitors with you", "We list who is under their posts and keep the ones who fit", "You approve the messages and the first ones go out"],
     ["New people every week", "We handle the replies"],
     ["We swap out the competitors whose crowd never answers"]] },
-  video: { month: "One video of 10 to 12 minutes a month. We find the idea, write the script, record the screen and edit. You spend about 10 minutes reading the script.", months: [
+  video: { month: "One video of 10 to 12 minutes a month. We find the idea, write the script, record the screen and edit. You read the script and share your screen for the parts that show your product.", months: [
     ["You approve the topic and the script", "One finished video"],
     ["The second video, on the next topic"],
     ["The third, in the format that did best"]] },
@@ -43,7 +43,7 @@ export const LINES: Record<string, Line> = {
     ["We agree the 20 questions", "The first reading on all four", "A check of your site: can the crawlers get in, which pages are missing", "The fix list"],
     ["The second reading, next to the first", "Which fixes are done"],
     ["The third reading, and which way it is going", "Which pages the assistants show now"]] },
-  citations: { month: "We write to the lists, roundups and publications AI assistants quote, up to about 40 a month.", larger: "about 80 a month", months: [
+  citations: { month: "We write to the lists, roundups and publications AI assistants quote, 40 a month at most. Our own first run ended at 18 emails, and a narrow market will have fewer.", larger: "about 80 a month", months: [
     ["We find the pages AI quotes for companies like yours, and who runs them", "You approve the emails", "About 40 go out"],
     ["Follow-ups, new pages, and answers to whoever writes back", "If a list wants money, you decide"],
     ["What we won so far, and what each one cost", "The next list"]] },

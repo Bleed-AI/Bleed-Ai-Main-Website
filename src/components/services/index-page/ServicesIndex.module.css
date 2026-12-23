@@ -37,3 +37,4 @@
 }
 @media (max-width: 859px) { .row a { grid-template-columns: 116px 1fr; gap: 18px; } .row h3 { font-size: 19px; } .row .month { font-size: 15.5px; } }
 @media (prefers-reduced-motion: reduce) { .pic { transition: none; } }
+@media (max-width: 559px) { .fan { scale: .84; margin-block: -7%; } }

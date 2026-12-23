@@ -102,7 +102,7 @@ export default function LinkedinAuthorityPage() {
               <li><b>600+</b><span>invites to people who buy what you sell, 150 to 200 a week once your account is warmed up</span></li>
               <li><b>4</b><span>rounds of follow-ups, one a week, to people who reacted</span></li>
             </ul></div>
-            <p className="mt-6 px-2 text-[16px] leading-[1.55] text-[#55555F]">In a larger plan you also get a finished video of 10 to 12 minutes, or your competitors&apos; audience followed up.</p>
+            <p className="mt-6 px-2 text-[16px] leading-[1.55] text-[#55555F]">In the larger plan you also get a finished video of 10 to 12 minutes, or your competitors&apos; audience followed up.</p>
           </div>
         </div>
       </Section>

@@ -21,7 +21,7 @@ const PASSES: Pass[] = [
 const WAYS: Way[] = [
   { label: "Yes", says: "Sure, Thursday works.", next: "We book the meeting and hand it to you." },
   { label: "Yes, then quiet", says: "Sounds good, let me check my calendar.", next: "We follow up politely until they pick a time or say no." },
-  { label: "Not now", says: "Come back after the summer.", next: "We put it away and write again when the time is right." },
+  { label: "Not now", says: "Come back after the summer.", next: "We put it away and write again in September." },
   { label: "Remove me", says: "Please take me off your list.", next: "We stop at once, on every channel." },
 ];
 

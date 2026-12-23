@@ -32,7 +32,7 @@ function Crumbs({ id }: { id: string }) {
   const schema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Services", "/services/"], [t.name, `/services/#${t.id}`], [s.name, slotHref(id)]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `https://bleedai.com${path}` })) };
   return (
     <nav aria-label="Breadcrumb" className="sv-crumbs">
-      <a href="/services/">Services</a><span aria-hidden="true">/</span><a href={`/services/#${t.id}`}>{t.name}</a><span aria-hidden="true">/</span><span aria-current="page">{s.name}</span>{s.status === "soon" && <Tag>Coming soon</Tag>}
+      <a href="/services/">Services</a><span aria-hidden="true">/</span><a className="is-mid" href={`/services/#${t.id}`}>{t.name}</a><span className="is-mid" aria-hidden="true">/</span><span aria-current="page">{s.name}</span>{s.status === "soon" && <Tag>Coming soon</Tag>}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </nav>
   );
@@ -43,7 +43,7 @@ export function ServiceHero({ id, on, sub, art, stack }: { id: string; on: strin
   const s = slotById(id), door = doorFor(id);
   return (
     <PageHero stack={stack} above={<Crumbs id={id} />} title={<StripTitle title={s.title} on={on} />} sub={sub} art={art}
-      actions={<><Btn href={door.href}>{door.label}</Btn><TextLink href="/book-call/">or book a call</TextLink><ButtonNote list={door.label === OUTBOUND_LIST} /></>} />
+      actions={<><Btn href={door.href}>{door.label}</Btn><TextLink href="/book-call/">or book a call</TextLink><ButtonNote list={door.label === OUTBOUND_LIST} soon={s.status === "soon"} /></>} />
   );
 }
 
@@ -71,7 +71,7 @@ export function Months({ id, look, seed = 3 }: { id: string; look: Look; seed?: 
           </li>
         ))}
       </ol>
-      {(l.larger || l.cost) && <div className="sv-notes">{l.larger && <p><b>In a larger plan:</b> {l.larger}.</p>}<CostNote id={id} /></div>}
+      {(l.larger || l.cost) && <div className="sv-notes">{l.larger && <p><b>In the <TextLink href={PRICING_LINK.href}>larger plan</TextLink>:</b> {l.larger}.</p>}<CostNote id={id} /></div>}
     </Section>
   );
 }

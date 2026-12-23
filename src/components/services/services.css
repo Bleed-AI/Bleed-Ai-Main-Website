@@ -123,3 +123,4 @@
 
 /* the sentence that says what is real on a page */
 .sv-src { margin-top: 20px; font-size: 14.5px; line-height: 1.5; color: #6A6558; }
+@media (max-width: 639px) { .sv-crumbs .is-mid { display: none; } }

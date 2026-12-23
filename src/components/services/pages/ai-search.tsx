@@ -15,7 +15,7 @@ export default function Page() {
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <div>
             <SectionHead title="ChatGPT pulls up 36 pages and shows three." sub="That was the average over 180 answers in December 2026. Plenty of reports count the whole pile. We keep the two apart, so you know which pages your buyer saw." />
-            <p className="mt-5 text-[17.5px] leading-[1.6]">78% of the links it did show went to the website of a company it was recommending. So your own pages are the first thing we fix.</p>
+            <p className="mt-5 text-[17.5px] leading-[1.6]">78% of the links it did show went to the website of a company it was recommending. So we fix your own pages first, because that is where the link goes. The mention itself often starts on other sites, and that is the next job.</p>
             <p className="mt-5 text-[17px]"><TextLink href="/blog/what-sources-does-chatgpt-use/">What was in the pile</TextLink></p>
           </div>
           <PagePile />

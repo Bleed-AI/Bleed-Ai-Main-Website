@@ -13,7 +13,7 @@ export default function Page() {
 
       <Section id="ten-minutes">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
-          <SectionHead title="What your ten minutes look like." sub="The script arrives written. You read it through, cross out whatever you would never say, and share your screen for the parts where people need to see the real thing. That's your part of the month done." />
+          <SectionHead title="What your part looks like." sub="The script arrives written. You read it through, cross out whatever you would never say, and share your screen for the parts where people need to see the real thing. That's your part of the month done, about 10 minutes of reading and one screen recording." />
           <MarkedScript />
         </div>
       </Section>
