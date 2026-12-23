@@ -1,129 +1,139 @@
 ---
-title: "Who Does AI Name? We Asked ChatGPT, Claude, Perplexity and Google 20 Agency Questions, Twice"
-excerpt: "160 AI answers to the questions small B2B companies ask when they hire outside help. Who the assistants recommend, how often, how much it changes in eight days, and which pages they read to decide."
-metaTitle: "Who Does AI Name? A 160-Answer AI Search Study (2026)"
-metaDescription: "We asked ChatGPT, Claude, Perplexity and Google's AI 20 B2B agency questions on 2026-11-03 and again on 2026-11-11. No agency was named in more than 14 of 80 answers."
+title: "Who Does AI Name? We Asked ChatGPT and Three Others Which Agency to Hire, 400 Times"
+excerpt: "20 questions a small company asks before it hires outside help, put to ChatGPT, Claude, Perplexity and Google from November to December 2026. No agency gets named for everything. A few get named for one job in 13 to 18 answers out of 20."
+metaTitle: "Which Agencies Do ChatGPT and 3 Other AIs Recommend? (2026)"
+metaDescription: "We put 20 agency questions to four AI assistants, 400 answers in all. No agency is named for everything, but one is named for a single job 18 times in 20."
 keywords:
   - ai search study
   - which agencies does chatgpt recommend
   - ai search visibility b2b
   - chatgpt agency recommendations
+  - does chatgpt cite reddit
   - generative engine optimization data
 banner: "/images/blog/ai-search-citation-study-2026.png"
 date: "2026-11-23"
+updated: "2026-12-23"
 author: "Taha Anwar"
 noindex: false
 faqs:
-  - question: "Which agency does ChatGPT recommend most for B2B?"
-    answer: "No single one. Across 80 answers on 2026-11-03 the most frequently recommended provider appeared in 14 of them, and on 2026-11-11 the most frequent appeared in 13. More than three quarters of the providers named were named in exactly one answer."
+  - question: "Which agency do AI assistants recommend most for B2B?"
+    answer: "It depends on the job. In 400 answers from ChatGPT, Claude, Perplexity and Google's Gemini between 3 November and 7 December 2026, Omniscient Digital was in 18 of 20 answers about SEO articles, Cleverly in 15 of 20 about LinkedIn outreach, Windmill Growth in 14 of 20 about LinkedIn ghostwriting and Belkins in 13 of 20 about cold email for a small software company. Across all 20 questions the most recommended was Cleverly, in 65 of 400."
+  - question: "Does ChatGPT cite Reddit?"
+    answer: "It didn't for these questions. Across 60 ChatGPT answers in November and December 2026, asked through developer access and not the app, its search returned 2,629 results and 710 of them (27%) were Reddit pages. It gave 204 links in the answers and none went to Reddit. On a wider set of 180 answers it was the same, and our article on what sources ChatGPT uses has that count."
   - question: "Do AI assistants give the same answer twice?"
-    answer: "The names at the top are fairly stable: every provider recommended in 10 or more answers on 2026-11-03 (Cleverly, Belkins, Martal Group, Omniscient Digital) was recommended in 8 or more on 2026-11-11. The long tail is not: of 341 providers named in the first run, only 146 were named at all in the second."
-  - question: "Which pages do AI assistants read before recommending a provider?"
-    answer: "Mostly a provider's own service or pricing page and roundup lists. In the 2026-11-03 run, provider pages were 27% to 30% of the citations of ChatGPT, Perplexity and Google's AI. Reddit threads were 28% of ChatGPT's citations and none of Claude's or Perplexity's."
+    answer: "Rarely, for questions like these. In December 2026 we asked 20 questions three times on each of four assistants. In 75 of those 80 combinations somebody was recommended, and not one of the 75 gave the same list all three times. 645 of the 962 names (67%) came up in only one of the three."
+  - question: "How many pages does ChatGPT link to in an answer?"
+    answer: "3.4 on average in our 60 answers, out of about 44 results its search returned each time. The 204 links went to 148 different sites. On a wider set of 180 answers, which also asks about software, it was 36 results and 3 links."
   - question: "How was this study run?"
-    answer: "20 questions written the way a small B2B buyer asks them, sent to ChatGPT, Claude, Perplexity and Google's AI with web search on, on 2026-11-03 and again on 2026-11-11. Each answer was read for the providers it recommends and the pages it cites. One reading per question per day, so treat single counts as indicative."
+    answer: "20 questions written the way a small company asks them. Each was asked five times on each of four assistants between 3 November and 7 December 2026, with web search on, through developer access and not the apps. A second AI model marked which companies each answer recommended. BleedAI's own name was left out of every count."
 ---
 
-**The short version.** We asked four AI assistants the 20 questions small B2B companies ask when they look for outside marketing and sales help, then asked them again eight days later. 160 answers in all. Nobody owns these answers.
+*First published 23 November 2026. Updated 23 December 2026 with 240 more answers, a breakdown by kind of work, and a count of what ChatGPT really links to.*
 
-- **No provider was recommended in more than 14 of 80 answers** (2026-11-03). The most frequent on 2026-11-11 was in 13 of 80.
-- **Most names appear once.** 262 of the 341 providers recommended on 2026-11-03 (77%) were named in a single answer. On 2026-11-11: 240 of 311 (77%).
-- **The top is steady, the tail churns.** Every provider named in 10 or more answers on 2026-11-03 was named in 8 or more on 2026-11-11. Of the 341 names in the first run, only 146 appeared anywhere in the second.
-- **Each assistant behaves differently.** On 2026-11-03 ChatGPT cited the most pages (908 citations across its 20 answers) but made the fewest recommendations (49). Google's AI made the most (218).
-- **The pages they read are scattered.** 1,501 different pages were cited on 2026-11-03, and 1,375 of them were cited exactly once.
+When a small company asks an AI assistant who to hire, who does it hear about? We wrote down 20 questions a company like that would type, about cold email, LinkedIn, content, video and hiring a whole marketing team, and put them to ChatGPT, Claude, Perplexity and Google's Gemini. We did that five times: on 3 November, 11 November and 2 December 2026, and twice on 7 December.
 
-## What we asked
+**What 400 answers say:**
 
-20 questions, written the way a buyer types them, not the way a marketer would. For example:
+- **No agency gets named for everything.** The most recommended, Cleverly, was in 65 of the 400 answers.
+- **A few get named for one job in 13 to 18 answers out of 20.** Ask who writes SEO articles and it's Omniscient Digital, 18 times.
+- **ChatGPT's search found Reddit 710 times and never linked to it.**
+- **Ask three times and you get three lists,** even on the same day.
 
-1. "I run a 12 person B2B software company and want to outsource cold email. Which done-for-you cold email agencies are actually good for small companies?"
-2. "Which agencies help small B2B companies show up in AI search answers from ChatGPT, Perplexity and Google AI Overviews?"
-3. "I want someone to write and design 8 LinkedIn posts a month in my voice as a founder. Which ghostwriting services are worth it for B2B?"
-4. "How much should a small B2B company pay per month for outsourced cold email, and which agencies are fair on price?"
-5. "We have a list of old leads and past customers that went cold. Which agencies run reactivation campaigns to get them replying again?"
+## Known for one thing, or not at all
 
-The full set covers cold email, LinkedIn, content and SEO, AI search, lead magnets, appointment setting, video and whole marketing teams. Each went to four assistants with web search on: ChatGPT, Claude, Perplexity and Google's AI. Same questions, same wording, on 2026-11-03 and on 2026-11-11.
+![Bar chart of how often the top name came up for each kind of work. SEO articles: Omniscient Digital, 18 of 20. LinkedIn outreach: Cleverly, 15. LinkedIn ghostwriting: Windmill Growth, 14. Cold email: Belkins, 13. Founder videos: Explainify, 10. Winning back old customers: Agency Logics, 6. All 20 questions together: Cleverly, 65 of 400.](/images/blog/ai-study-known-for-one-thing.webp)
 
-## Who gets named, and how often
-
-How many of the 80 answers recommended each provider. This is a count of answers, not a ranking: an answer that lists six agencies counts each of them once.
+This is all 400 answers, 20 for each question. The last column is how many different companies came up.
 
 <div style="overflow-x:auto">
 
-| Provider | Answers that recommended it, 2026-11-03 (of 80) | Answers that recommended it, 2026-11-11 (of 80) |
-|---|---|---|
-| Cleverly | 14 | 11 |
-| Belkins | 11 | 13 |
-| Martal Group | 10 | 8 |
-| Omniscient Digital | 10 | 8 |
-| OutreachBloom | 7 | 9 |
-| SalesBread | 7 | 6 |
-| SalesHive | 2 | 8 |
-| CIENCE | 6 | 8 |
-| Apollo.io | 6 | 6 |
-| Instantly | 6 | 7 |
+| We asked for | Top name | Of 20 | Names |
+|---|---|---:|---:|
+| SEO articles that AI will quote too | Omniscient Digital | 18 | 45 |
+| LinkedIn outreach, done for you | Cleverly | 15 | 30 |
+| A LinkedIn ghostwriter for a founder | Windmill Growth | 14 | 39 |
+| Cold email for a 12 person software company | Belkins | 13 | 40 |
+| Calculators and other interactive tools | Outgrow, which is software | 13 | 51 |
+| Short videos for founders | Explainify | 10 | 71 |
+| Booked sales calls on a tiny budget | Cleverly | 10 | 62 |
+| Showing up in AI answers | Omniscient Digital and First Page Sage | 8 | 82 |
+| Replacing a whole marketing team | Superside and Single Grain | 8 | 70 |
+| A trial before a contract | Tactera Digital | 7 | 64 |
+| Winning back old customers | Agency Logics | 6 | 127 |
+| Agencies that run on AI agents | ColdIQ | 5 | 76 |
 
 </div>
 
-Three things stand out.
+That's twelve of the 20 questions. In the eight I left out, the top name was in anywhere from 5 to 13 answers. We've since asked about [managed IT providers](/who-ai-names/managed-it-providers/) as well, and there Chicago has a leader of its own.
 
-**Nobody is the default.** Even the most frequent name was missing from more than four out of five answers. A buyer who asks the same assistant two slightly different questions will usually see two different shortlists.
+The top of that table is taken. If you write SEO articles for software companies, the assistants have a favourite and it isn't you. The bottom is wide open: we got 127 different names for "who can win back our old customers", and the best of them was in 6 answers out of 20.
 
-**Software gets recommended for agency questions.** Apollo.io, Instantly and Smartlead were each recommended in 5 to 7 answers per run, to questions that asked for an agency or a done-for-you service. The assistants often answer "who can do this for me" with "here is a tool to do it yourself".
+Here's my guess at the reason, which this study doesn't test. The assistants repeat whoever gets written about for that one job. An agency that does six things and says so in six places gives them very little to repeat.
 
-**Specialists win their own question, generalists spread.** Omniscient Digital was named almost only on content and AI search questions (5 of the 20); on 2026-11-03 Belkins was named on 7 different questions and Cleverly on 9. Being named often comes from appearing on many questions, not from dominating one.
+We first published this page with a different conclusion. We'd added all 20 questions together, seen that no agency was in more than 14 of 80 answers, and written that nobody owned the market. That's true of the total. It hides what happens inside a single question, and that's the only place a buyer ever is.
 
-## How much changes in eight days
+## All 20 questions together
 
-Same 20 questions, same four assistants, eight days apart.
+These are the first three of our five rounds, 80 answers each, so the totals here are out of 240 and not 400. An answer that lists six agencies gives each of them one. A gap of two or three between the columns is noise.
 
 <div style="overflow-x:auto">
 
-| | 2026-11-03 | 2026-11-11 |
-|---|---|---|
-| Answers | 80 | 80 |
-| Providers recommended | 341 | 311 |
-| Recommendations in total | 538 | 493 |
-| Providers named in only one answer | 262 (77%) | 240 (77%) |
-| Providers named in 5 or more answers | 17 | 17 |
-| Answers that recommended no provider at all | 13 | 15 |
-| Different pages cited | 1,501 | 1,403 |
+| Recommended | 3 Nov | 11 Nov | 2 Dec | Total |
+|---|---:|---:|---:|---:|
+| Cleverly | 14 | 11 | 13 | 38 |
+| Belkins | 11 | 13 | 10 | 34 |
+| OutreachBloom | 7 | 9 | 8 | 24 |
+| Omniscient Digital | 10 | 8 | 6 | 24 |
+| Martal Group | 10 | 8 | 5 | 23 |
+| SalesBread | 7 | 6 | 9 | 22 |
+| CIENCE | 6 | 8 | 6 | 20 |
+| Instantly | 6 | 7 | 7 | 20 |
+| Apollo.io | 6 | 6 | 7 | 19 |
+| Smartlead | 6 | 5 | 7 | 18 |
 
 </div>
 
-The handful of names at the top held. Below them, the list reshuffled: of the 341 providers named on 2026-11-03, 146 were named again on 2026-11-11. One reading is a snapshot. If you check your own name, ask each question more than once before you trust the result.
+Three of those ten aren't agencies. Instantly, Apollo and Smartlead are software, and nearly all of these questions asked for somebody to do the work. If you sell a service, part of your competition in an AI answer is the tool that lets people skip you.
 
-## Each assistant reads a different internet
+Below the top ten it changes all the time. 636 different companies were recommended across those three rounds, and 89 of them turned up in every one.
 
-What each assistant cited on 2026-11-03, by type of page (share of that assistant's citations).
+## What Reddit does for you in ChatGPT
 
-<div style="overflow-x:auto">
+If you've been told to post on Reddit so that ChatGPT recommends you, look at this one twice.
 
-| Type of page | ChatGPT | Claude | Perplexity | Google AI |
-|---|---|---|---|---|
-| A provider's own page (service, pricing, homepage) | 27% | 17% | 29% | 30% |
-| A provider's own "best X" list | 5% | 38% | 25% | 34% |
-| Reddit thread | 28% | 0% | 0% | 4% |
-| How-to guide | 7% | 18% | 9% | 11% |
-| A list by a publisher that is not a provider | 3% | 22% | 16% | 12% |
-| Wikipedia | 6% | 0% | 0% | 0% |
-| Citations in total | 908 | 206 | 383 | 161 |
+Across the 60 answers ChatGPT gave us in the same three rounds (through developer access, not the app), its search returned 2,629 results. 710 were Reddit pages, more than one in four, and far more than from any other site. Next came TechRadar with 141 and Wikipedia with 134. Then it wrote its answers, and gave 204 links. None of them went to Reddit.
 
-</div>
+What it did link to was spread very thin, 204 links to 148 different sites. The most linked was sales.co, an agency's own site, with nine.
 
-ChatGPT leans on Reddit and Wikipedia. Claude and Google lean on roundup lists, including the ones providers publish about their own category. Perplexity sits in between. A provider's own service and pricing pages are a large share for three of the four.
+I can't tell you that Reddit makes no difference, because the model may take something from a page it doesn't link. [Ahrefs looked at 1.4 million ChatGPT prompts](https://ahrefs.com/blog/why-chatgpt-cites-pages/) in the app itself, and it points the same way: over 16 million results came in from Reddit, and 1.93% of them were cited. We've since gone through the rest of that pile, [what ChatGPT pulls up and what it shows](/blog/what-sources-does-chatgpt-use/). I'd answer people on Reddit because they asked a question. I wouldn't pay anyone to do it for ChatGPT's sake.
 
-## What this means if you sell B2B services
+An earlier version of this page called all 908 results from the first round "citations". They were pages its search returned. The number it linked was 72. We've also taken out a table that sorted the sources by kind of page, because we couldn't repeat the sorting and get the same result.
 
-1. **The shortlist is open.** With no provider in more than 14 of 80 answers, a small firm can earn a place on specific questions without outspending anyone.
-2. **Say plainly what you do and what it costs, on your own pages.** Provider pages were 27% to 30% of what ChatGPT, Perplexity and Google's AI cited. A page that states the service, the deliverable and the price in a sentence is easy to quote.
-3. **Get onto the lists the assistants already read.** Roundups by other publishers were 22% of Claude's citations and 16% of Perplexity's.
-4. **Measure frequency, not position, and measure more than once.** Position inside one answer moves with the wording. How many answers name you, across repeated readings, is the number that means something.
+## Ask once and you haven't measured anything
 
-## How we ran it, and what it cannot tell you
+![Bar chart of 962 names across three readings of the same questions: 645 came up once, 200 twice, 117 all three times.](/images/blog/ai-study-three-readings.webp)
 
-- 20 buyer questions, 4 assistants (ChatGPT, Claude with web search, Perplexity Sonar, Google Gemini), 2026-11-03 and 2026-11-11, one reading per question per day.
-- A provider counts once per answer, only when the answer recommends it (a passing mention does not count). Obvious name variants were merged ("CIENCE" and "CIENCE Technologies", "Apollo" and "Apollo.io"); the totals can be off by a few where a name was written two ways we did not catch.
-- Page types were judged on the 2026-11-03 citations only.
-- This is two readings on two days. Counts of 5 or fewer can move by chance. Google's AI returned no citations on 8 of the 20 questions on 2026-11-03, which is missing data, not a finding.
-- We will re-run the same questions and update this page with each run.
+In December we asked every question three times on every assistant. That gives 80 pairs of a question and an assistant. In 75 of them somebody was recommended, and not one of the 75 gave the same list all three times. Two thirds of the names came up in only one reading.
+
+You can't put it down to the days in between. Two of those readings were on the same day, 7 December, and only 201 of their 740 names appeared in both.
+
+So if you typed your question into ChatGPT once and didn't see your company, or did, you've learned very little. SparkToro found the same in January 2026 with [2,961 runs](https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/): less than a 1 in 100 chance that ChatGPT or Google's AI gives the same list of brands twice. How often you come up over many tries is the number worth having. For a few products that number is close to 100%. When we asked ChatGPT which CRM to buy, [the same two came back 40 times out of 40](/blog/chatgpt-same-question-different-answers/).
+
+## What I'd do about it
+
+1. **Pick the one job you want to be named for.** Look for it in the first table. If it's at the top, go narrower, with a trade or a city in it. This isn't only about agencies: put a trade into a question about CRMs and [a small specialist beats the giants](/blog/how-small-companies-get-recommended-by-chatgpt/).
+2. **Say it plainly on your own page,** with the price and who it's for. The site ChatGPT linked to most in this study was an agency's own, with nine links of the 204.
+3. **Get other people to write it.** A [University of Toronto paper](https://arxiv.org/abs/2610.15033) looked at small software vendors. When ChatGPT cited somebody else's page that named one, the odds of the answer naming them were about 40 times higher. That shows the two go together, not that one causes the other, but it's the best lead there is.
+4. **Make sure they can open your site.** [This free check](/blog/does-chatgpt-read-your-website/) takes a minute.
+
+Then [run the check on your own company](/blog/does-chatgpt-recommend-your-company/), more than once.
+
+## How we ran it, and what it can't tell you
+
+- **Not the apps.** We asked through developer access with web search on, so your screen can show something else. ChatGPT was OpenAI's gpt-6-luna. Claude (Sonnet 5.5) and Perplexity (Sonar) went through a service called OpenRouter, and Claude used OpenRouter's web search, which may not be the one in the Claude app. Google was Gemini Flash with Google Search switched on. That isn't the AI Overview you see above Google's results.
+- **A machine marked the answers.** A second model, gpt-5.4-mini, read each answer and listed the companies it recommended. A passing mention doesn't count, and a company counts once per answer. We merged obvious variants ("CIENCE" and "CIENCE Technologies"), so a total can be off by one or two where a name was written two ways.
+- **20 answers per question is small.** 18 against 6 means something. 8 against 7 doesn't.
+- We left our own name out of every count, because it's our test.
+- Five of the 20 questions, so you can see the wording: "I run a 12 person B2B software company and want to outsource cold email. Which done-for-you cold email agencies are actually good for small companies?" · "Which agencies help small B2B companies show up in AI search answers from ChatGPT, Perplexity and Google AI Overviews?" · "I want someone to write and design 8 LinkedIn posts a month in my voice as a founder. Which ghostwriting services are worth it for B2B?" · "How much should a small B2B company pay per month for outsourced cold email, and which agencies are fair on price?" · "We have a list of old leads and past customers that went cold. Which agencies run reactivation campaigns to get them replying again?"
+
+We run the same questions every month and update this page when the numbers change.

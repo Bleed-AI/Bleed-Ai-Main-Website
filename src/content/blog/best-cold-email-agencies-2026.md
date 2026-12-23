@@ -1,378 +1,227 @@
 ---
-title: "Best Cold Email Agencies in 2026 [Updated November 2026]"
-excerpt: "Honest comparison of the top 7 cold email agencies in 2026, with real pricing, real data, and zero affiliate fluff. We rank ourselves and tell you when not to pick us."
-metaTitle: "Best Cold Email Agencies 2026 (No-BS Comparison)"
-metaDescription: "Honest 2026 comparison of the top 7 cold email agencies, Belkins, BleedAI, CIENCE, Cleverly, Martal, OneAway, SalesRoads. Real pricing, real data."
+title: "Best Cold Email Agencies in 2026: Prices, Terms and Who Keeps Your Domains"
+excerpt: "Twelve cold email agencies, scored on what they tell you before the sales call: the price, the minimum term, who keeps the domains and their own reply rate. Every answer links to where they said it. We're an agency too, so our own row is there with the two points we miss."
+metaTitle: "Best Cold Email Agencies 2026: Prices and Terms"
+metaDescription: "12 cold email agencies compared on 23 December 2026: published prices from $1,499 a month, minimum terms, who keeps the domains, and real reply rates."
 keywords:
   - best cold email agencies 2026
   - cold email agency comparison
   - top cold email agencies
-  - B2B outbound agencies
-  - cold email outsourcing
-  - lead generation agencies
+  - cold email agency pricing
+  - cold email agency that won't burn my domain
+  - alternatives to oneaway
 banner: "/images/blog/best-cold-email-agencies-2026.png"
 date: "2026-06-10"
+updated: "2026-12-23"
 author: "Taha Anwar"
 noindex: false
 faqs:
-  - question: "What's the average reply rate for cold email in 2026?"
-    answer: "Per Instantly's 2026 platform data (1.6M+ accounts), the platform-wide average is 3.43%. Top quartile sits at 5.5%+, and top performers (top 10%) hit 10.7%+. Industry varies: Legal Services is the highest at ~10%, SaaS/Software the lowest at 1.9-3.5%. If an agency promises you 'guaranteed 15% reply rates' without seeing your ICP, they're lying."
-  - question: "How much should I actually pay a cold email agency in 2026?"
-    answer: "Three pricing bands: subscription/productized ($1.5K-$3K/mo, e.g. Cleverly), mid-market done-for-you ($3K-$8K/mo, e.g. Martal, CIENCE), and enterprise/per-meeting ($8K+/mo or $300-$700 per qualified meeting, e.g. Belkins). BleedAI prices per service instead ($495 a service a month, every 4th service free, month to month, from 4 services, after a free first build) so you can validate before committing to a monthly retainer."
-  - question: "Will sending cold email burn my main domain?"
-    answer: "Yes, if the agency sends from your primary domain. Don't do this. Reputable agencies own a pool of warmed-up secondary domains (yourcompany.io, getyourcompany.com, etc.) and send from those. MailDeck's 2026 audit of 1,000+ domains found 67% had at least one critical authentication error, most of those got there from running cold outbound on a primary domain."
-  - question: "How long until I see results?"
-    answer: "First replies arrive in 3-7 days from the first send (assuming the infrastructure is warm). A meaningful read on whether the offer + ICP combo is working usually emerges by week 3. If an agency tells you 3 months, that's a sign their setup is slow, not that outbound is slow. The fastest pilots launch in under a week."
-  - question: "Are 'guaranteed meetings' contracts a good deal?"
-    answer: "Usually no. Guaranteed-meeting models incentivize the agency to book any meeting that fits the technical definition, even unqualified ones. You end up with a calendar full of vendor calls, intern conversations, and 'I just took the call to be polite' coffee chats. Pay for pipeline, not for calendar invites."
-  - question: "Why is BleedAI on this list, isn't this biased?"
-    answer: "Yes, we're biased, we wrote the article. We tried to mitigate that by (a) ordering alphabetically with no #1 ranking, (b) calling out where we're a worse fit than competitors (small deal size, scrappy founders who should build in-house), and (c) using only publicly-verifiable claims about competitors instead of trash-talk. If you spot something we got wrong, email us and we'll fix it."
-  - question: "What's the single biggest red flag when evaluating a cold email agency?"
-    answer: "They can't tell you what infrastructure they'll send from. If an agency dodges the 'whose domain am I sending from' question, walk. The other big one: agencies that quote reply rate without distinguishing it from positive reply rate. A 15% reply rate where 90% of replies are 'unsubscribe' is worse than a 3% reply rate where every reply is a real conversation."
+  - question: "How do I pick a cold email agency that won't burn my domain?"
+    answer: "Ask whose name the sending domains are registered in and what happens to them when you leave. A good agency never sends from your main domain, it uses separate ones bought for the job. In December 2026 Belkins, OutreachBloom and Growth Engine X say in writing that the client keeps the domains, and SalesBread says the client should always own them."
+  - question: "How much does a cold email agency cost in 2026?"
+    answer: "Published prices for done-for-you cold email run from $1,499 a month (Outbound System's smallest plan) to $11,500 a month (OneAway's largest), read on 23 December 2026. Most agencies that publish a price start between $2,400 and $5,000 a month. Belkins also sells by the appointment, from $750 each in a package of ten plus $1,500 setup."
+  - question: "Which cold email agency can show real reply rate data?"
+    answer: "Three of the twelve publish a rate across their own campaigns: Belkins 0.45% of emails sent in 2025, OneAway 1.24% of emails sent, and Sales.co 0.70% of people emailed. Belkins also splits its rate by industry. Ours at BleedAI is 1.9% of about 120,000 people emailed between April and December 2026, or 1.6% without our best campaign."
+  - question: "What is a normal reply rate for cold email in 2026?"
+    answer: "Published averages run from 0.45% (Belkins, per email sent) to 3.43% (Instantly, per email sent by all its users). Smartlead's median user gets a reply from 0.74% of the people contacted. Interested replies are rarer: OneAway reports 0.17% of emails and Sales.co 0.24% of people."
+  - question: "What are the alternatives to OneAway?"
+    answer: "The closest on price are Sales.co ($2,500 a month, or $4,500 for a 90 day pilot), OutreachBloom (from $2,400) and Outbound System (from $1,499). All three sell cold email as a service of its own, publish the price and run month to month, while OneAway starts with three months."
+  - question: "Are guaranteed meetings a good deal?"
+    answer: "Only if the contract says what counts as a meeting: the job title, the company size, and that the person showed up. Without that you pay for a full calendar and not for buyers."
+  - question: "Is BleedAI on this list?"
+    answer: "Yes, on the last row and not ranked, because we wrote the scoring. We get two of the four points. We miss the price, which is changing, and domains: ours stay with us unless we set them up in your name."
 ---
 
-<div class="not-prose my-6 p-5 sm:p-6 rounded-2xl border border-[#B1130F]/30 bg-gradient-to-br from-[rgba(177,19,15,0.10)] via-[rgba(177,19,15,0.04)] to-transparent">
-  <div class="text-xs font-semibold tracking-wider uppercase text-[#B1130F] mb-2">TL;DR</div>
-  <ul class="space-y-2 text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-    <li>• <strong class="text-[var(--text-primary)]">Most "Best Cold Email Agency" articles are affiliate roundups.</strong> We're an agency on the list, we said so up front instead of hiding it.</li>
-    <li>• <strong class="text-[var(--text-primary)]">The 7 we cover:</strong> Belkins, BleedAI, CIENCE, Cleverly, Martal Group, OneAway, SalesRoads. Alphabetical, not ranked.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Real 2026 benchmarks:</strong> 3.43% avg reply rate (Instantly), top quartile 5.5%+, 48% of senders never follow up.</li>
-    <li>• <strong class="text-[var(--text-primary)]">The single biggest variable</strong> isn't copy, it's whose domain the agency sends from. Most "cheap" agencies cook your primary domain.</li>
-    <li>• <strong class="text-[var(--text-primary)]">If you can pilot before committing, do it.</strong> Three agencies on this list offer it. The other four don't.</li>
-  </ul>
+*Every price and term was read on the agency's own site on 23 December 2026.*
+
+This is a list of cold email agencies written by a cold email agency. So everything on it can be checked, in about [ten minutes per agency](#ten-minutes-per-agency).
+
+We didn't choose the starting list. In November and December we put [the 20 questions a small company asks when it wants outside help](/blog/ai-search-citation-study-2026/) to ChatGPT, Claude, Perplexity and Google's AI, five times over, which makes 400 answers. The twelve agencies here were all recommended in them, and they all still sell cold email. We scored each one on four things you can look up yourself.
+
+"Best" here means easiest to check before you sign. I can't tell you whose emails are better written, and neither can anyone else who hasn't paid all twelve.
+
+## The short answer
+
+- **You want to know everything before you talk to anyone:** Belkins. It's the only one that publishes a price, a term, who keeps the domains and its own reply rate.
+- **You want to start small and leave when you like:** OutreachBloom at $2,400 a month or Outbound System at $1,499, both without a minimum term.
+- **You like seeing the numbers:** OneAway or Sales.co. Both print how many emails they sent and how many people answered.
+- **Your buyers pick up the phone and ignore email:** SalesRoads.
+- **You'd be happier on LinkedIn:** Cleverly or SalesBread.
+
+## The board
+
+One point each for: a published price for a plan with cold email in it, a published minimum term, saying in writing that you keep the domains, and publishing the reply rate across their own campaigns.
+
+<div style="overflow-x:auto">
+
+| Agency | Points | Price they publish | Shortest commitment | Who keeps the domains | Their own reply rate |
+|---|---:|---|---|---|---|
+| **Belkins** | 4 | [From $5,000 a month](https://belkins.io/blog/belkins-vs-salesroads), or from $750 an appointment | Retainer: 6 months, way out at month 3. By the appointment: none | [You do](https://belkins.io/blog/belkins-vs-salesroads) | [0.45%](https://belkins.io/blog/cold-email-response-rates) |
+| **OneAway** | 3 | [$3,250, $6,200 or $11,500 a month](https://oneaway.io/services/done-for-you) | 3 months | Not on its list of what you keep | [1.24%](https://oneaway.io/blog/cold-email-reply-rates) |
+| **OutreachBloom** | 3 | [From $2,400 a month](https://outreachbloom.com/pricing) | Monthly | [You do](https://outreachbloom.com/cold-email-agencies) | Not found |
+| **Sales.co** | 3 | [$2,500 a month, or $4,500 for 90 days](https://sales.co/pricing) | Monthly | Not found | [0.70%](https://sales.co/llms.txt) |
+| **SalesBread** | 3 | [$3,000 a month plus a setup fee](https://salesbread.com/10-questions-to-ask-before-choosing-a-cold-email-agency/) | Monthly | [You should, it says](https://salesbread.com/10-questions-to-ask-before-choosing-a-cold-email-agency/) | Only for LinkedIn |
+| **CIENCE** | 2 | [$2,499 a month plus $1,750 or more a rep](https://www.cience.com/pricing/) | Monthly | Not found | Not found |
+| **Outbound System** | 2 | [$1,499, $2,499 or $3,999 a month](https://outboundsystem.com/pricing) | 10 working days' notice | Not found | Not found |
+| **SalesRoads** | 2 | [$11,950 every 4 weeks](https://salesroads.com/pricing/) | None | Not found | Not found |
+| **Cleverly** | 1 | [LinkedIn only, $397 to $997](https://www.cleverly.co/faq) | Monthly | Not found | Not found |
+| **Growth Engine X** | 1 | Not published | Not found | [You do](https://coldoutbound.com/) | Not found |
+| **Leadium** | 1 | Not published | [Monthly](https://www.leadium.com/pricing) | Not found | Not found |
+| **Martal Group** | 1 | [By quote](https://martal.ca/pricing/) | 3 month pilot | Not found | Not found |
+| *BleedAI (us, not ranked)* | *2* | *Changing now, ask us* | *Monthly* | *We do, unless we set them up in your name* | *1.6% to 1.9%, below* |
+
 </div>
 
-Every "Best Cold Email Agencies" article online is one of two things: an affiliate roundup written by a content site that has never run a single campaign, or a vendor blog ranking its own company #1 with a straight face. Both are useless when you're about to spend $3K-$30K on the wrong agency.
+"Not found" means we couldn't find it on their site on 23 December 2026. They may tell you on a call. A low score says nothing about the work, only about how much you'll have to ask.
 
-This is the second kind, yes, **BleedAI is on this list**. We're listing ourselves alphabetically, no rank, and we'll tell you where we're the wrong choice. The goal of this guide isn't to sell you BleedAI. It's to help you not waste budget on the wrong agency, like most of our clients did before they found us.
+## How to pick one that won't burn your domain
 
-If you're in a rush, the TL;DR above has the punchline. If you want the homework, keep reading.
+If somebody sends a few thousand cold emails from yourcompany.com and enough people mark them as junk, your invoices and your replies to customers start going to junk too, and it can take months to repair. That's what burning a domain means.
 
-## How we picked these agencies
+A decent agency never touches your main domain. It buys separate ones that look like yours, warms them for two to four weeks and sends from those. I'd now assume that of anybody on this page. The question that still separates them is what happens on the day you leave.
 
-We started with the ~40 cold email agencies that B2B founders most commonly evaluate (based on Clutch listings, G2 categories, and our own client intake calls, clients tell us who else they were considering, which is informative).
+If the domains are in the agency's name, the next agency starts the warm-up from zero. Three of the twelve say in plain words that you keep them: Belkins, OutreachBloom and Growth Engine X. SalesBread says it as a rule for everybody: "[The agency should NEVER own your domain](https://salesbread.com/10-questions-to-ask-before-choosing-a-cold-email-agency/)." OneAway, Sales.co, CIENCE and Outbound System all write articles telling you to ask who owns them, and we couldn't find their own answer.
 
-From there we narrowed to the 7 that:
+## Ten minutes per agency
 
-- Have been operating for **at least 2 years** (excludes most of the "we launched in February 2026" types that won't survive)
-- Are **at least somewhat transparent** about their model and pricing (public website, no "request quote for everything")
-- Have **identifiable client outcomes**, real case studies, not just testimonials with first names redacted
-- Cover **different price/service tiers** so the list is actually useful (no point in seven identical $4K/mo Done-For-You agencies)
+You can find out most of what matters before you talk to anyone. We did the first eight minutes of this with all twelve, and it works on any agency that isn't here.
 
-What we **didn't** measure:
+**Minutes 1 and 2: price and term.** Look for a pricing page. Eight of the twelve print a price for cold email. If yours doesn't, write them one line before you book anything: "What does it cost a month, and how long am I tied in?" If all you get back is a calendar link, expect the same after you've signed.
 
-- Self-reported "client satisfaction" scores (everyone says 95%+)
-- Awards (they're paid for)
-- Social media follower counts (you can't email someone with a TikTok)
+**Minutes 3 and 4: the domains.** Search Google for `site:theiragency.com who owns the domains`. You'll often find an article of theirs telling you to ask exactly that. See whether they answer it for themselves.
 
-**Disclosure:** BleedAI is one of the 7. We tried to compensate by being more critical of ourselves than the others, specifically calling out where we're a poor fit. If you spot something inaccurate about a competitor, email us and we'll correct it.
+**Minutes 5 and 6: the reviews.** Skip the star rating. Every agency here that has one on Clutch is between 4.2 and 5. Look at how many reviews there are and how old the newest is, then read the two worst.
 
-## The state of cold email in 2026
+<div style="overflow-x:auto">
 
-A snapshot of what's actually happening in inboxes this year (with sources):
+| On Clutch | Rating | Reviews | Newest |
+|---|---:|---:|---|
+| [Belkins](https://clutch.co/profile/belkins) | 4.9 | 234 | Jul 2026 |
+| [CIENCE](https://clutch.co/profile/cience-technologies) | 4.2 | 142 | Sep 2024 |
+| [Martal](https://clutch.co/profile/martal-group) | 4.8 | 111 | Nov 2026 |
+| [Leadium](https://clutch.co/profile/leadium) | 5.0 | 91 | Dec 2026 |
+| [Cleverly](https://clutch.co/profile/cleverly) | 4.2 | 86 | Aug 2026 |
+| [SalesRoads](https://clutch.co/profile/salesroads) | 4.9 | 69 | Sep 2026 |
+| [Outbound System](https://clutch.co/profile/outbound-system) | 5.0 | 8 | Apr 2026 |
+| [OutreachBloom](https://clutch.co/profile/outreachbloom) | 4.9 | 5 | Dec 2026 |
+| [Sales.co](https://clutch.co/profile/salesco) | 4.4 | 5 | Sep 2026 |
+| [OneAway](https://clutch.co/profile/oneaway) | 5.0 | 4 | Aug 2026 |
+| *[BleedAI](https://clutch.co/profile/bleed-ai) (us)* | *5.0* | *5* | *Dec 2026* |
 
-- **Platform-wide average reply rate: 3.43%**, across 1.6M+ accounts on Instantly in 2026 ([source](https://instantly.ai)). Down from ~5% in 2023.
-- **Top quartile: 5.5%+** | **Top 10%: 10.7%+**, the gap between average and elite has widened, which means the meta has shifted from "send more" to "send smarter."
-- **Industry split:** Legal Services replies at ~10% (highest), SaaS/Software at 1.9-3.5% (lowest). If you're in SaaS expecting 10% reply rates, the math ain't mathing.
-- **5% of cold email senders personalize every email.** The other 95% are doing `{{first_name}}` and calling it strategy.
-- **58% of replies come from the first email; 42% from follow-ups.** Yet **48% of senders never send a follow-up at all.** Free money on the table.
-- **67% of B2B sending domains have at least one critical authentication error**, per MailDeck's 2026 audit of 1,000+ domains. Most of those got there from running cold outbound on a primary domain that wasn't set up for it.
-- **The "100 emails/day per inbox" rule is dead.** Real warming data shows 30-50/day is the safer ceiling for established domains in 2026. Anyone telling you to send 300/day from a single mailbox wants to burn your domain and move on to the next client.
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Reply rate is a vanity metric without its sibling: <strong style="color:var(--text-primary)">positive reply rate</strong>. A "15% reply rate" where 90% of replies are unsubscribes is worse than a 3% reply rate where every reply is a real conversation. Always ask for both.</p>
 </div>
 
-<div class="not-prose" style="margin:1.75rem 0;padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(177,19,15,0.25);background:rgba(177,19,15,0.05)">
-  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#B1130F">
-    <span style="font-size:1rem">📌</span> Translation
-  </div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.65">The agencies that will still be standing in 2027 are the ones that <strong style="color:var(--text-primary)">took targeting seriously when everyone else was bragging about volume</strong>. If an agency leads with "we send 10K emails/day", that's a 2022 pitch.</p>
+Read on 23 December 2026. "Newest" is the newest review we saw there. SalesBread and Growth Engine X have no profile where we looked. Four or five reviews, ours included, tell you that a few clients were happy enough to write one. Two hundred tell you what usually happens. An old newest review is a question to ask, and with CIENCE there's a reason to ask it, because the company has changed hands.
+
+**Minutes 7 and 8: one result.** Open one case study and see whether it names the client. Then go to that client's own site and check that it exists and sells what the story says. Some of these you can check today: Belkins with [CustomChannels](https://belkins.io/blog/best-cold-email-agencies) (115 appointments in nine months), CIENCE with [Learning Ally](https://www.cience.com/case-studies/learning-ally) (over 60 in four months), Martal with [Website Closers](https://martal.ca/case-studies/website-closers/) (880 meetings in three years). If every story is about "a leading software company", ask for one name.
+
+**Minutes 9 and 10: write to them as a buyer.** Use their contact form and ask something that needs a thought: "We sell this to these people. When would cold email not work for us?" Then see how long the answer takes, whether it answers the question, and who signed it. You're about to pay them to write to strangers for you, so this is a fair sample.
+
+Do the same to us. You'll find five reviews, three of them marked as verified, and a price that's changing.
+
+## Five questions for the call
+
+Whoever it's with, I'd ask these:
+
+1. Whose name are the sending domains in, and do I keep them?
+2. Across all your clients this year, how many people did you email and how many answered with interest?
+3. What counts as a meeting, and who decides?
+4. What did you stop doing this year because it didn't work?
+5. If I leave after 90 days, what exactly do I get in the handover?
+
+The fourth one is my favourite. Someone who runs campaigns every day has a long answer to it, and someone who only sells them has to think.
+
+## What the money buys
+
+Five of the twelve publish enough to work it out, using their own averages:
+
+<div style="overflow-x:auto">
+
+| Agency | A month | What its own numbers suggest | Each |
+|---|---:|---|---:|
+| OneAway, smallest plan | $3,250 | About 34 interested replies (20,000 emails at 0.17%) | $96 |
+| SalesBread | $3,000 | 20 qualified leads, which it promises | $150 |
+| Sales.co | $2,500, or $1,500 on its 90 day pilot | About 14 interested replies (10,000 emails, one for every 692) | $173, or $104 on the pilot |
+| Belkins, by the appointment | varies | An appointment | $750 and up |
+| Martal | about $8,000 | [7 to 10 booked meetings](https://martal.ca/pricing/), its own example | $800 to $1,140 |
+
 </div>
 
-## What separates a good cold email agency from a bad one
+Don't read down the last column as if it were one thing. An interested reply is somebody saying "sure, send it", and most of those never become a meeting. That's why a meeting costs so much more. The use of this table is on a call: ask them which of the two they're counting.
 
-There are five things that matter. Most agencies are dishonest about at least two of them.
+We're not in the table. Our price covers LinkedIn and articles as well, so I can't split out the email part. About 3 to 5 in every 1,000 people we email come back interested, so you can start the sum yourself.
 
-<div class="not-prose" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.06)">
-  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#ef4444">
-    <span style="font-size:1rem">⚠️</span> The Critical Question
-  </div>
-  <p style="margin:0 0 0.5rem 0;color:var(--text-primary);font-size:1.1rem;font-weight:600;line-height:1.5"><em>"Whose domain are you sending from?"</em></p>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.65">If the agency can't give you a straight answer in 10 seconds, or wants to send from <strong style="color:var(--text-primary)">your primary domain</strong>, walk away. One bad campaign permanently damages your business email deliverability.</p>
-</div>
+## Reply rates, from the few who publish them
 
-**1. Whose domain are you sending from?** 🚩
-The single most important question. Reputable agencies own and warm their own secondary domains (e.g. `getyourcompany.com`, `yourcompany.io`) and send from those. If anyone wants to send from your primary domain (`yourcompany.com`), walk away. One bad campaign permanently damages deliverability.
+![Bar chart of published reply rates. Per email sent: Instantly users 3.43%, OneAway 1.24%, Belkins 0.45%. Per person emailed: BleedAI 1.6% with its best campaign left out, Smartlead median user 0.74%, Sales.co 0.70%.](/images/blog/cold-email-agencies-reply-rates.webp)
 
-**2. Reply rate vs. positive reply rate.**
-"15% reply rate" sounds great until you find out 90% of replies are "unsubscribe" or "stop emailing me." Always ask: *what's the positive reply rate?* If they don't track it, that's a tell.
+You can't rank these against each other, because some divide by emails and some by people. Instantly and Smartlead aren't agencies either. They're sending tools reporting on their own users, which is the nearest thing to an average anybody prints. A campaign that sends three emails to each person looks about three times worse when you count per email. OneAway's plans allow two emails a person, so its 1.24% could be close to 2.5% counted our way, and that would put it ahead of us.
 
-**3. Targeting layer.**
-The agencies that win in 2026 spend more time on signals (hiring intent, funding events, tech-stack changes, executive moves) than on email copy. If an agency leads with their "AI-powered email copywriting," they're optimizing the wrong layer.
+Ours is on there because it would be cheap to ask everyone else for theirs and hide our own. Between April and December 2026 we emailed about 120,000 people, for clients and for ourselves. 1.9% sent back something a human wrote, and 0.5% were interested. Our best campaign lifts that. Leave it out, which is what the chart does, and it's about 112,000 people, 1.6% and 0.3%. The word interested is decided by our own software. We checked 45 of those replies by hand and about nine in ten were right. We wrote up [what comes back from a cold email](/blog/what-people-reply-to-cold-emails/) separately, and most of it isn't from a person at all.
 
-**4. Pilot availability.**
-The good ones are confident enough to offer a small paid (or sometimes free) pilot. The mediocre ones lock you into a 6-12 month minimum. Confidence shows up in contract length.
+If an agency promises you 10% or 15% before it has seen your list, ask it in writing how many people it emailed this year and how many of them answered.
 
-**5. Transparent reporting.**
-Look for: positive reply rate, qualified meetings booked, pipeline generated, opportunities-to-meeting ratio. Not just opens (Apple Mail Privacy Protection killed open rates as a useful metric in 2021).
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Most agencies fail criteria <strong style="color:var(--text-primary)">#2 and #4</strong>. They quote reply rate without positive reply rate, and they require 6-12 month commitments with no pilot. If you find an agency that gets #1, #2, and #4 right, you've already eliminated ~80% of the market.</p>
-</div>
-
-## The 7 best cold email agencies in 2026
-
-Alphabetical. There's no "best", different agencies fit different businesses. We've called out where each one shines and where it doesn't.
-
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=belkins.io&sz=128" alt="Belkins logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
-</div>
+## The agencies, one at a time
 
 ### Belkins
 
-**Best for:** Enterprise sales teams that want booked appointments as the primary deliverable and have $5K-$15K/mo to spend.
-
-**Approach:** Boutique appointment-setting. Full-service: list research, outreach, meeting booking, and CRM integration. Multi-channel (email + LinkedIn). Long-standing operation with a broad case-study library.
-
-**Pricing:** Custom, typically $5K-$15K/mo. Public claim: "$2B+ in client pipeline generated."
-
-**Owns warm infrastructure:** Yes.
-
-**Real talk:** Belkins is the safest, most boring choice for enterprise. They'll do exactly what enterprise SDR teams expect, book meetings, hand off cleanly, report consistently. Boring is good when you're a Fortune 5000 marketing director and your job is to not break things. **Not for** founders without a sales process to absorb a meeting-rich pipeline. You'll book meetings and have nobody to take them.
-
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="/images/bleed-ai-logo.svg" alt="BleedAI logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
-</div>
-
-### BleedAI (us)
-
-**Best for:** B2B SaaS, agencies, consultancies, and services businesses with $5K+ LTV that want a try-before-you-buy path before a real commitment.
-
-**Approach:** AI-first signal-based outbound. We source prospects against buying triggers (hiring intent, tech adoption, growth indicators), not static firmographic lists. Campaigns launch from our pre-warmed infrastructure. We test 2-3 offer angles in the first month to find what resonates before scaling.
-
-**Pricing:** Public at [bleedai.com/pricing](https://bleedai.com/pricing): $495 a service a month, every 4th service free, month to month, minimum 4 services (one of them free). Your first build is free (bleedai.com/free-build).
-
-**Owns warm infrastructure:** Yes.
-
-**Real talk:** We exist because every B2B founder we talked to had been burned by an agency that scaled volume before validating the offer. Our default starting point is a free first build: one finished piece of work, so you can judge us on real work before you pay. **Not for:** companies with LTV under $3K (the unit economics don't work), founders who already have an in-house SDR team firing on all cylinders, or anyone who wants meetings booked without input on the offer/messaging. We're collaborative, not turnkey.
-
-<div class="not-prose" style="margin:1rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Every service is priced the same and can be swapped month to month, so you move budget to whatever is producing conversations. <em>No 12-month lock-in, and no contract to escape when something is not working.</em></p>
-</div>
-
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=cience.com&sz=128" alt="CIENCE logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
-</div>
-
-### CIENCE
-
-**Best for:** Mid-market and enterprise teams that want high-volume, tech-enabled SDR-as-a-Service across multiple channels.
-
-**Approach:** Tech-stack-heavy outbound combining proprietary data, AI tooling, and human SDRs. Built for scale, running outreach across email, LinkedIn, phone, and display simultaneously.
-
-**Pricing:** Generally $6K-$15K/mo+, multi-month commitments. Strong reporting infrastructure.
-
-**Owns warm infrastructure:** Yes.
-
-**Real talk:** CIENCE is the "we have a process for everything" agency. If you're already running a sales org and need an outsourced extension that plugs into your CRM cleanly, they're good. **Not for** early-stage teams. You'll be paying for organizational overhead you don't need. The reporting suite is overbuilt if you just want "more pipeline."
-
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=cleverly.co&sz=128" alt="Cleverly logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
-</div>
-
-### Cleverly
-
-**Best for:** Smaller B2B companies, solopreneurs, and agencies with a clear, simple offer and budget under $3K/mo.
-
-**Approach:** Productized subscription-style outreach focused on LinkedIn and email. Tiered packages with set monthly volumes. Lower-touch, higher-velocity.
-
-**Pricing:** Roughly $1.5K-$2.8K/mo depending on tier.
-
-**Owns warm infrastructure:** Varies, verify before signing.
-
-**Real talk:** Cleverly is the "I just want this running" option. If your offer is clear, your ICP is obvious, and you don't need an agency to help you figure out positioning, it's the cheapest credible option here. **Not for** founders who haven't validated their offer yet, a low-touch agency can't tell you your messaging is broken. They just send what you give them.
-
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=martal.ca&sz=128" alt="Martal Group logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
-</div>
-
-### Martal Group
-
-**Best for:** B2B SaaS and tech companies that want a full-funnel outsourced sales development partner, not just outbound.
-
-**Approach:** Combines outbound prospecting with inbound nurturing, account-based marketing, and SDR-to-AE handoff. Multi-channel (email + LinkedIn + phone). Often positioned as an extension of an in-house sales team.
-
-**Pricing:** Typically $4K-$10K/mo, longer commitments.
-
-**Owns warm infrastructure:** Yes.
-
-**Real talk:** Martal is for teams that want a true partner, not a vendor. The engagements are deeper and more integrated than most. **Not for** founders who want a 30-day pilot to test the waters, Martal works best with companies that can commit and integrate, not validate.
-
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=oneaway.io&sz=128" alt="OneAway logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
-</div>
+The biggest name here and the most open about itself. In 2025 it sent 7.5 million cold emails for clients, published a 0.45% reply rate from them and broke it down by industry, which takes some nerve. You get email, LinkedIn and calls, a price from $5,000 a month and a six month agreement with a way out at month three. If you've never tried outbound that's a big first bet, and its other plan suits you better: ten appointments at $750 each plus $1,500 to set up, with no long contract.
 
 ### OneAway
 
-**Best for:** B2B SaaS specifically, with a focus on per-lead channel routing (email vs. LinkedIn based on inbox provider).
+Cold email first, with LinkedIn on its two bigger plans and no cold calling. It publishes its prices to the dollar, says it's not for you if you need calling or a fixed number of meetings, and names a result you can check ([Fullenrich, 102 opportunities](https://oneaway.io/case-study/fullenrich)). Ask about the domains, because its list of what you keep doesn't mention them.
 
-**Approach:** Productized service emphasizing rigorous metric definitions and transparency. Public client outcomes (e.g., one case study cites 102 opportunities and $2M raised). Defines "qualified meeting" strictly, booked + ICP-fit + attended.
+If you like the model but not the three months, look at Sales.co, OutreachBloom and Outbound System.
 
-**Pricing:** Per public claims, transparent productized tiers. Self-reports 1.24% average reply rate across 1.5M+ emails sent.
+### OutreachBloom
 
-**Owns warm infrastructure:** Yes.
+From $2,400 a month, monthly, and you keep the domains. Its homepage now leads with getting companies recommended by AI search, with cold email as one of four services, so ask who will run yours.
 
-**Real talk:** OneAway and BleedAI are the most similar agencies on this list, both lean into productized models and transparent metrics. They've built strong methodology around metric definitions. **Not for** non-SaaS businesses (they say so themselves) or teams that want a generalist outbound shop.
+### Sales.co
 
-<div class="not-prose" style="margin-top:3rem;margin-bottom:0.75rem">
-  <img src="https://www.google.com/s2/favicons?domain=salesroads.com&sz=128" alt="SalesRoads logo" width="56" height="56" style="border-radius:12px;background:#fff;padding:6px;border:1px solid rgba(0,0,0,0.08);display:block" loading="lazy" />
-</div>
+$2,500 a month, or $4,500 for a 90 day pilot, which works out at $1,500 a month. It reports that 0.70% of 730,888 people replied and 0.24% were interested, for May to November 2026. [Three of its case studies](https://sales.co/customers) name the client and the rest don't.
+
+### SalesBread
+
+LinkedIn first with email beside it, $3,000 a month plus a setup fee, and a promise of 20 qualified leads a month or your money back. It says itself that there's a wait of three to five weeks to start.
+
+### CIENCE
+
+You're renting salespeople who call, email and message for you, with the software and a campaign team around them. The assets were [bought by graph8](https://www.cience.com/about-us/), so check that any review you read is about the company as it is now. One person outside the US and Europe comes to about $4,250 a month, before the setup fee and a bonus for results.
+
+### Outbound System
+
+The lowest published price here for cold email, from $1,499 for 15,000 emails, with 10 working days' notice to leave. It also sells AI calling and LinkedIn. Ask about the domains and ask for a client you can ring.
 
 ### SalesRoads
 
-**Best for:** Mid-market B2B companies in industries where decision-makers don't read cold emails, manufacturing, construction, healthcare admin, finance ops.
+Phone first, email second. $11,950 every four weeks for one rep, which is about $155,000 a year. That's far more than the others, but it buys a trained person on the phone all day. If you sell to plant managers or builders, it may be the only one here that works.
 
-**Approach:** Phone-forward outbound combined with email cadences. Higher dial-to-meeting conversion in industries where inboxes are less engaged.
+### Cleverly
 
-**Pricing:** Typically $5K-$10K/mo with phone seat-based pricing layered on.
+LinkedIn is what it's known for and the only service it prices. It also sells cold email, on a monthly retainer or by the meeting-ready lead, and shows no amount for either, so get that in writing. It was the name the AI assistants gave most often in our 400 answers, 65 of them.
 
-**Owns warm infrastructure:** Yes.
+### Growth Engine X
 
-**Real talk:** SalesRoads is the right pick when your buyer doesn't live in their inbox. For tech/SaaS buyers, phone is overkill (and often counterproductive). **Not for** founders selling to other software people, the phone channel matters less and the per-seat economics get expensive fast.
+Run by Eric Nowoslawski, who has taught a lot of this industry in public, us included. Everything it builds is yours when you leave. It wants a market of at least 40,000 contacts, doesn't publish a price, and offers a free test campaign to companies that qualify.
 
-## The big comparison table
+### Leadium
 
-| Agency | Best for | Pricing band | Owns warm domains | Pilot available | Channels |
-|---|---|---|---|---|---|
-| **Belkins** | Enterprise appointment-setting | $5K-$15K/mo | ✅ | ❌ | Email + LinkedIn |
-| **BleedAI** | B2B with $5K+ LTV | $495/service/mo, min 4 with 1 free ($1,485/mo) | ✅ | ✅ Free first build | Email + LinkedIn + SMS |
-| **CIENCE** | Mid-market multi-channel | $6K-$15K/mo+ | ✅ | ❌ | Email + LinkedIn + Phone + Display |
-| **Cleverly** | Subscription / low-touch | $1.5K-$2.8K/mo | ⚠️ Varies | ❌ | Email + LinkedIn |
-| **Martal Group** | Full-funnel SaaS partner | $4K-$10K/mo | ✅ | ❌ | Email + LinkedIn + Phone |
-| **OneAway** | SaaS-specific productized | Productized tiers | ✅ | ⚠️ Limited | Email + LinkedIn |
-| **SalesRoads** | Phone-heavy industries | $5K-$10K/mo | ✅ | ❌ | Phone + Email |
+Every agreement is month to month, and it says why in plain words. There's no price on the page, but its contact form starts the budget question at $2,500 to $3,500 a month, so I'd expect to pay at least that.
 
-## What this actually costs (the hidden numbers)
+### Martal Group
 
-Agency pricing pages don't tell you the full story. Here's what each tier really runs after you account for the infrastructure costs most agencies bill separately:
+Email, LinkedIn and phone together, more like borrowing part of a sales department. It starts with a three month pilot. The price is by quote, and [its own calculator](https://martal.ca/pricing/) shows about $96,000 for a year of two part time reps.
 
-| Tier | Base agency fee | + Infrastructure (domains, inboxes, warming) | Realistic monthly total |
-|---|---|---|---|
-| **Subscription / low-touch** (Cleverly) | $1.5K-$2.8K | $0-$500 (sometimes included) | ~$2K-$3.3K |
-| **Mid-market DFY** (Martal, CIENCE) | $3K-$8K | $500-$1,500 (usually included by good agencies) | ~$4K-$9K |
-| **Enterprise / per-meeting** (Belkins) | $5K-$15K+ or $300-$700/meeting | $1K-$2K (sometimes invisible) | ~$6K-$17K |
-| **Per-service monthly** (BleedAI) | $495 a service, min 2, every 4th free | Included | From $990/mo |
+## Where we fit, and where we don't
 
-<div class="not-prose" style="margin:1.75rem 0;padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.06)">
-  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#f59e0b">
-    <span style="font-size:1rem">💸</span> The Hidden Gotcha
-  </div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.65">Some agencies quote "$3K/mo" and then charge another <strong style="color:var(--text-primary)">$1,500/mo</strong> for "domain setup, warming, and Smartlead seats." Always ask one question before signing: <em>"Is infrastructure included in the price you just quoted?"</em></p>
-</div>
+We get two of our own four points. One we miss is the price. It's changing as this is written, so ask, and it's the first thing we'll tell you. The other is domains, and it's the one I'd care about most. By default we send from domains we bought and warmed. When you leave, those stay with us and your next agency starts the warm-up again. What you get for it is a start this week and not next month. If you'd rather own them, we set them up in your name and you take them with you, so ask for that at the start.
 
-## Red flags 🚩, when to walk away
+It's month to month. We put cold email next to LinkedIn, articles and AI search, and move the effort each month to whatever is bringing people in.
 
-The patterns to watch for, in rough order of how badly they signal an agency you should avoid:
+Pick somebody else if you need people on the phone (SalesRoads), if you want a big company with hundreds of reviews behind it (Belkins), if you want one channel run at very high volume (Growth Engine X), or if a customer is worth less than about $5,000 to you, because then I doubt any agency on this page pays for itself.
 
-| Red flag | Why it matters |
-|---|---|
-| **"We'll send from your primary domain"** | Domain destruction. One bad campaign and your transactional emails start landing in spam permanently. |
-| **"Guaranteed X meetings/month"** | Incentivizes the agency to book any meeting that fits the technical definition. Your calendar fills with junk. |
-| **"12-month minimum, no pilot"** | Confidence shows up in contract length. Agencies that need year-long lock-ins don't trust their own work. |
-| **Reply rate quoted without positive reply rate** | They either don't track it or know it's bad. Both are disqualifying. |
-| **Shared SMTP pools across clients** | Your sender reputation depends on every other client's behavior. If one of them spams, you all get throttled. |
-| **No real case studies, just testimonials with first names** | Real case studies have company names, numbers, and verifiable claims. "Sarah G. from a SaaS company" doesn't count. |
-| **Pricing is a "request a quote" black box for everything** | The agencies confident in their pricing publish it. The ones that aren't try to size you up first. |
+And if you haven't sold the thing yourself yet, don't hire any of us. Write to fifty people by hand first. An agency can send a good offer to more people, but it can't work out from the outside what your offer is. If you're weighing this against hiring someone, we worked out [what a salesperson costs next to an agency](/blog/sdr-agency-vs-in-house-sdr/).
 
-## Where BleedAI fits, and where we don't
+## Who we left out
 
-Since this is our blog, here's the honest version:
-
-<div class="not-prose" style="margin:1.5rem 0;display:grid;grid-template-columns:1fr;gap:1rem">
-  <div style="padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.05)">
-    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#22c55e">
-      <span style="font-size:1rem">✅</span> We're the Right Pick If
-    </div>
-    <ul style="margin:0;padding-left:1.25rem;color:var(--text-secondary);line-height:1.7">
-      <li>You sell B2B with <strong style="color:var(--text-primary)">LTV $5K+</strong> and have at least 20K prospects in your TAM</li>
-      <li>You want to <strong style="color:var(--text-primary)">validate the offer before scaling</strong>, not commit $30K to find out your messaging is broken</li>
-      <li>You value collaboration on offer/messaging strategy, not pure execution handoff</li>
-      <li>You want <strong style="color:var(--text-primary)">transparent, publicly-published pricing</strong> (no "hop on a discovery call to talk numbers")</li>
-    </ul>
-  </div>
-  <div style="padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.05)">
-    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#ef4444">
-      <span style="font-size:1rem">❌</span> We're the Wrong Pick If
-    </div>
-    <ul style="margin:0;padding-left:1.25rem;color:var(--text-secondary);line-height:1.7">
-      <li>Your LTV is <strong style="color:var(--text-primary)">under $3K</strong>, the unit economics don't justify our model</li>
-      <li>You already have a dialed in-house SDR org that just needs more volume, pick <strong style="color:var(--text-primary)">CIENCE</strong> or <strong style="color:var(--text-primary)">Martal</strong></li>
-      <li>You sell into industries where phone matters more than email (industrial, healthcare ops), pick <strong style="color:var(--text-primary)">SalesRoads</strong></li>
-      <li>You want a 6-month "set it and forget it" engagement, we test offer angles, which requires your input</li>
-    </ul>
-  </div>
-</div>
-
-Translation: **we're not the right fit for everyone**, and saying so up front is the cheapest filter both of us have. If we sound like a match, start with [a free first build](https://bleedai.com/free-build/), then it is $495 a service a month, month to month, every 4th service free.
-
-## Recommendations by your situation
-
-If you're trying to skip ahead, here's the punchline based on your business shape:
-
-| Your situation | Pick | Why |
-|---|---|---|
-| **B2B SaaS, $5K+ LTV, want to validate offer first** | BleedAI | Free first build, then month-to-month services + signal-based targeting + we test offer angles |
-| **Enterprise, need a steady meeting flow** | Belkins | Boring is good when you need consistent appointment delivery |
-| **Smaller team, clear offer, tight budget** | Cleverly | Cheapest credible productized option |
-| **Want a full-funnel SDR extension, not just outbound** | Martal Group | Multi-channel partner that integrates with your sales team |
-| **Mid-market with established sales ops** | CIENCE | Multi-channel tech stack + reporting depth |
-| **Your buyers live on the phone, not in inboxes** | SalesRoads | Phone-forward outbound for industries email doesn't reach |
-| **SaaS-specific with rigorous metric definitions** | OneAway | Productized, strict on "qualified meeting" definitions |
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">If your situation doesn't match any row above cleanly, that's usually a sign you should <strong style="color:var(--text-primary)">build outbound in-house</strong> first and revisit agencies later. The agencies on this list are great at execution, they're not great at figuring out your ICP for you.</p>
-</div>
-
-## How to actually pick one
-
-Five-step decision filter, in order:
-
-1. **Disqualify on infrastructure first.** Anyone wanting to send from your primary domain is out. Anyone using shared SMTP pools is out. *Don't negotiate on this.*
-2. **Match the price tier to your LTV.** If your LTV is $5K, a $10K/mo agency is mathematically going to lose you money for 6+ months even if they perform. The math has to math.
-3. **Test the contract length.** Ask for a 30-day or single-pilot option. The answer reveals the agency's confidence in their process. *Confidence shows up in contract length.*
-4. **Read one real case study.** Not the homepage testimonials. Ask for a case study with: industry, company size, campaign duration, sequences sent, reply rate, **positive** reply rate, qualified meetings booked, pipeline generated. If they can't produce that, decline.
-5. **Pilot, then scale.** No matter who you pick, start small. A pilot is the cheapest way to learn that the offer/ICP/messaging combination doesn't work yet.
-
-<div class="not-prose" style="margin:1.75rem 0;padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(59,130,246,0.3);background:rgba(59,130,246,0.06)">
-  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6">
-    <span style="font-size:1rem">🔑</span> The 30-Second Filter
-  </div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.65">If you only have time for one filter, ask the agency these two questions in order:</p>
-  <ol style="margin:0.75rem 0 0 1.25rem;padding:0;color:var(--text-secondary);line-height:1.8">
-    <li><em>"Whose domain am I sending from?"</em>, if they say <strong style="color:var(--text-primary)">yours</strong>, end the call.</li>
-    <li><em>"What's your positive reply rate, not just your reply rate?"</em>, if they don't have an answer, they don't track outcomes.</li>
-  </ol>
-  <p style="margin:0.75rem 0 0 0;color:var(--text-secondary);line-height:1.65">Those two questions disqualify ~60% of cold email agencies in under a minute.</p>
-</div>
-
-## Final thoughts
-
-The cold email agencies that will still be in business in 2027 are the ones solving the actual buyer problem: *who do I message, and why now?* The agencies that are just selling "more sends" are losing margin every quarter as inbox filters get smarter and buyers get more selective.
-
-If you take **one thing** from this guide, take this:
-
-<div class="not-prose" style="margin:1.5rem 0;padding:1.5rem;border-radius:14px;border:1px solid rgba(177,19,15,0.35);background:linear-gradient(135deg,rgba(177,19,15,0.08),rgba(177,19,15,0.02))">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#B1130F;margin-bottom:0.75rem">The Two Questions</div>
-  <p style="margin:0 0 0.5rem 0;color:var(--text-primary);font-size:1.05rem;line-height:1.55"><strong>1.</strong> <em>"Whose domain am I sending from?"</em></p>
-  <p style="margin:0;color:var(--text-primary);font-size:1.05rem;line-height:1.55"><strong>2.</strong> <em>"What's your positive reply rate, not just your reply rate?"</em></p>
-  <p style="margin:0.85rem 0 0 0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Their answers will tell you more in 30 seconds than any sales deck will in an hour.</p>
-</div>
-
-When you're ready to test what an AI-first, signal-based campaign looks like for your business, the lowest-friction starting point is a free first build, then $495 a service a month, month to month. *No 12-month lock-in, no domain risk, no vibes-based pricing.*
-
-Touch grass, look at the data, pick the agency that fits **your** business, not the one that ranked itself #1.
+ColdIQ was recommended too, but its homepage now leads with a data product. SalesHive leads with the phone, and so does SalesRoads. We kept one of the two and took SalesRoads because it prints its price. SalesHive's bigger plans include email, so ask both if you want callers. If we've got something wrong about your agency, email contact@bleedai.com with the page that shows it and we'll fix it.

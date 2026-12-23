@@ -217,7 +217,7 @@ export default function BookCall() {
                   <div className="flex items-center gap-1">
                     <span className="text-[var(--text-primary)] font-medium">Upwork</span>
                     <span className="text-[var(--text-muted)]">/</span>
-                    <span className="text-[var(--text-primary)] font-medium">5.0</span>
+                    <span className="text-[var(--text-primary)] font-medium">4.9</span>
                     <span className="text-yellow-500">★</span>
                   </div>
                 </div>
@@ -243,8 +243,7 @@ export default function BookCall() {
                   <div className="flex items-center gap-1">
                     <span className="text-[var(--text-primary)] font-medium">Techreviewer</span>
                     <span className="text-[var(--text-muted)]">/</span>
-                    <span className="text-[var(--text-primary)] font-medium">5.0</span>
-                    <span className="text-yellow-500">★</span>
+                    <span className="text-[var(--text-primary)] font-medium">Top agency 2026</span>
                   </div>
                 </div>
               </a>

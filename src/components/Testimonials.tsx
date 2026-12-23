@@ -43,7 +43,6 @@ type Wall = {
 };
 
 const wall: Wall[] = [
-  { pre: "Already seeing ", hl: "great value", post: " so thanks once more. That is fantastic, a great start.", name: "John Mumo", co: "JustGreatLawyers", av: { type: "logo", val: "/images/co-justgreatlawyers.png" } },
   { pre: "Great job, Taha! We can ", hl: "scale easily", post: " with this campaign. You're always great to work with.", name: "Jayanthi Raja", co: "Rebus AI", av: { type: "logo", val: "/images/co-rebusai.png" } },
   { pre: "Great job on the emails boss. I have a ", hl: "letter of intent coming from a big player!", post: "", name: "John Speights", co: "JAMS Media", av: { type: "initials", val: "JS" } },
   { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", av: { type: "photo", val: "/hunter-owens.jpg" } },

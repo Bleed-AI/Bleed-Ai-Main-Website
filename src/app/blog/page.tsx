@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { generateMetadata as buildMeta } from '@/lib/seo';
-import { getAllPosts } from '@/lib/blog';
+import { getAllPosts, lastChanged } from '@/lib/blog';
 import Navigation from '@/components/Navigation';
 import BackgroundOrbs from '@/components/BackgroundOrbs';
 import Footer from '@/components/Footer';
@@ -70,7 +70,10 @@ export default function BlogIndexPage() {
 
                   <div className="flex-1 flex flex-col p-6">
                     <div className="flex items-center gap-3 text-xs text-[var(--text-muted)] uppercase tracking-wider mb-3">
-                      <time dateTime={post.date}>{formatDate(post.date)}</time>
+                      <time dateTime={lastChanged(post)}>
+                        {lastChanged(post) !== post.date ? 'Updated ' : ''}
+                        {formatDate(lastChanged(post))}
+                      </time>
                       <span className="w-1 h-1 rounded-full bg-[var(--text-muted)]" />
                       <span>{post.author}</span>
                     </div>

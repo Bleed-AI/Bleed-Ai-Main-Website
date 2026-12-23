@@ -1,8 +1,8 @@
 ---
 title: "How Long Should a Cold Email Be? We Found a Cliff at Microsoft"
-excerpt: "We sent six email bodies from 54 to 173 words to a seed panel. Gmail did not care. Outlook went from 90% inbox at 58 words to 0% at 173. Here is the data, the caveats, and how to cut your own email under the line."
+excerpt: "We sent our pitch at different lengths to 84 test inboxes. Gmail didn't care. On the Microsoft 365 ones, our 54 word version reached 85% of inboxes and the 84 word one 9.5%. Here is the data, the results that disagree with us, and a counter for your own email."
 metaTitle: "How Long Should a Cold Email Be? Microsoft Spam Data"
-metaDescription: "Our placement tests: 58 words landed 89.8% in Microsoft inboxes, 173 words 0%. Check if your list is Microsoft-heavy and cut your email to fit."
+metaDescription: "Our 1 September 2026 test on 84 inboxes: the same pitch reached 85% of Microsoft inboxes at 54 words and 9.5% at 84. See the data and count your own email."
 keywords:
   - how long should a cold email be
   - cold email length
@@ -12,232 +12,183 @@ keywords:
   - inbox placement test
 banner: "/images/blog/cold-email-length-microsoft-spam.png"
 date: "2026-10-31"
+updated: "2026-12-23"
 author: "Taha Anwar"
 noindex: false
 faqs:
   - question: "How long should a cold email be in 2026?"
-    answer: "If a real share of your list sits on Microsoft 365, keep every step under about 77 words, counting the greeting and the signature. In our placement tests, 54 and 58 word emails landed 85% to 90% in Microsoft inboxes, 77 words landed 56%, and 84 words landed 9.5%. Gmail showed no relationship to length across the same range, so shorter costs you nothing there."
+    answer: "Aim for about 65 words, counting the greeting and the signature, and try hard not to go over 77 if 30% or more of your list uses Microsoft 365. In our placement test on 1 September 2026, our pitch reached 85% of Microsoft 365 test inboxes at 54 words and 9.5% at 84 words. Gmail showed no link to length."
   - question: "Does email length affect Gmail deliverability?"
-    answer: "Not in our tests. Across six bodies from 54 to 173 words, Google seed inboxes landed between 79.6% and 98.5% with no pattern by length. The differences we did see at Google came from wording and formatting. Sending the same body as plain text instead of HTML lifted Google from 92.1% to 98.4%."
+    answer: "Not in our test. Six emails from 54 to 173 words reached between 81% and 98.5% of Google test inboxes, with no pattern by length. Sending the same words as plain text instead of HTML did help at Google: 92.1% to 98.4%."
   - question: "Why are my cold emails going to spam in Outlook but not Gmail?"
-    answer: "Length is the first thing to check. When we split seven of our own tests of the real copy by provider, Google was 98% to 100% inbox on every one and Microsoft was 0% on every one, from the same mailboxes in the same hour. The emails were around 170 words. Cutting the same content to 54 words brought Microsoft back to 85%. Domains, authentication, HTML, our brand name and the call to action were each tested and ruled out."
+    answer: "If SPF, DKIM and DMARC pass and your domains aren't new or damaged, check the length. Our own 173 word email reached 95% of Google test inboxes and none of the Microsoft ones, from the same mailboxes on the same day, with every authentication check passed. Cutting the pitch to 54 words brought Microsoft to 85%."
   - question: "How do I know what share of my list uses Microsoft 365?"
-    answer: "Look up the MX record of each domain on your list. If it ends in mail.protection.outlook.com, that company's mail runs on Microsoft. If you send through Instantly, each lead carries an esp_code field that does this for you. Count anything you cannot classify as Microsoft risk, because an unknown that turns out to be Microsoft is a silent loss."
+    answer: "Look up the MX record of each company's domain. If it ends in mail.protection.outlook.com or mx.microsoft, their mail runs on Microsoft. If you send through Instantly, each lead already carries this in a field called esp_code, where 2 is Microsoft."
   - question: "Do shorter cold emails get fewer replies?"
-    answer: "Not in our data. Across 24 clean same-time A/B tests covering about 37,000 people, the shorter and longer variants replied at 0.62% and 0.66%, which is no real difference. What did change was reply quality: bare 20 to 30 word questions drew mostly no-thanks replies. Keep the line that says what you offer and cut the scaffolding around it."
-  - question: "Does the signature count toward the word limit?"
-    answer: "Yes. Most sending tools render the signature inside the body, so the filter sees it. Ours is 5 words and it was missing from every count we took before September 2026. Count every follow-up step too. One of our second emails rendered to about 97 words and nobody had checked it."
-  - question: "Is the 77 word limit a hard rule for every sender?"
-    answer: "No. It is what our seed panel showed for our mailboxes and our copy on one day in September 2026. A different sender ran an email of about 145 words through a real placement test and landed 94.4% at Microsoft. Treat the number as a strong default, then run a placement test on your own email from your own domains before you trust any length."
+    answer: "No difference in our data. In 24 A/B tests on about 37,000 people, 0.62% answered the shorter email and 0.66% the longer one, counting every human reply. What changed was the kind of reply. A very short question with no offer in it brought mostly polite no's."
+  - question: "Is 77 words a hard rule?"
+    answer: "No. It is what one test panel showed for our mailboxes and our copy on 1 September 2026. We know of a sender whose 145 word email reached 94.4% of Microsoft test inboxes, and a published test of 500 sender domains found no link between length and inbox rate. Use the number as a default and test your own email."
 ---
 
-<div class="not-prose my-6 p-5 sm:p-6 rounded-2xl border border-[#B1130F]/30 bg-gradient-to-br from-[rgba(177,19,15,0.10)] via-[rgba(177,19,15,0.04)] to-transparent">
-  <div class="text-xs font-semibold tracking-wider uppercase text-[#B1130F] mb-2">TL;DR</div>
-  <ul class="space-y-2 text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-    <li>• <strong class="text-[var(--text-primary)]">At Microsoft, length decided where our email landed.</strong> 58 words: 89.8% inbox. 77 words: 55.9%. 84 words: 9.5%. 173 words: 0%.</li>
-    <li>• <strong class="text-[var(--text-primary)]">At Google, length did nothing.</strong> 79.6% to 98.5% across the whole range, with no pattern.</li>
-    <li>• <strong class="text-[var(--text-primary)]">The drop is sudden.</strong> It sits somewhere between 77 and 89 words, so plan against a ceiling and stay well under it.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Check your list first.</strong> Our own lists ran 12% to 50% Microsoft. The more Microsoft, the tighter the limit.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Shorter did not cost replies</strong> in 24 clean A/B tests, as long as the short version still said what we offer.</li>
-  </ul>
-</div>
+*First published 31 October 2026. Updated 23 December 2026 with a word counter, more detail on the test, and everybody else's data, including the part that disagrees with us.*
 
-Most advice on cold email length is about persuasion. We had opinions on that too, until September 2026, when we found out a lot of our emails were never seen at all.
+At the end of August we had four campaigns running and the replies were too low for how good the lists were. We assumed the copy was weak, because that's what everybody assumes first.
 
-Four of our own campaigns were live and the replies were lower than the lists deserved. Eight inbox placement tests had run overnight. Read as a blended number they looked fine, somewhere between 59% and 79% inbox. Split by mailbox provider, every test of the real copy said the same thing: Google 98% to 100% inbox, Microsoft 0%.
+Then we looked at eight placement tests that had run overnight. A placement test sends your email to a set of test inboxes and tells you which folder it ended up in, and ours looked fine on average, somewhere between 59% and 79% in the inbox. When we split the same tests by who runs the mailbox, Google was at 98% to 100% on our real copy and Microsoft was at 0%, on every single test.
 
-So we paused the campaigns and ran a ladder: the same pitch, one change at a time, to find out what Microsoft was reacting to. It turned out to be length. This post is that data, what it does and does not prove, and the steps we now run on every email before it goes out.
+So as far as we could tell, the companies on those lists that use Outlook had never seen a word from us. We were rewriting subject lines for people who didn't know we'd emailed.
 
-## What we tested, and how
+We paused all four campaigns and spent a day working out what Microsoft was reacting to. Of everything we changed, only the length of the email made a difference to it.
 
-An inbox placement test sends your email to a panel of seed mailboxes the testing tool controls, then reports which folder it landed in at each one. We used Instantly's placement testing with a panel of 84 seed inboxes, roughly two thirds Google and one third Microsoft.
+**If you only want the number:** aim for about 65 words, greeting and signature included. In our test on 1 September 2026, our pitch reached 85% of Microsoft 365 inboxes at 54 words and 9.5% at 84. We never tested 65 itself. We settled on it because 54 is a squeeze to write and by 77 we were already losing almost half. If nearly everyone on your list is on Google, length won't decide which folder you're in.
 
-The setup for the ladder:
+## The same test at six lengths
 
-- **42 of our warmed sending mailboxes**, across four domains, all the mature ones we had.
-- **The same 84-seed panel** for every body.
-- **The same subject line** on every body, so only the body changed.
-- **One variable per body.** Plain text versus HTML, brand name removed, bullets turned into prose, one idea instead of three, prospecting jargon stripped, and length.
-- Each result is counted in sender-and-seed pairs. A first-round body produced about 700 pairs, 210 to 260 of them at Microsoft. Second-round bodies produced about 190, with 61 to 72 at Microsoft.
+We sent six emails of different lengths to the same 84 test inboxes, about two thirds Google and one third Microsoft, using Instantly's placement test. The Microsoft ones are all company accounts on Microsoft 365, which is what a business list is made of. We sent from 42 of our own warmed Google mailboxes, the subject line never changed, and SPF, DKIM and DMARC (the records that prove an email came from you) passed. It took two rounds, a big one and a smaller one, which is why some of the counts below are bigger than others.
 
-The full record lives in our internal campaign notes. Every number below comes from it, from our copy rules file, or from the length gate that now runs in our sending code.
+![Bar chart of inbox placement by email length. Microsoft: 85.2% at 54 words, 89.8% at 58, 55.9% at 77, 9.5% at 84, 3.1% at 153 and 0% at 173 words. Google stays between 81% and 98.5% at every length.](/images/blog/cold-email-length-google-vs-microsoft.webp)
 
-## The results: the same email at six lengths
+<div style="overflow-x:auto">
 
-Here is every body from both rounds, lined up by word count. Word counts include the greeting and the signature, because that is what the filter sees.
-
-| Words | Microsoft inbox | Google inbox | What the body was |
+| Words | Microsoft inbox | Google inbox | What it was |
 |---:|---:|---:|---|
-| 54 | **85.2%** (52 of 61) | 92.6% | Our real pitch, cut down, every piece of jargon kept |
-| 58 | **89.8%** (203 of 226) | 88.1% | A short placeholder body, used as a control |
-| 77 | **55.9%** (38 of 68) | 98.3% | The placeholder plus a real company name and one specific claim |
-| 84 | **9.5%** (24 of 253) | 81.0% | One idea instead of three |
-| 153 | **3.1%** (2 of 64) | 98.5% | Three ideas, all prospecting jargon stripped |
-| 173 | **0.0%** (0 of 72) | 95.3% | The live campaign email, unchanged |
+| 54 | **85.2%** (52 of 61) | 92.6% | Our pitch, cut hard |
+| 58 | **89.8%** (203 of 226) | 88.1% | Harmless lines, nothing for sale |
+| 77 | **55.9%** (38 of 68) | 98.3% | The harmless lines plus one real detail |
+| 84 | **9.5%** (24 of 253) | 81.0% | Our pitch, one idea |
+| 153 | **3.1%** (2 of 64) | 98.5% | Three ideas, sales words removed |
+| 173 | **0.0%** (0 of 72) | 95.3% | Three ideas, as we'd been sending it |
 
-Three things jump out.
-
-**Microsoft falls off a cliff.** 77 words still landed more than half the time. 84 words landed one time in ten. That is a seven word difference and a 46 point drop. Somewhere between 77 and 89 words, Microsoft stops trusting the email.
-
-**Google does not care.** The Google column wanders between 81% and 98.5% with no link to length. The two lowest Google results came from bodies where we changed the wording and formatting.
-
-**The control repeated.** The 173 word live email scored 0 of 225 at Microsoft in round one and 0 of 72 in round two. That repeat is what lets us put both rounds on one axis.
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">Read both columns</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">A blended inbox rate hides this whole finding. Our eight overnight tests read as a 59% to 79% spread and looked like a copy quality problem. Split by provider, Google was carrying every one of them and Microsoft was zero on every test of the real copy. If your placement tool shows one number, find the per-provider view before you change anything.</p>
 </div>
 
-## What it was not
+Each count is one of our mailboxes writing to one test inbox. There are only about 25 different Microsoft inboxes behind each row, and each of them got several copies of the same email on the same day, which a real campaign doesn't do. Read it as a strong signal and not as hundreds of separate opinions.
 
-The reason we trust the length reading is that the other suspects were tested one at a time and each one failed to move Microsoft.
+I expected a slope, where every extra sentence costs you a little. What we got is a cliff. It starts somewhere after 58 words and by 84 there's almost nothing left. The emails at 77 and 84 aren't the same email, one is mostly harmless filler and the other is selling something, so some of the drop between them is probably the selling. The comparison I trust is our pitch against itself, the 54 and 84 word rows.
 
-- **Domains, authentication and warm-up.** The same four domains delivered the 58 word placeholder to Microsoft 90% of the time, from the same mailboxes in the same hour they sent the long email to spam. Infrastructure that bins one body and delivers another is not the problem.
-- **HTML.** The identical body sent as plain text scored 1 of 228 at Microsoft. No change there. (It did help at Google, more on that below.)
-- **Our brand and the ask.** Removing "Bleed AI" from the sign-off and swapping the call to action scored 0 of 263.
-- **Bullets.** The same sentences written as prose scored 0 of 231 at Microsoft and got worse at Google.
-- **Spammy vocabulary.** This was the leading suspect, and it was wrong. A 153 word version with every "target", "B2B SaaS" and "hiring on LinkedIn" removed scored 3%. A 54 word version that kept all of those words scored 85%.
+The 173 word email is the one that had been going out. It also scored zero in the first round, 0 of 225.
 
-One smaller effect did survive. At similar lengths, dense, specific commercial copy did worse than vague copy: 84 words of our real pitch scored 9.5% while 77 words of filler scored 55.9%. The lesson we took: spend the word budget on the idea and cut everything around it.
+## Count your own email
 
-## How much to trust this
+Paste the whole thing with the greeting and the signature. It's counted in your browser and isn't sent anywhere.
 
-We want to be straight about the limits, because placement data is easy to over-read.
+<div data-site-only="1" class="not-prose" style="margin:1.5rem 0;padding:1.25rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-elevated)"><label for="len-share" style="display:block;font-size:0.9rem;font-weight:600;color:var(--text-primary);margin-bottom:0.4rem">How much of your list is on Microsoft 365?</label><select id="len-share" style="width:100%;padding:0.65rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-primary,transparent);color:var(--text-primary);font-size:1rem;margin-bottom:0.9rem" onchange="document.getElementById('len-text').dispatchEvent(new Event('input'))"><option value="77">30% or more, or I don't know</option><option value="89">Between 10% and 30%</option><option value="120">Under 10%</option></select><label for="len-text" style="display:block;font-size:0.9rem;font-weight:600;color:var(--text-primary);margin-bottom:0.4rem">Your email</label><textarea id="len-text" rows="7" placeholder="Hey Sam, ..." style="width:100%;padding:0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-primary,transparent);color:var(--text-primary);font-size:1rem;line-height:1.5;resize:vertical" oninput="var n=(this.value.match(/\S*[A-Za-z0-9\u00C0-\uFFFF]\S*/g)||[]).length,c=+document.getElementById('len-share').value,o=document.getElementById('len-out'),m=[[54,'85.2%'],[58,'89.8%'],[77,'55.9%'],[84,'9.5%'],[153,'3.1%'],[173,'0%']].reduce(function(a,b){return Math.abs(b[0]-n)&lt;Math.abs(a[0]-n)?b:a});o.textContent=!n?'0 words':n+(n===1?' word. ':' words. ')+(n&gt;c?'Over our '+c+' word ceiling for this list, cut '+(n-c)+'. ':n&gt;65?'Under our '+c+' word ceiling for this list. We would still cut toward 65. ':n&lt;40?'Short enough. Check that it still says what you offer. ':'Good length. ')+(n&lt;40?'':'The closest email we tested had '+m[0]+' words and '+m[1]+' of it reached the Microsoft inbox.')"></textarea><p id="len-out" aria-live="polite" style="margin:0.75rem 0 0;font-size:1rem;font-weight:600;line-height:1.5;color:var(--text-primary)">0 words</p></div>
 
-- **It is one ladder, run on one day (2026-09-01),** from our mailboxes, to one seed panel, with one subject line.
-- **The second-round samples are small.** 61 to 72 Microsoft pairs per body. The effects are large enough that this does not change the direction (85% against 0% is not noise), but the exact percentages would move on a rerun.
-- **A seed panel is not your buyer's mailbox.** Corporate Microsoft tenants run their own rules on top of Microsoft's. Our own operating notes treat a placement test as a smoke test.
-- **Other senders can see something different.** A different sender ran a real placement test on an email of about 145 words, from their own domains, for a warm-list campaign, and measured 94.4% at Microsoft and 100% at Google. A length rule is a model fitted to our ladder. A direct measurement of your own email beats it every time.
+If your tool fills in variables, paste the longest version a real person on your list would get. One of our intro lines ran from 18 to 38 words inside a single campaign, so some people got a short email and others got one Microsoft was likely to throw away. If you use spintax, take the longest option in each group.
 
-So treat the numbers as a strong default and a reason to test. In our own sending we hold the line, because the cost of being wrong is a campaign nobody sees.
+The signature sits inside the body in most sending tools, and ours is five words that nobody had been counting. We'd also put all our attention on the first email, while the second one in the sequence was sitting at about 97 words.
 
-## Step 1: find out how Microsoft-heavy your list is
+## The email that failed, and the one that didn't
 
-The limit only costs you what your list is made of. A list that is 3% Microsoft can carry a long email. A list that is 50% Microsoft cannot. Here is what we measured on our own lists in September 2026:
+This is the real one, with the prospect's name and company changed. 173 words, and 0 of 72 at Microsoft.
 
-| List | Leads measured | Microsoft share |
+> hey Sam,
+>
+> Acme helps teams turn customer conversations into usable product and go to market insight, and they already show proof and pricing in the open, so a few buyer angles stand out:
+>
+> - Target founders, CEOs, and heads of product at 20 to 200 person B2B SaaS companies who own roadmap decisions and customer research. They feel the pain of scattered feedback, and Acme fits the people closest to product truth.
+> - Target companies hiring for product operations, customer research, or user insights roles on LinkedIn in the last 60 days. That hire usually means they are formalizing how customer input gets captured, which makes a conversation intelligence layer timely.
+> - Target customer success leaders at 100 to 500 person SaaS companies with high-touch accounts and recurring renewal risk. They already sit on a lot of customer feedback, and Acme gives them a cleaner way to surface themes without extra manual work.
+>
+> Put the whole strategy doc together for Acme already. Want me to send it?
+>
+> Best regards,
+> Taha, Founder @ Bleed AI
+
+And this is the cut. 54 words, and 52 of 61 at Microsoft.
+
+> hey Sam,
+>
+> Acme turns customer conversations into product insight. Target founders and heads of product at 20 to 200 person B2B SaaS companies who own roadmap decisions, because scattered feedback is their daily problem.
+>
+> Put the whole strategy doc together for Acme already. Want me to send it?
+>
+> Best regards,
+> Taha, Founder @ Bleed AI
+
+Same offer and the same sign-off. Reading the long one now, I also think it was a worse email. It explains Acme to somebody who works at Acme, and takes 31 words to do it. The short one still does that, but it's over in seven.
+
+The greeting, the closing question and the signature take 14 words here before you've said anything. That leaves about 50, which is one line about them and one idea explained properly. What we cut was the line about their proof and pricing, two of the three ideas, and the sentences explaining why each idea was a good one.
+
+## Why Outlook and not Gmail: what we ruled out
+
+My first guess was vocabulary. Our email said "target" three times and "SaaS" twice, and every guide to spam filters has a list of words like that. So we wrote a 153 word version with all of it stripped out, and Microsoft let in 3%. Then we wrote the 54 word version, which keeps that vocabulary, and it let in 85%.
+
+We went through the other suspects one at a time on the 173 word email:
+
+- **The domains and the warm-up.** The same four domains got the 58 word email into 90% of Microsoft inboxes on the day they got the long one into none.
+- **HTML.** The identical email as plain text scored 1 of 228.
+- **Our name and the ask.** Taking "Bleed AI" out of the sign-off and changing the closing question scored 0 of 263.
+- **Bullet points.** The same sentences written as a paragraph scored 0 of 231, and Google dropped too, from 92.1% to 79.6%.
+- **Microsoft had learned our email.** The long one had already been going out, so this was a fair suspicion. The 153 word version was new that morning and did no better.
+
+Plain text did earn its place at Google, where the same words went from 92.1% (384 of 417) to 98.4% (478 of 486). If your tool lets you turn HTML off for cold emails, turn it off. You lose open tracking with it, which we don't use anyway.
+
+## Where this could be wrong
+
+It's one test, on one day, from our mailboxes, with our copy, and Microsoft retrains its filter all the time. Test inboxes also aren't real ones. Nobody at them opens or replies, and every company on Microsoft 365 sets its own filter, so a real inbox can be kinder or harsher than the panel. We only sent from Google mailboxes, so Microsoft to Microsoft may behave differently. And we couldn't open the headers of the junked copies, where Microsoft writes down what kind of junk it thought the email was, because the test inboxes belong to Instantly.
+
+Two results go against ours. A sender we know put a 145 word email, for a warm list, through the same kind of test from their own domains, and 94.4% of the Microsoft inboxes let it in. I can't tell you why. My guess is older domains that Microsoft already trusted, which would mean length hurts most when it doesn't know you yet, and that's the position most cold email is sent from.
+
+The other is [a test of 500 sender domains](https://check.live-direct-marketing.online/blog/we-tested-500-domains-cold-email-placement) from February and March, which found "no meaningful correlation" between length and inbox rate. It compares different companies sending different emails, and it doesn't say whether length was checked for Microsoft on its own.
+
+So run a placement test on your own email. If it disagrees with our chart, believe the test.
+
+## Where "50 to 125 words" comes from
+
+Most guides say 50 to 125 words. We followed the links back and they end at [a study Boomerang published in 2016](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/). It covers 40 million ordinary emails, sent by people who used its app and wanted an answer, so it isn't about cold email and it doesn't look at which folder anything ended up in.
+
+The newer studies are about replies and they don't agree with each other. [Gong](https://www.gong.io/blog/does-cold-email-even-work-any-more-heres-what-the-data-says) says 100 words or fewer, and [Smartlead](https://www.smartlead.ai/benchmarks/ideal-cold-email-length), on 850 million emails, has first emails under 50 words doing best. [lemlist's November numbers](https://www.lemlist.com/blog/cold-email-length) go our way in Europe and against us in the US, where 101 to 150 words did best.
+
+I can't explain the US number away. None of them split replies by whether the email reached the inbox, or by Google against Microsoft. A long email that does fine at Google and goes to junk at Microsoft comes out looking a bit below average, and a study of replies can't show you more than that.
+
+## What Microsoft says about length
+
+Nothing that I could find. [Its page on spam filtering](https://learn.microsoft.com/en-us/defender-office-365/anti-spam-protection-about) describes "proprietary spam filtering" that learns from what people report, and it doesn't mention length.
+
+The rules everyone quotes are for a different inbox. [Microsoft's requirement](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730) that big senders pass SPF, DKIM and DMARC covers Outlook.com, Hotmail and Live addresses, which are personal mailboxes. Google says [its own sender guidelines](https://support.google.com/mail/answer/14229414) "don't apply to messages sent to Google Workspace accounts". Set all of it up anyway, it takes an afternoon.
+
+## How to check how much of your list is on Microsoft 365
+
+If you send through Instantly it's already on every lead, in a field called `esp_code`: 1 is Google and 2 is Microsoft. Export the list and count.
+
+Otherwise look up the MX record for the company's domain, which is the public setting that says where its mail is delivered. Do it for fifty companies picked at random and you'll know which kind of list you have. A free lookup site will do it, or `nslookup -type=mx theircompany.com`. An answer ending in `mail.protection.outlook.com` or `mx.microsoft` is Microsoft, and `google.com` or `googlemail.com` is Google. If you see `pphosted.com` or `mimecast.com`, a security gateway is sitting in front and the MX record won't show what's behind it. The SPF record often does, look for `spf.protection.outlook.com` or `_spf.google.com`. When we can't tell, we count it as Microsoft.
+
+Here's what we found on lists we built in September:
+
+| List | People | On Microsoft |
 |---|---:|---:|
-| Pooled across one 4-arm campaign | 2,348 | 26.4% |
-| The most Microsoft-heavy arm of that campaign | (subset) | 50.3% |
-| Software marketplace vendors | 2,123 | 31.8% |
-| SaaS founders from launch sites | 2,764 | 11.9% |
+| Founders of newly launched software | 2,764 | 11.9% |
+| One mixed B2B campaign | 2,348 | 26.4% |
+| Vendors on a software marketplace | 2,123 | 31.8% |
 
-Three client lists we measured in September and October 2026 ran between 51% and 57% Microsoft. In our data the young software founders were the most Google-heavy list, and the lists of more established businesses were the most Microsoft-heavy. Do not guess yours from that, measure it.
+Three client lists from September and October were between 51% and 57%. Young software companies tend to be on Google and established businesses tend to be on Microsoft.
 
-**How to check yours:**
+## The ceilings we use
 
-1. **Pull the MX record for each domain.** Any DNS lookup works (`nslookup -type=mx domain.com` on the command line, or a free MX lookup site for spot checks).
-2. **Classify it.** If the MX host ends in `mail.protection.outlook.com`, that domain's mail runs on Microsoft 365. If it ends in `google.com` or `googlemail.com`, it is Google Workspace.
-3. **Treat security gateways as unknown.** Hosts like `pphosted.com` (Proofpoint) or `mimecast.com` sit in front of the real mailbox, which is very often Microsoft. You cannot see behind them.
-4. **Count unknowns as Microsoft.** An unknown that turns out to be Microsoft costs you the whole send. An unknown that turns out to be Google costs you nothing by being short.
-5. **If you send through Instantly,** every lead already carries an `esp_code` field (1 is Google, 2 is Microsoft). Export your leads and count.
+Our software won't let a campaign go out if any email in the sequence is longer than this, counted at its longest version:
 
-Then pick your ceiling. This is the rule our sending code enforces before any campaign can be created:
-
-| Microsoft plus unknown share | Hard ceiling, worst case | Why |
-|---|---:|---|
-| 30% or more | **77 words** | 84 words measured 9.5% at Microsoft |
-| 10% to 30% | **89 words** | Real exposure, and the drop sits between 77 and 89 |
-| Under 10% | **120 words** | Length is a soft constraint at this mix |
-
-Treat these as ceilings. The only lengths we measured landing well at Microsoft were 54 and 58 words. We aim for about 65.
-
-## Step 2: count words the way the filter does
-
-Most people undercount their emails. We did, for months. Three habits fixed it.
-
-**Count the signature.** Most sequencers render the signature inside the body. Ours ("Taha, Founder @ Bleed AI") is 5 words, and it was missing from every count we took before 2 September 2026.
-
-**Count the worst case.** If you personalise with variables, a single variable can swing a lot. One of our intro lines ranged from 18 to 38 words inside one campaign. If you check the median, the long tail of your list goes to spam. Take the longest value each variable holds on your list. If you use spintax, count the longest option in every group.
-
-**Count every step.** All our attention went to email 1. Email 2 of the same sequence rendered to about 97 words and had never been counted, so two thirds of the sequence was over the line while we fixed the first third.
-
-## Step 3: cut it to fit, with a word budget
-
-The cut is easier if you give every part of the email a budget before you write it. Here is the one we use for a three-idea email:
-
-| Part | Words |
+| Share of the list on Microsoft, or unknown | Longest email allowed |
 |---|---:|
-| Greeting | 2 |
-| Call to action | 9 |
-| Sign-off | 1 |
-| Signature | 5 |
-| **Fixed scaffolding total** | **17** |
-| Intro line | 12 at most |
-| Each idea | 8 to 12 |
-| **Whole email** | **about 65** |
+| 30% or more | 77 words |
+| 10% to 30% | 89 words |
+| Under 10% | 120 words |
 
-We set this budget too loose twice before we measured properly, first at 25 to 35 words per idea, then at 14 to 18. Both produced emails our own ladder puts in the spam folder.
+Only the first row comes out of the test, and it's 77 because that's the longest email we tested that still got in more often than not. The other two are a trade we make when less of the list is at risk. We write to 65 whichever row we're in. We put it into software because writing it in a document didn't work. The next batch after that document came out at 86 to 97 words.
 
-Some cuts that keep coming up:
+## Did cutting cost us replies
 
-- **Drop the throat clearing.** "I came across your company and noticed that..." is 8 words of nothing.
-- **Say the company name once.**
-- **Cut the "because" clause from each idea** unless it is the whole point.
-- **Shorten the call to action.** "Want me to send it?" does the job of "Would you be open to me sending over the full write-up I put together?"
-- **One proof point is enough.**
+This was the argument inside our team, so we went back through every first email we'd sent from six accounts and pulled out the 24 fair tests, where a shorter and a longer version went to an even split of the same list in the same week. About 37,000 people in total. Counting every human reply, yes or no, 0.62% answered the shorter emails and 0.66% the longer ones, counting the first email only. (Over whole campaigns this year it's 1.9%.) That's no difference. [All 24 tests are drawn here](/blog/does-a-longer-cold-email-get-more-replies/), one line each. (Published averages for cold email run from [0.45% at Belkins](https://belkins.io/blog/cold-email-response-rates) to [3.43% at Instantly](https://instantly.ai/cold-email-benchmark-report-2026), and no two of them count the same way.)
 
-What we would not cut: the line that says what you offer. More on why below.
+Those tests can't confirm the cliff, because on the lists with a lot of Microsoft nearly every pair had both versions over 77 words. If we're right, both were in junk. Most of the short ones weren't that short either. The typical pair was 93 words against 145.
 
-## Before and after: our own email
+Where we did go very short, the replies changed. On one list a bare 27 word question got two and a half times the replies of the longer email, and not one of its nine repliers said yes. Most of them were telling us they didn't use the thing we'd asked about. The longer email got fewer replies, and two of those passed us to the right person.
 
-This is the real email from that campaign, with the prospect's name and company swapped out. It is 173 words with the signature, and it landed **0 of 72** at Microsoft.
+Having something real about the person in it mattered more than the length did. Two short emails, same offer and same week: 12 of 1,791 people answered the one with a number from their own profile, and 4 of 1,765 answered the one with nothing personal.
 
-<div class="not-prose" style="margin:1.25rem 0;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.04)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#ef4444;margin-bottom:0.5rem">Before: 173 words, 0% Microsoft inbox</div>
-  <p style="margin:0 0 0.6rem 0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">hey Sam,</p>
-  <p style="margin:0 0 0.6rem 0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">Acme helps teams turn customer conversations into usable product and go to market insight, and they already show proof and pricing in the open, so a few buyer angles stand out:</p>
-  <ul style="list-style:disc;margin:0 0 0.6rem 1.1rem;padding:0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">
-    <li>Target founders, CEOs, and heads of product at 20 to 200 person B2B SaaS companies who own roadmap decisions and customer research. They feel the pain of scattered feedback, and Acme fits the people closest to product truth.</li>
-    <li>Target companies hiring for product operations, customer research, or user insights roles on LinkedIn in the last 60 days. That hire usually means they are formalizing how customer input gets captured, which makes a conversation intelligence layer timely.</li>
-    <li>Target customer success leaders at 100 to 500 person SaaS companies with high-touch accounts and recurring renewal risk. They already sit on a lot of customer feedback, and Acme gives them a cleaner way to surface themes without extra manual work.</li>
-  </ul>
-  <p style="margin:0 0 0.6rem 0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">Put the whole strategy doc together for Acme already. Want me to send it?</p>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">Best regards,<br/>Taha, Founder @ Bleed AI</p>
-</div>
+## What I'd do this afternoon
 
-And this is the cut. Same offer, same company facts, same jargon, same sign-off. It is 54 words and it landed **52 of 61** at Microsoft (85.2%).
+Take the last email you sent to a cold list and put it through the counter. Then do the same with the follow-ups, because that's where we were caught. (Before you rewrite five of them, look at [how many follow-ups are worth sending](/blog/how-many-follow-up-emails/). We counted, and got two at most.)
 
-<div class="not-prose" style="margin:1.25rem 0;padding:1.1rem 1.25rem;border-radius:12px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#22c55e;margin-bottom:0.5rem">After: 54 words, 85.2% Microsoft inbox</div>
-  <p style="margin:0 0 0.6rem 0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">hey Sam,</p>
-  <p style="margin:0 0 0.6rem 0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">Acme turns customer conversations into product insight. Target founders and heads of product at 20 to 200 person B2B SaaS companies who own roadmap decisions, because scattered feedback is their daily problem.</p>
-  <p style="margin:0 0 0.6rem 0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">Put the whole strategy doc together for Acme already. Want me to send it?</p>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.92rem">Best regards,<br/>Taha, Founder @ Bleed AI</p>
-</div>
+If any of them is over 77 and your list has Microsoft in it, rewrite that one first. Then run one placement test on the new version and read the Google and Microsoft numbers separately, because the average is what fooled us.
 
-What changed: the long description became one clause, three ideas became one, and the "because" stayed only where it carried the point. Nothing about the vocabulary changed, which is exactly why this pair killed the jargon theory for us.
-
-If you need all three ideas, it can still be done inside the budget. Our rewrite kept three ideas at 8 to 12 words each, and it reads tighter than the original.
-
-## Does cutting cost you replies?
-
-This was the worry we heard most from our own team, so we checked it against every email 1 we have sent across six sending workspaces.
-
-- **24 clean same-time A/B tests** where a shorter and a longer email 1 went out in the same week to an even split: about 37,000 people in total. The shorter variants replied at **0.62%**, the longer at **0.66%**. Statistically no difference (p = 0.63). Shorter won 11, longer won 9, 4 were ties.
-- **Very short questions bring the wrong replies.** On one list, a 27 word bare question got 2.5 times the reply rate of the longer email, and zero of its 9 repliers said yes. Most were "we don't use that". The longer email's two good replies were referrals to the right person.
-- **A personal detail mattered more than length.** In one same-offer, same-week pair, a short email with a real personal number replied at 0.67% and a short email with nothing personal at 0.23%.
-
-So the rule we work to now: stay under the ceiling, and inside it write 45 to 70 words that name what you do, carry one personal detail and ask one question. Do not cut all the way down to a bare question with no offer in it.
-
-## One more free win: send plain text
-
-The plain text test did nothing at Microsoft, but it was the only change in round one that clearly beat the control at Google: **92.1% to 98.4%**, on the identical body. Turn HTML off in your sequencer for cold steps. It costs nothing and it is one of the few placement changes we have seen that is both real and free.
-
-## The checklist we run on every email
-
-<div class="not-prose" style="margin:1.75rem 0;padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(59,130,246,0.3);background:rgba(59,130,246,0.06)">
-  <div style="margin-bottom:0.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6">Before any email goes out</div>
-  <ol style="margin:0.5rem 0 0 1.25rem;padding:0;color:var(--text-secondary);line-height:1.8">
-    <li>Measure the list's Microsoft share from MX records. Count unknowns as Microsoft.</li>
-    <li>Pick the ceiling: 77 words at 30% or more, 89 at 10% to 30%, 120 under 10%.</li>
-    <li>Render every step at its worst case, signature included, longest variable value, longest spintax option.</li>
-    <li>Cut to about 65 words. Keep the offer line and one personal detail.</li>
-    <li>Plain text on, open tracking off, no links in email 1.</li>
-    <li>Run one placement test on the real body from the real mailboxes, and read Google and Microsoft separately.</li>
-  </ol>
-</div>
-
-We moved the length rule into code after writing it in a doc and watching the next batch come out at 86 to 97 words anyway. If you run your own sending, a spreadsheet column with the worst-case word count of each step does most of the same job.
-
-If you would rather have someone else hold the line on this, it is part of how we run [outbound for clients](/outbound/): the list is checked for Microsoft exposure, every step is gated on worst-case length, and placement is read per provider before anything scales. You can also see it working on your own market first with a [free first build](/free-build/).
+If you'd rather somebody else watched this, it's part of how we run [outbound for clients](/outbound/). And if you're choosing who should do it, [how to pick a cold email agency](/blog/best-cold-email-agencies-2026/) has the questions I'd ask.

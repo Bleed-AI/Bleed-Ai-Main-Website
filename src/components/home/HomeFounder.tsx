@@ -69,7 +69,7 @@ export default function HomeFounder({ creds = true, short = false }: { creds?: b
                 <div className="cred-div" />
                 <div className="cred"><div className="cred-num">12<span>+</span></div><div className="cred-lbl">Industries served</div></div>
                 <div className="cred-div" />
-                <div className="cred"><div className="cred-num">5.0<span className="cred-star">★</span></div><div className="cred-lbl">Upwork · Clutch · TechReviewer</div></div>
+                <div className="cred"><div className="cred-num">5.0<span className="cred-star">★</span></div><div className="cred-lbl">Clutch · 4.9 on Upwork</div></div>
               </Reveal>}
             </div>
           </div>

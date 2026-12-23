@@ -57,7 +57,7 @@ export default function AboutPage() {
           <p className="text-[17px] leading-[1.75] mb-10">
             Bleed AI is a done-for-you marketing team for small B2B companies. We pick the services that fit where you are,
             run them every month, and swap out whatever is not moving for the next best one. AI agents do most of the
-            production; a person on our team approves everything before it goes out.
+            production; you approve every piece before it goes out.
           </p>
 
           <dl className="divide-y divide-white/10 border-y border-white/10 mb-14">

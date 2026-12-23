@@ -23,6 +23,8 @@ export interface PostFrontmatter {
   keywords?: string[];
   banner: string;
   date: string;
+  /** Date of the last real rewrite (YYYY-MM-DD). Leave out if the article has not changed since `date`. */
+  updated?: string;
   author: string;
   faqs?: FaqItem[];
   noindex?: boolean;
@@ -41,6 +43,11 @@ export interface TocItem {
 export interface Post extends PostSummary {
   html: string;
   toc: TocItem[];
+}
+
+/** The last date the article changed: `updated` when it is later than `date`, otherwise `date`. */
+export function lastChanged(post: Pick<PostFrontmatter, 'date' | 'updated'>): string {
+  return post.updated && post.updated > post.date ? post.updated : post.date;
 }
 
 function slugify(input: string): string {

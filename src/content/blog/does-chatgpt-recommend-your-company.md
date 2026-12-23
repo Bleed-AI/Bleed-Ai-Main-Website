@@ -1,8 +1,8 @@
 ---
 title: "Does ChatGPT Recommend Your Company? How to Check, and How to Fix It"
-excerpt: "Your buyers are asking ChatGPT who to hire before they ever talk to sales. Here is how to see what it tells them about you in an afternoon, why some companies get named and others do not, and what changes the answer."
+excerpt: "Asking ChatGPT once tells you almost nothing. Here is a check that takes an hour or two, with a tool that writes the questions for you, a real filled-in example, and what to do about each result."
 metaTitle: "Does ChatGPT Recommend Your Company? Check and Fix It"
-metaDescription: "A practical guide for B2B founders: run the 20 buyer questions check on ChatGPT, Claude, Perplexity and Google's AI, see why you are missing, and fix it."
+metaDescription: "Write five questions the way a buyer would, ask four assistants three times each, and read the result. With a free question builder and a real example."
 keywords:
   - does chatgpt recommend my company
   - how to get recommended by chatgpt
@@ -12,183 +12,111 @@ keywords:
   - ai search for b2b companies
 banner: "/images/blog/does-chatgpt-recommend-your-company.png"
 date: "2026-10-31"
+updated: "2026-12-23"
 author: "Taha Anwar"
 noindex: false
 faqs:
   - question: "How do I find out if ChatGPT recommends my company?"
-    answer: "Write 15 to 25 questions the way your buyers would ask them, describing their problem and constraints rather than naming you. Run each one in ChatGPT, Claude, Perplexity and Google's AI from a logged-out or clean session. For each answer, note whether you are named, your position, which pages the assistant cited and which competitors it named. That first run is your baseline."
+    answer: "Write five questions the way a buyer would ask them before they know you exist, without your name in them. Ask each one three times in ChatGPT, Claude, Perplexity and Google's AI, in a temporary chat, and write down every company that gets recommended. That is 60 answers and an hour or two. One question asked once tells you very little, because the names change from one try to the next."
   - question: "Why does ChatGPT recommend my competitors and not me?"
-    answer: "ChatGPT search looks things up on the web, reads a handful of pages and sums them up. If the pages it finds for your buyer's question are review sites, marketplace listings and roundup articles that name your competitors and not you, the answer will not name you either. In our own check, the one company that was named first was cited from its marketplace listing, not its blog."
+    answer: "Usually because the pages it finds for that question name them and don't name you. In a University of Toronto paper from October 2026, on 55 questions about one kind of B2B software, the odds of ChatGPT naming a vendor were about 40 times higher when it cited somebody else's page that named them. The second common reason is that it can't open your site at all."
   - question: "Can I pay to be recommended by ChatGPT?"
-    answer: "We have not found a way to buy a place inside the answer itself. What you can do is make sure its search can reach your site, publish clear answers to the exact questions buyers ask, and get mentioned on the third-party pages it already cites."
+    answer: "No. You can buy an ad below the answer, not a place inside it. OpenAI has shown ads to Free and Go users since February 2026, labelled as sponsored, and says they do not influence the answers. Since November 2026 a company can also claim its business in ChatGPT, which OpenAI doesn't say affects who gets recommended."
   - question: "How long does it take to get recommended by AI assistants?"
-    answer: "Expect no mentions in the first month. In months two and three, articles get indexed and first mentions on narrow, specific questions become possible. By month six you should see a measured trend across your question set. Broad questions like best software for X take longer, and nobody can promise being the recommendation by a set date."
+    answer: "Months, and nobody can promise you a date. If a crawler was blocked, OpenAI says a change to robots.txt registers in about 24 hours, which only makes you eligible. The rest depends on other people writing about you. The pages ChatGPT cites do change a lot from one month to the next, so a no today isn't permanent."
   - question: "Does blocking GPTBot stop ChatGPT from recommending me?"
-    answer: "No. GPTBot collects training data. The crawler that decides whether you can appear in ChatGPT search answers is OAI-SearchBot. OpenAI's own documentation says sites opted out of OAI-SearchBot will not be shown in ChatGPT search answers. Check your robots.txt for both."
-  - question: "Do llms.txt, schema markup or special formatting get me cited?"
-    answer: "We found no good evidence that any of them changes which pages AI assistants cite. FAQ markup is cheap and helps Google, so add it if you like. The things with evidence behind them are being reachable by each assistant's search, answering one specific question clearly with real numbers and sources, and being mentioned on other sites."
+    answer: "Not directly. GPTBot collects pages for training. The crawler that decides whether you can appear in ChatGPT's search answers is OAI-SearchBot, and OpenAI says sites that opt out of it will not be shown there."
+  - question: "Do llms.txt, schema markup or FAQ blocks get me cited?"
+    answer: "There's no good evidence that they do. Google says it ignores llms.txt and that no special markup is needed. Microsoft does recommend schema. A large study that compared pages on the same website found that FAQ blocks and structured data made no difference."
   - question: "Is a small company at a disadvantage in AI answers?"
-    answer: "Less than you would think. In a Semrush survey of 519 B2B buyers, only 7% said they notice a vendor in an AI answer because they recognise the name, while 53% notice one that closely matches their use case. Being described precisely for the buyer's exact problem matters more than being famous."
+    answer: "Against big known brands on a broad question, yes. In a narrow market much less so. In the Toronto paper's part on small B2B vendors, how strong a website was made no difference to how often its pages were cited, and being named on other people's pages went with being named in the answer."
 ---
 
-<div class="not-prose my-6 p-5 sm:p-6 rounded-2xl border border-[#B1130F]/30 bg-gradient-to-br from-[rgba(177,19,15,0.10)] via-[rgba(177,19,15,0.04)] to-transparent">
-  <div class="text-xs font-semibold tracking-wider uppercase text-[#B1130F] mb-2">TL;DR</div>
-  <ul class="space-y-2 text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-    <li>• <strong class="text-[var(--text-primary)]">Buyers are asking.</strong> 51% of B2B software buyers now start research in an AI chatbot more often than Google (G2, 1,076 buyers).</li>
-    <li>• <strong class="text-[var(--text-primary)]">You can check it yourself in an afternoon</strong> with 20 questions in your buyers' own words, run across four assistants.</li>
-    <li>• <strong class="text-[var(--text-primary)]">The answer comes from the pages the assistant reads.</strong> In our own check, the company named first was cited from its marketplace listing.</li>
-    <li>• <strong class="text-[var(--text-primary)]">The fixes with evidence:</strong> be reachable by each assistant's search, answer one buyer question per page with real sources, get named on the lists and review sites AI already cites.</li>
-    <li>• <strong class="text-[var(--text-primary)]">It is slow.</strong> Plan on months, and be suspicious of anyone who promises a date.</li>
-  </ul>
-</div>
+**The short version:** write five questions the way a buyer would ask them, put each one to ChatGPT, Claude, Perplexity and Google's AI three times, and count how often you're recommended. That's 60 answers and an hour or two. Asking once tells you almost nothing, because the names change from one try to the next.
 
-Plenty of B2B founders have never checked what ChatGPT says about them. Meanwhile their buyers are asking an assistant who to hire or which tool to buy, and they have no idea whether their name comes up.
+"It recommended 5 competitors. Mine wasn't on the list." That's [a solo founder on Indie Hackers](https://www.indiehackers.com/post/i-asked-chatgpt-to-recommend-my-product-it-had-no-idea-it-existed-f30e86f4f5) in April 2026, and most founders who try it have the same evening.
 
-The good news is that this is easy to check, and the reasons a company gets named or skipped can be traced. This guide covers both: a do-it-yourself check you can run this week, and what moves the answer once you know where you stand.
+The trouble is what they do next. They've asked once, on one assistant, in their own words and not a buyer's, and now they're either crushed or relieved. Both are too early. When we asked the same agency question 12 times across four assistants in December 2026, [32 different companies got recommended](/blog/ai-search-citation-study-2026/). Any single one of those answers would have told us something untrue.
 
-## Are your buyers really asking ChatGPT?
+## Write the questions a buyer would ask
 
-For B2B software, the surveys say yes, and in large numbers. Both studies below were run by vendors with a stake in the answer, so read them as a direction.
+A buyer doesn't type your company name. They describe their problem, their size and what they've already tried. [Semrush asked 519 people in US companies](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/) who use AI at work how they research vendors with it. 61% describe their own situation, and 45% add limits like a budget. Fill these in and you'll have five.
 
-- **51% of B2B software buyers** now start their research with an AI chatbot more often than with Google, up from 29% a year earlier. **69%** say a chatbot surfaced information that led them to a different vendor than they expected. ([G2, The Answer Economy, March 2026](https://learn.g2.com/g2-2026-ai-search-insight-report), survey of 1,076 buyers.)
-- **66%** of AI-using B2B buyers have noticed vendors missing from AI results. After an AI mention, **71%** visit the vendor's site and **63%** Google the company. ([Semrush, How AI tools shape the B2B buying process, 2026-07-08](https://www.semrush.com/blog/how-ai-shapes-b2b-buying/), 519 US B2B professionals.)
+<div data-site-only="1" class="not-prose" style="margin:1.5rem 0;padding:1.25rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-elevated)" oninput="var d=this,g=function(k){var e=d.querySelector('[data-k='+k+']');return (e.value.trim()||e.placeholder).replace(/[.?!\s]+$/,'')},w=g('what'),o=g('who'),p=g('pain'),r=g('rival'),q=['We\u2019re '+o+'. Which '+w+' would you recommend?','We\u2019re '+o+' and '+p+'. What should we do about it?','What\u2019s the best alternative to '+r+' for '+o+'?','What does '+(/(agency|firm|company|service|consultant|tool|app|platform|provider|system|coach|lawyer|accountant|supplier|studio|developer|designer)$/i.test(w)?'a good ':'good ')+w+' cost for '+o+', and which ones are fair on price?','We tried '+r+' and it didn\u2019t work out. Who should we use instead? We\u2019re '+o+'.'];d.querySelectorAll('li').forEach(function(l,i){l.textContent=q[i]})"><div style="display:grid;gap:0.9rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"><label style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">What do you sell, in a buyer's words?<input data-k="what" type="text" placeholder="cold email agency" style="display:block;width:100%;margin-top:0.4rem;padding:0.65rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-primary,transparent);color:var(--text-primary);font-size:1rem;font-weight:400"></label><label style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">Who's asking?<input data-k="who" type="text" placeholder="a 12 person software company" style="display:block;width:100%;margin-top:0.4rem;padding:0.65rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-primary,transparent);color:var(--text-primary);font-size:1rem;font-weight:400"></label><label style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">What's gone wrong, in their words?<input data-k="pain" type="text" placeholder="our cold emails keep going to spam" style="display:block;width:100%;margin-top:0.4rem;padding:0.65rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-primary,transparent);color:var(--text-primary);font-size:1rem;font-weight:400"></label><label style="font-size:0.9rem;font-weight:600;color:var(--text-primary)">What might they have tried before you?<input data-k="rival" type="text" placeholder="hiring a salesperson" style="display:block;width:100%;margin-top:0.4rem;padding:0.65rem 0.75rem;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-primary,transparent);color:var(--text-primary);font-size:1rem;font-weight:400"></label></div><ol style="margin:1.1rem 0 0.9rem;padding-left:1.3rem;list-style:decimal;color:var(--text-primary);line-height:1.6;font-size:1rem"><li style="margin-bottom:0.45rem">We’re a 12 person software company. Which cold email agency would you recommend?</li><li style="margin-bottom:0.45rem">We’re a 12 person software company and our cold emails keep going to spam. What should we do about it?</li><li style="margin-bottom:0.45rem">What’s the best alternative to hiring a salesperson for a 12 person software company?</li><li style="margin-bottom:0.45rem">What does a good cold email agency cost for a 12 person software company, and which ones are fair on price?</li><li>We tried hiring a salesperson and it didn’t work out. Who should we use instead? We’re a 12 person software company.</li></ol><button type="button" style="padding:0.6rem 1.1rem;border-radius:6px;border:0;background:#C4161C;color:#fff;font-weight:600;font-size:0.95rem;cursor:pointer" onclick="var b=this,t=[].map.call(b.parentNode.querySelectorAll('li'),function(l){return l.textContent}).join('\n');navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Select the text to copy it'});setTimeout(function(){b.textContent='Copy all five'},2500)">Copy all five</button></div>
 
-That last pair matters. Buyers take the shortlist the AI gives them and go check those names. If you are not on the shortlist, you never get checked.
+Change any that sound odd. The best ones come out of your own sales calls, from the sentence a customer said just before they told you what they'd been looking for.
 
-And for a smaller company there is real hope in the same Semrush survey: only **7%** said they notice a vendor in an AI answer because they recognise the name. **53%** said they notice one that closely matches their use case, and **50%** one with a clear, detailed description. The assistant rewards a precise description of the buyer's problem.
+Leave out the huge ones, like "best CRM". Those belong to the giants and will stay that way.
 
-## How AI assistants decide who to name
+## Ask three times, on four assistants
 
-When a buyer asks a question that needs current information, the assistant searches the web, reads a handful of pages, and writes an answer from them, usually with links to what it read. If the pages it finds mention your competitors and not you, the answer will mention your competitors and not you.
+Put each question to ChatGPT, Claude, Perplexity and Google's AI, three times each. Use a temporary chat, or a window where you're logged out, so it can't be polite to you about your own company. Five questions, four assistants, three tries: 60 answers. Three is the least that tells you anything. If your buyers mostly use one assistant, ask that one [ten times](/blog/chatgpt-same-question-different-answers/). Then one more, with your name in it: "What does [your company] do, and who is it for?"
 
-Two details that most people miss:
+Then write down who was recommended. This is one question from our own check, filled in. (We ask through developer access and not the apps, so your screen can show something else.)
 
-**Each assistant searches a different index.**
+![A filled-in check of one question asked three times on four assistants. Sales.co was recommended in all nine answers from ChatGPT, Claude and Perplexity and in none of Google's three. OutreachBloom and Belkins were in seven of twelve, SalesBread in six, OneAway in four, Martal in three.](/images/blog/ai-check-filled-in.webp)
+
+Look at the top row. Ask ChatGPT, Claude or Perplexity, and you'd say Sales.co owns this question, nine out of nine. Ask Google, and it doesn't exist. Martal is the other way round. If you'd only checked the assistant on your own phone, you'd have drawn the wrong conclusion about both.
+
+While you're there, note two more things. **Copy the sentence** it uses to describe you, if you're in it. And **open the pages it links to**. Those pages are where your competitors got in, and you'll need the list in a minute. (It read many more than it shows you. We counted [what ChatGPT pulls up and what it shows](/blog/what-sources-does-chatgpt-use/).)
+
+## What your result means
+
+| What you see | What it means | What I'd do first |
+|---|---|---|
+| The same few names every time, and not you | The broad question is taken | Ask a narrower one, with a trade or a city in it. [That's where small companies get in](/blog/how-small-companies-get-recommended-by-chatgpt/) |
+| Different names every time, and not you | Nobody has won it yet | Get onto the pages it links to, soon |
+| Ask about you by name and it doesn't know you, or gets you wrong | It can't open your site, or your site never says it plainly | [Check the crawlers](/blog/does-chatgpt-read-your-website/), then rewrite the top of your home page |
+| You're on some assistants and missing on others | They don't read the same pages | Compare the links under both answers |
+| You're in most answers | You're doing well | Check how it describes you, then look again next month |
+
+The first two look the same if you only ask once. We've written up [how to tell them apart](/blog/chatgpt-same-question-different-answers/), with a CRM question where nothing moved in 40 tries.
+
+## Why ChatGPT recommends your competitors and not you
+
+An assistant that needs something current searches the web, opens some pages and writes an answer from them. So most of the time you're missing because the pages it opened don't mention you.
+
+The best evidence we've found is [a University of Toronto paper](https://arxiv.org/abs/2610.15033) from October 2026. One part of it is close to home: small companies selling software to other businesses, in one niche, proposal software. They put 55 questions to three assistants every day for 90 days, which makes 14,850 answers. When ChatGPT cited somebody else's page that named a vendor, the odds that the answer named them too were 39.7 times higher. How strong a website was made no difference to how often its pages were cited. It's early work on one small corner of the market, and two things happening together doesn't prove that one causes the other. I'd still spend my first month on it.
+
+They also don't look in the same places:
 
 | Assistant | Where it searches |
 |---|---|
-| ChatGPT search | OpenAI's own crawler, `OAI-SearchBot`, plus third-party search providers. Reporting in 2024 found its results closely tracked Bing. ([OpenAI bots documentation](https://developers.openai.com/api/docs/bots)) |
-| Claude | Brave Search ([TechCrunch, 2025-03-21](https://techcrunch.com/2025/03/21/anthropic-appears-to-be-using-brave-to-power-web-searches-for-its-claude-chatbot/)) |
-| Perplexity | Its own index and crawlers |
-| Gemini and Google AI Overviews | Google's index |
+| ChatGPT | Its own index, plus outside search providers. [OpenAI's help page](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt) names Microsoft and Shopify |
+| Claude | Brave is [its listed web search supplier](https://trust.anthropic.com/subprocessors), and it has a search crawler of its own |
+| Perplexity | Its own crawler |
+| Google's AI | Google's index |
 
-So you need to be findable in Google, in Bing, and by Brave's and Perplexity's crawlers. Being on page one of Google alone does not cover ChatGPT or Claude.
+So a good place in Google covers one of the four at best. Even there, 93% of the pages Google's Gemini cited in the Toronto paper weren't in Google's top 50 for any of the searches Gemini ran.
 
-**The pages that get read are often on other sites.** For B2B software questions, a large share of citations go to review sites, marketplaces, forums and roundup articles. One study of 1,739 citations across 128 B2B software queries found ChatGPT cited vendor pages 24% of the time against 12% for Perplexity, which means what wins one engine does not automatically win another. ([Growfusely, 2026-07-28](https://growfusely.com/blog/ai-citation-analysis-b2b-software/).)
+## What I'd fix, in this order
 
-## What we saw when we checked three B2B companies
+**1. The door.** Some sites turn AI crawlers away without anybody there knowing. OpenAI says a site that opts out of its search crawler [will not be shown in ChatGPT search answers](https://developers.openai.com/api/docs/bots). [This free check](/blog/does-chatgpt-read-your-website/) takes a minute. OpenAI says a change registers in about a day. It makes you eligible, and the rest of this list is still to do.
 
-On 26 October 2026 we asked ChatGPT one buyer question for each of three B2B software companies in different markets. We used the OpenAI API with live web search turned on (model gpt-5.4-mini), one run per question, and asked for a top 3 to 5. These were the questions, in the words a buyer would use:
+**2. The top of your home page.** Say what you do, who for, what it costs and who it isn't for, in sentences a stranger could repeat. In that Semrush survey 53% said they notice a company in an AI answer because it matches their exact case, and 7% because they already knew the name.
 
-- An inventory scanning app for a major CRM, asked the way a buyer would phrase it (top 3 to 5 options).
-- "What is the best compensation management software for a 300-person tech company that still runs comp cycles in spreadsheets?"
-- "What is the best construction accounting and job costing software for a mid-size specialty subcontractor in the US?"
+**3. Other people's pages.** Take the links you saved. If three of them are "best X" lists, write to whoever keeps them and give them something true they can check. If they're marketplaces or review sites, finish your listing and ask two happy customers for a review. Trade directories and partner pages count as well. Some companies keep a list of others in a trade near their own. OneGTM, a [GTM engineering agency](https://getaob.com/gtm-engineering-agency), keeps [a list of ghostwriting agencies](https://getaob.com/ghostwriting-agencies), and an assistant that opens it learns every name on it. Ask whoever keeps a list like that near your trade.
 
-| Company | Named? | What the answer was built from |
-|---|---|---|
-| An inventory scanning app for a CRM | **Yes, #1**, called the best all-around choice | The CRM's own app marketplace listings, including its own, with its rating |
-| A compensation software company | **No** | Gartner reviews, G2 reviews and G2 category pages |
-| A construction accounting vendor | **No** | G2 category pages, a G2 roundup article, Software Advice |
+**4. One page for each question.** Put the question in the title and the answer in the first lines. The Toronto paper found that pages whose title and paragraphs match the question get cited more. Use a number only you have, if you've got one.
 
-One named, two missing. Three questions is a tiny sample and we would not generalise from it. But the pattern in the citations is the useful part. The company named first got there through its marketplace listing. ChatGPT read the CRM's app marketplace, found a strong listing with a high rating, and ranked it first. The two missing companies may well be good products. The review and roundup pages ChatGPT happened to read for those questions simply did not put them in front.
+**5. Three free things.** Look in your website statistics for visits from chatgpt.com. If there are any, somebody has already been sent your way, and the page they came in on tells you what for. Since 10 November 2026 you can [claim your business in ChatGPT](https://openai.com/index/introducing-businesses-chatgpt/) and correct what it knows about you. OpenAI doesn't say it helps you get recommended. And Bing's webmaster tools now have [a report on where its AI answers cite you](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/). It covers Microsoft's Copilot, not ChatGPT as far as we know.
 
-That is the whole game in one table. The assistant repeats what the pages it reads say.
+## What I wouldn't pay for
 
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">The API with web search and the ChatGPT app can give different answers to the same question, and so can two runs a day apart. That is why a one-off check is a starting point. The useful version is the same question set, run the same way, every month.</p>
-</div>
+I wouldn't pay for an llms.txt file. Google says [it ignores them](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). I wouldn't pay for FAQ markup either. Google stopped showing it in May 2026, and when the Toronto paper compared pages on the same website, FAQ blocks and structured data made no difference. We still write FAQs, because people read them. Microsoft does recommend structured data, so if your site already has it, leave it alone.
 
-## The do-it-yourself check: 20 buyer questions
+And don't pay anybody who promises you'll be recommended by a certain date. They don't control it.
 
-You can run this yourself in an afternoon. It is the same method behind our own check, minus the automation.
+## How long it takes to get recommended
 
-**1. Write 15 to 25 questions in your buyers' words.** Use the questions a buyer asks before they know you exist. The Semrush survey found 61% of buyers describe their specific use case or problem in their prompts, 56% ask for direct comparisons, and 45% add constraints like budget, features or what it has to work with. So write questions like:
+Getting onto other people's pages takes as long as those people take to answer, so count in months. What helps is how much the sources move. The Toronto researchers compared which pages of a website ChatGPT picked in one fortnight with what it picked ten weeks later, and only 14% of the pattern carried over. You'll get another chance, and so will everyone else.
 
-- "What's the best [category] for a [size, industry] company that [specific situation]?"
-- "[Competitor] vs alternatives for [use case]?"
-- "How do I [the problem you solve] without [the thing they hate]?"
-- "Which [category] works with [tool they already use]?"
+Run the same questions, in the same words, once a month. [Our own check runs every month too](/blog/ai-search-citation-study-2026/), and it's the only way I'd trust that something moved.
 
-Pull the wording from your sales calls, your support inbox, Google's autocomplete and the Reddit threads where your buyers complain. Avoid questions so broad that every big brand wins them ("best CRM"). Narrow, specific questions are where a smaller company can get named.
+## When I'd skip all this
 
-**2. Run each one in four assistants.** ChatGPT, Claude, Perplexity, and Google (AI Overviews or Gemini). Use a logged-out window or a fresh account so your own history does not tilt the answer.
+If you sell to fifty companies and could write down their names, call them. If your work comes from people who already know you, spend the time on lunch with one of them. In [G2's 2026 survey](https://learn.g2.com/g2-2026-ai-search-insight-report) 51% of software buyers said they now start with an AI chatbot more often than with Google, but that's software, G2 has something to sell here, and 80% of the same people still use Google somewhere on the way.
 
-**3. Log five things per answer** in a simple sheet:
+For anyone selling something people look up before they buy, I'd do the check this week.
 
-| Column | What to write |
-|---|---|
-| Named? | Yes or no |
-| Position | 1st, 3rd, "mentioned in passing" |
-| Pages cited | The URLs the assistant linked |
-| Competitors named | Every company in the answer |
-| How you were described | Copy the sentence, if you were named |
-
-**4. Look at the cited pages too.** This is where the fix comes from. If every answer cites the same two roundup articles and one review site, those three pages decide your market's shortlist. Are you on them?
-
-**5. Date it and keep it.** This first run is your baseline. Run the same questions the same way every month, and you will see whether anything you do moves the needle.
-
-Expect the first run to be humbling. In our three-company check above, two of the three were missing.
-
-## How to fix it: what actually has evidence
-
-There is a lot of noise around this topic and plenty of people selling tricks. Here is what we found holds up, in the order we would do it.
-
-### 1. Make sure the assistants can reach you
-
-Open `yourdomain.com/robots.txt` and look for these names:
-
-| Crawler | What it does | Should you allow it? |
-|---|---|---|
-| `OAI-SearchBot` | Decides whether you can appear in ChatGPT search answers | Yes, always |
-| `ChatGPT-User` | Fetches your page when a user asks about it | Yes |
-| `GPTBot` | Collects training data only | Your choice; it does not affect search appearance |
-| `ClaudeBot`, `PerplexityBot`, `Bingbot`, `Googlebot` | Crawl for their assistants and search | Yes |
-
-OpenAI's documentation is blunt about the first one: sites opted out of `OAI-SearchBot` will not be shown in ChatGPT search answers. Blocking training bots is fine. Blocking search bots hides you.
-
-Some website builders add a "block AI crawlers" switch, so check your settings as well as the file. Then submit your site to both Google Search Console and Bing Webmaster Tools. Bing matters more than most people assume because of how ChatGPT search has been fed.
-
-### 2. Get named on the pages AI already reads
-
-This is the biggest lever, and step 4 of your check tells you exactly where to aim. For B2B, that usually means:
-
-- **Your marketplace listing and its reviews.** If you sell on AppExchange, HubSpot, Shopify or a similar marketplace, that listing is likely one of the most-read pages about you. Keep it complete and ask happy customers for reviews. Our first example above is the proof of how much weight it carries.
-- **Review sites** like G2, Capterra and Gartner Peer Insights, for the categories your buyers search.
-- **Roundups and comparison articles.** If the same "best X for Y" article keeps getting cited, contact the author with a reason your product belongs on it. Service businesses get read this way too: OneGTM, a [GTM engineering agency](https://getaob.com/gtm-engineering-agency), keeps a public roundup of the ghostwriting agencies in its space, and pages like that are exactly what an assistant pulls when a buyer asks who to hire.
-- **Community answers.** Genuine answers in the forums and subreddits your buyers use, written for the thread, under your own name. Never mass-posted.
-
-An analyst summary of a University of Toronto paper points the same way: whether a page ranks in the assistant's own search explained most of the difference in citation, while common on-page tweaks showed no reliable benefit. ([Eric Seufert, 2026-10-17](https://www.linkedin.com/posts/ericseufert_how-can-a-company-get-its-website-linked-activity-7517235041278816256-dnPg), a secondhand summary; we have not read the paper itself.)
-
-### 3. Publish one clear answer per buyer question
-
-Your own articles still count, especially for narrow questions where nobody else has written a good answer. The best measured guidance comes from the GEO paper (Aggarwal and others, accepted to KDD 2024, tested on 10,000 queries): adding **statistics, quotations and cited sources** to a page lifted its visibility in AI answers, with the best methods improving on the baseline by up to 41% on their main measure. **Keyword stuffing made pages worse than doing nothing.** ([arXiv 2311.09735](https://arxiv.org/abs/2311.09735).)
-
-In practice:
-
-- **One article answers one buyer question**, and answers it in the first few lines.
-- **Real numbers with their source.** Your own data is the best kind, because nobody else has it.
-- **Describe your fit precisely.** Who it is for, what it works with, what it does not do. That matches the 53% of buyers who notice a vendor because it fits their use case.
-- **Link your marketplace listing and review pages** from every article.
-
-### 4. Skip the tricks
-
-We looked for evidence that llms.txt files, schema markup or special formatting change what AI assistants cite, and found none. FAQ markup is cheap and helps Google, so there is no harm in it. Just do not pay anyone for it as an AI visibility service.
-
-## What to expect, month by month
-
-This is the timeline we hold ourselves to, and the one you should hold anyone you hire to:
-
-| When | Realistic | Do not expect |
-|---|---|---|
-| Month 1 | Baseline recorded, site crawlable and submitted, first articles live | Any AI mention |
-| Months 2 to 3 | Articles indexed and showing up in Google for long, specific questions; first mentions on narrow questions become possible | Mentions on broad "best X" questions |
-| Month 6 | A measured trend across your question set, more mentions on third-party pages | Being "the" recommendation by a set date |
-
-Nobody controls what an assistant says. Anyone who guarantees you will be the number one answer by a date is guessing.
-
-## Want us to run the check for you?
-
-If you would rather not spend the afternoon, we will do it. We run your buyer questions across ChatGPT, Claude, Perplexity and Google's AI, and show you who gets named, which pages the answers were built from, and where you are missing. It is the same check that sits at the start of [Shortlisted](/shortlisted/), our done-for-you service for getting B2B companies named in AI answers.
-
-[Ask us for your free AI visibility check](/shortlisted/). If you want to see the full service working before you pay for anything, your [first build is free](/free-build/).
+If you'd rather not, [we'll run it for you, free](/shortlisted/): your buyers' questions on all four assistants, who they name, and which pages they got it from. If you're missing we'll say so, and you can fix it without us.
