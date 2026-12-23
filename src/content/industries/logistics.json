@@ -12,6 +12,7 @@
     { "when": "3 days", "who": "Car parts maker, 3 plants", "what": "Expands the second plant", "to": "VP of supply chain", "by": "Email", "line": "" }
   ],
   "cards": "Brokers, warehouses and the companies that hire them.",
+  "register": { "big":"11,954","text":"new entries went into the US government's register of truck and bus companies in November 2026, and 807 of them list five vehicles or more. The register shows the company, the fleet size and a phone number.","counted":"Counted in the Department of Transportation's open data on 23 December 2026.","link":{"href":"https://data.transportation.gov/Trucking-and-Motorcoaches/Company-Census-File/az4n-8mr2","label":"Open the register"}},
   "segments": [
     {
       "name": "Freight and brokerage",

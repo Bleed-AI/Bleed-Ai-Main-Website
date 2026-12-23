@@ -10,5 +10,7 @@ export type Industry = {
   /** What the opening object shows. Every company in it is made up. */
   moments: Moment[];
   cards: string;
+  /** One public register of this market, with a figure anyone can look up. */
+  register: { big: string; text: string; counted: string; link: { href: string; label: string } };
   segments: { name: string; when: string; signs: string; doors: string[]; rows: { who: string; what: string; to: string }[] }[];
 };

@@ -6,6 +6,7 @@ import DispatchBoard from "./DispatchBoard";
 import IndexCards from "./IndexCards";
 import PermitBoard from "./PermitBoard";
 import ReleaseNote from "./ReleaseNote";
+import Register from "./Register";
 import type { Industry } from "./industry";
 
 /** Each industry opens with its own object. Two sit next to the words, three take the full width under them. */
@@ -28,6 +29,11 @@ export default function IndustryPage({ data }: { data: Industry }) {
       <Section id="buyers">
         <SectionHead title={data.cards} />
         <IndexCards items={data.segments} />
+      </Section>
+
+      <Section id="register">
+        <SectionHead title="This kind of news is public." />
+        <Register r={data.register} />
       </Section>
 
       <Section id="how" tone="paper" seed={data.title.length}>

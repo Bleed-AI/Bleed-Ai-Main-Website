@@ -4,7 +4,7 @@ import { DoorArt } from "./Door";
 import type { Industry } from "./industry";
 import c from "./IndexCards.module.css";
 
-const DOOR_WORDS: Record<string, string> = { Email: "Email", LinkedIn: "LinkedIn", Post: "Post", Phone: "Phone" };
+const DOOR_WORDS: Record<string, string> = { Email: "Email", LinkedIn: "LinkedIn", Post: "Direct mail", Phone: "Phone" };
 
 /** One index card per kind of buyer: when to write, who signs, which doors we use, and three companies that would be on it. */
 export default function IndexCards({ items }: { items: Industry["segments"] }) {
@@ -17,7 +17,7 @@ export default function IndexCards({ items }: { items: Industry["segments"] }) {
             <p className={c.when}>Write when {s.when.charAt(0).toLowerCase() + s.when.slice(1)}</p>
             <div className={c.meta}>
               <p><span>Who signs</span>{s.signs}</p>
-              <p><span>Doors we use, in order</span></p>
+              <p><span>Doors we use</span></p>
               <ol>{s.doors.map((d) => <li key={d}><DoorArt kind={d} />{DOOR_WORDS[d]}</li>)}</ol>
             </div>
           </div>

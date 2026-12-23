@@ -76,8 +76,8 @@ export default function ShortlistedPage() {
         <ul className={p.pieces}>
           {[
             { big: "89.8%", t: "of our 58 word emails reached a Microsoft inbox. At 173 words, none did. We tested six lengths and wrote it up.", href: "/services/articles/", l: "See the article we made of it", cls: "", rot: -0.6 },
-            { big: "341", t: "companies got named when we asked four AI assistants 20 buyer questions. Nobody owns that list yet.", href: "/services/ai-search/", l: "See the whole board", cls: p.red, rot: 0.8 },
-            { big: "18", t: "letters to editors, out of 1,501 pages the assistants quoted.", href: "/services/citations/", l: "Read one of the letters", cls: p.cream, rot: -0.7 },
+            { big: "18 of 20", t: "AI answers about SEO articles named the same company. For winning back old customers the best was 6, so that place is still open.", href: "/services/ai-search/", l: "See the whole board", cls: p.red, rot: 0.8 },
+            { big: "18", t: "letters to editors, out of 1,501 pages the assistants found.", href: "/services/citations/", l: "Read one of the letters", cls: p.cream, rot: -0.7 },
             { big: "7 slides", t: "turned that email test into a post for LinkedIn.", href: "/services/linkedin-posts/", l: "Flip through them", cls: "", rot: 0.5 },
           ].map((x) => <li key={x.href} className="rv"><a href={x.href} className={`${p.piece} ${x.cls}`} style={{ "--rot": `${x.rot}deg` } as CSSProperties}><b>{x.big}</b><p>{x.t}</p><span>{x.l}</span></a></li>)}
         </ul>

@@ -1,0 +1,16 @@
+.fig { margin: 0; }
+.pile { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px 0; padding: 14px 8px 0; }
+.pile > span { position: relative; display: grid; align-content: start; gap: 6px; aspect-ratio: 3 / 4; margin: 0 -7px; padding: 22% 16% 0; background: #EFEAE0 var(--p-grain); border-radius: 2px 4px 3px 3px; box-shadow: 0 1px 3px rgba(40,32,20,.22); rotate: var(--t); translate: var(--x) 0; }
+.pile i { display: block; height: 3px; border-radius: 1px; background: #C9C2B2; }
+.pile .up { z-index: 2; background: #fff; box-shadow: var(--p-sh3); translate: var(--x) -14px; scale: 1.2; rotate: calc(var(--t) * -.6); }
+.up i { background: #B9B2A2; }
+.up i:first-child { height: 8px; width: 78% !important; background: var(--p-red); }
+.fig figcaption { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 30px; font-size: 18px; }
+.fig figcaption span { display: inline-flex; align-items: baseline; gap: 10px; }
+.fig figcaption b { font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+.red { color: var(--p-red); }
+@media (max-width: 640px) { .pile { grid-template-columns: repeat(6, 1fr); } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .up { transition: translate .5s cubic-bezier(.3,1.4,.5,1) var(--w), scale .5s cubic-bezier(.3,1.4,.5,1) var(--w), background-color .2s var(--w); }
+  .fig:not(:global(.in)) .up { translate: var(--x) 0; scale: 1; }
+}

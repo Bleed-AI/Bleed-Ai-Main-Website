@@ -46,7 +46,7 @@ export default function Page() {
       <Questions items={[
         { q: "Is this link building?", text: "It is close, but the target is different. We only write to pages that ChatGPT, Claude, Perplexity or Google's AI already quoted for your buyers' questions. A link from a page no assistant reads does not help here." },
         { q: "Do you pay for placements?", text: "Not without asking you. Plenty of lists sell their spots. When one does, you get the price and our opinion, and you decide." },
-        { q: "How do you know which pages AI reads?", text: "We ask the assistants your buyers' questions with live search on and save every page they quote. For our own company that was 1,501 pages from 20 questions in November 2026." },
+        { q: "How do you know which pages AI reads?", text: "We ask the assistants your buyers' questions with live search on and save every page they find and every page they show. For our own company that was 1,501 pages from 20 questions in November 2026." },
         { q: "What if a page says no?", text: "We leave them alone and move to the next one. New lists appear every month, and the ones that get quoted change too." },
       ]} />
     </ServiceShell>

@@ -2,7 +2,7 @@
   "title": "Outbound for construction",
   "on": "construction",
   "buyers": "Contractors, builders and trades that already win work and want a steady pipeline of the right projects.",
-  "sub": "For companies that sell to contractors, trades and developers. Permits, zoning votes and bid results are public, so your letter can be there before they start calling around.",
+  "sub": "For companies that sell to contractors, trades and developers. Permits, zoning votes and public bids are on record, so your letter can be there before they start calling around.",
   "scene": "permits",
   "moments": [
     { "form": "Building permit", "when": "Tuesday", "who": "Heating and cooling contractor, 40 people", "what": "Second yard, two buildings", "status": "Approved", "to": "Owner", "by": "Email", "line": "Saw the second yard got its permit. Are you staffing it from the first one, or hiring?" },
@@ -10,6 +10,7 @@
     { "form": "Bid result", "when": "Thursday", "who": "General contractor, 120 people", "what": "School extension, 14 classrooms", "status": "Awarded", "to": "VP of operations", "by": "Email", "line": "You won the school job and you're looking for two project managers in the same month. Which one starts first?" }
   ],
   "cards": "Contractors, trades and developers each have their own week.",
+  "register": { "big":"2,379","text":"building permits were issued by the City of Chicago in November 2026, and 108 of them were for new construction. Each one is online with the address, the work and the names on it.","counted":"Counted in the city's open data on 23 December 2026.","link":{"href":"https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu","label":"Open the permit list"}},
   "segments": [
     {
       "name": "General contractors",

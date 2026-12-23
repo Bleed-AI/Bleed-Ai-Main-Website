@@ -1,59 +1,53 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useState, type CSSProperties } from "react";
+import DATA from "./answer-board.json";
 import c from "./AnswerBoard.module.css";
 
-/** 20 buyer questions, 4 assistants, 80 answers: how many companies each answer recommended. Data: /blog/ai-search-citation-study-2026/. */
-const Q: [question: string, chatgpt: number, claude: number, perplexity: number, google: number][] = [
-  ["Cold email agency for a 12 person software firm", 2, 9, 9, 11],
-  ["Someone to run LinkedIn, articles and outbound", 3, 0, 4, 10],
-  ["How do I get recommended by ChatGPT", 0, 6, 0, 8],
-  ["Who helps small B2B firms show up in AI answers", 6, 16, 13, 9],
-  ["A ghostwriter for 8 LinkedIn posts a month", 3, 3, 8, 11],
-  ["An alternative to hiring an SDR", 0, 0, 3, 21],
-  ["Our cold emails land in spam at Microsoft", 3, 12, 2, 12],
-  ["One agency that switches between channels", 0, 7, 3, 5],
-  ["Outbound agency with a pilot before a contract", 4, 12, 5, 8],
-  ["Who builds calculators and free tools", 0, 7, 11, 18],
-  ["Find buyers showing signals, like hiring", 2, 14, 5, 15],
-  ["SEO articles that AI assistants also quote", 5, 12, 9, 10],
-  ["LinkedIn outreach from my own profile", 2, 9, 3, 6],
-  ["Can AI replace a marketing team of ten", 0, 7, 3, 15],
-  ["What should cold email cost a month", 3, 7, 5, 9],
-  ["Agencies that run outbound with AI agents", 0, 0, 8, 0],
-  ["Booked sales calls on a tiny budget", 3, 0, 4, 11],
-  ["Who tracks if ChatGPT mentions my company", 3, 13, 0, 11],
-  ["Wake up old leads and past customers", 5, 17, 9, 16],
-  ["Videos for founders with no time to record", 5, 13, 3, 12],
-];
+/** Five of our 20 buyer questions, 20 answers each: one slip is an answer, one line is a company it named, red is the company named most.
+    Counted from the same answers as /blog/ai-search-citation-study-2026/. */
+type Job = { job: string; top: number; names: number; ask: string; g: number[][][] };
+const JOBS = DATA as unknown as Job[];
 const AI = [["ChatGPT", "chatgpt"], ["Claude", "claude"], ["Perplexity", "perplexity"], ["Google AI", "google"]] as const;
-
-function Half({ rows, from }: { rows: typeof Q; from: number }) {
-  return (
-    <table className={c.table}>
-      <caption className="sr-only">Companies recommended per answer, questions {from + 1} to {from + rows.length}</caption>
-      <thead><tr><th scope="col"><span className="sr-only">Question</span></th>{AI.map(([name, file]) => (
-        <th scope="col" key={file}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/images/brand/${file}.png`} alt={name} width={26} height={26} />
-        </th>))}</tr></thead>
-      <tbody>{rows.map(([q, ...n], r) => (
-        <tr key={q}><th scope="row">{q}</th>{n.map((v, k) => <td key={k}><span className={v ? "" : c.none} style={{ "--w": `${((from + r) * 4 + k) * 12}ms` } as CSSProperties}>{v}</span></td>)}</tr>
-      ))}</tbody>
-    </table>
-  );
-}
+const DAYS = ["3 Nov", "11 Nov", "2 Dec", "7 Dec", "7 Dec"];
+const LONG = [92, 70, 84, 61, 96, 76, 58, 88, 66, 80];
 
 export default function AnswerBoard() {
+  const [on, setOn] = useState(0);
+  const [moved, setMoved] = useState(false);
+  const j = JOBS[on];
   return (
     <figure className={c.fig}>
-      <div className={c.score}>
-        <p className={c.big}>341</p>
-        <p>companies got named when we asked 80 times. <b>Even the most common one was missing from 66 of the answers.</b></p>
+      <div className={c.side}>
+        <p className={c.say}>Say this is what you sell</p>
+        <div className={c.jobs} role="group" aria-label="Pick a job">
+          {JOBS.map((x, i) => <button key={x.job} type="button" aria-pressed={i === on} onClick={() => { setOn(i); setMoved(true); }}><span>{x.job}</span><b>{x.top}</b></button>)}
+        </div>
+        <div className={c.score} aria-live="polite">
+          <p className={c.big}>{j.top}<small> of 20</small></p>
+          <p className={c.line}>answers named the same company. {j.names} different names came up in all.</p>
+          <p className={c.read}>{j.top >= 13 ? "Somebody already owns this one. We would go narrower, to a trade or a city." : j.top >= 10 ? "One name is ahead, and half the answers leave it out." : "Nobody owns this one yet."}</p>
+        </div>
       </div>
-      <div className={`${c.sheet} rv`}>
-        <Half rows={Q.slice(0, 10)} from={0} />
-        <Half rows={Q.slice(10)} from={10} />
+      <div className={`${c.sheet} rv`} data-moved={moved || undefined}>
+        <table key={on} className={c.table}>
+          <caption className="sr-only">Companies named in each answer to &ldquo;{j.ask}&rdquo;</caption>
+          <thead><tr><th scope="col"><span className="sr-only">Day</span></th>{AI.map(([name, file]) => (
+            <th scope="col" key={file}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/images/brand/${file}.png`} alt="" width={26} height={26} /><span>{name}</span>
+            </th>))}</tr></thead>
+          <tbody>{j.g.map((row, r) => (
+            <tr key={r}><th scope="row">{DAYS[r]}</th>{row.map(([n, top], k) => (
+              <td key={k}><span className={`${c.slip} ${n ? "" : c.none}`} style={{ "--w": `${(r * 4 + k) * 22}ms`, "--t": `${[-0.9, 0.7, -0.4, 1.1, 0.3][(r * 3 + k) % 5]}deg` } as CSSProperties}>
+                {n ? Array.from({ length: n }, (_, i) => <i key={i} aria-hidden="true" className={i === 0 && top ? c.top : undefined} style={{ width: `${LONG[(i * 3 + r + k) % 10]}%` }} />) : <em>no one</em>}
+                <span className="sr-only">{n ? `${n} companies${top ? ", the most named one among them" : ""}` : "no company named"}</span>
+              </span></td>
+            ))}</tr>
+          ))}</tbody>
+        </table>
       </div>
-      <figcaption className="sv-src">A real reading of our own market, 3 November 2026. Each square is one answer, the number is how many companies it recommended.</figcaption>
+      <figcaption className={`${c.src} sv-src`}>Our own reading, 3 November to 7 December 2026. One slip is one answer, one line is one company it named, and red is the one named most.</figcaption>
     </figure>
   );
 }

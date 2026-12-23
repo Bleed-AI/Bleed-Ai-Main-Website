@@ -10,6 +10,7 @@
     { "when": "30", "who": "Medical device maker, 80 people", "what": "Whoever is going to help them is already in the building.", "to": "Nobody yet", "by": "", "line": "We hold this one, and write the week after the audit, when the list of findings is fresh.", "status": "Wait" }
   ],
   "cards": "Consultants, software makers and the risk team inside.",
+  "register": { "big":"6 a.m.","text":"By then the day's Federal Register, the US government's book of new rules, is online, Monday to Friday except federal holidays. A document that changes a rule has to say on which date the change starts.","counted":"From the US Government Publishing Office, read on 23 December 2026.","link":{"href":"https://www.govinfo.gov/app/collection/fr","label":"Open the Federal Register"}},
   "segments": [
     {
       "name": "Compliance consultancies",

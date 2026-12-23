@@ -2,26 +2,31 @@ import { Section, SectionHead, TextLink } from "@/components/paper";
 import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
 import AnswerBoard from "../scenes/AnswerBoard";
 import ComeBack from "../scenes/ComeBack";
-import Shelves from "../scenes/Shelves";
+import PagePile from "../scenes/PagePile";
 
 const ID = "ai-search";
 export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="AI recommends you" stack art={<AnswerBoard />}
-        sub="Every month we ask ChatGPT, Claude, Perplexity and Google's AI what your buyers ask them, and show you who they name. This is a real board, for companies that sell what we sell." />
+        sub="Every month we ask ChatGPT, Claude, Perplexity and Google's AI what your buyers ask them, and show you who they name. This is a real board from our own market." />
 
       <Section id="reads">
-        <SectionHead title="Each assistant reads a different internet." sub="We also save every page they quote. In that reading ChatGPT leaned on Reddit, and Claude never touched it. So a fix that works for one can do nothing for another." />
-        <Shelves />
-        <p className="sv-src">Share of the pages each assistant cited, 3 November 2026. The largest four kinds are shown. <TextLink href="/blog/ai-search-citation-study-2026/">The full study</TextLink></p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <div>
+            <SectionHead title="ChatGPT pulls up 36 pages and shows three." sub="That was the average over 180 answers in December 2026. Plenty of reports count the whole pile. We keep the two apart, so you know which pages your buyer really saw." />
+            <p className="mt-5 text-[17.5px] leading-[1.6]">78% of the links it did show went to the website of a company it was recommending. So your own pages are the first thing we fix.</p>
+            <p className="mt-5 text-[17px]"><TextLink href="/blog/what-sources-does-chatgpt-use/">What was in the pile</TextLink></p>
+          </div>
+          <PagePile />
+        </div>
       </Section>
 
       <Section id="fix" tone="paper" seed={8}>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHead title="Then you get a fix list, in order." sub="This is ours, from the same reading. Yours will look different, but it will be this specific." />
+          <SectionHead title="Then you get a fix list, in order." sub="Yours names the pages and the questions. This is the order we work in." />
           <ol className="grid gap-0 text-[17.5px] leading-[1.55]">
-            {["Get onto the 54 independent lists the assistants quote for our kind of work.", "Claim the review profiles they read, and keep them current.", "Answer the community threads that keep coming up. Properly, as a person.", "Write one page for each question we want to be the answer to, with real numbers in it."].map((t, i) => (
+            {["Pick the one job you want to be named for. If a company already owns it, go narrower.", "Let their crawlers in. Some sites turn them away at the firewall and nobody there knows.", "Say on your own pages what you do, who it's for and what it costs, in sentences somebody could repeat.", "Get onto the lists and articles that keep coming up for that job."].map((t, i) => (
               <li key={t} className="rv flex gap-6 border-t border-[#D9D3C5] py-5 first:border-t-0 first:pt-1"><b className="w-8 flex-none text-[30px] font-bold leading-none tracking-[-.03em] text-[#C4161C]">{i + 1}</b><span>{t}</span></li>
             ))}
           </ol>
@@ -30,7 +35,10 @@ export default function Page() {
 
       <Section id="days">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <SectionHead title="Ask again eight days later and more than half the names are gone." sub="341 companies the first time. 146 of them came back when we asked the same 20 questions again. One reading tells you very little, so we ask the same way every month and watch what holds." />
+          <div>
+            <SectionHead title="Ask once and you've measured luck." sub="We asked the same 20 questions three times in December. Two thirds of the names came up once and never again. So we ask every month, more than once, and count how often you come up." />
+            <p className="mt-5 text-[17px]"><TextLink href="/blog/ai-search-citation-study-2026/">Read the whole study, 400 answers</TextLink></p>
+          </div>
           <ComeBack />
         </div>
       </Section>
