@@ -36,7 +36,7 @@ faqs:
 
 We send our own cold email and our clients' through Instantly, so I can tell you what it's like to live with, including the bills I didn't expect. I can't do that for Smartlead. We don't send with it, and what I say about it below comes from its price page, its help centre and people who do.
 
-Neither company pays us for this page and none of the links are affiliate links.
+Neither company paid for this page and none of its links are affiliate links. You should know that we're in Instantly's partner programme, though: when one of our own clients opens an account through us, we can earn a commission. Read what I say about them with that in mind.
 
 ## The 60-second answer
 
