@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
 
         <section className="ps-wrap ps-end" style={{ paddingTop: 56 }}>
           {posts.length === 0 ? (
-            <div className="ps-card" style={{ padding: 40, textAlign: 'center', color: '#5B5B66' }}>
+            <div className="ps-card" style={{ padding: 40, textAlign: 'center', color: 'var(--sub)' }}>
               No posts yet. Check back soon.
             </div>
           ) : (
@@ -55,11 +55,9 @@ export default function BlogIndexPage() {
                         {lastChanged(post) !== post.date ? 'Updated ' : ''}
                         {formatDate(lastChanged(post))}
                       </time>
-                      <span>{post.author}</span>
                     </div>
                     <h2>{post.title}</h2>
-                    <p>{post.excerpt}</p>
-                    <span className="ps-more">
+                    <span className="ps-more" style={{ marginTop: 'auto' }}>
                       Read article
                       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />

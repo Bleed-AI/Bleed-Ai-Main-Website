@@ -54,7 +54,7 @@ export default function EmailSubscribe({ blogTitle }: Props) {
 
         {status === 'success' ? (
           <div className="ps-ok">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#C4161C" strokeWidth={2.5} aria-hidden="true">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--red)" strokeWidth={2.5} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
             Thanks, you&apos;re on the list.

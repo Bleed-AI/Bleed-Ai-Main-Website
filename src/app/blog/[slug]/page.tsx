@@ -8,7 +8,6 @@ import FooterCompact from '@/components/FooterCompact';
 import BlogToc from '@/components/BlogToc';
 import BlogShareButtons from '@/components/BlogShareButtons';
 import BlogFaq from '@/components/BlogFaq';
-import InlineCta from '@/components/InlineCta';
 import EmailSubscribe from '@/components/EmailSubscribe';
 import RelatedPosts from '@/components/RelatedPosts';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
@@ -71,8 +70,6 @@ export default async function BlogPostPage({
   const post = await getPost(slug);
   const relatedPosts = getRelatedPosts(slug, 3);
   const sections = splitIntoSections(post.html);
-  // Insert an inline CTA after every 3rd section that starts with an <h2.
-  const CTA_EVERY_N_SECTIONS = 3;
 
   const canonicalUrl = `https://bleedai.com/blog/${slug}/`;
   const absoluteBanner = post.banner.startsWith('http')
@@ -203,53 +200,34 @@ export default async function BlogPostPage({
 
                 {/* Article */}
                 <article>
-                  {sections.map((chunk, i) => {
-                    // Insert an inline CTA after the (i+1)th chunk if it's a multiple of N
-                    // and not the very last chunk (avoid duplicate end-of-article CTA collision).
-                    const showInlineCta =
-                      i >= CTA_EVERY_N_SECTIONS - 1 &&
-                      (i + 1) % CTA_EVERY_N_SECTIONS === 0 &&
-                      i < sections.length - 1;
-                    return (
-                      <div key={i}>
-                        <div className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: chunk }} />
-                        {showInlineCta && <InlineCta />}
-                      </div>
-                    );
-                  })}
+                  {sections.map((chunk, i) => (
+                    <div key={i} className={PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: chunk }} />
+                  ))}
 
-                  {/* Author box: who wrote it and what BleedAI is, in the same two sentences as the rest of the site
-                      (lib/brand.ts). Each sentence is the only child of its <p>. */}
+                  {/* FAQ */}
+                  {post.faqs && post.faqs.length > 0 && <BlogFaq items={post.faqs} />}
+
+                  {/* Author box: short and casual. The defining sentence is the same one the rest of the site uses (lib/brand.ts),
+                      the only child of its <p>. */}
                   <aside aria-label="About the author" className="ps-card ps-author">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/images/taha-headshot.jpg"
-                        alt={post.author}
-                        width={56}
-                        height={56}
-                        loading="lazy"
-                      />
+                      <img src="/images/taha-headshot.jpg" alt={post.author} width={56} height={56} loading="lazy" />
                       <div>
-                        <div style={{ fontSize: 14, fontWeight: 600, color: '#5B5B66' }}>Written by</div>
-                        <div style={{ fontSize: 19, fontWeight: 600, lineHeight: 1.3 }}>{post.author}</div>
-                        <div style={{ fontSize: 14, color: '#5B5B66' }}>Founder of BleedAI</div>
+                        <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.3 }}>Written by {post.author}</div>
+                        <div style={{ fontSize: 14, color: 'var(--sub)' }}>Founder of BleedAI</div>
                       </div>
                     </div>
-                    <p style={{ margin: '20px 0 0', fontSize: 16, lineHeight: 1.6 }}>{DEFINING_SENTENCE}</p>
-                    <p style={{ margin: '8px 0 0', fontSize: 15, lineHeight: 1.6, color: '#5B5B66' }}>For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month.</p>
+                    <p style={{ margin: '16px 0 0', fontSize: 16, lineHeight: 1.6 }}>{DEFINING_SENTENCE}</p>
                   </aside>
 
-                  {/* End-of-article CTA */}
+                  {/* The one end-of-post ask */}
                   <div className="ps-endcta">
-                    <p style={{ margin: '0 0 20px', color: '#5B5B66' }}>Ready to put this into practice?</p>
+                    <p style={{ margin: '0 0 20px', color: 'var(--sub)' }}>Ready to put this into practice?</p>
                     <a href="/free-build/" className="hl-btn">
                       Get your first build free
                     </a>
                   </div>
-
-                  {/* FAQ */}
-                  {post.faqs && post.faqs.length > 0 && <BlogFaq items={post.faqs} />}
                 </article>
               </div>
             </div>

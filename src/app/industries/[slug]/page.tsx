@@ -54,8 +54,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <Navigation light />
 
         <section className="ps-wrap ps-top ps-center">
-          <div className="ps-chip">Industry</div>
-          <h1 className="ps-h1" style={{ marginTop: 20 }}>{data.title}</h1>
+          <h1 className="ps-h1">{data.title}</h1>
           <p className="ps-lede">{data.buyers}</p>
           <a href="/free-build/" className="hl-btn" style={{ marginTop: 32 }}>
             Get your first build free
@@ -89,6 +88,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                   </div>
                 </div>
 
+                <div className="ps-k" style={{ marginBottom: 8 }}>Example</div>
                 <div className="ps-rows">
                   <div className="ps-row hd">
                     <span>Company</span>
@@ -99,7 +99,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                     <div key={i} className="ps-row">
                       <span className="ps-blur">{r.company}</span>
                       <span>{r.signal}</span>
-                      <span style={{ color: "#5B5B66" }}>{r.who}</span>
+                      <span style={{ color: "var(--sub)" }}>{r.who}</span>
                     </div>
                   ))}
                 </div>
@@ -108,33 +108,16 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        {/* How we work (shared) */}
-        <section className="ps-wrap ps-sec">
-          <div className="ps-card ps-how" style={{ maxWidth: 1024, margin: "0 auto" }}>
-            <div>
-              <h3>How we work these accounts</h3>
-              <p>
-                We run each account in passes across email, LinkedIn and direct mail over about 30 days,
-                and an AI agent answers every reply. Follow-up is our job, not yours.
-              </p>
-            </div>
-            <a href="/pass-system" className="hl-link" style={{ whiteSpace: "nowrap" }}>
-              See the Pass System
-            </a>
-          </div>
-        </section>
-
-        {/* Bottom CTA (shared) */}
+        {/* How we work + the one closing ask */}
         <section className="ps-wrap ps-sec ps-end ps-center">
-          <div style={{ maxWidth: 680, margin: "0 auto" }}>
-            <h2 className="ps-h2">Ready to reach your buyers?</h2>
-            <p className="ps-lede">
-              Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready. Or book a call to talk it through.
+          <div style={{ maxWidth: 680, margin: '0 auto' }}>
+            <p className="ps-lede" style={{ marginTop: 0 }}>
+              We run each account in passes across email, LinkedIn and direct mail over about 30 days, and an AI agent answers every reply.{' '}
+              <a href="/pass-system" className="hl-link">See the Pass System</a>
             </p>
-            <div className="ps-btnrow" style={{ marginTop: 32 }}>
-              <a href="/trial/?outcome=outbound" className="hl-btn">Join the outbound list</a>
-              <a href="/book-call" className="hl-link">Book a call</a>
-            </div>
+            <h2 className="ps-h2" style={{ marginTop: 56 }}>Ready to reach your buyers?</h2>
+            <p className="ps-lede">Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready.</p>
+            <a href="/trial/?outcome=outbound" className="hl-btn" style={{ marginTop: 32 }}>Join the outbound list</a>
           </div>
         </section>
       </main>

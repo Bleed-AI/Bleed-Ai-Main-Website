@@ -114,23 +114,29 @@ export default async function BoardPage({ params }: { params: Promise<{ category
               ))}
             </ul>
 
-            <h2>How we ran it</h2>
-            <p className="ps-p">
-              We asked the four questions above, written for {b.buyer}, to ChatGPT, Claude, Perplexity and Google&apos;s Gemini with web search on. That was through developer access and not the chat apps, so your own screen can show something else: {b.days.map((d, i) => `${b.answersByDay[i]} answers on ${day(d)} (each question asked ${b.answersByDay[i] / (b.questions.length * b.assistants.length) === 1 ? 'once' : 'twice'} per assistant)`).join(' and ')}. A provider counts once per answer when the answer names it, recommended or only mentioned. That is looser than <a href="/blog/ai-search-citation-study-2026/">our study of agencies</a>, which counts recommendations only. A list is a page with &quot;best&quot; or &quot;top&quot; and the service in its address, or a known directory.
-            </p>
-
-            <h2>When this does not apply</h2>
-            <ul className="ps-ul">
-              {b.doesNotApply.map((v) => <li key={v}>{v}</li>)}
-            </ul>
-
             <h2>If you want to be on a list like this</h2>
             <p className="ps-p">
               Start with a question small enough to win, like one trade or one city. We tested <a href="/blog/how-small-companies-get-recommended-by-chatgpt/">how small companies get recommended by ChatGPT</a> in five trades. Then <a href="/blog/does-chatgpt-recommend-your-company/">run the check on your own company</a>.
             </p>
 
+            <details className="ps-card ps-q" style={{ marginTop: 56 }}>
+              <summary>
+                <span>How we ran it, and when this does not apply</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true"><path d="M12 4v16m8-8H4" /></svg>
+              </summary>
+            <p className="ps-p" style={{ fontSize: 15 }}>
+              We asked the four questions above, written for {b.buyer}, to ChatGPT, Claude, Perplexity and Google&apos;s Gemini with web search on. That was through developer access and not the chat apps, so your own screen can show something else: {b.days.map((d, i) => `${b.answersByDay[i]} answers on ${day(d)} (each question asked ${b.answersByDay[i] / (b.questions.length * b.assistants.length) === 1 ? 'once' : 'twice'} per assistant)`).join(' and ')}. A provider counts once per answer when the answer names it, recommended or only mentioned. That is looser than <a href="/blog/ai-search-citation-study-2026/">our study of agencies</a>, which counts recommendations only. A list is a page with &quot;best&quot; or &quot;top&quot; and the service in its address, or a known directory.
+            </p>
+
+            <h3 style={{ fontSize: 18, fontWeight: 600, margin: '24px 0 8px' }}>When this does not apply</h3>
+            <ul className="ps-ul" style={{ fontSize: 15, paddingBottom: 16 }}>
+              {b.doesNotApply.map((v) => <li key={v}>{v}</li>)}
+            </ul>
+
+            </details>
+
             <div className="ps-endcta">
-              <p style={{ margin: '0 0 20px', color: '#5B5B66' }}>Want to know who AI names when your buyers ask?</p>
+              <p style={{ margin: '0 0 20px', color: 'var(--sub)' }}>Want to know who AI names when your buyers ask?</p>
               <a href="/free-build/" className="hl-btn">Get your first build free</a>
             </div>
           </div>

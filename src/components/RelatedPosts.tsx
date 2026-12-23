@@ -35,10 +35,8 @@ export default function RelatedPosts({ posts }: Props) {
                   {lastChanged(post) !== post.date ? 'Updated ' : ''}
                   {formatDate(lastChanged(post))}
                 </time>
-                <span>{post.author}</span>
               </div>
               <h3>{post.title}</h3>
-              <p className="ps-clamp">{post.excerpt}</p>
             </div>
           </a>
         ))}
