@@ -10,7 +10,7 @@ import rehypeStringify from 'rehype-stringify';
 import type { Root } from 'hast';
 import { imageSize, textOf, toPaper } from '@/components/reading/paper-html';
 
-const BLOG_DIR = path.join('C:/Users/taha0/AppData/Local/Temp/rr/mix', 'src/content/blog');
+const BLOG_DIR = path.join(process.cwd(), 'src/content/blog');
 
 export interface FaqItem {
   question: string;
