@@ -68,6 +68,6 @@ Leave Reddit for when you have something to say there.
 
 ## The small print
 
-The December set was 20 questions, asked three times each on 2 and 7 December. The other 120 answers are from 23 December, a handful of questions asked 10 to 40 times each, about CRMs for different trades and about agencies. The 78% is 70% on the December questions and 82% on the later ones. We used the developer version with web search on, and ChatGPT's own app may pull up more or fewer pages and may link to different ones. We matched companies to websites by name and missed about one in five, so "seven in ten" is a floor.
+The December set was 20 questions, asked three times each on 2 and 7 December. They're the ones from [our study of who AI recommends](/blog/ai-search-citation-study-2026/). The other 120 answers are from 23 December, a handful of questions asked 10 to 40 times each, about CRMs for different trades and about agencies. The 78% is 70% on the December questions and 82% on the later ones. We used the developer version with web search on, and ChatGPT's own app may pull up more or fewer pages and may link to different ones. We matched companies to websites by name and missed about one in five, so "seven in ten" is a floor.
 
 Ask about recipes, or symptoms, and I'd expect a different pile.

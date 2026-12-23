@@ -42,7 +42,7 @@ That explains why it *can* change. It doesn't explain why the CRM answer hardly 
 
 For our second question there's no such agreement. The lists put different agencies at the top, and often it's the agency that wrote the list. The model opens a handful, and you get whichever handful it opened. That's our reading of it, and OpenAI doesn't publish how the choice is made.
 
-So when the answer wobbles, our bet is that nobody has won that market yet.
+So when the answer wobbles on the assistant your buyers use, our bet is that nobody has won it there yet.
 
 ## Which kind of market are you in?
 
@@ -50,7 +50,7 @@ You can find out in twenty minutes. Write the question your best customer would 
 
 **If yours looks like the CRM chart,** the general question is taken. One more article won't put you next to HubSpot. Look for a narrower question. When we changed "B2B company" to "freight brokerage" and left every other word alone, Pipedrive went from 40 out of 40 to none out of 20, and a small freight specialist took first place every time. Four other trades were less settled than freight, but the big names lost ground in all of them. We've [written that test up separately](/blog/how-small-companies-get-recommended-by-chatgpt/).
 
-**If it looks like the agency chart,** you probably won't see your name. Nobody else has it locked up either, and that's good news if you're small. We've been [asking about our own trade](/blog/ai-search-citation-study-2026/) since early November, and on ChatGPT no agency owns the answer yet. Perplexity is different. More on that below.
+**If it looks like the agency chart,** you probably won't see your name. Nobody else has it locked up either, and that's good news if you're small. We've been [asking about our own trade](/blog/ai-search-citation-study-2026/) since early November, and on this question no agency owns ChatGPT's answer yet. Perplexity is different. More on that below.
 
 ## How many times is enough
 
@@ -90,4 +90,4 @@ SparkToro did the bigger version of this. Its [volunteers ran 12 prompts through
 
 Two questions is also just two questions. And we counted a company only when the answer recommended it, with product versions like "HubSpot Starter" folded into the parent. And a few of the 14 names on the agency question are software tools, not agencies.
 
-If you'd rather have it done for you, with the names and the pages behind them, it's one of the things we [make for people free](/free-build/). But you can do yours tonight. You need ten rows on a sheet and some patience.
+If you'd rather have it done for you, with the names and the pages behind them, it's one of the things we [make for people free](/free-build/). But you can do yours tonight, and [the full check, on four assistants](/blog/does-chatgpt-recommend-your-company/), is written up step by step. You need ten rows on a sheet and some patience.

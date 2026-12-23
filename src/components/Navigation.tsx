@@ -47,6 +47,7 @@ export default function Navigation(_props: { light?: boolean } = {}) {
     if (!menu && !drawer) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (menu) document.querySelector<HTMLElement>('.pp-nav [aria-expanded="true"]')?.focus();
         setMenu(false);
         if (drawer) {
           setDrawer(false);

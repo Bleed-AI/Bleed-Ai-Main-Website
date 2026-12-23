@@ -45,7 +45,7 @@ Look at how, though. Only 4 did it in robots.txt, where you'd look. **The other 
 
 I doubt many of the 17 decided any of this. Somebody switched on bot protection a year ago, for good reasons, and nobody has thought about it since.
 
-Somebody else found the same thing. A writer on HackerNoon [checked 591 sites](https://hackernoon.com/i-found-my-own-website-blocking-chatgpt-then-i-checked-640-others), picked by hand after finding their own was blocked, and 100 of them refused an AI crawler. Only 4 of the 100 said so in robots.txt.
+Somebody else found the same pattern with the training crawlers. A writer on HackerNoon [checked 591 sites](https://hackernoon.com/i-found-my-own-website-blocking-chatgpt-then-i-checked-640-others), picked by hand after finding their own was blocked, and 100 of them refused GPTBot or ClaudeBot. Only 4 of the 100 said so in robots.txt.
 
 That 8% is our best estimate and it could be off in both directions. Our test visit uses the crawler's name but comes from our machine. A careful firewall checks where a visitor really comes from, so it may refuse our imitation and still let the real one in. And a site that blocks the crawlers by address would look open to us. If your own result is amber, treat it as a question for whoever runs your site.
 
@@ -96,6 +96,6 @@ Then run the check again.
 
 ## The odd case of Reddit
 
-Reddit's robots.txt shuts out every crawler in that table. Its pages were still pulled up for all 60 of ChatGPT's answers in our [December study](/blog/ai-search-citation-study-2026/). Reddit has an arrangement for that. [OpenAI](https://openai.com/index/openai-and-reddit-partnership/) and [Google](https://blog.google/inside-google/company-announcements/expanded-reddit-partnership/) both have access to its content through its own data feed. You are not Reddit, so I wouldn't copy it.
+Reddit's robots.txt shuts out every crawler in that table. Its pages were still pulled up for [171 of the 180 ChatGPT answers](/blog/what-sources-does-chatgpt-use/) we collected in December. Reddit has an arrangement for that. [OpenAI](https://openai.com/index/openai-and-reddit-partnership/) and [Google](https://blog.google/inside-google/company-announcements/expanded-reddit-partnership/) both have access to its content through its own data feed. You are not Reddit, so I wouldn't copy it.
 
-All of this only makes you readable. Getting named is a different job, and you can [find out where you stand in about ten minutes](/blog/does-chatgpt-recommend-your-company/).
+All of this only makes you readable. Getting named is a different job, and you can [find out where you stand in an hour or two](/blog/does-chatgpt-recommend-your-company/).

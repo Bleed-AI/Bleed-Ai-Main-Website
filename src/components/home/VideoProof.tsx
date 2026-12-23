@@ -16,7 +16,7 @@ export default function VideoProof() {
       {VIDEOS.map((v, i) => (
         <figure key={v.id} className="pp-sheet hm-video rv" style={{ "--rot": `${[-0.7, 0.5, -0.4][i]}deg`, "--d": `${i * 90}ms` } as React.CSSProperties}>
           {on === v.id ? (
-            <div className="hm-thumb"><iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={`${v.name} on working with BleedAI`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>
+            <div className="hm-thumb"><iframe ref={(el) => el?.focus()} src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={`${v.name} on working with BleedAI`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>
           ) : (
             <button type="button" className="hm-who" onClick={() => setOn(v.id)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}

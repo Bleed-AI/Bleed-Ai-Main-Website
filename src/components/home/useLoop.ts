@@ -4,7 +4,7 @@ import gsap from "gsap";
 /**
  * Looping journey for a tile. The static HTML is the finished frame (the poster). The loop never shows an empty frame
  * on first paint: it holds the poster for 3s once the tile is 30% in view, blinks the tile out for 120ms, resets and
- * plays the journey while coming back in 140ms, then repeats (no hard cut). Paused off screen. Skipped under
+ * plays the journey while coming back in 140ms, twice, and then rests on the finished frame. Paused off screen. Skipped under
  * reduced motion. build() may return a function that restores text the timeline empties (typed lines).
  */
 export function useLoop(
@@ -15,7 +15,7 @@ export function useLoop(
     const el = root.current;
     if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ repeat: -1, paused: true });
+      const tl = gsap.timeline({ repeat: 1, paused: true }); // twice, then it rests on the finished picture
       const inner = gsap.timeline();
       const restore = build(inner, (s) => gsap.utils.toArray(s, el) as Element[]);
       tl.to({}, { duration: 3 }).to(el, { opacity: 0, duration: 0.12, ease: "none" });

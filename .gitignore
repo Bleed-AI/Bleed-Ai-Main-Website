@@ -39,3 +39,6 @@ out/_next/static/chunks/app/home-test/
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# built output, made again on every deploy
+/out/

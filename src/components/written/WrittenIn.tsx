@@ -32,6 +32,15 @@ const LAST = AT.length - 1;
 
 type Scene = { tl: gsap.core.Timeline; labels: number[]; ctx: gsap.Context; ink: [number, number]; sway: (w: number) => void };
 
+/** Is there room and permission to tell the story? Otherwise the page keeps the plain, finished picture. */
+const gate = () => {
+  const x = window.innerWidth, y = window.innerHeight, ok = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && y >= (x < 1024 ? 600 : 560), c = document.documentElement.classList;
+  clearTimeout((window as unknown as { __wi?: number }).__wi); c.toggle("wi-on", ok); c.toggle("wi-short", ok && x < 1024 && y <= 760);
+  return ok;
+};
+const KEEP = "wi-name";
+const within = <T,>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<never>((_, no) => setTimeout(() => no(new Error("slow")), ms))]);
+
 export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNode }) {
   const root = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
@@ -40,6 +49,7 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
   const [value, setValue] = useState("");
   const [mine, setMine] = useState("");
   const [copied, setCopied] = useState(false);
+  const [live, setLive] = useState<boolean | null>(null), [sized, setSized] = useState(0), [busy, setBusy] = useState(false), [note, setNote] = useState("");
   const inkRef = useRef(first);
   const scene = useRef<Scene | null>(null);
   const clock = useRef({ t: 0, w: 0 }); // story time, writing 0..1
@@ -154,13 +164,14 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
   const put = useCallback(async (raw: string) => {
     const name = cleanName(raw).trim(); if (!name) return "";
     const { layInk } = await import("@/components/ink/ink");
-    const next = layInk(name, await letters()); inkRef.current = next; setInk(next); setMine(name); window.dispatchEvent(new CustomEvent("wi-name", { detail: next }));
+    const next = layInk(name, await letters()); inkRef.current = next; setInk(next); setMine(name); try { sessionStorage.setItem(KEEP, name); } catch {} window.dispatchEvent(new CustomEvent("wi-name", { detail: next }));
     return name;
   }, [letters]);
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("for");
-    if (p && !/https?:|www\./i.test(p)) { setValue(cleanName(p)); void put(p); }
+    let p = new URLSearchParams(window.location.search).get("for");
+    if (!p) try { p = sessionStorage.getItem(KEEP); } catch {}
+    if (p && !/https?:|www\./i.test(p)) { setValue(cleanName(p)); put(p).catch(() => {}); }
   }, [put]);
 
   // a new name: with the story already told, a fresh piece of paper covers the gap and the hand writes again
@@ -175,37 +186,46 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
     gsap.fromTo(patch, { autoAlpha: 1, y: -46, rotation: -7 }, { y: 0, rotation: -0.6, duration: 0.34, ease: "steps(4)", onComplete: () => { gsap.set(hand, { autoAlpha: 1 }); play(LAST); } });
   }, [ink, build, play, pen, $]);
 
+  // the window decides which version it gets. A phone's own bars sliding away do not count as a new size
+  useEffect(() => {
+    setLive(gate());
+    let w = window.innerWidth, h = window.innerHeight, t: ReturnType<typeof setTimeout>; const touch = window.matchMedia("(pointer: coarse)").matches;
+    const onSize = () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth === w && (touch || Math.abs(window.innerHeight - h) < 24)) return; w = window.innerWidth; h = window.innerHeight; setLive(gate()); setSized((s) => s + 1); }, 180); };
+    window.addEventListener("resize", onSize); return () => { window.removeEventListener("resize", onSize); clearTimeout(t); };
+  }, []);
+
   // scroll picks the beat
   useEffect(() => {
-    const el = root.current; if (!el) return;
-    still.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still.current) { setBeat(LAST); return; }
-    let ready = false, raf = 0, wide = 0;
+    const el = root.current; if (!el || live === null) return;
+    still.current = !live;
+    if (!live) { el.dataset.ready = "1"; beatRef.current = LAST; setBeat(LAST); return; }
+    let ready = false, raf = 0;
     const which = () => {
       const r = el.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - window.innerHeight);
       let k = 0; for (let i = 0; i < AT.length; i++) if (p >= AT[i]) k = i;
       return k;
     };
-    const look = () => { raf = 0; if (!ready) return; const k = which(); if (k !== beatRef.current) { beatRef.current = k; setBeat(k); play(k); } };
+    const look = () => { raf = 0; if (!ready) return; const k = which(); if (k !== beatRef.current) { beatRef.current = k; setBeat(k); play(k); if (k >= 3) letters().catch(() => {}); } };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(look); };
     const drop = () => { const a = el.querySelector<HTMLElement>(".wi-open"), c = el.querySelector<HTMLElement>(".wi-say"); if (a && c && window.innerWidth < 1024) el.style.setProperty("--drop", `${Math.max(0, a.offsetHeight - c.offsetHeight + 14)}px`); };
-    const start = () => { if (ready) return; ready = true; drop(); wide = window.innerWidth; beatRef.current = which(); setBeat(beatRef.current); build(); };
+    const start = () => { if (ready) return; ready = true; drop(); beatRef.current = which(); setBeat(beatRef.current); el.dataset.ready = "1"; build(); };
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start(); io.disconnect(); } }, { rootMargin: "900px 0px" });
     io.observe(el);
     // a shared link with a name in it tells the whole story by itself
     if (window.location.hash === "#written-in" && new URLSearchParams(window.location.search).get("for")) setTimeout(() => { if (window.scrollY < 40) window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.9, behavior: "instant" as ScrollBehavior }); }, 1200);
-    let rs: ReturnType<typeof setTimeout>; const onSize = () => { if (window.innerWidth === wide) return; wide = window.innerWidth; clearTimeout(rs); rs = setTimeout(() => { if (ready) { drop(); build(); } }, 180); };
-    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onSize);
-    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onSize); clearTimeout(rs); if (raf) cancelAnimationFrame(raf); gsap.killTweensOf(clock.current); scene.current?.ctx.revert(); scene.current = null; };
-  }, [build, play]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); gsap.killTweensOf(clock.current); scene.current?.ctx.revert(); scene.current = null; };
+  }, [build, play, letters, live, sized]);
 
   const jump = () => { // someone tabs into the form early: take them to the end of the story
     const el = root.current; if (!el || still.current || beatRef.current === LAST) return;
     window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.9, behavior: "instant" as ScrollBehavior });
   };
   const submit = async (e: FormEvent) => {
-    e.preventDefault(); if (!value.trim()) { document.getElementById("wi-name")?.focus(); return; } setCopied(false); rewrite.current = true;
-    const n = await put(value); if (!n) { rewrite.current = false; return; }
+    e.preventDefault(); if (busy) return;
+    if (!cleanName(value).trim()) { setNote("Type your company name first."); document.getElementById("wi-name")?.focus(); return; }
+    setNote(""); setCopied(false); setBusy(true); rewrite.current = true;
+    try { await within(put(value), 9000); } catch { rewrite.current = false; setNote("That did not load. Press it once more."); return; } finally { setBusy(false); }
     (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "wrote_name_in");
   };
   const copy = async () => {
@@ -220,10 +240,10 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
       <div className="wi-stick">
         <div className="pp-in wi-grid">
           <div className="wi-first" onFocus={() => { if (beatRef.current && !still.current) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }); }}>
-            <Opening who={mine} onNext={() => (still.current ? document.querySelector(".wi-say")?.scrollIntoView() : go(0.12))} />
+            <Opening who={mine} onNext={() => { if (still.current) document.querySelector(".wi-say")?.scrollIntoView(); else go(0.12); document.querySelector<HTMLElement>(".wi-say h2")?.focus({ preventScroll: true }); }} />
           </div>
           <div className="wi-say">
-            <h2 className="pp-h2">How a name gets into the answer.</h2>
+            <h2 className="pp-h2" tabIndex={-1}>How a name gets into the answer.</h2>
             <ol className="wi-caps">
               {BEATS.map((b, i) => (
                 <li key={b.t} data-on={i === beat - 1 ? "1" : "0"}>
@@ -234,15 +254,16 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
             </ol>
           </div>
 
-          <form className="wi-form" onSubmit={submit} onFocus={() => { jump(); void letters(); }}>
+          <form className="wi-form" onSubmit={submit} noValidate onFocus={() => { jump(); letters().catch(() => {}); }}>
             <label htmlFor="wi-name">See your own name written in</label>
             <div className="wi-row">
-              <input id="wi-name" className="pp-input" value={value} onChange={(e) => setValue(cleanName(e.target.value))} placeholder="Your company" autoComplete="organization" maxLength={26} enterKeyHint="go" />
-              <button type="submit" className="pp-btn is-ink">Write it</button>
+              <input id="wi-name" className="pp-input" value={value} onChange={(e) => { const v = cleanName(e.target.value); setValue(v); setNote(e.target.value.length > 25 ? "Up to 26 letters fit on the paper." : v === e.target.value ? "" : "The pen writes Latin letters and numbers."); }} aria-describedby="wi-note" placeholder="Your company" autoComplete="organization" maxLength={26} enterKeyHint="go" />
+              <button type="submit" className="pp-btn is-ink" aria-busy={busy}>{busy ? "Writing" : "Write it"}</button>
             </div>
-            <div className="wi-next" aria-live="polite">
-              {mine ? (
+            <div className="wi-next" id="wi-note" aria-live="polite">
+              {note ? <span className="pp-small">{note}</span> : mine ? (
                 <>
+                  <span className="sr-only">{mine} is written into the example answer.</span>
                   <a className="pp-link" href={`/free-build/?for=${encodeURIComponent(mine)}`}>Get {mine}&apos;s first build free</a>
                   <button type="button" className="wi-copy" onClick={copy}>{copied ? "Link copied" : "Copy this with your name in it"}</button>
                 </>

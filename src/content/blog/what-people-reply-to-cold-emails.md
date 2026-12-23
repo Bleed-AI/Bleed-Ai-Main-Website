@@ -50,7 +50,7 @@ Most sending tools can filter out automatic replies. Not everybody switches that
 
 > I retired seven years ago. Please take me off your email list.
 
-How bad this gets depends on who you write to. On our own campaigns, mostly to founders and software companies, it was 9% of replies. On the ones we ran for clients it was 24%, and several of those clients sell to charities and associations, where the contact data we could buy was plainly older.
+How bad this gets depends on who you write to. On our own campaigns, mostly to founders and software companies, it was 9% of replies. On the ones we ran for clients it was 24%, and several of those clients sell to charities and associations, where the contact data on the market is plainly older.
 
 Don't bin these. 686 of the 773, so 89%, contain another email address. Often it's a named replacement. Sometimes it's the same person at their new company, and now and then it's only info@. You wrote to one person and the company handed you a better one. I'd also bet that somebody three weeks into a job is readier to change things than the person who held it for nine years.
 
@@ -101,15 +101,15 @@ Eight people told us something along those lines. Fair enough. We do use AI to w
 
 </div>
 
-If you want those last two groups to be smaller, the fix I know is a better list. [Making the email shorter](/blog/does-a-longer-cold-email-get-more-replies/) didn't change how many people answered when we tested it.
+If you want those last two groups to be smaller, the fix I know is a better list. [Making the email shorter](/blog/does-a-longer-cold-email-get-more-replies/) didn't change how many people answered when we tested it, and [each follow-up](/blog/how-many-follow-up-emails/) brings in fewer yeses than the one before.
 
 ## How we sorted them
 
 We counted one reply per person per campaign, the first one, email only. An AI model sorted all 3,842 into ten kinds. Then 820 of them, every doubtful one plus 300 drawn at random, were read again by a second AI that couldn't see the first one's verdict. On the random 300 the two readings agreed 286 times. Where they disagreed, we used the second.
 
-We left out one client whose list was made of shop support addresses, since nearly everything that came back there was a robot. Thirteen companies are in the numbers, us included. None is named, and neither is anyone quoted.
+We left out one campaign that went to shared company inboxes, since nearly everything that came back there was a robot. Thirteen companies are in the numbers, us included. None is named, and neither is anyone quoted.
 
-You'll notice there's no reply rate in here. It would be an average of thirteen different offers sent to thirteen different kinds of people, and somebody would quote it as a benchmark. (We also [make the first thing free](/free-build/) for companies we'd like to work with, which gives people something to reply to.)
+There's no reply rate in here because this pile mixes thirteen different offers, and we were after what people say and not how many say it. If you want the rate, it's in our [comparison of agencies](/blog/best-cold-email-agencies-2026/): between April and December 2026, 1.9% of the people we emailed wrote back, or 1.6% without our best campaign. (We also [make the first thing free](/free-build/) for companies we'd like to work with, which gives people something to reply to.)
 
 One last reply. A founder wrote back to a careful, well researched email with a single character: "7".
 
