@@ -10,20 +10,20 @@ import { SWAP_LINE } from "@/lib/slots";
  */
 export default function SwapInServices({ ids, note }: { ids: string[]; note?: ReactNode }) {
   return (
-    <div className="mt-10 rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#11111b,#0a0a12)] p-6 sm:p-8">
+    <div className="ps-sheet mt-12 p-6 sm:p-8">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-        <h3 className="font-display text-lg font-bold text-white">Swap in any time</h3>
-        <span className="text-[13px] text-[#9099b8]">{SWAP_LINE}</span>
+        <h3 className="ps-h3">Swap in any time</h3>
+        <span className="ps-body !text-[14px]">{SWAP_LINE}</span>
       </div>
-      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#9099b8]">
+      <p className="ps-body mt-2 max-w-2xl">
         Each service is a full service on its own. If one isn&apos;t pulling its weight, swap it for one of these next month, or for anything else on the menu.
       </p>
-      <div className="mt-5 flex flex-wrap gap-2.5">
+      <div className="mt-5 flex flex-wrap gap-3">
         {ids.map((id) => (
           <SlotChip key={id} id={id} />
         ))}
       </div>
-      {note && <div className="mt-5 border-t border-white/5 pt-4 text-[13.5px] leading-relaxed text-[#9099b8]">{note}</div>}
+      {note && <div className="ps-body mt-5 border-t border-[color:var(--border)] pt-4">{note}</div>}
     </div>
   );
 }

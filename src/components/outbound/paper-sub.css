@@ -1,0 +1,167 @@
+/* Paper cut-out theme for /outbound/ and /linkedin-authority/ (2026-12-24, branch paper-sub-outbound).
+   Tokens, radii and shadows come from src/app/home-light.css (imported by both pages). Everything here is scoped under .bai.bai-light.
+   One padding owner per boundary: a section owns only its TOP gap (--g). */
+
+.bai.bai-light .ps-sec { padding: var(--g) 20px 0; }
+@media (min-width: 640px) { .bai.bai-light .ps-sec { padding-left: 32px; padding-right: 32px; } }
+.bai.bai-light .ps-wrap { max-width: 1088px; margin: 0 auto; }
+.bai.bai-light .ps-narrow { max-width: 760px; margin: 0 auto; }
+
+/* headings */
+.bai.bai-light .ps-head { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+.bai.bai-light .ps-label { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--sub); letter-spacing: 0; text-transform: none; }
+.bai.bai-light .ps-h2 { margin: 0; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+@media (min-width: 1024px) { .bai.bai-light .ps-h2 { font-size: 40px; line-height: 48px; } }
+.bai.bai-light .ps-sub { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--sub); }
+.bai.bai-light .ps-h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.bai.bai-light .ps-body { font-size: 15px; line-height: 1.55; color: var(--sub); }
+.bai.bai-light .ps-hl { color: var(--red); }
+
+/* hero */
+.bai.bai-light .ps-hero { padding: 118px 20px 0; text-align: center; }
+@media (min-width: 640px) { .bai.bai-light .ps-hero { padding-left: 32px; padding-right: 32px; padding-top: 132px; } }
+.bai.bai-light .ps-hero h1 { margin: 0 auto; max-width: 768px; font-size: 40px; line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+@media (min-width: 640px) { .bai.bai-light .ps-hero h1 { font-size: 52px; } }
+@media (min-width: 1024px) { .bai.bai-light .ps-hero h1 { font-size: 64px; line-height: 72px; } }
+.bai.bai-light .ps-hero h1 .hd-em { color: var(--red); }
+.bai.bai-light .ps-hero .ps-lead { margin: 24px auto 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--sub); }
+.bai.bai-light .ps-hero .ps-slug { margin: 0 0 20px; font-size: 15px; font-weight: 500; color: var(--sub); }
+.bai.bai-light .ps-hero .ps-price { margin: 20px auto 0; max-width: 680px; font-size: 16px; color: var(--sub); }
+.bai.bai-light .ps-hero .ps-price b { color: var(--ink); font-weight: 600; }
+.bai.bai-light .ps-hero .ps-actions { margin-top: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px 24px; }
+@media (min-width: 640px) { .bai.bai-light .ps-hero .ps-actions { flex-direction: row; } }
+.bai.bai-light .ps-hero .ps-hint { margin: 16px auto 0; max-width: 560px; font-size: 14px; line-height: 1.6; color: var(--sub); }
+.bai.bai-light .ps-hero .ps-hint a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+.bai.bai-light .ps-points { margin: 32px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; }
+.bai.bai-light .ps-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); padding: 8px 14px; border-radius: 3px 7px 4px 6px; box-shadow: var(--sh1); font-size: 14px; font-weight: 500; color: var(--ink); }
+.bai.bai-light .ps-tag svg { flex: none; }
+
+/* paper pieces */
+.bai.bai-light .ps-card { position: relative; background: var(--bg); border-radius: 3px 6px 4px 5px; box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-c, var(--ink)) 14%, transparent), 3px 4px 0 -1px var(--paper), 3px 4px 1px -1px color-mix(in srgb, var(--shadow-c, var(--ink)) 20%, transparent); }
+.bai.bai-light .ps-card.ps-tilt-a { rotate: -.5deg; }
+.bai.bai-light .ps-card.ps-tilt-b { rotate: .6deg; }
+.bai.bai-light .ps-sheet { position: relative; background: var(--bg); border-radius: 3px 6px 4px 5px; box-shadow: 5px 6px 0 -1px var(--paper), 5px 6px 0 0 color-mix(in srgb, var(--shadow-c, var(--ink)) 10%, transparent), 0 1px 1px color-mix(in srgb, var(--shadow-c, var(--ink)) 12%, transparent), 0 5px 10px color-mix(in srgb, var(--shadow-c, var(--ink)) 14%, transparent); }
+.bai.bai-light .ps-taped::before { content: ""; position: absolute; z-index: 2; top: -9px; left: 50%; width: 64px; height: 18px; margin-left: -32px; background: color-mix(in srgb, var(--paper) 92%, transparent); rotate: -2deg; box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-c, var(--ink)) 16%, transparent); }
+.bai.bai-light .ps-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); padding: 6px 14px; border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.bai.bai-light a.ps-chip:hover { color: var(--red); }
+.bai.bai-light .ps-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex: none; }
+.bai.bai-light .ps-soon { margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--sub); background: var(--bg); padding: 1px 6px; border-radius: 3px 5px 3px 4px; }
+.bai.bai-light .ps-ex { display: inline-flex; align-items: center; white-space: nowrap; font-size: 11px; line-height: 1; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+.bai.bai-light .ps-mini { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); padding: 5px 12px; border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; border: 0; }
+.bai.bai-light .ps-mini:active { translate: 0 1px; }
+
+/* the mock windows sit on the table like paper */
+.bai.bai-light .ps-window { border-radius: 5px 8px 6px 7px; box-shadow: 0 1px 1px color-mix(in srgb, var(--shadow-c, var(--ink)) 12%, transparent), 0 5px 10px color-mix(in srgb, var(--shadow-c, var(--ink)) 14%, transparent), 5px 6px 0 -1px var(--paper); border: 0; }
+
+/* stats strip */
+.bai.bai-light .ps-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (min-width: 640px) { .bai.bai-light .ps-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .bai.bai-light .ps-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; } }
+.bai.bai-light .ps-stat { background: var(--paper); border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); padding: 18px 12px 16px; text-align: center; }
+.bai.bai-light .ps-stat .n { font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bai.bai-light .ps-stat .n em { font-style: normal; color: inherit; }
+.bai.bai-light .ps-stat .l { margin-top: 8px; font-size: 13px; font-weight: 500; color: var(--sub); }
+
+/* infra strip */
+.bai.bai-light .ps-infra { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 26px; padding: 18px 26px; background: var(--paper); border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); text-align: center; }
+.bai.bai-light .ps-infra .lead { font-size: 16px; font-weight: 600; color: var(--ink); }
+.bai.bai-light .ps-infra .pts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+.bai.bai-light .ps-infra .pt { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub2, #3F3F48); }
+.bai.bai-light .ps-infra .pt svg { color: var(--red); flex: none; }
+@media (max-width: 560px) { .bai.bai-light .ps-infra { flex-direction: column; gap: 12px; } }
+
+/* faq */
+.bai.bai-light .ps-faq { border-top: 1px solid var(--border); }
+.bai.bai-light .ps-faq .row { border-bottom: 1px solid var(--border); }
+.bai.bai-light .ps-faq button.q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; min-height: 44px; font-size: 17px; font-weight: 600; text-align: left; color: var(--ink); background: none; border: 0; cursor: pointer; }
+.bai.bai-light .ps-faq button.q .plus { flex: none; width: 18px; height: 18px; transition: transform .2s var(--ease-out); }
+.bai.bai-light .ps-faq .row.open button.q .plus { transform: rotate(45deg); }
+.bai.bai-light .ps-faq .ans { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .25s var(--ease-out), opacity .2s var(--ease-out); }
+.bai.bai-light .ps-faq .row.open .ans { grid-template-rows: 1fr; opacity: 1; }
+.bai.bai-light .ps-faq .ans > div { overflow: hidden; min-height: 0; }
+.bai.bai-light .ps-faq .ans p { margin: 0; padding: 0 0 18px; color: var(--sub); font-size: 16px; max-width: 640px; }
+@media (prefers-reduced-motion: reduce) { .bai.bai-light .ps-faq .ans, .bai.bai-light .ps-faq .plus { transition: none; } }
+
+/* final ask */
+.bai.bai-light .ps-final { padding: var(--g) 20px 96px; text-align: center; }
+@media (max-width: 760px) { .bai.bai-light .ps-final { padding-bottom: 64px; } }
+.bai.bai-light .ps-final .in { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.bai.bai-light .ps-final p.sub { margin: 16px 0 0; font-size: 18px; color: var(--sub); }
+@media (min-width: 1024px) { .bai.bai-light .ps-final p.sub { font-size: 20px; } }
+.bai.bai-light .ps-final .btns { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px 24px; }
+@media (min-width: 640px) { .bai.bai-light .ps-final .btns { flex-direction: row; } }
+.bai.bai-light .ps-final .foot { margin-top: 20px; font-size: 14px; color: var(--sub); }
+
+/* proof screenshots */
+.bai.bai-light .ps-shot { display: block; width: 100%; background: var(--paper); padding: 10px; border: 0; border-radius: 0 0 4px 5px; cursor: pointer; }
+.bai.bai-light .ps-shot img { display: block; width: 100%; height: 120px; object-fit: cover; object-position: top; border-radius: 2px; box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-c, var(--ink)) 28%, transparent); }
+
+/* link bands (ROI + cost calculator) */
+.bai.bai-light .ps-band { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; text-decoration: none; color: inherit; }
+@media (min-width: 640px) { .bai.bai-light .ps-band { flex-direction: row; align-items: center; justify-content: space-between; padding: 26px 28px; } }
+.bai.bai-light .ps-band .ico { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--paper); border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); }
+.bai.bai-light .ps-band .go { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+
+/* mobile: nothing may cause sideways scroll, tap targets 44px */
+@media (max-width: 760px) {
+  .bai.bai-light .ps-head { margin-bottom: 32px; }
+  .bai.bai-light .ps-chip, .bai.bai-light .ps-mini { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .bai.bai-light .ps-card.ps-tilt-a, .bai.bai-light .ps-card.ps-tilt-b { rotate: none; } }
+
+
+/* the pen arrow inside a button is drawn at once (the homepage only draws it inside .rv / the hero) */
+.bai.bai-light .hl-btn .btn-arrow .pen-draw { stroke-dasharray: none; stroke-dashoffset: 0; }
+
+/* package card (K-PACKAGES): one card, one button, the free 4th service as a visible gift */
+.bai.bai-light .pc { max-width: 560px; margin: 0 auto; padding: 34px 32px 30px; }
+@media (max-width: 640px) { .bai.bai-light .pc { padding: 28px 20px 24px; } }
+.bai.bai-light .pc .tag { font-size: 14px; font-weight: 600; color: var(--sub); }
+.bai.bai-light .pc h3 { margin: 4px 0 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.bai.bai-light .pc .who { margin: 10px 0 0; font-size: 16px; color: var(--sub); }
+.bai.bai-light .pc .price { margin-top: 22px; display: flex; align-items: baseline; gap: 8px; }
+.bai.bai-light .pc .price b { font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+.bai.bai-light .pc .price span { font-size: 16px; color: var(--sub); }
+.bai.bai-light .pc .gift { margin: 14px 0 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.bai.bai-light .pc .gift em { font-style: normal; color: var(--red); }
+.bai.bai-light .pc .boxes { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.bai.bai-light .pc .boxes i { width: 44px; height: 28px; border-radius: 3px 5px 3px 4px; background: var(--paper); box-shadow: var(--sh1); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 700; }
+.bai.bai-light .pc .boxes i.free { background: var(--red); color: var(--on-red, #fff); }
+.bai.bai-light .pc ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.bai.bai-light .pc li { display: flex; gap: 12px; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.bai.bai-light .pc li svg { flex: none; margin-top: 4px; }
+.bai.bai-light .pc .soft { margin: 14px 0 0; font-size: 14px; color: var(--sub); }
+.bai.bai-light .pc .hl-btn { margin-top: 24px; width: 100%; }
+.bai.bai-light .pc-sub { margin: 20px auto 0; text-align: center; font-size: 15px; color: var(--sub); }
+.bai.bai-light .pc-sub a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+.bai.bai-light .pc-toggle { display: flex; margin: 24px auto 0; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 4px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.bai.bai-light .pc-toggle svg { transition: transform .25s var(--ease-out); }
+.bai.bai-light .pc-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.bai.bai-light .pc-more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .3s var(--ease-out), opacity .25s var(--ease-out); }
+.bai.bai-light .pc-more.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.bai.bai-light .pc-more > div { overflow: hidden; min-height: 0; }
+.bai.bai-light .pc-row { padding: 22px 0; border-top: 1px solid var(--border); }
+.bai.bai-light .pc-row h4 { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 12px; }
+.bai.bai-light .pc-row p { margin: 6px 0 0; font-size: 15px; color: var(--sub); }
+.bai.bai-light .pc-row ul { margin: 10px 0 0; padding: 0 0 0 18px; font-size: 15px; color: var(--sub); display: grid; gap: 4px; }
+.bai.bai-light .pc-row a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .bai.bai-light .pc-more, .bai.bai-light .pc-toggle svg { transition: none; } }
+
+/* the shared LinkedIn post mock sits on the table like the other paper pieces */
+.bai.bai-light .ps-flat > * { box-shadow: 5px 6px 0 -1px var(--paper), var(--sh2) !important; border-radius: 5px 8px 6px 7px !important; border: 0 !important; }
+
+/* faq: five up front, the rest behind a small toggle */
+.bai.bai-light .ps-faq-more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .3s var(--ease-out), opacity .25s var(--ease-out); }
+.bai.bai-light .ps-faq-more.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.bai.bai-light .ps-faq-more > div { overflow: hidden; min-height: 0; }
+
+/* engagement burst: likes and comments arrive after the post */
+.bai.bai-light .burst { padding: 18px 20px; }
+.bai.bai-light .burst .count { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bai.bai-light .burst .count small { font-size: 15px; font-weight: 500; color: var(--sub); margin-left: 6px; }
+.bai.bai-light .burst .cm { margin-top: 10px; background: var(--paper); padding: 8px 12px; border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); font-size: 14px; color: var(--ink); opacity: 1; transform: none; }
+.bai.bai-light .burst .cm b { font-weight: 600; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .bai.bai-light .burst .cm { opacity: 0; transform: translateY(10px); transition: opacity .35s var(--ease-out), transform .4s var(--ease-out); transition-delay: var(--d, 0ms); }
+  .bai.bai-light .burst.go .cm { opacity: 1; transform: none; }
+}

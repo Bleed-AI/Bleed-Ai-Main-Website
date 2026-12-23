@@ -41,13 +41,13 @@ function StatItem({
   }, [run, value]);
 
   return (
-    <div className="stat-item">
-      <div className="stat-num">
+    <div className="ps-stat">
+      <div className="n">
         {prefix}
         {n}
         <em>{suffix}</em>
       </div>
-      <div className="stat-lbl">{label}</div>
+      <div className="l">{label}</div>
     </div>
   );
 }
@@ -68,8 +68,8 @@ export default function StatsStrip() {
   }, []);
 
   return (
-    <section id="stats">
-      <div className="stats-strip" ref={ref}>
+    <section id="stats" className="ps-sec">
+      <div className="ps-wrap ps-stats" ref={ref}>
         {stats.map((s, i) => (
           <StatItem key={i} {...s} run={run} />
         ))}
