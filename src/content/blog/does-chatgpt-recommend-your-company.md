@@ -40,7 +40,7 @@ faqs:
 
 The trouble is what they do next. They've asked once, on one assistant, in their own words and not a buyer's, and now they're either crushed or relieved. Both are too early. When we asked the same agency question 12 times across four assistants in December 2026, [32 different companies got recommended](/blog/ai-search-citation-study-2026/). Any single one of those answers would have told us something untrue.
 
-Done properly it takes an hour or two, and at the end you know what to fix first.
+Done properly, you finish knowing what to fix first.
 
 ## Write the questions a buyer would ask
 
@@ -62,7 +62,7 @@ Then write down who was recommended. This is one question from our own check, fi
 
 Look at the top row. Ask ChatGPT, Claude or Perplexity, and you'd say Sales.co owns this question, nine out of nine. Ask Google, and it doesn't exist. Martal is the other way round. If you'd only checked the assistant on your own phone, you'd have drawn the wrong conclusion about both.
 
-While you're there, note two more things. **Copy the sentence** it uses to describe you, if you're in it. And **open the pages it links to**. Those pages are where your competitors got in, and you'll need the list in a minute.
+While you're there, note two more things. **Copy the sentence** it uses to describe you, if you're in it. And **open the pages it links to**. Those pages are where your competitors got in, and you'll need the list in a minute. (It read many more than it shows you. We counted [what ChatGPT pulls up and what it shows](/blog/what-sources-does-chatgpt-use/).)
 
 ## What your result means
 
@@ -80,7 +80,7 @@ The first two look the same if you only ask once. We've written up [how to tell 
 
 An assistant that needs something current searches the web, opens some pages and writes an answer from them. So most of the time you're missing because the pages it opened don't mention you.
 
-The best evidence I've found is [a University of Toronto paper](https://arxiv.org/abs/2610.15033) from October 2026. One part of it is close to home: small companies selling software to other businesses, in one niche, proposal software. They asked 55 questions every day for 90 days and got 14,850 answers. When ChatGPT cited somebody else's page that named a vendor, the odds that the answer named them too were 39.7 times higher. How strong a website was made no difference to how often its pages were cited. It's early work on one small corner of the market, and two things happening together doesn't prove that one causes the other. I'd still spend my first month on it.
+The best evidence I've found is [a University of Toronto paper](https://arxiv.org/abs/2610.15033) from October 2026. One part of it is close to home: small companies selling software to other businesses, in one niche, proposal software. They put 55 questions to three assistants every day for 90 days, which makes 14,850 answers. When ChatGPT cited somebody else's page that named a vendor, the odds that the answer named them too were 39.7 times higher. How strong a website was made no difference to how often its pages were cited. It's early work on one small corner of the market, and two things happening together doesn't prove that one causes the other. I'd still spend my first month on it.
 
 They also don't look in the same places:
 
@@ -99,7 +99,7 @@ So a good place in Google covers one of the four at best. Even there, 93% of the
 
 **2. The top of your home page.** Say what you do, who for, what it costs and who it isn't for, in sentences a stranger could repeat. In that Semrush survey 53% said they notice a company in an AI answer because it matches their exact case, and 7% because they already knew the name.
 
-**3. Other people's pages.** Take the links you saved. If three of them are "best X" lists, write to whoever keeps them and give them something true they can check. If they're marketplaces or review sites, finish your listing and ask two happy customers for a review. Trade directories and partner pages count as well. Some companies keep a roundup of others in a trade near their own. OneGTM, a [GTM engineering agency](https://getaob.com/gtm-engineering-agency), has [one of ghostwriting agencies](https://getaob.com/ghostwriting-agencies), and an assistant that opens it learns about everyone on it.
+**3. Other people's pages.** Take the links you saved. If three of them are "best X" lists, write to whoever keeps them and give them something true they can check. If they're marketplaces or review sites, finish your listing and ask two happy customers for a review. Trade directories and partner pages count as well. Some companies keep a list of others in a trade near their own. OneGTM, a [GTM engineering agency](https://getaob.com/gtm-engineering-agency), keeps [a list of ghostwriting agencies](https://getaob.com/ghostwriting-agencies), and an assistant that opens it learns every name on it. Ask whoever keeps a list like that near your trade.
 
 **4. One page for each question.** Put the question in the title and the answer in the first lines. The Toronto paper found that pages whose title and paragraphs match the question get cited more. Use a number only you have, if you've got one.
 

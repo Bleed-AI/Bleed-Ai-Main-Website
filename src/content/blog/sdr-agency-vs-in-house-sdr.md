@@ -21,13 +21,15 @@ faqs:
   - question: "How much does an in-house SDR cost in 2026?"
     answer: "About $125,000 to $142,000 a year in the United States for one person. That is $80,000 to $90,000 in pay at target, about 22.6% on top for payroll taxes, insurance and retirement, $4,300 to $9,200 in tools, and about $22,800 for a share of a manager. It leaves out the recruiter's fee."
   - question: "How much does an SDR agency cost?"
-    answer: "Most agencies that publish a price for done-for-you outreach charge $2,400 to $8,000 a month, so $29,000 to $96,000 a year. The extremes we found were $1,499 and $11,500. Many run month to month and three months is a common minimum (read on 23 December 2026)."
+    answer: "Most agencies that publish a price for done-for-you outreach charge $2,400 to $8,000 a month, so $29,000 to $96,000 a year. The extremes we found for email were $1,499 and $11,500, and SalesRoads charges $11,950 every four weeks for a rep on the phone. Many run month to month and three months is a common minimum (read on 23 December 2026)."
   - question: "How long does an SDR take to ramp?"
     answer: "3.0 months on average, according to the Bridge Group's 2025 report on 351 companies. Filling the job takes about 39 days on top (SHRM's median for non-executive jobs), so count on roughly four months from opening the job to a rep working at full speed."
   - question: "How fast does an agency get meetings?"
     answer: "Expect the first ones in the second month. New sending domains need two to four weeks of warming up first. After that it's quick: in our own campaigns 86% of the interested replies came within seven days of the first email to that person."
   - question: "Do outsourced SDRs work?"
     answer: "Often they don't. In a SaaStr poll on LinkedIn in May 2023 with 1,209 votes, 7% said yes, they had closed a lot from them, 26% said sort of, and 67% said no, it didn't work. SaaStr's founder had seen two companies get some success by writing the scripts and checking the lists themselves, and neither stayed with its agency past six months."
+  - question: "What is the best alternative to hiring an SDR?"
+    answer: "Start with the people who already know you, then write to fifty buyers by hand, then add a sending tool from about $100 a month. If that works and you want more, try a part-time person or an agency for 90 days before a full-time hire. When we asked four AI assistants this 20 times in November and December 2026, 18 answers brought up a part-time person and all 20 brought up outside help."
   - question: "What about AI SDRs?"
     answer: "They're cheap to try and they don't fix a message that isn't working. AiSDR charges $1.50 per person contacted and 11x starts at $36,000 a year (December 2026). In SaaStr's November 2024 survey 83% said they had got nothing from AI SDRs yet."
 ---
@@ -79,7 +81,7 @@ Not many print a price. Of those that do, most sit between $2,400 and $8,000 a m
 | [LeadHaste](https://leadhaste.com/pricing) | $4,500 plus $1,000 setup | 3 months |
 | [Martal](https://martal.ca/pricing/) | about $8,000 (its own calculator, two part time reps) | 3 months |
 
-The cheapest I found was $1,499 and the dearest $11,500. [The agency list](/blog/best-cold-email-agencies-2026/) has twelve of them, with terms and who keeps the domains.
+The cheapest I found was $1,499 and the dearest for email was $11,500. Somebody on the phone all day costs more than your own hire: SalesRoads charges $11,950 every four weeks, about $155,000 a year. [The agency list](/blog/best-cold-email-agencies-2026/) has twelve of them, with terms and who keeps the domains.
 
 What you don't get for that money is somebody who knows your product the way your third employee does. One interim sales chief [wrote about a two person outsourced team](https://www.techcxo.com/insights-sdr-agency-success-rate) they'd paid for: nine months, a serious amount of money, and not one closed deal.
 
@@ -118,13 +120,25 @@ With your own hire the same signal takes much longer to read, because for the fi
 
 ## The poll, read properly
 
-Two thirds saying "No, didn't work" is an ugly number. It was a LinkedIn poll with no button for "never tried one", so some of those votes may be opinions and not experience. That doesn't rescue the result. Throw out half of them and there are still as many people it failed as people who got any business from it at all.
+Two thirds saying "No, didn't work" is an ugly number. It's three and a half years old, and it was a LinkedIn poll with no button for "never tried one", so some of those votes may be opinions and not experience. That doesn't rescue the result. Throw out half of them and there are still as many people it failed as people who got any business from it at all.
 
 The useful part is what Jason Lemkin, who ran it, [saw first hand](https://www.saastr.com/only-7-of-you-have-really-gotten-outsourced-sdrs-to-work). The outside team SaaStr hired added about 8% of new revenue. It was worth it, and it took up a lot of time. Two companies Lemkin had invested in had some success too, and both of them ran the agency closely: they wrote the scripts and checked the lists themselves. Neither stayed with its agency past six months. Lemkin has never seen an outside team replace an in-house one.
 
 So if you hire an agency, plan on giving it an hour or two of your own week.
 
 SaaStr asked about AI salespeople as well, in November 2024, and [83% said they'd got nothing from them yet](https://www.saastr.com/83-percent-of-you-havent-gotten-ai-sdrs-to-work-yet/). That one is two years old and the tools have improved. They're worth a test if your message already works, at [$1.50 per person contacted](https://aisdr.com/pricing/) for one of them and [$36,000 a year](https://www.11x.ai/guides/11x-pricing) for another.
+
+## What you can do instead of hiring an SDR
+
+I'd go in this order, and stop at the first one that brings in enough meetings:
+
+1. **The people who already know you.** Quotes that went quiet, customers who left, buyers who liked you and have since moved company. It costs an afternoon.
+2. **You, by hand.** Fifty emails to people you've picked one by one. You'll find out which sentence makes them answer, and whoever comes after you will need that sentence.
+3. **You and a tool.** Something that sends and has contact data in it starts at about $100 a month ([we compared two](/blog/smartlead-vs-instantly/)). It only works if somebody opens it every day.
+4. **A part-time person or an agency, for 90 days,** with one list and one offer. A part-time rep is about $4,000 a month at Martal's prices.
+5. **The hire.**
+
+People tend to start at the bottom of that list, because hiring somebody feels like dealing with it. Even the AI assistants know better: we asked four of them [what to do instead of hiring an SDR](/blog/ai-search-citation-study-2026/) 20 times in November and December, and 18 of the answers brought up a part-time person.
 
 ## Pick by what you already know
 
@@ -145,4 +159,4 @@ If you go with your own person, set up the sending domains before their start da
 
 We're worth a call if you've sold the thing yourself, a customer brings in $5,000 or more, and you'd like cold email next to LinkedIn and articles without hiring three people. [The price is on our site](/pricing/), it's month to month, and [the first piece of work is free](/free-build/), so you can look at something real before you decide anything.
 
-We're the wrong choice if you need somebody on the phone all day, or if your buyers want to talk to an engineer on the first call. Hire that person. The table above tells you what it'll cost.
+We're the wrong choice if you need somebody on the phone all day, or if your buyers want to talk to an engineer on the first call. Hire that person. The first table on this page tells you what it'll cost.
