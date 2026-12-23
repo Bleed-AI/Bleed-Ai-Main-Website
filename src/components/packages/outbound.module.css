@@ -1,11 +1,16 @@
-/* the real dashboard, pinned, with the one number that matters written large over its corner */
-.shot { position: relative; margin: 0; padding-bottom: 96px; }
-.frame { background: #fff; padding: 12px; border-radius: 3px 6px 4px 5px; box-shadow: 6px 7px 0 -1px var(--p-paper), 6px 7px 0 0 rgba(40,32,20,.12), var(--p-sh3); rotate: 1.1deg; }
-.frame img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.tag { position: absolute; left: -14px; bottom: 0; max-width: 330px; background: var(--p-red) var(--p-grain); color: #fff; padding: 20px 26px 20px 24px; border-radius: 4px 8px 5px 7px; rotate: -2.2deg; box-shadow: 0 2px 0 rgba(14,14,16,.18), 0 12px 20px rgba(40,32,20,.2); }
-.tag b { display: block; font-size: 76px; line-height: .9; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.tag span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; }
-@media (max-width: 640px) { .tag { left: 0; } .shot { padding-bottom: 124px; } }
+/* the real dashboard, wide enough to read */
+.dash { margin: 56px 0 0; background: #fff; padding: 12px 12px 0; border-radius: 3px 6px 4px 5px; box-shadow: 6px 7px 0 -1px var(--p-paper), 6px 7px 0 0 rgba(40,32,20,.12), var(--p-sh2); }
+.dash img { display: block; width: 100%; height: auto; border-radius: 2px; }
+.dash figcaption { padding: 13px 8px 15px; font-size: 15px; color: #6A6558; }
+
+/* three levels, readable on a phone too */
+.levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.levels li { background: #fff; border-radius: 3px 5px 4px 6px; box-shadow: 0 0 0 1px rgba(40,32,20,.08), var(--p-sh1); padding: 18px 22px 20px; }
+.levels h4 { font-size: 19px; font-weight: 600; letter-spacing: -.014em; margin-bottom: 10px; }
+.levels dl { display: grid; gap: 8px 24px; }
+.levels dt { font-size: 14px; color: #6A6558; } .levels dd { font-size: 16.5px; font-weight: 500; line-height: 1.35; }
+@media (max-width: 559px) { .levels dl > div { display: grid; grid-template-columns: 128px 1fr; align-items: baseline; } }
+@media (min-width: 560px) { .levels dl { grid-template-columns: repeat(3, 1fr); } }
 
 /* a ledger: name, what went out, what came back */
 .ledger { margin-top: 52px; border-top: 2px solid var(--p-ink); }
@@ -20,7 +25,7 @@
 .quotes blockquote { font-size: 19px; line-height: 1.5; font-weight: 500; }
 .quotes figure:first-child blockquote { font-size: clamp(25px, 3vw, 34px); line-height: 1.28; font-weight: 600; letter-spacing: -.018em; }
 .quotes figcaption { margin-top: 14px; font-size: 16px; color: #6A6558; }
-@media (min-width: 900px) { .quotes { grid-template-columns: 1.35fr 1fr; } .quotes figure:first-child { grid-row: span 2; } }
+@media (min-width: 900px) { .quotes { grid-template-columns: 1.35fr 1fr; } .quotes figure + figure { padding-top: 8px; } }
 
 /* the way of one buyer, along a dashed line */
 .path { list-style: none; margin: 54px 0 0; padding: 0; display: grid; }

@@ -1,5 +1,5 @@
 import { Example, Section, SectionHead, Sheet } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import DipStrips from "../scenes/DipStrips";
 import Sieves from "../scenes/Sieves";
 
@@ -8,14 +8,14 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="audience" art={<Sieves />}
-        sub="We read who likes and comments on the posts your buyers follow, throw out everyone who would never buy from you, and write to the rest on LinkedIn and email. This is our own run, on one popular investor's posts." />
+        sub="We read who likes and comments on the posts your buyers follow, throw out everyone who would never buy from you, and write to the rest on LinkedIn and email." />
 
       <Section id="crowds">
         <SectionHead title="We tested three crowds and dropped two." sub="Before we read anyone's posts properly, we check who is under them. All three were well-known names in our market. Only one had enough buyers in the comments to be worth the work. Your competitors get the same check." />
         <div className="mt-14"><DipStrips /></div>
       </Section>
 
-      <Months id={ID} title="One list first, then every week." seed={7} />
+      <Months id={ID} look="strips" seed={7} />
 
       <Section id="message">
         <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
@@ -29,19 +29,19 @@ export default function Page() {
               <p className="mt-3 text-[17px] leading-[1.6]">Hi Sam, you asked about Colorado cover last week. The two quotes are usually one with a second driver and one without. Is it for the Denver site? I can tell you which one you need.</p>
             </Sheet>
           </div>
-          <SectionHead title="We write about what they said." sub="A like tells us who to look at. A comment tells us what to say. The message picks up their question and leaves the competitor out of it. You approve the messages before the first one goes out." />
+          <SectionHead title="We write about what they said." sub="A comment tells us what to say. The message picks up their question and leaves the competitor out of it. You approve the messages before the first one goes out." />
         </div>
       </Section>
 
-      <Straight title="What it takes, and where it stops."
-        need={["The names your buyers follow, competitors first", "Who you want to reach: company size, country, job", "Your yes on the first messages"]}
-        wont={["Replies. A like is a small thing, and many people never answer", "A huge list. Most of the pile gets thrown out, as you can see at the top", "That every competitor is worth it. If the wrong people are under their posts, we tell you and pick another"]}
+      <Fit id={ID}
+        need={["The names your buyers follow, competitors first","Who you want to reach: company size, country, job","You approve the first messages"]}
+        wont={["Replies. A like is a small thing, and many people never answer","That every competitor is worth it. If the wrong people are under their posts, we tell you and pick another"]}
+        line="Post engager follow-up, which does the same with the people under your own posts, and LinkedIn posts, which give them something to read."
       />
-      <GoesWith id={ID} title="Do your own crowd too." line="Post engager follow-up does this with the people under your own posts, and LinkedIn posts give them something to stop at." />
       <Questions items={[
-        { q: "Isn't it strange to message someone because they liked a post?", text: "It is if you open with that. We write about the subject they were talking about, so the message makes sense even to someone who has forgotten the post." },
+        { q: "What do you say in the first message?", text: "Something about the subject they were talking about, so it makes sense even to someone who has forgotten the post. We don't open with “I saw you liked”." },
         { q: "What if my competitors don't post on LinkedIn?", text: "Then we use the people your buyers follow: an investor, a writer, a well-known founder in your field. That is what we did in the run on this page." },
-        { q: "Will my competitor find out?", text: "We don't name them or message from anywhere near their page. The people we write to can see it's from you, and people do talk to each other." },
+        { q: "Will my competitor find out?", text: "They might. We never name them, but the people we write to see it's from you, and some will say so." },
         { q: "Where do the email addresses come from?", text: "We look each one up and check it before anything is sent. If an address doesn't pass, we don't email that person." },
       ]} />
     </ServiceShell>

@@ -1,5 +1,5 @@
 import { Section, SectionHead, Ticks } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import CutSheet from "../scenes/CutSheet";
 import ReelCuts from "../scenes/ReelCuts";
 
@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="everywhere" stack art={<CutSheet />}
-        sub="One recording becomes a YouTube video, clips and posts, each written for its channel. Here's one test of ours, cut five ways." />
+        sub="One recording becomes a YouTube video, clips and posts, each written for its channel." />
 
       <Section id="recording">
         <SectionHead title="A recording gets the same scissors." sub="This one of ours was 4 minutes 20 long. We marked nine chapters for the full version and cut two vertical shorts out of it. The strip is drawn to scale." />
@@ -20,16 +20,16 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="You send footage. We send cuts." seed={9} />
+      <Months id={ID} look="film" seed={9} />
 
-      <Straight title="What goes in, and what may not come out."
-        need={["Your footage: a demo, a webinar, a talk, or the monthly video we make with you", "A yes or a no on every cut", "The names of the channels your buyers really use, even if it's only one"]}
-        wont={["Views on every channel. Some will do nothing. By month three the one that does best gets more cuts", "A rescue for bad sound. If we can't hear you properly we tell you before we start", "The same number of cuts every time. A recording with two good moments gives you two good shorts"]}
+      <Fit id={ID}
+        need={["Your footage: a demo, a webinar, a talk, or the monthly video we make with you","You approve every cut","The channels your buyers really use, even if it's only one"]}
+        wont={["Views on every channel. Some will do nothing, and by month three the best one gets more cuts","The same number of cuts every time. A recording with two good moments gives you two good shorts"]}
+        line="Video, if you have no recording yet. We make one with you every month and this takes it from there."
       />
-      <GoesWith id={ID} title="No recording yet?" line="Video makes one with you every month, and this takes it from there. LinkedIn posts carry the shorter pieces to your buyers." />
       <Questions items={[
         { q: "Can you use videos I already have?", text: "Yes. Send us what you've got and we tell you which ones are worth cutting. Anyone who appears in them has to be fine with it." },
-        { q: "Isn't that the same thing posted five times?", text: "Look at the five pieces at the top. The article gives you the whole test, the carousel gives you seven slides of it and the short video gives you one chart. Someone who sees two of them doesn't feel they've seen it before." },
+        { q: "Won't people see the same thing five times?", text: "Look at the five pieces at the top. The article gives you the whole test, the carousel gives you seven slides of it and the short video gives you one chart. Someone who sees two of them doesn't feel they've seen it before." },
         { q: "Who puts them online?", text: "You approve every cut first. How they go out we agree in month one: through your connected channel, or you post them with the words we wrote." },
         { q: "How many cuts will I get?", text: "It depends on the recording, so we watch it first and then give you the number. Our 4 minute 20 one gave a full version with chapters and two shorts." },
       ]} />

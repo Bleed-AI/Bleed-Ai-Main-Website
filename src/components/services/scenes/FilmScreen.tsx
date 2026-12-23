@@ -77,7 +77,7 @@ export default function FilmScreen({ src, poster }: { src: string; poster: strin
           </div>
         </div>
       </div>
-      <figcaption className={`sv-src ${c.cap}`}>One of ours, made on 16 November 2026 from our own inbox test. It has no camera, no voice and no sound. This one is short: yours runs 10 to 12 minutes.</figcaption>
+      <figcaption className={`sv-src ${c.cap}`}>Press a line and the film jumps to it. This is a short one of ours from 16 November 2026, 25 seconds, without a voice. Yours runs 10 to 12 minutes.</figcaption>
     </figure>
   );
 }

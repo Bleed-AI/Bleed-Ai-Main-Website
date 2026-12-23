@@ -1,0 +1,16 @@
+/* areas are true: the black paper is 8.32% of the sheet, the red one 4.63% */
+.fig { margin: 0; }
+.sheet { position: relative; aspect-ratio: 100 / 84; background: var(--p-paper) var(--p-grain); border-radius: 4px 7px 5px 8px; box-shadow: 8px 9px 0 -1px #FBF9F5, 8px 9px 0 0 rgba(40,32,20,.13), var(--p-sh3); rotate: 1deg; padding: 7% 7.5%; }
+.all { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.3; }
+.all b { display: block; font-size: clamp(64px, 8.6vw, 116px); line-height: .92; font-weight: 700; letter-spacing: -.06em; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.key { position: absolute; left: 7.5%; bottom: 8%; list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.3; max-width: 52%; }
+.key li { display: grid; grid-template-columns: 14px auto 1fr; gap: 9px; align-items: baseline; }
+.key b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ink, .redKey { width: 13px; height: 13px; border-radius: 2px; background: #17171A; rotate: -4deg; translate: 0 1px; }
+.redKey { background: var(--p-red); }
+.back { position: absolute; right: 8%; bottom: 9%; width: 30.7%; height: 27.1%; background: #17171A var(--p-grain); border-radius: 2px 4px 3px 5px; box-shadow: 0 3px 5px rgba(14,14,16,.3), 0 14px 22px rgba(40,32,20,.24); rotate: -4deg; }
+.yes { position: absolute; right: 7%; bottom: 9%; width: 74.6%; height: 74.5%; display: grid; place-items: center; background: var(--p-red) var(--p-grain); color: #fff; border-radius: 3px 2px 4px 2px; font-size: clamp(24px, 3.6vw, 46px); font-weight: 700; letter-spacing: -.05em; box-shadow: 0 2px 4px rgba(0,0,0,.4); rotate: 5deg; }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .back { transition: translate .6s cubic-bezier(.3,1.35,.5,1) .35s, opacity .25s .35s; } .yes { transition: scale .45s cubic-bezier(.3,1.5,.5,1) .85s, opacity .2s .85s; }
+  .fig:not(:global(.in)) .back { translate: 26px -40px; opacity: 0; } .fig:not(:global(.in)) .yes { scale: 1.5; opacity: 0; }
+}

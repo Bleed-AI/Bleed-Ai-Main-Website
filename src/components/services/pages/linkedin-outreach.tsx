@@ -1,5 +1,5 @@
 import { Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import FiveMinutes from "../scenes/FiveMinutes";
 import NoteLine from "../scenes/NoteLine";
 import WeekPace from "../scenes/WeekPace";
@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="conversations" stack art={<NoteLine />}
-        sub="We write to 500 to 800 buyers you pick each month, from your own profile, and hand you the replies. These four notes went out from ours." />
+        sub="We write to 500 to 800 buyers you pick each month, from your own profile, and hand you the replies." />
 
       <Section id="who">
         <SectionHead title="The note mattered less than who got it." sub="The personal notes and the plain one did about the same. What did make a difference was who we sent them to. People who had posted something lately said yes more than twice as often." />
@@ -28,18 +28,18 @@ export default function Page() {
 
       <Section id="pace">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <SectionHead title="Slow at first, on purpose." sub="It's your profile and your name, so we are careful with it. Requests start low while the account warms, go up over the first weeks and stay inside the weekly limit LinkedIn sets. From month two that is up to about 600 a month." />
+          <SectionHead title="Slow at first, on purpose." sub="It's your profile and your name, so we are careful with it. Requests start low while the account warms, go up over the first weeks and stay inside the weekly limit LinkedIn sets. From month two it runs at full pace." />
           <WeekPace />
         </div>
       </Section>
 
-      <Months id={ID} title="Connected in month one, steady from month two." seed={22} />
+      <Months id={ID} look="pins" seed={22} />
 
-      <Straight title="Your part, and what depends on them."
-        need={["Your LinkedIn profile, connected together with us", "Your yes on the target list and on the messages before they run", "You, once a conversation turns into a real one"]}
-        wont={["A share of people who accept. We got 103 out of 495, and your buyers are different people", "Hundreds of requests in the first week. That is how a profile gets into trouble", "That everybody who connects wants a call. Plenty of them only want to read your posts, and that is fine"]}
+      <Fit id={ID}
+        need={["Your LinkedIn profile, connected together with us","You approve the list of people and the messages before they run","You, once a conversation turns into a real one"]}
+        wont={["A share of people who accept. We got 103 out of 495, and your buyers are different people","That your account is never limited. We start low and stay inside the weekly limit, and LinkedIn still decides"]}
+        line="LinkedIn posts, because people look at your profile before they accept, and an email campaign for the people who are never on LinkedIn."
       />
-      <GoesWith id={ID} title="They look at your profile first." line="So it helps when there is something on it. LinkedIn posts take care of that, and an email campaign can reach the people on the list who are never on LinkedIn." />
       <Questions items={[
         { q: "Does it really go out from my own profile?", text: "Yes. Every message is in your own LinkedIn inbox, so you can read along or step in whenever you like." },
         { q: "Can my account get restricted for this?", text: "LinkedIn watches how many requests you send and how people respond. We start low, stay inside the weekly limit and only invite people who have a reason to know you. Nobody can promise it never happens." },

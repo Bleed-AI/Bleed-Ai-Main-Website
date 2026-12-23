@@ -1,5 +1,5 @@
 import { Section, SectionHead, Sheet, Stamp } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import CutStrip from "../scenes/CutStrip";
 
 const ID = "citations";
@@ -21,7 +21,7 @@ export default function Page() {
             </div>
           </Sheet>
           <div>
-            <SectionHead title="One of the 18 letters, as we sent it." sub="No template with a name dropped in. It says which question their page gets quoted for, and it hands them a number they can use whether or not they add us." />
+            <SectionHead title="One of the 18 letters, as we sent it." sub="It says which question their page gets quoted for, and gives them a number they can use whether or not they add us." />
             <dl className="mt-10 grid gap-6">
               {[["18", "editors written to"], ["4", "wrote back"], ["2", "pages list us today"]].map(([n, t], i) => (
                 <div key={t} className="rv flex items-center gap-5">
@@ -36,13 +36,13 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="How the first three months go." seed={12} />
+      <Months id={ID} look="post" seed={12} />
 
-      <Straight title="Who does what, and what nobody can promise."
-        need={["A yes or a no on each letter before it goes out", "One or two things only you can say: a number, a result, a client who agrees to be named", "A page on your site that proves the claim, so an editor can check it"]}
-        wont={["A number of placements. Editors decide, and some never answer", "That ChatGPT names you by a date. A mention on a page it reads gives it a reason, and nobody controls what it does with that", "A place we paid for behind your back. If a list wants money, you hear it first"]}
+      <Fit id={ID}
+        need={["You read each email before it goes out","One or two things only you can say: a number, a result, a client who agrees to be named","A page on your site that proves the claim, so an editor can check it"]}
+        wont={["A number of placements. Editors decide, and some never answer","That ChatGPT names you by a date. A mention on a page it reads gives it a reason, and it still decides for itself"]}
+        line="Articles, because editors link to a page with real numbers in it. AI search tracking then shows if the answers move."
       />
-      <GoesWith id={ID} title="A list needs somewhere to point." line="Editors link to an article with real numbers in it. The monthly AI search reading then shows if the answers move." />
       <Questions items={[
         { q: "Is this link building?", text: "It is close, but the target is different. We only write to pages that ChatGPT, Claude, Perplexity or Google's AI already quoted for your buyers' questions. A link from a page no assistant reads does not help here." },
         { q: "Do you pay for placements?", text: "Not without asking you. Plenty of lists sell their spots. When one does, you get the price and our opinion, and you decide." },

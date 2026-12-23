@@ -27,7 +27,7 @@ export default function ColdEmailRoiCalculatorPage() {
   return (
     <PaperShell>
       <header className={`pp-in ${s.top}`}>
-        <h1 className="pp-h1">Feed it cold emails.<br />Watch <Strip>revenue</Strip> come out.</h1>
+        <h1 className="pp-h1">Feed it cold emails.{" "}<br />Watch <Strip>revenue</Strip> come out.</h1>
         <p className="pp-sub mt-5">Move the sliders and the strip prints your sum. Nothing you type is sent to us.</p>
       </header>
       <div className={`pp-in ${s.calc}`}><RoiCalculator /></div>

@@ -8,7 +8,7 @@ export const TOOLS: Tool[] = [
     description: "Build a B2B ICP for Apollo and Prospeo. Get firmographics, technographics, buying signals, and decision-maker titles from your website.",
     sub: "Type in your website. It writes down who you should be selling to, in the fields Apollo and Prospeo ask for.",
     gives: ["Company size, industry and place", "The software they are likely to run", "Signs that they need you now", "The job titles that sign"],
-    next: { line: "A profile is the first step. Then somebody has to find the people in it.", href: "/services/buyer-list/", label: "See how we build a list" },
+    next: { line: "When you have the profile, we can find the people who fit it.", href: "/services/buyer-list/", label: "See how we build a list" },
   },
   {
     id: "cold-email-domain-calculator", app: "cold-email-domain-calculator", name: "Cold email domain calculator", on: "domain calculator",
@@ -16,7 +16,7 @@ export const TOOLS: Tool[] = [
     description: "Enter your monthly outreach volume and get your exact domain count, inbox setup, warmup timeline, and DNS records with 2026 pricing.",
     sub: "Say how many emails you want to send a month. It works out how many domains and inboxes that takes, so your main domain stays out of it.",
     gives: ["How many domains and inboxes", "A warm-up plan before you send", "The DNS records to set", "What it costs to run"],
-    next: { line: "Domains keep you out of trouble. Length decides whether Outlook lets you in.", href: "/blog/cold-email-length-microsoft-spam/", label: "Read the length test" },
+    next: { line: "Outlook also filters long emails. We tested where the line is.", href: "/blog/cold-email-length-microsoft-spam/", label: "Read the length test" },
   },
   {
     id: "cold-email-generator", app: "cold-email-generator", name: "Cold email generator", on: "generator",
@@ -32,6 +32,6 @@ export const TOOLS: Tool[] = [
     description: "Paste your cold email for an instant 100-point spam score. Find every spam trigger, AI flag, and copy weakness with exact fixes. Free tool.",
     sub: "Paste the email you are about to send. It marks the words and habits that get mail filtered, and says how to fix each one.",
     gives: ["A score out of 100", "The words to take out", "What reads like a machine wrote it", "A fix for every point it takes off"],
-    next: { line: "A checker reads the words. Only a real send shows where the email lands, so we test that too.", href: "/blog/cold-email-length-microsoft-spam/", label: "See what we found" },
+    next: { line: "We also send real emails to a panel of test inboxes and count where they land.", href: "/blog/cold-email-length-microsoft-spam/", label: "See what we found" },
   },
 ];

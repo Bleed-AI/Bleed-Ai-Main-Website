@@ -1,5 +1,5 @@
 import { Section, SectionHead, Steps } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import GuestList from "../scenes/GuestList";
 
 const ID = "post-engagers";
@@ -31,13 +31,13 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="It starts with posts you already have." seed={10} />
+      <Months id={ID} look="sheet" seed={10} />
 
-      <Straight title="Who gets a message is your call."
-        need={["Who you sell to: the job, the size of the company, the country. And who we never write to", "Your yes on the messages before the first ones go out", "Posts that keep going out. This runs on top of them"]}
-        wont={["A big number. If few of your buyers follow you yet, few of them will turn up on the list", "That everyone we write to answers", "Messages to people who don't fit, so that a report looks busy"]}
+      <Fit id={ID}
+        need={["Who you sell to: the job, the size of the company, the country. And who we never write to","You approve the messages before the first ones go out","Posts that keep going out. This runs on top of them"]}
+        wont={["A big number. If few of your buyers follow you yet, few of them turn up on the list","That everyone we write to answers"]}
+        line="LinkedIn posts, which give people something to react to, and Buyer network growth, which brings more of the right ones in."
       />
-      <GoesWith id={ID} title="It needs posts, and buyers reading them." line="LinkedIn posts give people something to react to. Buyer network growth brings more of the right ones in, so more names stay on the list." />
       <Questions items={[
         { q: "The title says everyone. Do you message everyone?", text: "No. We look at everyone and write to the ones who fit your buyer. In the example on this page that is three people out of twelve." },
         { q: "Isn't it a bit creepy?", text: "They liked your post in public, under their own name, so a question about it is normal. What people can't stand is a pitch the minute they tap a heart. We don't send those." },

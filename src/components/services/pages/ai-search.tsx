@@ -1,5 +1,5 @@
 import { Section, SectionHead, TextLink } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import AnswerBoard from "../scenes/AnswerBoard";
 import ComeBack from "../scenes/ComeBack";
 import PagePile from "../scenes/PagePile";
@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="AI recommends you" stack art={<AnswerBoard />}
-        sub="Every month we ask ChatGPT, Claude, Perplexity and Google's AI what your buyers ask them, and show you who they name. This is a real board from our own market." />
+        sub="Every month we ask ChatGPT, Claude, Perplexity and Google's AI what your buyers ask them, and show you who they name." />
 
       <Section id="reads">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
@@ -36,22 +36,22 @@ export default function Page() {
       <Section id="days">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <div>
-            <SectionHead title="Ask once and you've measured luck." sub="We asked the same 20 questions three times in December. Two thirds of the names came up once and never again. So we ask every month, more than once, and count how often you come up." />
+            <SectionHead title="Two thirds of the names came up only once." sub="We asked the same 20 questions three times in December and compared the names. One reading tells you very little, so we keep asking and count how often you come up." />
             <p className="mt-5 text-[17px]"><TextLink href="/blog/ai-search-citation-study-2026/">Read the whole study, 400 answers</TextLink></p>
           </div>
           <ComeBack />
         </div>
       </Section>
 
-      <Months id={ID} title="The first three readings." seed={14} />
+      <Months id={ID} look="ruler" seed={14} />
 
-      <Straight title="Your part, and the limits."
-        need={["A look at the 20 questions before we lock them. You know how your buyers talk", "The names of the competitors you lose deals to", "Someone who can change a line in your site's settings, if AI crawlers are blocked"]}
-        wont={["That you get named for the broad \u201cbest company for X\u201d questions by a date", "A single score out of 100. You see the real answers and can read them yourself", "That the assistants stay the same. They change, and that is why this runs every month"]}
+      <Fit id={ID}
+        need={["A look at the 20 questions before we fix them. You know how your buyers talk","The names of the competitors you lose deals to","Someone who can change a line in your site's settings, if AI crawlers are blocked"]}
+        wont={["That AI names you for a broad “best company for X” question by a certain date","That the answers stay the same. They change, so we ask every month"]}
+        line="Articles and Get cited. The reading shows where you are missing, and those two change it."
       />
-      <GoesWith id={ID} title="Measuring is half of it." line="The reading tells us where you are missing. Articles and Get cited are the two that change it." />
       <Questions items={[
-        { q: "How is this different from a tracking tool?", text: "A tool gives you a dashboard and leaves the rest to you. We pick the questions with you, read the answers, write the fix list and then do the fixes with the other services in your plan." },
+        { q: "How is this different from a tracking tool?", text: "We do the work after the reading too. We pick the questions with you, read every answer, write the fix list, and do the fixes with the other services in your plan." },
         { q: "Can I see the actual answers?", text: "Yes. You get the full text of every answer, the companies it recommended and the pages it quoted." },
         { q: "Do you check it on my account?", text: "No. We ask with a clean setup and live web search on, so your own history does not colour the answers." },
         { q: "Can I get a first reading before I pay?", text: "Yes, that can be your free first build. We run your buyers' questions and write the article that closes the biggest gap." },

@@ -24,7 +24,7 @@ export function MartijnVideo() {
           </a>
         )}
       </div>
-      <blockquote>&ldquo;I don&apos;t need to worry about anything and you actually challenge me which is good.&rdquo;</blockquote>
+      <blockquote>&ldquo;I think communication and speed is super relevant, and those are really good with Bleed.&rdquo;</blockquote>
       <figcaption>Martijn Versteeg, in the video</figcaption>
     </figure>
   );
@@ -50,7 +50,7 @@ export function JabbirReview({ plain = false }: { plain?: boolean }) {
 
 const SCORES = [
   { n: "5.0", where: "Clutch", count: "5 reviews", href: CLUTCH },
-  { n: "4.9", where: "Upwork", count: "70 reviews", href: UPWORK },
+  { n: "4.9", where: "Upwork", count: "70 reviews of Taha's work", href: UPWORK },
 ];
 
 export function Scores() {

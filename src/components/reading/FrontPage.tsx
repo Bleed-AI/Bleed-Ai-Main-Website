@@ -25,7 +25,7 @@ export default function FrontPage({ title, count, newest, lead, banner }: {
                 <h2><a href={`/blog/${lead.slug}/`}>{lead.title}</a></h2>
                 <p className={c.leadLine}>{lead.excerpt}</p>
                 <p className={c.meta}>
-                  By {lead.author}. {lead.updated ? 'Updated ' : ''}<time dateTime={lead.updated || lead.date}>{longDate(lead.updated || lead.date)}</time>, {lead.minutes} min read
+                  By {lead.author}. <time dateTime={lead.date}>{longDate(lead.date)}</time>{lead.updated ? `, updated ${longDate(lead.updated)}` : ''}, {lead.minutes} min read
                 </p>
               </div>
               {banner && (

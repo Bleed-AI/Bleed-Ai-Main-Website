@@ -1,0 +1,8 @@
+.desk { display: grid; gap: 56px; align-items: center; max-width: 1060px; margin: 0 auto; text-align: left; }
+.note { position: relative; margin: 0; background: #fff; border-radius: 3px 6px 4px 5px; padding: 46px 40px 32px; box-shadow: 8px 9px 0 -1px var(--p-paper), 8px 9px 0 0 rgba(40,32,20,.12), var(--p-sh3); --rot: 1deg; rotate: 1deg; }
+.under { font-size: 15.5px; line-height: 1.45; color: #6A6558; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--p-hair); }
+.note blockquote { font-size: clamp(20px, 2.1vw, 26px); line-height: 1.42; font-weight: 600; letter-spacing: -.016em; }
+.note figcaption { margin-top: 20px; font-size: 15px; color: #6A6558; }
+.clip { position: absolute; right: 46px; top: -32px; width: 32px; height: 80px; fill: none; stroke: #6F6A5F; stroke-width: 3.4; stroke-linecap: round; rotate: 5deg; filter: drop-shadow(0 2px 1px rgba(40,32,20,.3)); }
+@media (min-width: 900px) { .desk { grid-template-columns: 430px 1fr; gap: 76px; } .left { zoom: 1.08; } }
+@media (max-width: 640px) { .note { padding: 40px 24px 26px; } .clip { right: 28px; } }

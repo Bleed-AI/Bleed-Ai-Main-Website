@@ -9,8 +9,8 @@
 .ask input:focus-visible + span { outline: 2px solid var(--p-ink); outline-offset: 3px; }
 /* the page: newsprint, a black rule, two columns with a hairline between them */
 .paper { position: relative; padding: 22px 22px 34px; background: #F0ECE2 var(--p-grain); rotate: .7deg; box-shadow: 7px 8px 0 -1px #E3DDCF, var(--p-sh3); clip-path: polygon(-5% -5%, 105% -5%, 105% 105%, -5% 105%); }
-.mast { border-top: 5px solid var(--p-ink); border-bottom: 1.5px solid var(--p-ink); padding: 9px 0 11px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; }
-.mast b { font-size: clamp(40px, 4.4vw, 60px); line-height: 1; font-weight: 800; letter-spacing: -.055em; }
+.mast { border-top: 5px solid var(--p-ink); border-bottom: 1.5px solid var(--p-ink); padding: 9px 0 11px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+.mast b { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.12; font-weight: 800; letter-spacing: -.055em; }
 .mast span { font-size: 14px; line-height: 1.4; color: #55503F; max-width: 190px; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
 .cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }

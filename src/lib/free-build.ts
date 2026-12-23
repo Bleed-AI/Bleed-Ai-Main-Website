@@ -31,7 +31,7 @@ export const FREE_BUILD_PAGE = {
   privacy: "We use your details only to make your build and talk to you about it.",
   afterTitle: "What happens after you send it",
   after: [
-    { name: "We build it", body: "One finished thing, made for your company, sent to you." },
+    { name: "We build it", body: "One finished thing, made for your company. We aim to have it with you the next working day." },
     { name: "15 minutes with Taha", body: "He asks what you're working on, what worked and what didn't." },
     { name: "Your second build", body: "Shaped by that call, in your hands within 48 hours." },
     { name: "Then you decide", body: "If it's useful, we talk about a monthly plan. If not, you keep both builds." },

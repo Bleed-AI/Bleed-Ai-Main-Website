@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Btn, PaperShell, Section, SectionHead, Strip } from "@/components/paper";
 import PaperClock from "@/components/doors/PaperClock";
-import { JabbirReview, MartijnVideo, Scores, SpeightsMessage } from "@/components/doors/Proof";
+import { MartijnVideo, Scores, SpeightsMessage } from "@/components/doors/Proof";
 import { ENDING, FREE_BUILD } from "@/lib/offer";
 import { FREE_BUILD_PAGE as C } from "@/lib/free-build";
 import FreeBuildForm from "./FreeBuildForm";
@@ -42,7 +42,6 @@ export default function FreeBuildPage({ path }: { path: string }) {
           <p className="pp-sub mt-5 max-w-[560px]">{C.sub}</p>
         </div>
         <div className={s.word}>
-          <JabbirReview plain />
           <Scores />
         </div>
       </header>

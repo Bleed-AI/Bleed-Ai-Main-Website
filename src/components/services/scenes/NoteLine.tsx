@@ -61,7 +61,7 @@ export default function NoteLine() {
         ))}
       </ul>
       <Line className={`${c.short} ${c.one}`} /><Line className={`${c.short} ${c.two}`} />
-      <figcaption className="sv-src">Sent from our founder&apos;s own profile, September and October 2026. All three people said yes. The marked part is something they had really posted.</figcaption>
+      <figcaption className="sv-src">Sent from our founder&apos;s own profile, September and October 2026. We picked three that got a yes. The marked part is something they had really posted.</figcaption>
     </figure>
   );
 }

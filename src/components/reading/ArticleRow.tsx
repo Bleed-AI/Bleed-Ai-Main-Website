@@ -20,7 +20,7 @@ export default function ArticleRow({ post }: { post: PostSummary }) {
         <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
         <p className={c.line}>{point?.line ?? post.excerpt}</p>
         <p className={c.meta}>
-          {post.updated ? 'Updated ' : ''}<time dateTime={post.updated || post.date}>{shortDate(post.updated || post.date)}</time>, {post.minutes} min
+          <time dateTime={post.date}>{shortDate(post.date)}</time>{post.updated ? `, updated ${shortDate(post.updated)}` : ''}, {post.minutes} min
         </p>
       </div>
     </li>

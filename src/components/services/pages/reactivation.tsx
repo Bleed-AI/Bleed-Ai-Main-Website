@@ -1,5 +1,5 @@
 import { Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import Drawer from "../scenes/Drawer";
 import FoldedLetter, { StruckList } from "../scenes/FoldedLetter";
 
@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="old leads" art={<Drawer />}
-        sub="Somewhere you have a list of people who asked for something, got it, and went quiet. We go through that list and write to them again. This is one of ours." />
+        sub="Somewhere you have a list of people who asked for something, got it, and went quiet. We go through that list and write to them again." />
 
       <Section id="letter">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
@@ -28,13 +28,13 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="Your list first, then a few emails." seed={10} />
+      <Months id={ID} look="tabs" seed={10} />
 
-      <Straight title="Simple to start, hard to predict."
-        need={["The list, as messy as it is", "What you last sent or promised them, if you still know", "Your yes on every email before it goes out"]}
-        wont={["A number of replies. The drawer above is one thread that went well", "That an answer is a sale. It opens the conversation again and you take it from there", "Much from a list you bought. If they never heard of you, that is cold email, and we would treat it that way"]}
+      <Fit id={ID}
+        need={["The list, as messy as it is","What you last sent or promised them, if you still know","You read every email before it goes out"]}
+        wont={["A number of replies. The thread above is one that went well","Much from a list you bought. If they never heard of you, that is cold email, and we would treat it that way"]}
+        line="A signal list, which finds new people who look like the good ones in the old list, and a card in the post for the few you want back most."
       />
-      <GoesWith id={ID} title="When the drawer is empty." line="A signal list finds new people who look like the good ones in the old list. And the few you want back most can get a card in the post." />
       <Questions items={[
         { q: "How old is too old?", text: "If they once knew you and the address still works, they are worth one email. The lead on this page had been quiet for five months." },
         { q: "Our list is a mess. Is that a problem?", text: "No. Send the CRM export, the spreadsheet or the pile of business cards. We put it in order, check the addresses and tell you how many are left." },

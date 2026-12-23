@@ -5,9 +5,9 @@ import c from "./SlipChain.module.css";
 const STEPS: { h: string; does: ReactNode; slip: ReactNode; kind: string }[] = [
   {
     h: "The post", kind: "post", does: "Says what the free thing is and who it helps. We write it, you say yes.",
-    slip: <><b>Dana, Northwind Freight</b><p>Before we quote a food brand we go through the same checklist every time. I put it on one page.</p><p>Comment CHECKLIST and I&apos;ll send it to you.</p></>,
+    slip: <><b>Dana, Lakeside Freight</b><p>Before we quote a food brand we go through the same checklist every time. I put it on one page.</p><p>Comment CHECKLIST and I&apos;ll send it to you.</p></>,
   },
-  { h: "The comment", kind: "comment", does: "Somebody asks for it, in public. That is a raised hand with a name on it.", slip: <><b>Priya, Harbor Pantry</b><p>Checklist please! We&apos;re picking new carriers right now.</p></> },
+  { h: "The comment", kind: "comment", does: "Somebody asks for it, in public. Now you know who wants it.", slip: <><b>Priya, Harbor Pantry</b><p>Checklist please! We&apos;re picking new carriers right now.</p></> },
   {
     h: "The sheet", kind: "sheet", does: "Everyone who comments gets it, whoever they are.",
     slip: <><b>Before you sign a carrier</b><ul><li>Who pays when a load arrives warm?</li><li>How often do they log the temperature?</li><li>Which of your lanes run half empty?</li></ul></>,

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import NoteBet from "../scenes/NoteBet";
 import Invites, { PaperCrowd } from "../scenes/PaperCrowd";
 
@@ -12,11 +12,11 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="only of buyers" stack art={<Invites />}
-        sub="150 to 200 invites a week from your own profile, to people on a list you said yes to. We ran it on ourselves first. One figure is one person." />
+        sub="150 to 200 invites a week from your own profile, to people on a list you approved." />
 
-      <Section id="notes" width="mid">
+      <Section id="notes">
         <SectionHead title="We sent two kinds of note. Which one got more yeses?" sub="For half of them we named something they had posted, if there was anything to name. The other half got one plain line." />
-        <NoteBet />
+        <div className="max-w-[900px]"><NoteBet /></div>
       </Section>
 
       <Section id="lately" tone="paper" seed={11}>
@@ -36,14 +36,13 @@ export default function Page() {
         </div>
       </Section>
 
-      <Straight title="Before the first invite goes out."
-        need={["Your profile connected, so every invite comes from you", "A yes on the list, and the names we should leave alone", "A profile that says what you do. People look before they accept"]}
-        wont={["An acceptance rate. Ours was 20.8%. Yours depends on your market and on how your profile reads", "That a new connection is a lead. They can see your posts now, and the rest takes time", "Hundreds of invites on day one. We start slowly, build up over the first weeks and keep inside LinkedIn's weekly limit"]}
+      <Months id={ID} look="grow" seed={15} />
+
+      <Fit id={ID}
+        need={["Your profile connected, so every invite comes from you","You approve the list and tell us who to leave alone","A profile that says what you do. People look before they accept"]}
+        wont={["An acceptance rate. Ours was 20.8%, and yours depends on your market and your profile","That a new connection is a lead. They can see your posts now, and the rest takes time"]}
+        line="LinkedIn posts. A new connection can see what you post, so there should be something to read. LinkedIn outreach uses the same weekly limit, so on one profile we split it."
       />
-
-      <Months id={ID} title="Slow for a few weeks, then steady." seed={15} />
-
-      <GoesWith id={ID} title="Now give them something to read." line="A new connection can see what you post, so this belongs next to LinkedIn posts. If your network is mostly old classmates, recruiters and vendors, buyers never see your posts." />
       <Questions items={[
         { q: "Can this get my account restricted?", text: "LinkedIn limits how many invitations you can send and doesn't publish the number. We start slowly, build up over the first weeks and keep inside the weekly limit. Nobody outside LinkedIn can promise you more than that." },
         { q: "Do you write a note with every invite?", text: "Only if your account allows it. Without LinkedIn Premium a profile can send just a few invites with a note each month. In our own test a plain line did about as well as a personal one, so we put the work into the list." },

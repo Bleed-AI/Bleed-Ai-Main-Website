@@ -21,10 +21,10 @@ export const metadata: Metadata = buildMeta({
 
 const faqs = [
   { q: "Will it sound like me?", text: "Yes. We learn your voice from your past posts, your calls and a short kickoff. If a line does not sound like you, it does not go out." },
-  { q: "Do I approve every post?", text: "Yes. You see each post before it is published and can edit or drop it. Nothing goes out under your name without your yes." },
-  { q: "Will it look automated?", text: "No. Posts are written for your market, with designed images and carousels. Invites and follow-ups go to people who fit your buyer, at a careful pace." },
+  { q: "Do I approve every post?", text: "Yes. You see each post before it is published and can edit or drop it." },
+  { q: "Is it automated?", text: "Partly. A tool sends the invites, at a careful pace and only to people who fit your buyer. The posts are written for your market, with designed images and carousels, and you read every one before it goes out." },
   { q: "What does it need from me?", text: "One short call to start, so we learn your voice and your buyer. After that, about 10 minutes a week to approve posts, and someone to take the conversations we hand you." },
-  { q: "Is my LinkedIn account safe?", text: "We start slowly, build up over the first weeks and keep inside LinkedIn's weekly limit." },
+  { q: "Is my LinkedIn account safe?", text: "Nobody outside LinkedIn can promise that. We start slowly, build up over the first weeks and stay inside the weekly limit." },
   { q: "What if LinkedIn is not working for us?", text: "Then we move the effort. Any part of the month can change at the start of the next one, to articles, AI search or outbound, without a new contract." },
 ];
 const more = ["competitor-engagers", "video", "video-repurpose", "smart-engagement"];
@@ -42,8 +42,8 @@ export default function LinkedinAuthorityPage() {
       <Section id="posts">
         <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
           <div>
-            <SectionHead title="Posts your buyers read. Replies you can take." sub="Before we write anything we look at what your market is reacting to this month, and what your competitors keep repeating. Then we find the thing you know that they don't." />
-            <p className="mt-6 text-[17px] leading-[1.6]">This one is ours. We ran a test, wrote down what happened and cut it into seven slides. <TextLink href={slotHref("linkedin-posts")}>Flip through it</TextLink></p>
+            <SectionHead title="Posts your buyers read." sub="Before we write anything we look at what your market is reacting to this month, and what your competitors keep repeating. Then we find the thing you know that they don't." />
+            <p className="mt-6 text-[17px] leading-[1.6]">The one on this page is Taha's. We ran a test, wrote down what happened and cut it into seven slides. <TextLink href={slotHref("linkedin-posts")}>Flip through it</TextLink></p>
           </div>
           <article className={`${l.post} rv`}>
             <header>
@@ -59,17 +59,13 @@ export default function LinkedinAuthorityPage() {
       </Section>
 
       <Section id="network" tone="paper" seed={9}>
-        <SectionHead title="Your posts only work if buyers see them." sub="If your network is mostly old classmates, recruiters and vendors, the right people never see a word. So we add 150 to 200 of your buyers a week, from your own profile." />
-        <div className={l.two}>
-          <div className="rv"><b>24.2%</b><p>said yes when they had posted something recently</p></div>
-          <div className="rv"><b>11.1%</b><p>said yes when they had not</p></div>
-        </div>
-        <p className="mt-8 max-w-[640px] text-[17px] leading-[1.6]">We measured that on invites from our own profile in autumn 2026. So we look at who is awake on LinkedIn before we spend an invite. <TextLink href={slotHref("network-growth")}>How we grow a network</TextLink></p>
+        <SectionHead title="Your posts only work if buyers see them." sub="If your network is mostly old classmates, recruiters and vendors, the right people never see a word. So we invite 150 to 200 of your buyers a week, from your own profile." />
+        <p className="mt-6 max-w-[640px] text-[17px] leading-[1.6]">On our own profile, people who had posted something recently said yes more than twice as often as people who hadn't. So we check who is awake on LinkedIn before we send an invite. <TextLink href={slotHref("network-growth")}>See all 495 invites and who said yes</TextLink></p>
       </Section>
 
       <Section id="follow">
-        <SectionHead title="Twelve people liked it. Three get a message." sub="Most people who react to a post will never buy from you: students, recruiters, friends, other agencies. We look at every one of them and write to the few who could. One short message about the thing they liked, with no pitch in it." />
-        <p className="mt-6 text-[17px] leading-[1.6]"><TextLink href={slotHref("post-engagers")}>See how we pick the three</TextLink></p>
+        <SectionHead title="Most people who like a post will never buy." sub="They are students, recruiters, friends and other agencies. We look at every one of them and write to the few who could buy: one short message about the thing they liked, with no pitch in it." />
+        <p className="mt-6 text-[17px] leading-[1.6]"><TextLink href={slotHref("post-engagers")}>See how we pick them</TextLink></p>
       </Section>
 
       <Section id="packages">
@@ -84,8 +80,8 @@ export default function LinkedinAuthorityPage() {
               <li><b>8</b><span>posts, researched, written in your voice and designed</span></li>
               <li><b>600+</b><span>invites to people who buy what you sell, 150 to 200 a week once your account is warmed up</span></li>
               <li><b>4</b><span>rounds of follow-ups, one a week, to people who reacted</span></li>
-              <li><b>1</b><span>finished video, 10 to 12 minutes, or your competitors&apos; audience followed up instead</span></li>
             </ul></div>
+            <p className="mt-6 px-2 text-[16px] leading-[1.55] text-[#55555F]">In a larger plan you also get a finished video of 10 to 12 minutes, or your competitors&apos; audience followed up.</p>
           </div>
         </div>
       </Section>

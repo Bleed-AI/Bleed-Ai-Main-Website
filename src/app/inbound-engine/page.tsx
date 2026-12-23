@@ -6,7 +6,7 @@ import i from "@/components/packages/inbound.module.css";
 import p from "@/components/packages/packages.module.css";
 import { FREE_BUILD, PRICING_LINK } from "@/lib/offer";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import { slotHref, SWAP_LINE } from "@/lib/slots";
+import { slotHref } from "@/lib/slots";
 import "@/components/services/services.css";
 
 export const metadata: Metadata = buildMeta({
@@ -21,15 +21,15 @@ const DOOR = `${FREE_BUILD.href}?outcome=inbound-engine`;
 const starts = [
   { when: "1", label: "Month", get: ["The new page is live", "The tool is live, so people who already visit can leave an email", "Your first two articles and eight posts are out"] },
   { when: "2 to 3", label: "Months", get: ["Articles begin to show in Google for specific questions", "The tool changes with how people used it", "The next page, or a second version to test against the first"] },
-  { when: "4", label: "From month", get: ["You can see which part brings people in", "The effort moves to that part", "What doesn't pull is replaced"] },
+  { when: "4", label: "From month", get: ["You can see which part brings people in", "The effort moves to that part", "What brings nobody in is replaced"] },
 ];
 const faqs = [
   { q: "Do I need a whole new website?", text: "No. We rebuild your homepage or one landing page and fix what Google and AI crawlers need. The rest of your site stays as it is. More pages can come later." },
   { q: "What kind of tool would you build?", text: "Whatever your buyers would use: a calculator, a price estimator, a readiness check, a short report built from their own numbers. We pick it with you on the first call, build it, put it on your site and improve it every month." },
-  { q: "When do the leads start?", text: "The page and the tool go live in the first month, so visitors you already get can start leaving their email straight away. Articles take longer, often 2 to 3 months before they show up for specific questions. We won't promise a number of leads, because nobody honest can." },
+  { q: "When do the leads start?", text: "The page and the tool go live in the first month, so visitors you already get can start leaving their email straight away. Articles take longer, often 2 to 3 months before they show up for specific questions. We don't promise a number of leads." },
   { q: "Who owns it?", text: "You do. The page, the articles, the tool and the posts are yours, and they stay on your site if you leave." },
-  { q: "What if one part isn't working?", text: `${SWAP_LINE} If the articles pull and the posts don't, next month has more articles in it.` },
-  { q: "How much of my time does it take?", text: "A short call to start, then about 10 minutes a week to approve posts and drafts. Nothing goes live without your yes." },
+  { q: "What if one part isn't working?", text: "Then we change the mix for the next month. If the articles bring people in and the posts don't, next month has more articles in it." },
+  { q: "How much of my time does it take?", text: "A short call to start, then about 10 minutes a week to approve posts and drafts. You approve everything before it goes live." },
   { q: "What is the free first build?", text: "One finished piece of work for your company, usually a rewrite of your key page or a first version of the tool, so you can judge real work. No card needed." },
   { q: "Can I cancel?", text: "Anytime. It's month to month, and you keep everything we made." },
 ];
@@ -55,15 +55,15 @@ export default function InboundEnginePage() {
           </div>
         </div>
         <div className={i.part}>
-          <div><h2>A tool your buyers use, and leave their email for.</h2><p>A contact form asks for something and gives nothing back. A good tool answers a question your buyer already has, with their own numbers. Ours tells people what a cold email campaign could return.</p><p className={i.go}><TextLink href={slotHref("lead-magnet-app")}>Try it, and see what others could build</TextLink></p></div>
+          <div><h2>A tool your buyers use, and leave their email for.</h2><p>A good tool answers a question your buyer already has, with their own numbers. Ours tells people what a cold email campaign could return.</p><p className={i.go}><TextLink href={slotHref("lead-magnet-app")}>Try it, and see what others could build</TextLink></p></div>
           <div className={`${i.show} ${i.rollWrap} rv`}><div className={i.roll}><dl>
             <div><dt>People written to</dt><dd>3,000</dd></div><div><dt>Interested replies</dt><dd>9</dd></div><div><dt>New customers</dt><dd>0.56 a month</dd></div><div><dt>Worth of one</dt><dd>$5,000</dd></div>
             <div className={i.sum}><dt>Could return in a year <Example /></dt><dd>$33,750</dd></div>
           </dl></div></div>
         </div>
         <div className={i.part}>
-          <div><h2>Articles people use, not just read.</h2><p>Two a month, each one built on something you know and others don&apos;t. This number came out of a test we ran ourselves, and it carries a whole article.</p><p className={i.go}><TextLink href={slotHref("articles")}>Drag the ruler and see it change</TextLink></p></div>
-          <div className={`${i.show} rv`}><div className={i.find}><b>89.8%</b><p>of our 58 word emails reached a Microsoft inbox. At 173 words, none did.</p></div></div>
+          <div><h2>Articles people can use.</h2><p>Two a month, each one built on something you know and others don&apos;t. For this one we counted what happened to about 37,000 people we had written to.</p><p className={i.go}><TextLink href="/blog/does-a-longer-cold-email-get-more-replies/">Read the article</TextLink></p></div>
+          <div className={`${i.show} rv`}><div className={i.find}><b>24</b><p>times we tested a short email against a long one. Neither won, and the article shows every test.</p></div></div>
         </div>
       </Section>
 
@@ -81,7 +81,7 @@ export default function InboundEnginePage() {
       <Section id="packages">
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
           <div>
-            <SectionHead title="What a month is made of." sub="Four parts that feed each other." />
+            <SectionHead title="What a month is made of." sub="Four parts, every month. With all four running it is one of our larger plans." />
             <p className="mt-6 text-[16.5px] leading-[1.6]">When it makes more sense for you, we bring in <TextLink href={slotHref("ai-search")}>AI search tracking</TextLink>, <TextLink href={slotHref("citations")}>Get cited</TextLink> or <TextLink href={slotHref("website-visitors")}>Website visitors</TextLink>.</p>
             <p className="mt-4 text-[16.5px] leading-[1.6]">Month to month, and you own everything we make. <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
           </div>

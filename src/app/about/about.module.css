@@ -18,11 +18,15 @@
 .role { font-size: 16px; color: var(--p-grey); }
 .team li > p:last-child { max-width: 560px; }
 @media (min-width: 860px) {
-  .team li { grid-template-columns: 1fr 1.15fr; align-items: start; }
-  .team li > p:last-child { grid-column: 2; grid-row: 1 / span 2; padding-top: 5px; }
+  .team li { grid-template-columns: 110px 1fr 1.25fr; grid-template-rows: auto 1fr; align-items: start; }
+  .team .thing { grid-row: 1 / span 2; }
+  .team h3 { padding-top: 8px; }
+  .team li > p:last-child { grid-column: 3; grid-row: 1 / span 2; padding-top: 11px; }
 }
-.ai h3 { color: var(--p-red); display: flex; align-items: center; gap: 14px; }
-.pennSmall { width: 54px; height: auto; margin: -14px 0 -10px; }
+.ai h3 { color: var(--p-red); }
+.thing { display: block; width: 96px; }
+.thing svg, .thing img { display: block; width: 96px; height: auto; filter: drop-shadow(0 3px 4px rgba(40,32,20,.2)); }
+.thing .face { box-sizing: border-box; height: 96px; object-fit: cover; padding: 6px; background: #fff; border-radius: 3px 5px 4px 4px; filter: none; box-shadow: var(--p-sh2); rotate: -2.500deg; }
 
 /* Machines, us, you */
 .split { display: grid; gap: 0; }

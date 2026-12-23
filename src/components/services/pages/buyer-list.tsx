@@ -1,5 +1,5 @@
 import { Section, SectionHead, TextLink } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import CardTray from "../scenes/CardTray";
 import Tally from "../scenes/Tally";
 import c from "./buyer-list.module.css";
@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="your best buyers" art={<CardTray />}
-        sub="We look for companies showing the signs your best customers showed, then for the right person in each. These eight cards come from a list we built in June. Flip through it." />
+        sub="We look for companies showing the signs your best customers showed, then for the right person in each." />
 
       <Section id="count" tone="paper" seed={9}>
         <SectionHead title="Most of the work is leaving companies out." sub="Our signal for that list was a fresh sales or marketing job. This is the first pass, start to finish." />
@@ -34,15 +34,15 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="Each list learns from the one before." seed={16} />
+      <Months id={ID} look="tabs" seed={16} />
 
-      <Straight title="What we ask, and where a list stops."
-        need={["Your best customers, and what was going on there when they bought", "The names to leave alone: clients, partners, deals that are already open", "A yes on the list before anybody gets written to"]}
-        wont={["4,000 names every month whatever happens. If your market is small, the list is small and we say so", "That everybody on it is ready to buy. A signal says the timing looks good", "That nobody has changed jobs since. We check before you get it, and people still move"]}
+      <Fit id={ID}
+        need={["Your best customers, and what was going on there when they bought","The names to leave alone: clients, partners, deals that are already open","You go through the list before anybody gets an email"]}
+        wont={["4,000 names every month. If your market is small, the list is small and we say so","That everybody on it is ready to buy. A signal only says the timing looks good"]}
+        line="Email campaign, LinkedIn outreach or a card in the post. All three can start from this list, and who answers tells us which signal to keep."
       />
-      <GoesWith id={ID} title="Then somebody has to write to them." line="Email, LinkedIn and a card in the post can all start from this list. Who answers tells us which signal to keep." />
       <Questions items={[
-        { q: "How is this different from buying a list?", text: "A bought list starts with an industry and a headcount. This one starts with something that just happened at the company, and we read every company before it goes on." },
+        { q: "How is this different from buying a list?", text: "We start from something that just happened at the company, like a job post or a new hire, and we read every company before it goes on." },
         { q: "Is the list mine?", text: "Yes. You get it as a file, you can use it in your own tools, and it stays yours if you leave." },
         { q: "What can count as a signal?", text: "Anything we can see from outside: a job post, a new hire, a comment on LinkedIn, a visit to your site. Your best customers usually have one or two of these in common." },
         { q: "What does the button at the top do?", text: "It puts you in line for outbound. We open that in small groups, because every client needs their own setup, and we tell you when it is your turn." },

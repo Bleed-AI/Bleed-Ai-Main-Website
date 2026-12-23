@@ -31,7 +31,7 @@ export default function PassSystemPage() {
       <PageHero
         stack
         above={<a href="/outbound/" className="pp-tag !block w-fit mx-auto !py-3">This is how we used to run it. <span className="pp-link">See how outbound works today</span></a>}
-        title={<>One email is easy to ignore. <Strip>Four doors</Strip> in 30 days is not.</>}
+        title={<><Strip>Four ways</Strip> to reach one company in 30 days</>}
         sub="The same company, four times in a month. Each time through a different door and with a better reason to answer."
         actions={<><Btn href="/free-build/?outcome=outbound">Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink></>}
         art={<PaperDoors items={PASSES} />}
