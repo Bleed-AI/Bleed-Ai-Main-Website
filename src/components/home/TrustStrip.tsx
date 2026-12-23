@@ -30,7 +30,7 @@ export default function TrustStrip() {
           {RATINGS.map((r) => (
             <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" className="pp-tag">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.icon} alt="" width={20} height={20} className="ink-mark" />
+              <img src={r.icon} alt="" width={20} height={20} className={r.score ? "ink-mark" : undefined} />
               <span>{r.name}</span>
               {r.score ? <><PenStars /><b>{r.score}</b><span className="hm-from">from {r.from}</span></> : <span className="hm-from">{r.says}</span>}
             </a>
