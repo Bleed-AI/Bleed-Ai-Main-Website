@@ -177,7 +177,7 @@ Only the first row comes out of the test, and it's 77 because that's the longest
 
 ## Did cutting cost us replies
 
-This was the argument inside our team, so we went back through every first email we'd sent from six accounts and pulled out the 24 fair tests, where a shorter and a longer version went to an even split of the same list in the same week. About 37,000 people in total. Counting every human reply, yes or no, 0.62% answered the shorter emails and 0.66% the longer ones. That's no difference. (Published averages for cold email run from [0.45% at Belkins](https://belkins.io/blog/cold-email-response-rates) to [3.43% at Instantly](https://instantly.ai/cold-email-benchmark-report-2026), and no two of them count the same way.)
+This was the argument inside our team, so we went back through every first email we'd sent from six accounts and pulled out the 24 fair tests, where a shorter and a longer version went to an even split of the same list in the same week. About 37,000 people in total. Counting every human reply, yes or no, 0.62% answered the shorter emails and 0.66% the longer ones. That's no difference. [All 24 tests are drawn here](/blog/does-a-longer-cold-email-get-more-replies/), one line each. (Published averages for cold email run from [0.45% at Belkins](https://belkins.io/blog/cold-email-response-rates) to [3.43% at Instantly](https://instantly.ai/cold-email-benchmark-report-2026), and no two of them count the same way.)
 
 Those tests can't confirm the cliff, because on the lists with a lot of Microsoft nearly every pair had both versions over 77 words. If we're right, both were in junk. Most of the short ones weren't that short either. The typical pair was 93 words against 145.
 
