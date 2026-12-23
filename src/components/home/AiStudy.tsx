@@ -7,7 +7,7 @@ export default function AiStudy() {
   return (
     <section id="ai-study" className="pp-sec">
       <div className="pp-in hm-study">
-        <h2 className="pp-h2 rv">Ask an AI who to hire, and one name keeps coming up.</h2>
+        <h2 className="pp-h2 rv">Ask an AI who to hire, and it keeps naming the same company.</h2>
         <div className="rv order-last min-[960px]:order-none">
           <p className="pp-sub">From 3 November to 7 December 2026 we asked ChatGPT, Claude, Perplexity and Google AI the questions a small company asks before it hires help.</p>
           <p className="pp-sub mt-3">For SEO articles, one agency was named in 18 of 20 answers. For winning back old customers the best got 6, so that place is still open. We run the same check every month with your buyers&apos; questions, to find the places still open to you.</p>

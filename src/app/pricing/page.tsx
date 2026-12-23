@@ -125,7 +125,7 @@ export default function PricingPage() {
 
       <Section tone="paper" seed={37}>
         <div className="pl-proof">
-          <Quote by="John Speights" role="JAMS Media">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
+          <Quote by="Martijn Versteeg" role="Group Effort">I don't need to worry about anything, and you actually challenge me.</Quote>
           <div className="rv">
             <Steps items={[
               { title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list." },
