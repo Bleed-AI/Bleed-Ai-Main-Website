@@ -1,292 +1,148 @@
 ---
-title: "SDR Agency vs In-House SDR in 2026: An Honest Cost & Speed Comparison"
-excerpt: "Honest 2026 breakdown of SDR agency vs in-house SDR, fully-loaded costs, ramp time, quality metrics, and the hybrid model most $10M+ teams actually run."
-metaTitle: "SDR Agency vs In-House SDR 2026: Real Costs"
-metaDescription: "SDR agency vs in-house SDR, fully-loaded costs, ramp time, quality data, and the hybrid model most serious teams run. Honest 2026 comparison."
+title: "SDR Agency vs In-House SDR in 2026: What Each One Costs and Who Regrets It"
+excerpt: "One salesperson costs about $125,000 to $142,000 a year and needs four months to get going. An agency costs $29,000 to $96,000, and in the best known poll only 7% said it had worked well. We're an agency and we're printing that number. Here is how to choose."
+metaTitle: "SDR Agency vs In-House SDR 2026: Costs and Odds"
+metaDescription: "In-house SDR: $125,000 to $142,000 a year, 4 months before they're up to speed. Agency: $2,400 to $8,000 a month. The sums, and when to choose neither."
 keywords:
   - sdr agency vs in-house
+  - agency vs in house sdr
+  - should i build an in house sdr team or hire an agency
   - outsourced sdr vs in-house sdr
-  - sdr team cost 2026
-  - b2b sales development
-  - cold outbound agency
-  - build vs buy sdr
+  - cost of an sdr 2026
+  - outsourced sales development
 banner: "/images/blog/sdr-agency-vs-in-house-sdr.png"
 date: "2026-07-05"
+updated: "2026-12-23"
 author: "Taha Anwar"
 noindex: false
 faqs:
-  - question: "What's the fully-loaded cost of an in-house SDR in 2026?"
-    answer: "$135K-$220K per rep per year. That's base salary ($60-90K) + variable comp / OTE bonuses ($40-60K) + tooling stack ($20-40K: Apollo/Clay + Salesforce/HubSpot + sequencer + LinkedIn Sales Navigator) + infrastructure ($15-30K: domains, inboxes, warming). Most founders quote the base salary and stop there, the tooling + infra is usually 30-40% of the real number."
-  - question: "How long does it take an in-house SDR to hit quota?"
-    answer: "3-6 months on average, per Bridge Group's SDR benchmarks. First month is onboarding + training, months 2-3 are ramp (30-50% of quota), months 4-6 are approach-to-quota. Meanwhile SDR churn averages ~34% annually, so a chunk of reps leave before they're profitable. Agencies deliver first meetings in 1-2 weeks, the trade-off is you're renting the skill, not building it."
-  - question: "Isn't an agency more expensive per month than a single SDR?"
-    answer: "Per month, sometimes. But agencies deliver meetings from day 7, while an in-house SDR delivers meetings from month 3-4. Over 12 months, an in-house SDR at $150K fully loaded costs you $150K for maybe 6 months of productivity, effectively $25K/month for productive output. A $6K/month agency delivering meetings for all 12 months costs $72K. The math flips when you factor in ramp time."
-  - question: "What about quality, aren't agency-booked meetings lower quality than in-house?"
-    answer: "It's a myth that gets repeated. Quality depends on whether the agency has your ICP dialed and your qualification criteria enforced, not on whether the person doing the outreach shares your ZIP code. A well-briefed agency booking meetings against your exact ICP outperforms a fresh SDR guessing at your ICP for their first 90 days. Agencies with vague briefs book bad meetings. So do fresh in-house SDRs."
-  - question: "When does it make sense to build in-house instead of hiring an agency?"
-    answer: "Three scenarios: (1) you've raised $10M+ and have a VP of Sales who has scaled an SDR team before; (2) your sales cycle is highly technical or product-led and only insiders can qualify meetings correctly; (3) you're past product-market fit and running a repeatable playbook where the offer is stable, you just need volume. Agency wins when speed matters more than long-term retention of institutional knowledge."
-  - question: "Since BleedAI IS an agency, isn't this article biased?"
-    answer: "Yes, we're an outbound agency and we make money when companies pick agencies. We tried to compensate by (a) being specific about when in-house is genuinely the right call (see the Decision Matrix), (b) using publicly-verifiable numbers from Bridge Group and RepVue rather than our own cherry-picked stats, and (c) explicitly calling out the hybrid model where in-house + agency together beats either alone. If you spot spin, email us and we'll fix it."
-  - question: "What is the 'hybrid' model, should I do both?"
-    answer: "At $5M+ ARR most serious B2B teams run 1-2 senior in-house SDRs (owning strategic accounts, complex qualification) PLUS an agency (owning volume, top-of-funnel, and new-segment testing). In-house SDRs handle the accounts too valuable to hand off. The agency handles everything else and de-risks new campaign experiments. This costs more monthly than either option alone, but produces 2-3x the pipeline of a pure in-house team of comparable size."
+  - question: "Should I build an in-house SDR team or hire an agency?"
+    answer: "Hire in-house when you've already sold the product by hand, the message works, and somebody has time to manage a person every week. Hire an agency when you want to find out whether outbound works for you before paying for a salary. If you haven't sold it yourself yet, do neither: write to fifty buyers by hand first."
+  - question: "How much does an in-house SDR cost in 2026?"
+    answer: "About $125,000 to $142,000 a year in the United States for one person. That is $80,000 to $90,000 in pay at target, about 22.6% on top for payroll taxes, insurance and retirement, $4,300 to $9,200 in tools, and about $22,800 for a share of a manager. It leaves out the recruiter's fee."
+  - question: "How much does an SDR agency cost?"
+    answer: "Most agencies that publish a price for done-for-you outreach charge $2,400 to $8,000 a month, so $29,000 to $96,000 a year. The extremes we found were $1,499 and $11,500. Many run month to month and three months is a common minimum (read on 23 December 2026)."
+  - question: "How long does an SDR take to ramp?"
+    answer: "3.0 months on average, according to the Bridge Group's 2025 report on 351 companies. Filling the job takes about 39 days on top (SHRM's median for non-executive jobs), so count on roughly four months from opening the job to a rep working at full speed."
+  - question: "How fast does an agency get meetings?"
+    answer: "Expect the first ones in the second month. New sending domains need two to four weeks of warming up first. After that it's quick: in our own campaigns 86% of the interested replies came within seven days of the first email to that person."
+  - question: "Do outsourced SDRs work?"
+    answer: "Often they don't. In a SaaStr poll on LinkedIn in May 2023 with 1,209 votes, 7% said yes, they had closed a lot from them, 26% said sort of, and 67% said no, it didn't work. SaaStr's founder had seen two companies get some success by writing the scripts and checking the lists themselves, and neither stayed with its agency past six months."
+  - question: "What about AI SDRs?"
+    answer: "They're cheap to try and they don't fix a message that isn't working. AiSDR charges $1.50 per person contacted and 11x starts at $36,000 a year (December 2026). In SaaStr's November 2024 survey 83% said they had got nothing from AI SDRs yet."
 ---
 
-<div class="not-prose my-6 p-5 sm:p-6 rounded-2xl border border-[#B1130F]/30 bg-gradient-to-br from-[rgba(177,19,15,0.10)] via-[rgba(177,19,15,0.04)] to-transparent">
-  <div class="text-xs font-semibold tracking-wider uppercase text-[#B1130F] mb-2">TL;DR</div>
-  <ul class="space-y-2 text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base">
-    <li>• <strong class="text-[var(--text-primary)]">In-house SDR:</strong> $135K-$220K fully loaded, 3-6 months to ramp, 34% annual churn, builds long-term institutional knowledge.</li>
-    <li>• <strong class="text-[var(--text-primary)]">SDR agency:</strong> $3K-$8K/month, meetings in 1-2 weeks, no ramp, no HR overhead, you're renting the skill, not building it.</li>
-    <li>• <strong class="text-[var(--text-primary)]">The "which is cheaper" question is misleading.</strong> Over 12 months, agencies often win on cost per meeting; in-house wins on long-term strategic value.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Most $10M+ B2B teams run BOTH</strong>, 1-2 senior in-house SDRs for strategic accounts, agency for volume and new-segment testing.</li>
-    <li>• <strong class="text-[var(--text-primary)]">Fastest way to know which is right:</strong> can you afford to wait 4-6 months for the first qualified meeting? If no, hire an agency. If yes, and you have sales leadership, build in-house.</li>
-  </ul>
+*Rewritten 23 December 2026.*
+
+We're an outbound agency, so you'd expect this page to tell you to hire an outbound agency. The best known poll on the subject isn't kind to us. In May 2023 SaaStr, a large community of software founders, asked its followers whether outsourced salespeople had ever worked for them. 1,209 voted. [7% said yes, they'd closed a lot](https://www.saastr.com/only-7-of-you-have-really-gotten-outsourced-sdrs-to-work), 26% said sort of, and 67% said no.
+
+I'd rather you heard that from me. It's also not the whole story, because hiring your own person has bad odds too, they just show up later and cost more.
+
+(An SDR is the salesperson who finds buyers and books the first meeting. Somebody else closes the deal.)
+
+## The short answer
+
+**Hire your own** if you've already sold this by hand, the message works, and there's somebody who'll sit down with that person every week. You're paying to do more of a thing you know works.
+
+**Hire an agency** if you don't know yet whether outbound will work for you and you'd like to find out for about $15,000, which is three months at a middling price, before you commit to a salary. Watch the replies more than the meetings.
+
+**Do neither yet** if you haven't sold it yourself. Nobody can do this part for you, and that includes us.
+
+## What one in-house SDR costs
+
+![Bar chart of a year's cost. One in-house SDR: $125,000 to $142,000. Agency at published prices: $29,000 to $96,000. AI SDR software: from about $36,000.](/images/blog/sdr-cost-per-year.webp)
+
+Other agencies put this anywhere from $111,000 to $199,000 a year, and an older version of this article went higher still. I went back to sources anyone can open and did the sum again.
+
+| One SDR in the United States, one year | Low | High | Where it comes from |
+|---|---:|---:|---|
+| Pay at target | $80,000 | $90,000 | [Bridge Group](https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group), [RepVue](https://www.repvue.com/salaries/sales-development-representative/US) |
+| Payroll tax, insurance, retirement (about 22.6%) | $18,100 | $20,300 | [Bureau of Labor Statistics](https://www.bls.gov/news.release/ecec.nr0.htm), our sum |
+| Tools, mailboxes, domains | $4,300 | $9,200 | List prices, our sum |
+| A share of a manager | $22,800 | $22,800 | $146,000 manager, 6.4 reps each (Bridge Group) |
+| **Together** | **$125,200** | **$142,300** | |
+
+It leaves out the recruiter, who'll want 15% to 20% of a year's pay if you use one. The manager's share is for an average team of 6.4 reps. Companies under $5 million in revenue have 3.6 reps to a manager, which would make that line about $40,600. And if you have no sales manager, it's your own time.
+
+The tools line surprises people, because it's smaller than they've been told. One rep needs LinkedIn Sales Navigator, a sending tool with data, a CRM seat, a dialer and a handful of mailboxes. That's about $4,300 a year at list prices.
+
+Then there's time. The job takes [about 39 days to fill](https://www.shrm.org/topics-tools/research/recruiting-benchmarking) and the person takes three months to get up to speed, so if you open the job in January you have a working rep in May. The average one stays 1.9 years, and in any year about a quarter of them quit or are let go. (Another 16% get promoted, which is good for them and leaves you with the same empty chair.) All of that is from the same Bridge Group report of 351 companies.
+
+## What an agency costs
+
+Not many print a price. Of those that do, most sit between $2,400 and $8,000 a month. Here are four, cheapest first.
+
+| Agency | Price a month | Shortest commitment |
+|---|---:|---|
+| [OutreachBloom](https://outreachbloom.com/pricing) | from $2,400 | Monthly |
+| [Danish Lead Co.](https://danishleadco.io/pricing) | $3,000 or $4,995 | 3 months |
+| [LeadHaste](https://leadhaste.com/pricing) | $4,500 plus $1,000 setup | 3 months |
+| [Martal](https://martal.ca/pricing/) | about $8,000 (its own calculator, two part time reps) | 3 months |
+
+The cheapest I found was $1,499 and the dearest $11,500. [The agency list](/blog/best-cold-email-agencies-2026/) has twelve of them, with terms and who keeps the domains.
+
+What you don't get for that money is somebody who knows your product the way your third employee does. One interim sales chief [wrote about a two person outsourced team](https://www.techcxo.com/insights-sdr-agency-success-rate) they'd paid for: nine months, a serious amount of money, and not one closed deal.
+
+## What you get for the money
+
+Hardly anybody publishes this, so I can only give you two numbers.
+
+<div style="overflow-x:auto">
+
+| | Costs | Meetings a month | One meeting costs |
+|---|---:|---:|---:|
+| Your own SDR, on target every month | $125,200 to $142,300 a year | 10 held | $1,040 to $1,190 |
+| Martal, its own example month | $8,000 a month | 7 to 10 booked | $800 to $1,140 |
+
 </div>
 
-Every "SDR agency vs in-house" article online is written by someone with skin in one of the two games, either an agency selling you their service, or an in-house sales leader explaining why their model is superior. Both are useful. Neither is honest about the whole picture.
+Both rows are the good version. Ten a month is what companies ask of a rep (Bridge Group's median), and only 60% of reps hit their target. In the first year, with three months spent learning, your own rep comes out nearer $1,400 to $1,600 a meeting. Martal's is an agency describing itself, and a booked meeting isn't always one that happens.
 
-This piece is written by an agency (BleedAI runs cold outbound as a service). We're biased. We've compensated by using publicly-verifiable data from Bridge Group and RepVue instead of our own cherry-picked stats, and by explicitly telling you when in-house is genuinely the better call. If you spot spin, email us, we'll fix it.
+Still, it gives you a rule of thumb. Call it $1,000 a meeting when it goes well, and more in the first months while you're finding out what works. If you win one in five, a customer costs you $5,000 before anybody has done any work for them. At one in ten it's $10,000. If they won't bring in more than that in the first year, don't hire anyone for this.
 
-The question isn't which model is universally better. It's **which model fits your stage, your offer, and your urgency.**
+## How soon you'll know
 
-## How we compared these
+This is where an agency earns its fee, if it's going to.
 
-The numbers below come from:
+Be careful with anyone who promises meetings in the first two weeks. If your sending domains are new, they need two to four weeks of warming up before real volume, so count on first emails in week three to five and first meetings in the second month.
 
-- **Bridge Group's 2024 SDR Metrics Report**, the industry-standard survey of 400+ B2B SDR teams for cost, ramp time, and quota attainment data
-- **RepVue's 2025 B2B SDR salary data**, for base + OTE benchmarks
-- **Public agency pricing pages**, sanity-checked against our own client intake calls (we know what other agencies quote because prospects tell us during evaluation)
-- **Our own agency cost structure**, for the agency-side numbers
+![Chart of when interested replies came after the first email, from 599 replies: 53% within one day, 86% within 7 days, 94% within 14 days.](/images/blog/sdr-days-to-interested-reply.webp)
 
-What we deliberately ignored:
+After that you find out fast. We went through our own records from April to December 2026, about 120,000 people emailed for clients and for ourselves, and looked at the 599 who came back interested. 86% of them did it within a week of the first email they got, and 94% within two weeks. (The December emails hadn't all had their two weeks when I counted, so the true figures are a touch lower.) Nearly two thirds answered the very first email. (I've written separately about [how many follow-ups are worth sending](/blog/how-many-follow-up-emails/).)
 
-- Vendor case studies (self-selected, cherry-picked)
-- LinkedIn thought-leadership posts about "the future of outbound" (usually written to sell something)
-- Reddit threads (useful for specific bugs, useless for structural comparisons)
+How many is enough? About 5 in every 1,000 people we emailed came back interested, and nearer 3 if I leave out our best campaign. So three months and 3,000 people should start somewhere between 9 and 15 conversations. At $15,000 that's $1,000 to $1,700 each, and not every one becomes a meeting.
 
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">If you only read one section, jump to the <a href="#the-60-second-answer" style="color:#B1130F">60-second answer</a> below. The rest is for anyone who needs to defend the decision in a board deck.</p>
-</div>
+And if 1,000 people have had your emails for three weeks and nobody has said yes, waiting another two months won't change it. You need a different list or a different offer. When an agency tells you to give it six months, ask what it will change in month two.
 
-## The 60-second answer
+With your own hire the same signal takes much longer to read, because for the first few months you can't tell a bad message from a person who's still learning it.
 
-Pick **an in-house SDR team** if:
-- You've raised $10M+ and have a VP of Sales who has scaled an SDR org before
-- Your sales cycle is highly technical or product-led, only insiders can qualify meetings correctly
-- Your offer + ICP is stable and you need repeatable volume from institutional knowledge
-- You can absorb 3-6 months of ramp time before the first meeting
+## The poll, read properly
 
-Pick **an SDR agency** if:
-- You're seed to Series A, or bootstrapped, and every month of runway matters
-- You're validating a new ICP, offer, or geography and don't want to hire on speculation
-- You need meetings booked in 1-2 weeks, not 3-6 months
-- Your sales leadership doesn't have SDR-management experience
+Two thirds saying "No, didn't work" is an ugly number. It was a LinkedIn poll with no button for "never tried one", so some of those votes may be opinions and not experience. That doesn't rescue the result. Throw out half of them and there are still as many people it failed as people who got any business from it at all.
 
-Do **both** if:
-- You're at $10M+ ARR with a mature sales org
-- You want in-house owning strategic accounts and complex qualification
-- You want an agency owning top-of-funnel volume and new-segment testing
-- You want to hedge against SDR churn (agencies don't quit at 3 AM)
+The useful part is what Jason Lemkin, who ran it, [saw first hand](https://www.saastr.com/only-7-of-you-have-really-gotten-outsourced-sdrs-to-work). The outside team SaaStr hired added about 8% of new revenue. It was worth it, and it took up a lot of time. Two companies Lemkin had invested in had some success too, and both of them ran the agency closely: they wrote the scripts and checked the lists themselves. Neither stayed with its agency past six months. Lemkin has never seen an outside team replace an in-house one.
 
-The rest of this article is the "why" behind those calls.
+So if you hire an agency, plan on giving it an hour or two of your own week.
 
-## In-house SDR: what it actually costs and what you get
+SaaStr asked about AI salespeople as well, in November 2024, and [83% said they'd got nothing from them yet](https://www.saastr.com/83-percent-of-you-havent-gotten-ai-sdrs-to-work-yet/). That one is two years old and the tools have improved. They're worth a test if your message already works, at [$1.50 per person contacted](https://aisdr.com/pricing/) for one of them and [$36,000 a year](https://www.11x.ai/guides/11x-pricing) for another.
 
-**What "in-house SDR" actually means:** a full-time employee, on your payroll, sitting in your Slack, using your ICP, reporting to your sales leadership. They typically own everything: list-building, outreach, follow-up, qualification, meeting booking, and often light discovery calls. Before those calls, most reps need a direct dial, and a quick [find phone number by email](https://www.reversecontact.com/blog/how-to-find-a-phone-number-from-email-address) lookup gets them one in seconds.
+## Pick by what you already know
 
-**Real fully-loaded cost** (per rep, per year, in 2026):
+| Where you are | I'd do this |
+|---|---|
+| You haven't sold it to ten strangers yet | Neither. Write to fifty people by hand |
+| You've sold it, and outbound is untested | Agency, three months, one list and one offer at a time |
+| Outbound works and you want more of it | Your first SDR, with a manager who has done the job |
+| The product takes an expert to explain | Your own person. An outsider will book meetings that go nowhere |
+| Your team works, and you want to try a new country or industry | Agency for the test, so your reps stay on what works |
+| A customer brings in less than $5,000 to $10,000 in the first year | Neither. Look at ads, partners or your own content |
 
-| Line item | Cost range | Notes |
-|---|---|---|
-| **Base salary** | $60,000, $90,000 | Higher in NYC/SF/Boston; lower in Austin/Denver/remote |
-| **Variable comp (OTE)** | $40,000, $60,000 | Typically 30-40% of base at 100% quota attainment |
-| **Tooling stack** | $20,000, $40,000 | Apollo/Clay ($400-2K/mo) + Salesforce/HubSpot seat ($150/mo) + sequencer like Outreach/Salesloft ($120-200/mo) + LinkedIn Sales Nav ($100/mo) + call recording (Gong/Chorus $150/mo), adds up fast |
-| **Infrastructure** | $15,000, $30,000 | Domains, inboxes, warming services, deliverability tools, this line is what most founders forget |
-| **Manager overhead** | $8,000, $20,000 | 10-15% of a sales manager's time managing the SDR, quota-setting, coaching |
-| **Recruiting** | $8,000, $15,000 | Amortized cost of hiring, recruiter fees or in-house recruiter time; higher if you use an agency |
-| **Total** | **$151,000, $255,000/yr** | Per rep, before benefits and taxes (add 25-30%) |
+If you go with an agency, put these in the contract: who owns the sending domains, what counts as a meeting, what they'll change if the first list gets no answers, and that you can leave at 90 days.
 
-**Pros:**
-- Owns institutional knowledge, after 12 months, they know your product, ICP, and objection patterns better than any outsider
-- Can handle complex qualification your outsider can't
-- Culture fit, sits in retros, contributes to strategy, becomes a leader
-- Long-term: you're building a sales org, not renting one
+If you go with your own person, set up the sending domains before their start date, or they'll spend their first month waiting. They'll also be on the phone for a good part of the day, so have the numbers ready. If all you have is email addresses, there are ways to [find a phone number by email](https://www.reversecontact.com/blog/how-to-find-a-phone-number-from-email-address).
 
-**Cons:**
-- **3-6 months to ramp.** Per Bridge Group, only 26% of SDRs hit quota in their first 90 days.
-- **34% annual churn** (Bridge Group 2024). That's roughly a third of your team turning over every year, which means you're perpetually training.
-- **45-60 days to hire.** Time-to-hire is a hidden cost most founders under-estimate.
-- **Locks up manager bandwidth.** Every SDR takes 3-6 hours/week of manager attention.
+## If you're thinking about us
 
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #f59e0b;background:rgba(245,158,11,0.06)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#f59e0b;margin-bottom:0.35rem">💸 The hidden cost</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Most founders quote the base salary ($75K) as "what an SDR costs" and stop there. The <strong style="color:var(--text-primary)">tooling + infrastructure line</strong> is usually 30-40% of the real number, and it's the line new sales leaders discover the hard way, 3 months in, when the first campaign burns their primary domain and they have to pay for infra recovery.</p>
-</div>
+We're worth a call if you've sold the thing yourself, a customer brings in $5,000 or more, and you'd like cold email next to LinkedIn and articles without hiring three people. [The price is on our site](/pricing/), it's month to month, and [the first piece of work is free](/free-build/), so you can look at something real before you decide anything.
 
-**Best for:** Series B+ teams with $10M+ ARR, mature sales leadership, complex/technical products, and stable ICP where you need long-term repeatable volume.
-
-**Not for:** Founder-led sales orgs pre-Series A, teams testing new ICPs, teams that need meetings THIS month.
-
-## SDR Agency: what it actually costs and what you get
-
-**What "SDR agency" actually means:** an external team you contract with. They own the infrastructure, the tooling, the reps, the campaign management, and often the copy and list-building. You brief them on ICP + offer, they run the campaigns, meetings land in your calendar.
-
-**Real fully-loaded cost** (per month, in 2026):
-
-| Tier | Monthly cost | What you get | Best for |
-|---|---|---|---|
-| **Subscription/productized** (e.g. Cleverly) | $1,500, $3,000 | Set volume, minimal customization, self-service dashboards | Seed-stage teams, clear ICP, simple offer |
-| **Mid-market DFY** (e.g. BleedAI, Martal) | $3,000, $8,000 | Custom strategy, offer/copy iteration, dedicated account manager, owned warm infrastructure | Series A/B teams, complex ICP, offer still being validated |
-| **Enterprise per-meeting** (e.g. Belkins) | $300, $700 per booked meeting | Guaranteed meeting volume, boutique service, integrated with your CRM | Enterprise sales teams that need a predictable meeting pipeline |
-
-Fully-loaded annual: $18K (subscription) to $60K-$96K (mid-market) to $100K+ (enterprise). Compare to $150K-$220K for a single in-house SDR.
-
-**Pros:**
-- **Meetings in 1-2 weeks.** No 45-day hiring cycle, no 3-month ramp.
-- **Owns infrastructure.** Reputable agencies (BleedAI, Belkins, Martal, CIENCE) send from their own pre-warmed secondary domains, your primary domain reputation stays clean.
-- **De-risks experimentation.** Want to test a new segment? Agency runs a short pilot. Same experiment in-house means hiring an SDR you might not need in 6 months.
-- **No HR overhead.** Sick days, PTO, benefits, comp reviews, terminations, not your problem.
-- **Learning across accounts.** Good agencies see 30+ campaigns per year across industries; that pattern-matching is hard to replicate in-house.
-
-**Cons:**
-- **You don't own the institutional knowledge.** When the contract ends, so does the accumulated learning about your ICP.
-- **Quality varies wildly.** A bad agency can be worse than no agency (burned domains, spammed prospects, damaged brand). Due diligence matters.
-- **Contract lock-ins.** Many agencies require 6-12 month minimums. Confidence shows up in contract length, the good ones offer pilots.
-- **Culture disconnect.** An agency rep will never care about your company the way an employee does. This matters more for complex enterprise sales than for volume outreach.
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">The "agencies don't care as much" argument is real but overstated. What actually matters: how detailed your ICP brief is, how tightly you enforce qualification criteria, and how often you have a weekly sync. A well-briefed agency outperforms a poorly-briefed in-house SDR every time.</p>
-</div>
-
-**Best for:** Pre-Series-B teams, teams validating new segments, teams that need speed over long-term ownership, teams without sales-management bandwidth to hire and train.
-
-**Not for:** Highly technical products where only insiders can qualify meetings, enterprise sales orgs with mature in-house SDR functions already dialed in.
-
-## Head-to-head comparison
-
-| Dimension | In-House SDR | SDR Agency |
-|---|---|---|
-| **Fully-loaded annual cost** | $151K, $255K | $18K, $96K (mid-market) |
-| **Time to first meeting** | 90-120 days | 7-14 days |
-| **Ramp to full productivity** | 3-6 months | Immediate (agency's team is already ramped) |
-| **Institutional knowledge** | ✅ Builds long-term | ❌ Rented, ends with contract |
-| **Infrastructure risk** | ⚠️ Your primary domain unless you set up secondary infra correctly | ✅ Agency's warm domains, your domain stays clean |
-| **Culture fit / product depth** | ✅ High after 6 months | ⚠️ Requires strong brief + weekly sync |
-| **HR overhead** | ⚠️ Recruiting, comp, PTO, churn | ✅ Zero |
-| **Flexibility** | ❌ Can't scale down without layoffs | ✅ Pause or resize anytime (contract permitting) |
-| **Best for** | Series B+, stable ICP, complex qualification | Seed-Series B, ICP testing, speed |
-
-## The real cost breakdown over 12 months
-
-Assume you need "5 SDRs worth" of output over 12 months.
-
-| Approach | Annual cost | Months productive | Effective cost per productive month |
-|---|---|---|---|
-| **5 in-house SDRs** | $750K, $1.1M | ~7 months (accounting for ramp) | ~$25K-$30K/month/rep for productive output |
-| **5-SDR-equivalent agency** | $60K, $96K | 12 months | $5K-$8K/month for productive output |
-| **Hybrid: 2 in-house + agency** | $360K, $560K | 12 months on agency, 7 on in-house | $30K-$45K/month total for 3-5x output |
-
-The pure agency route is dramatically cheaper for equivalent throughput. The in-house route wins on long-term strategic value and account ownership. The hybrid wins on total output.
-
-## Where the "hybrid" model actually shines
-
-The reality most sales leaders don't publicly discuss: **at $10M+ ARR, virtually every successful B2B outbound org runs both models simultaneously.**
-
-Structure that works most often:
-
-- **1-2 senior in-house SDRs**, assigned to top-tier target accounts (Fortune 5000, strategic partnerships, competitive displacement plays). These accounts are too valuable to hand to an agency. In-house reps handle the multi-touch, multi-stakeholder qualification that outsiders can't.
-- **Agency for volume**, everything below the top 100 target accounts. Agency runs signal-based campaigns across mid-market and SMB segments, feeding qualified meetings back to a dedicated in-house AE.
-- **In-house SDR = 20% of accounts, 60% of pipeline value.** Agency = 80% of accounts, 40% of pipeline value. Both matter.
-
-<div class="not-prose" style="margin:1.5rem 0;padding:0.95rem 1.25rem;border-radius:12px;border-left:3px solid #3b82f6;background:rgba(59,130,246,0.05)">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6;margin-bottom:0.35rem">💡 Good to know</div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">The hybrid model is roughly 30% more expensive per month than pure in-house, but produces 2-3x the pipeline. If your unit economics allow, it's almost always the right answer at scale.</p>
-</div>
-
-## Recommendations by your situation
-
-If you're trying to skip ahead, here's the punchline based on your business shape:
-
-| Your situation | Pick | Why |
-|---|---|---|
-| **Pre-seed / Seed, $0-$1M ARR** | Agency (pilot tier) | Every dollar to product; agency validates your outbound thesis before you hire |
-| **Series A, $1M-$5M ARR, no VP Sales** | Agency (mid-market DFY) | You don't have the sales leadership to hire + manage SDRs yet |
-| **Series A, $1M-$5M ARR, VP Sales just hired** | Agency for now, 1 in-house SDR in Q3 | Give the VP time to build infra; hire strategically |
-| **Series B, $5M-$20M ARR** | Hybrid (1-2 in-house + agency) | Best-of-both economics; hedges churn risk |
-| **Series C+, $20M+ ARR** | Full in-house team + agency for new-segment tests | You've earned the right to a full in-house SDR org; keep an agency on retainer for experiments |
-| **Bootstrapped, focused on efficiency** | Agency | Fastest path to positive unit economics on outbound |
-| **Highly technical / product-led sales** | In-house | Only your engineers-turned-SDRs can qualify these meetings correctly |
-| **Testing a new segment / geography / offer** | Agency (short-term pilot) | Don't hire an FTE for an experiment |
-
-## How to actually pick
-
-Five filters in order:
-
-1. **Timeline gate.** If you can't afford to wait 4-6 months for the first meeting, in-house is off the table. Pick an agency.
-2. **Sales leadership gate.** If you don't have someone who has managed an SDR team before, agency (or hire the VP first). SDR hires without experienced management fail 70% of the time.
-3. **Product complexity gate.** If your product requires deep technical qualification, in-house wins. If it's a repeatable playbook, agency wins.
-4. **Unit economics gate.** Does your LTV support $150K/rep/year? Under $5K LTV, in-house math gets hard. Agency scales down more gracefully.
-5. **Strategic value gate.** Are these accounts you MUST own institutionally (competitors, partners, strategic clients)? Those go in-house. Everything else can go to an agency.
-
-<div class="not-prose" style="margin:1.75rem 0;padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(59,130,246,0.3);background:rgba(59,130,246,0.06)">
-  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#3b82f6">
-    <span style="font-size:1rem">🔑</span> The 30-Second Filter
-  </div>
-  <p style="margin:0;color:var(--text-secondary);line-height:1.65">Ask yourself these two questions in order:</p>
-  <ol style="margin:0.75rem 0 0 1.25rem;padding:0;color:var(--text-secondary);line-height:1.8">
-    <li><em>"Do we have the sales leadership to hire, train, and manage SDRs right now?"</em>, if no, agency by default.</li>
-    <li><em>"Can we afford to wait 4-6 months before the first qualified meeting appears?"</em>, if no, agency by default.</li>
-  </ol>
-  <p style="margin:0.75rem 0 0 0;color:var(--text-secondary);line-height:1.65">Two "no" answers eliminate the in-house option immediately.</p>
-</div>
-
-## Where BleedAI fits, and where we don't
-
-Since this is our blog, here's the honest version:
-
-<div class="not-prose" style="margin:1.5rem 0;display:grid;grid-template-columns:1fr;gap:1rem">
-  <div style="padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(34,197,94,0.3);background:rgba(34,197,94,0.05)">
-    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#22c55e">
-      <span style="font-size:1rem">✅</span> We're the Right Agency Pick If
-    </div>
-    <ul style="margin:0;padding-left:1.25rem;color:var(--text-secondary);line-height:1.7">
-      <li>You're B2B SaaS, agency, consultancy, or services with <strong style="color:var(--text-primary)">$5K+ LTV</strong> and at least 20K prospects in your TAM</li>
-      <li>You want to validate the offer + ICP before committing to a full in-house build</li>
-      <li>You want replies in weeks, not after 4-6 months of hiring and ramp</li>
-      <li>You want to know the price before a call (ours is on the <a href="/pricing/" style="color:#B1130F">pricing page</a>)</li>
-    </ul>
-  </div>
-  <div style="padding:1.25rem 1.5rem;border-radius:14px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.05)">
-    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#ef4444">
-      <span style="font-size:1rem">❌</span> Go In-House Instead If
-    </div>
-    <ul style="margin:0;padding-left:1.25rem;color:var(--text-secondary);line-height:1.7">
-      <li>You're at Series B+ with $10M+ ARR and have a VP of Sales who has scaled SDR teams before</li>
-      <li>Your product is highly technical, only insiders can qualify meetings correctly</li>
-      <li>You have strategic accounts (competitor displacements, partnerships) that are <strong style="color:var(--text-primary)">too valuable to hand to any outsider</strong></li>
-      <li>You've already run a successful agency pilot and are ready to graduate to owned infrastructure</li>
-    </ul>
-  </div>
-</div>
-
-Translation: **we're not the right fit for every stage.** For early-stage teams, we're a faster, cheaper path to validated outbound than hiring an SDR. For late-stage teams, we complement your in-house SDR org, we don't replace it.
-
-If we sound like the right fit for your stage, [get your first build free](/free-build/): tell us what you want built and see real work before committing to more, no card.
-
-## Final thoughts
-
-The wrong question is "agency or in-house, which is better?" The right question is **"what does my current stage require, and what will my next stage require?"**
-
-Most teams answer "in-house" because it feels more legitimate ("we're serious about sales"). Most teams should answer "agency" because they're pre-Series-B, don't have a VP of Sales, and can't afford six months of quiet before the first meeting.
-
-Then, when the agency has proved outbound works for your offer, you graduate, build 1-2 senior in-house SDRs for strategic accounts, keep the agency running for volume, and become one of the many $10M+ B2B teams that discovered the hybrid model is quietly the most efficient version of this whole system.
-
-<div class="not-prose" style="margin:1.5rem 0;padding:1.5rem;border-radius:14px;border:1px solid rgba(177,19,15,0.35);background:linear-gradient(135deg,rgba(177,19,15,0.08),rgba(177,19,15,0.02))">
-  <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#B1130F;margin-bottom:0.75rem">The Two Questions</div>
-  <p style="margin:0 0 0.5rem 0;color:var(--text-primary);font-size:1.05rem;line-height:1.55"><strong>1.</strong> <em>"Do we have the sales leadership to hire, train, and manage SDRs right now?"</em></p>
-  <p style="margin:0;color:var(--text-primary);font-size:1.05rem;line-height:1.55"><strong>2.</strong> <em>"Can we afford 4-6 months of ramp before the first qualified meeting?"</em></p>
-  <p style="margin:0.85rem 0 0 0;color:var(--text-secondary);line-height:1.6;font-size:0.95rem">Two "no" answers eliminate in-house immediately. Two "yes" answers make in-house genuinely viable. One of each? The hybrid model.</p>
-</div>
-
-Whichever way you go, the biggest predictor of success isn't the model, it's the **rigor of the ICP definition and the discipline of the qualification criteria**. Agencies with sharp briefs outperform in-house SDRs with vague ones. In-house SDRs with strong management outperform agencies with lax accountability. Get the fundamentals right, then pick the vehicle.
+We're the wrong choice if you need somebody on the phone all day, or if your buyers want to talk to an engineer on the first call. Hire that person. The table above tells you what it'll cost.
