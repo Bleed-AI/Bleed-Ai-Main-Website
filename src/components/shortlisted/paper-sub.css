@@ -46,6 +46,8 @@
   box-shadow: var(--btn-sh); animation: none; transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 200ms ease;
 }
 .paper-sub a[class*="bg-[#B1130F]"] * , .paper-sub button[class*="bg-[#B1130F]"] * { color: inherit; }
+/* The text-white -> ink remap above (0,4,0) was beating the button label colour: keep red buttons' labels white. */
+.paper-sub.paper-sub :is(a, button)[class*="bg-[#B1130F]"]:not([class*="bg-[#B1130F]/"]):not(.pp-mock *):not(.pp-mock) { color: var(--on-red, #fff); }
 @media (hover: hover) and (pointer: fine) { .paper-sub a[class*="bg-[#B1130F]"]:hover { background: var(--red2); } }
 .paper-sub a[class*="bg-[#B1130F]"]:active { transform: translateY(2px); box-shadow: var(--btn-sh-down); transition-duration: 80ms; }
 .paper-sub .btn-glow { animation: none; }
