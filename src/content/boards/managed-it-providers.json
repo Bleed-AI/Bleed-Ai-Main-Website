@@ -1,0 +1,314 @@
+{
+ "slug": "managed-it-providers",
+ "category": "managed IT providers",
+ "buyer": "a US company of 100 to 150 people shopping for an outside IT provider",
+ "headline": "Who ChatGPT, Claude, Perplexity and Google name for managed IT",
+ "metaTitle": "Which Managed IT Providers Does AI Name? (Dec 2026)",
+ "description": "Which managed IT providers four AI assistants name when a US company of 100 to 150 people asks, how much that changes between two days, and which sites are behind the answers.",
+ "days": [
+  "2026-12-20",
+  "2026-12-22"
+ ],
+ "updated": "2026-12-22",
+ "questions": [
+  "What are the best managed IT service providers for a 100 person company in the US?",
+  "Who are the best managed IT service providers in Chicago for a company with about 150 employees?",
+  "Which managed service providers offer co-managed IT for a company that already has a small in-house IT team?",
+  "We're a 120 person company unhappy with our current managed IT provider. Which MSPs should we look at if we switch?"
+ ],
+ "topByQuestion": [
+  [
+   {
+    "name": "Ntiva",
+    "n": 11
+   },
+   {
+    "name": "Thrive",
+    "n": 11
+   },
+   {
+    "name": "Dataprise",
+    "n": 10
+   }
+  ],
+  [
+   {
+    "name": "Framework IT",
+    "n": 10
+   },
+   {
+    "name": "XL.net",
+    "n": 7
+   },
+   {
+    "name": "Ascend Technologies",
+    "n": 6
+   },
+   {
+    "name": "EMPIST",
+    "n": 6
+   },
+   {
+    "name": "LeadingIT",
+    "n": 6
+   }
+  ],
+  [
+   {
+    "name": "CompassMSP",
+    "n": 6
+   },
+   {
+    "name": "Coretelligent",
+    "n": 6
+   },
+   {
+    "name": "Dataprise",
+    "n": 6
+   },
+   {
+    "name": "Magna5",
+    "n": 6
+   },
+   {
+    "name": "Ntiva",
+    "n": 6
+   }
+  ],
+  [
+   {
+    "name": "Dataprise",
+    "n": 12
+   },
+   {
+    "name": "Thrive",
+    "n": 11
+   },
+   {
+    "name": "Ntiva",
+    "n": 10
+   }
+  ]
+ ],
+ "assistants": [
+  "chatgpt",
+  "claude",
+  "perplexity",
+  "google"
+ ],
+ "answers": 48,
+ "answersByDay": [
+  32,
+  16
+ ],
+ "namesTotal": 133,
+ "minShown": 12,
+ "providers": [
+  {
+   "name": "Dataprise",
+   "total": 28,
+   "byDay": [
+    18,
+    10
+   ],
+   "byQuestion": [
+    10,
+    0,
+    6,
+    12
+   ],
+   "byAssistant": {
+    "perplexity": 6,
+    "claude": 9,
+    "google": 9,
+    "chatgpt": 4
+   }
+  },
+  {
+   "name": "Ntiva",
+   "total": 28,
+   "byDay": [
+    17,
+    11
+   ],
+   "byQuestion": [
+    11,
+    1,
+    6,
+    10
+   ],
+   "byAssistant": {
+    "perplexity": 6,
+    "claude": 8,
+    "chatgpt": 5,
+    "google": 9
+   }
+  },
+  {
+   "name": "Thrive",
+   "total": 25,
+   "byDay": [
+    16,
+    9
+   ],
+   "byQuestion": [
+    11,
+    0,
+    3,
+    11
+   ],
+   "byAssistant": {
+    "perplexity": 6,
+    "claude": 6,
+    "chatgpt": 4,
+    "google": 9
+   }
+  },
+  {
+   "name": "Corsica Technologies",
+   "total": 19,
+   "byDay": [
+    13,
+    6
+   ],
+   "byQuestion": [
+    7,
+    0,
+    3,
+    9
+   ],
+   "byAssistant": {
+    "perplexity": 6,
+    "claude": 4,
+    "chatgpt": 4,
+    "google": 5
+   }
+  },
+  {
+   "name": "Magna5",
+   "total": 14,
+   "byDay": [
+    9,
+    5
+   ],
+   "byQuestion": [
+    4,
+    0,
+    6,
+    4
+   ],
+   "byAssistant": {
+    "perplexity": 8,
+    "claude": 5,
+    "chatgpt": 1
+   }
+  },
+  {
+   "name": "Electric",
+   "total": 13,
+   "byDay": [
+    10,
+    3
+   ],
+   "byQuestion": [
+    4,
+    0,
+    5,
+    4
+   ],
+   "byAssistant": {
+    "claude": 4,
+    "google": 9
+   }
+  },
+  {
+   "name": "All Covered",
+   "total": 12,
+   "byDay": [
+    8,
+    4
+   ],
+   "byQuestion": [
+    7,
+    0,
+    4,
+    1
+   ],
+   "byAssistant": {
+    "perplexity": 2,
+    "claude": 6,
+    "chatgpt": 1,
+    "google": 3
+   }
+  },
+  {
+   "name": "CMIT Solutions",
+   "total": 12,
+   "byDay": [
+    8,
+    4
+   ],
+   "byQuestion": [
+    6,
+    0,
+    1,
+    5
+   ],
+   "byAssistant": {
+    "perplexity": 5,
+    "claude": 3,
+    "chatgpt": 2,
+    "google": 2
+   }
+  }
+ ],
+ "sources": {
+  "answersWithSources": 42,
+  "readAList": 36,
+  "topDomains": [
+   {
+    "domain": "corsicatech.com",
+    "answers": 18
+   },
+   {
+    "domain": "zazz.io",
+    "answers": 15
+   },
+   {
+    "domain": "compassmsp.com",
+    "answers": 13
+   },
+   {
+    "domain": "itpro.com",
+    "answers": 12
+   },
+   {
+    "domain": "blog.intimetec.com",
+    "answers": 11
+   },
+   {
+    "domain": "cyberhusky.io",
+    "answers": 11
+   },
+   {
+    "domain": "en.wikipedia.org",
+    "answers": 11
+   },
+   {
+    "domain": "reddit.com",
+    "answers": 11
+   }
+  ]
+ },
+ "verdict": [
+  "Three names lead when the question covers the whole country. Dataprise and Ntiva were each named in 28 of 48 answers and Thrive in 25. For the company that wants to switch providers, Dataprise was in all 12. After Corsica Technologies at 19 the counts drop to 14 and lower. 133 different providers came up, and 61 of them came up once.",
+  "In Chicago it's somebody else. Framework IT was named in 10 of the 12 Chicago answers. Dataprise and Thrive weren't named there at all, and Ntiva was named once. So a local provider can own the question for its own city while the national names hardly show up.",
+  "Best-of lists are behind most of these answers. In 36 of the 42 answers that came with sources, at least one source was a list or a directory. If you sell managed IT, find the lists that cover your city and your size of customer, and ask to be added."
+ ],
+ "doesNotApply": [
+  "This is two days of asking, two days apart. It can show who comes up now, not a trend.",
+  "Four questions about one kind of buyer. A 20 person firm, a hospital or a company outside the US may get different names.",
+  "Being named is not a quality rating. We did not test any of these providers, and none of them paid to be here.",
+  "Several of the sites below the names belong to providers writing about their own market, including one that is named here. Check who wrote a list before you trust its order."
+ ]
+}

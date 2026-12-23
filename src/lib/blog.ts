@@ -50,6 +50,11 @@ export interface TocItem {
   level: number;
 }
 
+/** The last date the article changed: `updated` when it is later than `date`, otherwise `date`. */
+export function lastChanged(post: { date: string; updated?: string }): string {
+  return post.updated && post.updated > post.date ? post.updated : post.date;
+}
+
 export interface Post extends PostSummary {
   /** Plain rendered article, as the RSS feed sends it. */
   html: string;

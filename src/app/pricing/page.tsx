@@ -141,9 +141,9 @@ export default function PricingPage() {
           <Quote by="John Speights" role="JAMS Media">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
           <div className="rv">
             <Steps items={[
-              { title: "We build one thing, free", body: "You tell us what. We aim to have it with you the next working day." },
-              { title: "15 minutes with Taha", body: "He asks what you are working on and tells you honestly if we fit. Then you get a second free build, shaped by that call." },
-              { title: "Your plan on one page", body: "What we do each month, and the price. Say yes and we start." },
+              { title: "We build one thing, free", body: "You tell us what. It is made for your company and sent to you." },
+              { title: "Changes if you want them", body: "Reply with what you would change and we change it. No call needed." },
+              { title: "Your plan on one page", body: "If you want it every month: what we do, and the price. Say yes and we start. If not, the build is still yours." },
             ]} />
           </div>
         </div>

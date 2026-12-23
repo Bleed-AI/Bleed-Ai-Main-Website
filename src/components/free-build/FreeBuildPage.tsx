@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Btn, PaperShell, Section, SectionHead, Strip } from "@/components/paper";
-import PaperClock from "@/components/doors/PaperClock";
 import { MartijnVideo, Scores, SpeightsMessage } from "@/components/doors/Proof";
 import { ENDING, FREE_BUILD } from "@/lib/offer";
 import { FREE_BUILD_PAGE as C } from "@/lib/free-build";
@@ -23,8 +22,10 @@ const DRAWN: ReactNode[] = [
     <Sheet x={56} y={12} r={-3} />
     <path d="M22 56l68 40l68-40l.6 66l-137 .8z" className={s.env} /><path d="M23 121l52-38M157 121l-52-38" className={s.fold} />
   </svg>,
-  <div key="b" className={s.clock}><PaperClock small parts={[0, 15]} /></div>,
-  <svg key="c" viewBox="26 2 128 126" aria-hidden="true"><Sheet x={36} y={22} r={-9} /><Sheet x={74} y={17} r={5} red /></svg>,
+  <svg key="b" viewBox="26 2 128 126" aria-hidden="true"><Sheet x={36} y={22} r={-9} /><Sheet x={74} y={17} r={5} red /></svg>,
+  <svg key="c" viewBox="18 8 140 116" aria-hidden="true">
+    <g transform="rotate(-3 88 62)"><path d="M24 28l128-1l1 68l-92 .8l-19 20l1-20l-18-.4z" className={s.sheet} /><path d="M45 44.55l2.84 6.20l6.72 0.84l-4.94 4.62l1.26 6.72l-5.88 -3.26l-5.88 3.26l1.26 -6.72l-4.94 -4.62l6.72 -0.84zM67 44.55l2.84 6.20l6.72 0.84l-4.94 4.62l1.26 6.72l-5.88 -3.26l-5.88 3.26l1.26 -6.72l-4.94 -4.62l6.72 -0.84zM89 44.55l2.84 6.20l6.72 0.84l-4.94 4.62l1.26 6.72l-5.88 -3.26l-5.88 3.26l1.26 -6.72l-4.94 -4.62l6.72 -0.84zM111 44.55l2.84 6.20l6.72 0.84l-4.94 4.62l1.26 6.72l-5.88 -3.26l-5.88 3.26l1.26 -6.72l-4.94 -4.62l6.72 -0.84zM133 44.55l2.84 6.20l6.72 0.84l-4.94 4.62l1.26 6.72l-5.88 -3.26l-5.88 3.26l1.26 -6.72l-4.94 -4.62l6.72 -0.84z" fill="#C4161C" /><path d="M38 78c22-.8 46 .8 74 0" className={s.bold} /></g>
+  </svg>,
   <svg key="d" viewBox="22 4 134 126" aria-hidden="true">
     <path d="M88 126l1-116" className={s.post} />
     <path d="M52 20l84-1l18 15l-18 16l-84 .6z" className={s.signRed} /><path d="M70 35.500c18-.8 36 .8 54 0" stroke="#fff" strokeWidth="4" />
@@ -66,7 +67,7 @@ export default function FreeBuildPage({ path }: { path: string }) {
             <SectionHead title="What's the catch?" />
             <div className={`${s.say} rv`}>
               <p>We sell a monthly plan. A finished piece with your company on it shows you what a month of that looks like, so we make one and let you judge.</p>
-              <p>Afterwards we ask for 15 minutes with Taha, and maybe for an honest review. Say no to both and the piece is still yours.</p>
+              <p>If you liked it, we ask for a short, honest review. Say no and the piece is still yours.</p>
             </div>
             <div className="mt-12"><SpeightsMessage /></div>
           </div>

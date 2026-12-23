@@ -56,7 +56,7 @@ Recruiting and architecture show where this stops working. HubSpot still led hal
 
 On 20 and 22 December we asked ChatGPT, Claude, Perplexity and Google's Gemini who a US firm of 100 people should hire to run its IT, three times each. Three national names led: Ntiva, Thrive and Dataprise, each in 10 or 11 answers out of 12.
 
-Then the same for Chicago. Framework IT, a Chicago firm, was in 10 of the 12 answers. The three national names came up once between them.
+Then the same for Chicago. Framework IT, a Chicago firm, was in 10 of the 12 answers. The three national names came up once between them. ([Every name and every question](/who-ai-names/managed-it-providers/) is on its own page.)
 
 Nobody at Framework IT had to beat Dataprise. They had to be the obvious answer to a smaller question.
 
