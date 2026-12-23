@@ -7,10 +7,10 @@ export default function AiStudy() {
   return (
     <section id="ai-study" className="pp-sec">
       <div className="pp-in hm-study">
-        <div className="rv">
-          <h2 className="pp-h2">Ask AI about one job and the same name keeps coming up.</h2>
-          <p className="pp-sub mt-4">From 3 November to 7 December 2026 we asked ChatGPT, Claude, Perplexity and Google&apos;s Gemini 20 questions a small company asks before it hires help. 400 answers.</p>
-          <p className="pp-sub mt-3">For SEO articles, one agency was in 18 of 20. For winning back old customers the best was in 6, so that place is still open. We run this check every month with your buyers&apos; questions, to find the places still open to you.</p>
+        <h2 className="pp-h2 rv">Ask an AI who to hire, and one name keeps coming up.</h2>
+        <div className="rv order-last min-[960px]:order-none">
+          <p className="pp-sub">From 3 November to 7 December 2026 we asked ChatGPT, Claude, Perplexity and Google AI the questions a small company asks before it hires help.</p>
+          <p className="pp-sub mt-3">For SEO articles, one agency was named in 18 of 20 answers. For winning back old customers the best got 6, so that place is still open. We run the same check every month with your buyers&apos; questions, to find the places still open to you.</p>
           <p className="mt-6 text-[16px]"><TextLink href="/blog/ai-search-citation-study-2026/">Read the study and see who was named</TextLink></p>
         </div>
         <figure className="pp-sheet hm-jobs rv" style={{ "--rot": "0.5deg", "--d": "90ms" } as React.CSSProperties}>
@@ -22,7 +22,7 @@ export default function AiStudy() {
               </li>
             ))}
           </ul>
-          <figcaption>Answers that named the same company, out of 20 for each job</figcaption>
+          <figcaption>Answers that named the same company, out of 20 for each kind of work. We left ourselves out of the count.</figcaption>
         </figure>
       </div>
     </section>

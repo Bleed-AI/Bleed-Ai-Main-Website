@@ -54,7 +54,7 @@ export default function Results() {
         <div className="pp-in">
           <div className="pp-head rv">
             <h2 className="pp-h2">Four campaigns, counted.</h2>
-            <p className="pp-sub">What came back when we wrote to buyers first. Each red hill is that campaign&apos;s own sending curve.</p>
+            <p className="pp-sub">Email is where we have counted the longest, so here are four email campaigns with their own numbers. Each red hill is how that campaign was sent. For everything else, the free first build shows you the work before you pay.</p>
           </div>
           <div className="hm-camps">
             {CAMPAIGNS.map((c, i) => (

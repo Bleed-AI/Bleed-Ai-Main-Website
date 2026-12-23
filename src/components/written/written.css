@@ -73,10 +73,13 @@
 .wi-do { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .wi-down { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(196,22,28,.45); text-underline-offset: 5px; }
 .wi-down:hover { color: var(--p-red); }
+.wi-what { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--p-grey); text-wrap: pretty; }
+.wi-endex { position: absolute; left: 30px; top: 22px; }
 .wi-br { display: none; }
 @media (min-width: 640px) { .wi-open h1 { font-size: 50px; } }
 @media (min-width: 1024px) { .wi-br { display: inline; } .wi-open { max-width: 590px; } .wi-open h1 { font-size: 46px; } }
 @media (min-width: 1180px) { .wi-open h1 { font-size: 54px; } }
+@media (min-width: 1360px) and (min-height: 860px) { .wi-open h1 { font-size: 61px; line-height: 1.1; } }
 .wi-foot { padding: 0 0 26px; }
 @media (min-width: 1024px) {
   .wi-grid { grid-template-columns: 330px minmax(0, 1fr); grid-template-rows: auto auto 1fr; }

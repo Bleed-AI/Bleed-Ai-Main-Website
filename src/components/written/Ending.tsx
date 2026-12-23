@@ -21,8 +21,10 @@ export default function Ending({ first }: { first: Ink }) {
             <a href={own ? `${FREE_BUILD.href}?for=${encodeURIComponent(ink.text)}` : FREE_BUILD.href} data-penn-cta="" className="pp-btn">{FREE_BUILD.label}<Arrow /></a>
             <a className="pp-link" href="/book-call/">or book a call</a>
           </div>
+          <p className="wi-what">One finished piece of work for your company. Two minutes to ask, no card.</p>
         </div>
         <div className="pp-sheet wi-endcard rv" style={{ "--rot": "0.8deg", "--d": "100ms" } as React.CSSProperties} aria-hidden="true">
+          <span className="pp-ex wi-endex">Example</span>
           <div className="pp-ask">We need help. Who should we call?</div>
           <p className="wi-call">I&apos;d call</p>
           <InkName ink={ink} id="wi-ink-end" />

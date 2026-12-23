@@ -4,8 +4,8 @@ import PhoneJourney from "./PhoneJourney";
 
 const STEPS = [
   { title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list." },
-  { title: "We build it, free", body: "Finished work you can use the same day. If you like it, we talk for 15 minutes." },
-  { title: "Then one plan, every month", body: "You get one report a month. The work moves to whatever is bringing you buyers." },
+  { title: "We build it, free", body: "Finished work, ready to use the day you get it. If you like it, we talk for 15 minutes." },
+  { title: "Then one plan, every month", body: <>You get a report you can read in two minutes, and the work moves to whatever is bringing you buyers. <TextLink href="/pricing/">See what a plan costs</TextLink></> },
 ];
 
 /** How it works: three steps, a phone that plays them, and the free first build as the gift. */

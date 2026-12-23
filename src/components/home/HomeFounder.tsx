@@ -6,7 +6,7 @@ export default function HomeFounder(_props: { creds?: boolean; short?: boolean }
         <figure className="pp-frame rv" style={{ "--rot": "-1.4deg" } as React.CSSProperties}>
           <span className="pp-tape is-left" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/taha-anwar-desk-640.webp" alt="Taha Anwar, Founder of BleedAI" width={640} height={854} loading="lazy" />
+          <img src="/images/taha-anwar-desk-640.webp" alt="Taha Anwar, Founder of BleedAI" width={640} height={854} loading="lazy" style={{ background: "#2B2725 url(data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAADwBQCdASoYACAAPu1ur1IppiQiqAgBMB2JZQDNwmwHXhqSKSb2JevVCEw0YoTx6k/uHm85UasXsAD++ui16YFkJgjo2j3V14hbFm6BTz3wXOcZJR/cplw9An0r490bszkrhBPC+Kq70ltVPq4Kv+fbAQclg/bDK8iyg/F5J+3Jiy50ZJuhSaJtmP8k4mrEdBv0T3aB8ObBcKJUe9UugLgxnMdVjROBX9pys+77EYBJRmUt1OvOaSaInCpOJiOqUxrsw5jjwn2bwISz4qo/E3uNBAL5wcNf266hxgpaS+xbXMXop+kS6Y43ofig1zx7e+wAAA==) center / cover" }} />
         </figure>
         <div className="rv" style={{ "--d": "90ms" } as React.CSSProperties}>
           <h2 className="pp-h2">Hi, I&apos;m Taha.</h2>

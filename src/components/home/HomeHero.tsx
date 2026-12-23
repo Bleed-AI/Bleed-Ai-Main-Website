@@ -4,9 +4,9 @@ import HeroShader from "./HeroShader";
 import ProofSheet from "./ProofSheet";
 
 const BADGES = [
-  { icon: "/images/clutch-icon.svg", name: "Clutch", href: "https://clutch.co/profile/bleed-ai" },
-  { icon: "/images/upwork-icon.svg", name: "Upwork", href: null },
-  { icon: "/images/techr-icon.svg", name: "TechReviewer", href: "https://techreviewer.co/companies/bleed-ai" },
+  { icon: "/images/clutch-icon.svg", name: "Clutch", rating: "5.0", href: "https://clutch.co/profile/bleed-ai" },
+  { icon: "/images/upwork-icon.svg", name: "Upwork", rating: "4.9", href: null },
+  { icon: "/images/techr-icon.svg", name: "TechReviewer", rating: null, note: "Top agency 2026", href: "https://techreviewer.co/companies/bleed-ai" },
 ];
 
 /**
@@ -70,16 +70,20 @@ export default function HomeHero() {
             <CallLink className="mb-8 max-w-xl" />
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-              <span className="font-mono-bai text-[11px] uppercase tracking-[0.14em] text-[#6f7590]">Rated 5.0 on</span>
+              <span className="font-mono-bai text-[11px] uppercase tracking-[0.14em] text-[#6f7590]">Rated on</span>
               {BADGES.map((p) => {
                 const inner = (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.icon} alt="" className="h-[18px] w-[18px] shrink-0" />
                     <span className="text-[13px] font-medium text-white/85">{p.name}</span>
-                    <span className="text-[12px] leading-none text-[#ffb800]" aria-label="5 stars">
-                      ★★★★★
-                    </span>
+                    {p.rating ? (
+                      <span className="text-[13px] font-semibold leading-none text-[#ffb800]" aria-label={`${p.rating} out of 5`}>
+                        {p.rating} ★
+                      </span>
+                    ) : (
+                      <span className="text-[13px] leading-none text-white/60">{p.note}</span>
+                    )}
                   </>
                 );
                 return p.href ? (

@@ -64,9 +64,10 @@ a.pp-sheet { display: block; color: inherit; text-decoration: none; transition: 
 .pp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 26px; border-radius: 8px 12px 9px 11px; background: var(--p-red); color: #fff; font-weight: 600; font-size: 16px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 3px 0 #8f0f14, 0 8px 12px rgba(14,14,16,.16); transition: translate .12s, box-shadow .12s, background-color .2s; }
 .pp-btn:active { translate: 0 2px; box-shadow: 0 1px 0 #8f0f14, 0 3px 6px rgba(14,14,16,.16); }
 .pp-btn.is-plain { background: #fff; color: var(--p-ink); box-shadow: 0 3px 0 #cfc9bb, 0 8px 12px rgba(14,14,16,.10), inset 0 0 0 1px #E4E0D7; }
+.pp-btn.is-ink { background: #17171A; box-shadow: 0 3px 0 #000, 0 8px 12px rgba(14,14,16,.14); }
 .pp-btn.is-small { min-height: 44px; padding: 8px 18px; font-size: 15px; }
 .pp-btn:disabled { opacity: .55; cursor: default; }
-@media (hover: hover) and (pointer: fine) { .pp-btn:hover { background: var(--p-red2); } .pp-btn.is-plain:hover { background: #FBF9F5; } .pp-btn:hover .pp-arrow { transform: translateX(4px); } }
+@media (hover: hover) and (pointer: fine) { .pp-btn:hover { background: var(--p-red2); } .pp-btn.is-plain:hover { background: #FBF9F5; } .pp-btn.is-ink:hover { background: #2B2B31; } .pp-btn:hover .pp-arrow { transform: translateX(4px); } }
 .pp-arrow { width: 24px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s var(--ease-out, ease); }
 .pp-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(196,22,28,.55); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color .15s, color .15s; }
 .pp-link:hover { color: var(--p-red); text-decoration-color: var(--p-red); }
@@ -85,7 +86,7 @@ a.pp-sheet { display: block; color: inherit; text-decoration: none; transition: 
 .pp-ticks.is-no svg { stroke: #8b8576; }
 .pp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; }
 .pp-steps > li { display: grid; grid-template-columns: 42px 1fr; gap: 18px; }
-.pp-n { width: 42px; height: 42px; display: grid; place-items: center; background: var(--p-red); color: #fff; font-weight: 700; font-size: 17px; border-radius: 5px 8px 6px 7px; box-shadow: var(--p-sh1); }
+.pp-n { width: 42px; height: 42px; display: grid; place-items: center; background: #17171A; color: #fff; font-weight: 700; font-size: 17px; border-radius: 5px 8px 6px 7px; box-shadow: var(--p-sh1); }
 .pp-steps > li:nth-child(odd) .pp-n { rotate: -3deg; } .pp-steps > li:nth-child(even) .pp-n { rotate: 2.5deg; }
 
 /* ---- table: a ruled sheet; on a phone it scrolls inside its own sheet ---- */
@@ -160,8 +161,7 @@ a.pp-sheet { display: block; color: inherit; text-decoration: none; transition: 
 }
 
 /* ---- header ---- */
-.pp-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--p-hair); }
-@supports (backdrop-filter: blur(8px)) { .pp-nav { background: rgba(255,255,255,.86); backdrop-filter: blur(10px); } }
+.pp-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--p-hair); }
 .pp-nav a, .pp-nav button { -webkit-tap-highlight-color: transparent; }
 .pp-nav-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 500; color: #3A3A42; background: none; border: 0; cursor: pointer; transition: color .15s; }
 .pp-nav-link:hover, .pp-nav-link[aria-expanded="true"], .pp-nav-link[aria-current="page"] { color: var(--p-red); }

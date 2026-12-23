@@ -51,6 +51,7 @@ export function JabbirReview({ plain = false }: { plain?: boolean }) {
 const SCORES = [
   { n: "5.0", where: "Clutch", count: "5 reviews", href: CLUTCH },
   { n: "4.9", where: "Upwork", count: "70 reviews of Taha's work", href: UPWORK },
+  { n: "Top 2026", where: "TechReviewer", count: "Digital marketing agencies", href: "https://techreviewer.co/companies/bleed-ai" },
 ];
 
 export function Scores() {

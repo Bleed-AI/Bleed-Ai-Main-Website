@@ -40,6 +40,7 @@ const facts: [string, React.ReactNode][] = [
 const checks: { big: string; where: string; href: string; note: string }[] = [
   { big: "5.0", where: "Clutch", href: CLUTCH, note: "From 5 reviews. The newest is five stars from DeelFlows, 21 December 2026." },
   { big: "4.9", where: "Upwork", href: UPWORK, note: "From 70 reviews on Taha's own profile, going back years. Many are about the AI work he did before." },
+  { big: "Top 2026", where: "TechReviewer", href: "https://techreviewer.co/companies/bleed-ai", note: "On their 2026 lists of top digital, email and social media marketing agencies." },
   { big: "Results", where: "Campaign numbers and client videos", href: "/#results-section", note: "Dashboards from campaigns we ran, and three clients on camera." },
   { big: "Company page", where: "LinkedIn", href: "https://www.linkedin.com/company/bleedai", note: "What we are working on this week." },
 ];

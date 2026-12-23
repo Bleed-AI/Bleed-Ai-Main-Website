@@ -12,7 +12,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
   {
     title: "What we do",
     links: [
-      { label: "Get recommended by ChatGPT", href: "/shortlisted/" },
+      { label: "AI search", href: "/shortlisted/" },
       { label: "LinkedIn Authority", href: "/linkedin-authority/" },
       { label: "Outbound", href: "/outbound/" },
       { label: "Inbound Engine", href: "/inbound-engine/" },
@@ -35,6 +35,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
       { label: "Articles", href: "/blog/" },
       { label: "Clutch", href: "https://clutch.co/profile/bleed-ai", external: true },
       { label: "Upwork", href: "https://www.upwork.com/freelancers/~01205b53aeda887582", external: true },
+      { label: "TechReviewer", href: "https://techreviewer.co/companies/bleed-ai", external: true },
       { label: "LinkedIn", href: "https://pk.linkedin.com/company/bleedai", external: true },
     ],
   },

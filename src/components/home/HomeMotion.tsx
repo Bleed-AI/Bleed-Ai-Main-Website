@@ -12,7 +12,8 @@ export default function HomeMotion() {
     const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
     const later = () => (w.requestIdleCallback ? w.requestIdleCallback(warm, { timeout: 2000 }) : setTimeout(warm, 600));
     if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
-    return () => window.removeEventListener("load", later);
+    window.addEventListener("scroll", warm, { once: true, passive: true }); // somebody moves: do not wait for the rest of the page
+    return () => { window.removeEventListener("load", later); window.removeEventListener("scroll", warm); };
   }, []);
   useEffect(() => {
     document.documentElement.classList.add("rv-ok"); // failsafe in CSS only fires when this never ran
