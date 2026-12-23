@@ -21,11 +21,11 @@ faqs:
   - question: "How much does an in-house SDR cost in 2026?"
     answer: "About $125,000 to $142,000 a year in the United States for one person. That is $80,000 to $90,000 in pay at target, about 22.6% on top for payroll taxes, insurance and retirement, $4,300 to $9,200 in tools, and about $22,800 for a share of a manager. It leaves out the recruiter's fee."
   - question: "How much does an SDR agency cost?"
-    answer: "Most agencies that publish a price for done-for-you outreach charge $2,400 to $8,000 a month, so $29,000 to $96,000 a year. The extremes we found for email were $1,499 and $11,500, and SalesRoads charges $11,950 every four weeks for a rep on the phone. Many run month to month and three months is a common minimum (read on 23 December 2026)."
+    answer: "Most agencies that publish a price start between $2,400 and $5,000 a month, and a fuller team comes to about $8,000, so $29,000 to $96,000 a year. The extremes we found for email were $1,499 and $11,500, and SalesRoads charges $11,950 every four weeks for a rep on the phone. Many run month to month and three months is a common minimum (read on 23 December 2026)."
   - question: "How long does an SDR take to ramp?"
     answer: "3.0 months on average, according to the Bridge Group's 2025 report on 351 companies. Filling the job takes about 39 days on top (SHRM's median for non-executive jobs), so count on roughly four months from opening the job to a rep working at full speed."
   - question: "How fast does an agency get meetings?"
-    answer: "Expect the first ones in the second month. New sending domains need two to four weeks of warming up first. After that it's quick: in our own campaigns 86% of the interested replies came within seven days of the first email to that person."
+    answer: "Expect the first ones in the second month if the sending domains are new, because those need two to four weeks of warming up. On domains that are already warm, sending can start the same week. After that it's quick: in our own campaigns 86% of the interested replies came within seven days of the first email to that person."
   - question: "Do outsourced SDRs work?"
     answer: "Often they don't. In a SaaStr poll on LinkedIn in May 2023 with 1,209 votes, 7% said yes, they had closed a lot from them, 26% said sort of, and 67% said no, it didn't work. SaaStr's founder had seen two companies get some success by writing the scripts and checking the lists themselves, and neither stayed with its agency past six months."
   - question: "What is the best alternative to hiring an SDR?"
@@ -34,11 +34,9 @@ faqs:
     answer: "They're cheap to try and they don't fix a message that isn't working. AiSDR charges $1.50 per person contacted and 11x starts at $36,000 a year (December 2026). In SaaStr's November 2024 survey 83% said they had got nothing from AI SDRs yet."
 ---
 
-*Rewritten 23 December 2026.*
-
 We're an outbound agency, so you'd expect this page to tell you to hire an outbound agency. The best known poll on the subject isn't kind to us. In May 2023 SaaStr, a large community of software founders, asked its followers whether outsourced salespeople had ever worked for them. 1,209 voted. [7% said yes, they'd closed a lot](https://www.saastr.com/only-7-of-you-have-really-gotten-outsourced-sdrs-to-work), 26% said sort of, and 67% said no.
 
-I'd rather you heard that from me. It's also not the whole story, because hiring your own person has bad odds too, they just show up later and cost more.
+It's not the whole story, because hiring your own person has bad odds too, they just show up later and cost more.
 
 (An SDR is the salesperson who finds buyers and books the first meeting. Somebody else closes the deal.)
 
@@ -54,7 +52,7 @@ I'd rather you heard that from me. It's also not the whole story, because hiring
 
 ![Bar chart of a year's cost. One in-house SDR: $125,000 to $142,000. Agency at published prices: $29,000 to $96,000. AI SDR software: from about $36,000.](/images/blog/sdr-cost-per-year.webp)
 
-Other agencies put this anywhere from $111,000 to $199,000 a year, and an older version of this article went higher still. I went back to sources anyone can open and did the sum again.
+Other agencies put this anywhere from $111,000 to $199,000 a year, and an older version of this article went higher still. We went back to sources anyone can open and did the sum again.
 
 | One SDR in the United States, one year | Low | High | Where it comes from |
 |---|---:|---:|---|
@@ -68,11 +66,11 @@ It leaves out the recruiter, who'll want 15% to 20% of a year's pay if you use o
 
 The tools line surprises people, because it's smaller than they've been told. One rep needs LinkedIn Sales Navigator, a sending tool with data, a CRM seat, a dialer and a handful of mailboxes. That's about $4,300 a year at list prices.
 
-Then there's time. The job takes [about 39 days to fill](https://www.shrm.org/topics-tools/research/recruiting-benchmarking) and the person takes three months to get up to speed, so if you open the job in January you have a working rep in May. The average one stays 1.9 years, and in any year about a quarter of them quit or are let go. (Another 16% get promoted, which is good for them and leaves you with the same empty chair.) All of that is from the same Bridge Group report of 351 companies.
+Then there's time. The job takes [about 39 days to fill](https://www.shrm.org/topics-tools/research/recruiting-benchmarking) and the person takes three months to get up to speed, so if you open the job in January you have a working rep in May. The average one stays 1.9 years, and in any year about a quarter of them quit or are let go. (Another 16% get promoted, which is good for them and leaves you with the same empty chair.) All of that, except the 39 days, is from one Bridge Group report on 351 companies.
 
 ## What an agency costs
 
-Not many print a price. Of those that do, most sit between $2,400 and $8,000 a month. Here are four, cheapest first.
+Not many print a price. Of those that do, most start between $2,400 and $5,000 a month, and a fuller team like Martal's comes to about $8,000. Here are four, cheapest first.
 
 | Agency | Price a month | Shortest commitment |
 |---|---:|---|
@@ -81,7 +79,7 @@ Not many print a price. Of those that do, most sit between $2,400 and $8,000 a m
 | [LeadHaste](https://leadhaste.com/pricing) | $4,500 plus $1,000 setup | 3 months |
 | [Martal](https://martal.ca/pricing/) | about $8,000 (its own calculator, two part time reps) | 3 months |
 
-The cheapest I found was $1,499 and the dearest for email was $11,500. Somebody on the phone all day costs more than your own hire: SalesRoads charges $11,950 every four weeks, about $155,000 a year. [The agency list](/blog/best-cold-email-agencies-2026/) has twelve of them, with terms and who keeps the domains.
+The cheapest we found was $1,499 and the dearest for email was $11,500. Somebody on the phone all day costs more than your own hire: SalesRoads charges $11,950 every four weeks, about $155,000 a year. [The agency list](/blog/best-cold-email-agencies-2026/) has twelve of them, with terms and who keeps the domains.
 
 What you don't get for that money is somebody who knows your product the way your third employee does. One interim sales chief [wrote about a two person outsourced team](https://www.techcxo.com/insights-sdr-agency-success-rate) they'd paid for: nine months, a serious amount of money, and not one closed deal.
 
@@ -110,7 +108,7 @@ Be careful with anyone who promises meetings in the first two weeks. If your sen
 
 ![Chart of when interested replies came after the first email, from 599 replies: 53% within one day, 86% within 7 days, 94% within 14 days.](/images/blog/sdr-days-to-interested-reply.webp)
 
-After that you find out fast. We went through our own records from April to December 2026, about 120,000 people emailed for clients and for ourselves, and looked at the 599 who came back interested. 86% of them did it within a week of the first email they got, and 94% within two weeks. (The December emails hadn't all had their two weeks when I counted, so the true figures are a touch lower.) Nearly two thirds answered the very first email. (I've written separately about [how many follow-ups are worth sending](/blog/how-many-follow-up-emails/).)
+After that you find out fast. We went through our own records from April to December 2026, about 120,000 people emailed for clients and for ourselves, and looked at the 599 who came back interested. 86% of them did it within a week of the first email they got, and 94% within two weeks. (The December emails hadn't all had their two weeks when we counted, so the true figures are a touch lower.) Nearly two thirds, 65%, answered the very first email. In the 31 campaigns since August that really did follow up it was 57%, and we've written separately about [how many follow-ups are worth sending](/blog/how-many-follow-up-emails/).
 
 How many is enough? About 5 in every 1,000 people we emailed came back interested, and nearer 3 if I leave out our best campaign. So three months and 3,000 people should start somewhere between 9 and 15 conversations. At $15,000 that's $1,000 to $1,700 each, and not every one becomes a meeting.
 
@@ -153,10 +151,10 @@ People tend to start at the bottom of that list, because hiring somebody feels l
 
 If you go with an agency, put these in the contract: who owns the sending domains, what counts as a meeting, what they'll change if the first list gets no answers, and that you can leave at 90 days.
 
-If you go with your own person, set up the sending domains before their start date, or they'll spend their first month waiting. They'll also be on the phone for a good part of the day, so have the numbers ready. If all you have is email addresses, there are ways to [find a phone number by email](https://www.reversecontact.com/blog/how-to-find-a-phone-number-from-email-address).
+If you go with your own person, set up the sending domains before their start date, or they'll spend their first month waiting. They'll also be on the phone for a good part of the day, so have the numbers ready. If all you have is email addresses, Reverse Contact explains how to [find a phone number by email](https://www.reversecontact.com/blog/how-to-find-a-phone-number-from-email-address).
 
 ## If you're thinking about us
 
-We're worth a call if you've sold the thing yourself, a customer brings in $5,000 or more, and you'd like cold email next to LinkedIn and articles without hiring three people. [The price is on our site](/pricing/), it's month to month, and [the first piece of work is free](/free-build/), so you can look at something real before you decide anything.
+We're worth a call if you've sold the thing yourself, a customer brings in $5,000 or more, and you'd like cold email next to LinkedIn and articles without hiring three people. It's month to month, and [the first piece of work is free](/free-build/), so you can look at something real before you decide anything.
 
 We're the wrong choice if you need somebody on the phone all day, or if your buyers want to talk to an engineer on the first call. Hire that person. The first table on this page tells you what it'll cost.
