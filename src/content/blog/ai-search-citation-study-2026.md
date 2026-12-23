@@ -64,7 +64,7 @@ This is all 400 answers, 20 for each question. The last column is how many diffe
 
 </div>
 
-That's twelve of the 20 questions. In the eight I left out, the top name was in anywhere from 5 to 13 answers.
+That's twelve of the 20 questions. In the eight I left out, the top name was in anywhere from 5 to 13 answers. We've since asked about [managed IT providers](/who-ai-names/managed-it-providers/) as well, and there Chicago has a leader of its own.
 
 The top of that table is taken. If you write SEO articles for software companies, the assistants have a favourite and it isn't you. The bottom is wide open: we got 127 different names for "who can win back our old customers", and the best of them was in 6 answers out of 20.
 
