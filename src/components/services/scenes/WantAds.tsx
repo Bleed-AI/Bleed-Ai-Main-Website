@@ -25,9 +25,10 @@ const SELL: { id: Sells; label: string; count: string; why: string }[] = [
   { id: "coaching", label: "Sales coaching", count: "2 of 8", why: "are about to get a new sales leader, with a team to get to know." },
   { id: "bids", label: "Bid writing", count: "1 of 8", why: "wants to sell to government, and that means tenders." },
 ];
+// loops with nearly square corners, so the line goes round the words and not through them
 const RINGS = [
-  "M22 30C52 4 158 -4 186 34 206 66 150 97 92 95 36 94 -2 74 8 42 15 20 60 5 122 7",
-  "M172 18C120 -6 24 4 9 44 -4 80 62 99 118 95 170 91 203 68 191 38 182 17 130 6 74 12",
+  "M30 1C82 -5 150 -5 184 2C203 7 206 30 204 54C202 86 195 99 168 101C112 105 52 105 20 99C-1 94 -4 70 -3 44C-2 16 3 5 40 -2",
+  "M176 0C120 -6 48 -5 16 3C-2 9 -5 34 -4 58C-3 88 6 99 34 101C90 105 150 104 182 98C203 92 205 66 204 42C202 15 196 4 158 -3",
 ];
 
 export default function WantAds() {

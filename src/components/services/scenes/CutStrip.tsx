@@ -22,7 +22,7 @@ export default function CutStrip() {
             <li key={r.n} className={`${c.row} rv`} style={{ "--keep": `${r.keep}%`, "--off": `${prev - r.keep}%`, "--tilt": `${[0, 3.2, -2.4, 4, -3, 2.6][i]}deg`, "--d": `${i * 60}ms` } as CSSProperties}>
               <p className={c.label}><b>{r.n}</b> <span>{r.what}</span></p>
               <div className={c.lane} aria-hidden="true">
-                <span className={`${c.kept} ${last ? c.red : ""}`}><i>{PRINT}</i></span>
+                <span className={`${c.kept} ${last ? c.red : ""}`}>{i < 4 && <i>{i === 3 ? "axios.com" : PRINT}</i>}</span>
                 {i > 0 && <span className={c.off}>{i === 1 && <i>{PRINT.slice(PRINT.indexOf("reply.io"))}</i>}</span>}
               </div>
             </li>
