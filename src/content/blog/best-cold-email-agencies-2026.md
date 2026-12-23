@@ -184,4 +184,4 @@ And if you haven't sold the thing yourself yet, don't hire any of us. Write to f
 
 ## Who we left out
 
-ColdIQ was recommended too, but its homepage now leads with a data product. SalesHive leads with the phone, and so does SalesRoads. I kept one of the two and took SalesRoads because it prints its price. SalesHive's bigger plans include email, so ask both if you want callers. If we've got something wrong about your agency, email owner@bleedai.com with the page that shows it and I'll fix it.
+ColdIQ was recommended too, but its homepage now leads with a data product. SalesHive leads with the phone, and so does SalesRoads. I kept one of the two and took SalesRoads because it prints its price. SalesHive's bigger plans include email, so ask both if you want callers. If we've got something wrong about your agency, email contact@bleedai.com with the page that shows it and I'll fix it.
