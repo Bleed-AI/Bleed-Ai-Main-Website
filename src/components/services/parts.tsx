@@ -21,7 +21,8 @@ export function doorFor(id: string): { href: string; label: string } {
 export function StripTitle({ title, on }: { title: string; on: string }) {
   const i = title.indexOf(on);
   if (i < 0) throw new Error(`"${on}" is not in the title "${title}"`);
-  return <>{title.slice(0, i)}<Strip>{on}</Strip>{title.slice(i + on.length)}</>;
+  const rest = title.slice(i + on.length), mark = /^[,.]/.exec(rest)?.[0] ?? "";
+  return <>{title.slice(0, i)}<span className="whitespace-nowrap"><Strip>{on}</Strip>{mark}</span>{rest.slice(mark.length)}</>;
 }
 
 function Crumbs({ id }: { id: string }) {

@@ -12,7 +12,7 @@ export default function Page() {
       <Section id="inside">
         <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
-            <SectionHead title="That took a real test." sub="We sent six versions of one email, from 54 to 173 words, to a panel of 84 test inboxes. Gmail didn't care about length. Microsoft did. Those are our own numbers, and that gives people a reason to quote the page." />
+            <SectionHead title="That took a real test." sub="We sent six emails, from 54 to 173 words, to a panel of 84 test inboxes. Gmail didn't care about length. Microsoft did. Those are our own numbers, and that gives people a reason to quote the page." />
             <p className="mt-6 text-[17px] leading-[1.6]"><TextLink href="/blog/cold-email-length-microsoft-spam/">Read the whole article</TextLink></p>
           </div>
           <Sheet tape="right" tilt={0.6} className="rv !p-7 sm:!p-9">
