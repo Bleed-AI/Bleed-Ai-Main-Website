@@ -1,8 +1,8 @@
 ---
 title: "Apollo vs Clay in 2026: They Now Do Each Other's Job"
-excerpt: "Clay has sent email since September, and Apollo now checks several data sources in a row, so the old advice about these two is out of date. What's left to choose on is how you pay and who on your team will run it. Prices read on 23 December 2026, by people who used Clay for real and left."
+excerpt: "We left Clay in August 2026, after running the same 147 companies with it and without it. Here is what that test showed, what Clay and Apollo each cost today, and which one I'd pick now that they do each other's job."
 metaTitle: "Apollo vs Clay in 2026: Clay Now Sends Email Too"
-metaDescription: "Clay vs Apollo, prices read 23 December 2026: Clay from $50 a month for the whole team, Apollo from $49 a seat. What changed, the traps, and our own test."
+metaDescription: "Clay from $50 a month for the whole team, Apollo from $49 a seat, read 23 December 2026. Plus our own test: 147 companies with Clay and then without it."
 keywords:
   - apollo vs clay
   - clay vs apollo
@@ -25,34 +25,58 @@ faqs:
   - question: "Does Apollo have waterfall enrichment?"
     answer: "Yes, on every paid plan. Apollo checks its own data first and then other sources in the order you choose. Each source that returns something uses credits."
   - question: "Which has better data, Apollo or Clay?"
-    answer: "Clay did slightly better in the only public test we found with its method shown. In October 2026 ZoomInfo, which competes with both, looked for 20 named people. Clay found an email for all 20 and 17 were valid, Apollo found 16 and 14 were valid. In our own test in August 2026, Clay and separate data vendors reached almost the same number of companies, 104 against 109 of 147."
+    answer: "Clay did slightly better in the only public test we found with its method shown. In October 2026 ZoomInfo, which competes with both, looked for 20 named people. Clay found an email for all 20 and 17 were valid, Apollo found 16 and 14 were valid. In our own test in August 2026, Clay reached 104 of 147 companies. Separate data vendors run by our own software reached 96 at the first try and 109 after we fixed a mistake."
   - question: "How do you calculate the cost per verified contact?"
     answer: "Divide what you paid for the data by the addresses that passed an email check and didn't bounce. In ZoomInfo's test Clay used 12.5 credits, about 63 cents at its list price of 5 cents a credit, for 17 valid emails, so roughly 4 cents each before Clay's action charges. Apollo charges 1 credit an email, so its 16 emails cost about 31 cents on the $49 plan, and 14 were valid, roughly 2 cents each."
   - question: "Is Clay better than Apollo for signal-based outbound?"
     answer: "Clay is better for signal-based outbound when the signal is unusual, or when several things have to be true at once, such as a company that is hiring and also uses a certain tool. For common signals Apollo is enough, because job postings, funding, news and intent filters are built in."
+  - question: "Can you replace Clay with your own software?"
+    answer: "Yes, if somebody will look after it. In August 2026 we ran the same 147 companies both ways. Our own setup reached 96 companies at first against Clay's 104, because our page reader threw away the addresses hidden behind contact links. With that fixed it reached 109. If you build lists less than weekly, paying Clay is cheaper than owning software."
   - question: "Is Clay too complex for a small team?"
     answer: "It depends on one person. Somebody has to enjoy building in it, the way some people enjoy spreadsheets. If you can't name that person, start with Apollo."
   - question: "Which one does BleedAI use?"
     answer: "Neither today. We used Clay until August 2026, then moved the same work to data vendors we pay per lookup, run by our own software. That suits a company that builds lists every day and has people to maintain the software. It would be a bad idea for most."
 ---
 
-*Rewritten 23 December 2026.*
+On 26 August 2026 we opened our Clay account and found 13,739 credits in it, with four days left before the plan ended. We'd used Clay for our own lists and our clients' lists, and one step after another we'd stopped needing it. So we ran the same 147 companies with it and without it.
 
-If you read about Apollo and Clay before September 2026, what you read is out of date. The advice used to be simple. Apollo was the database that also sends, Clay was the clever table that finds better data and can't send anything, and serious teams bought both.
+Most of what you'll read about these two is older than that and no longer true. The advice used to be simple. Apollo was the database that also sends, Clay was the clever table that finds better data and can't send anything, and serious teams bought both.
 
 On 1 September [Clay opened its own email sender](https://www.clay.com/blog/clay-email-sequencer) on its main paid plans, and the $50 one has it now too. Apollo had already started from the other side. On every paid plan it now [looks through several data sources in a row](https://knowledge.apollo.io/hc/en-us/articles/34071089002509-Waterfall-Enrichment-Overview) when its own database comes up empty, which was the thing people bought Clay for.
 
-We used Clay for our own lists and our clients' lists until August, so the Clay half of this comes from use, except its email sender, which opened after we'd gone. We don't use Apollo, and what I say about it comes from its own pages and from people who do.
+What I say about Clay comes from using it, except the email sender, which opened after we'd left. We don't use Apollo, and what I say about it comes from its own pages and from people who do.
 
 <a id="the-60-second-answer"></a>
 
 ## The 60-second answer
 
-**Pick Apollo** if one or two people are starting outbound and want to get on with it. The database, the sending and the dialer are in one place and nobody has to build anything. (With either tool a new sending domain needs two to four weeks of warming up before real volume.)
+**Pick Apollo** if one or two people are starting outbound and want to get on with it. The database, the sending and the dialer are in one place and nobody has to build anything.
 
 **Pick Clay** if somebody on your team likes building things, and the companies you want can't be found with a filter. Clay is at its best when the question is odd, like "dental groups that opened a second location this year and still have a contact form from 2015".
 
-**What it really costs one person:** $99 a month for Apollo Professional, or $79 paid yearly, against $50 for Clay Flex. Apollo has a $49 plan ($65 if you pay monthly), but it gives you one mailbox, and one mailbox isn't enough to send cold email from. After that, Apollo goes up with every person you add and Clay goes up with every row.
+**What it really costs one person:** $99 a month for Apollo Professional, or $79 paid yearly, against $50 for Clay Flex. Apollo has a $49 plan ($65 if you pay monthly), but it gives you one mailbox, and one mailbox isn't enough to send cold email from. After that, Apollo goes up with every person you add and Clay goes up with every row. Either way, a new sending domain needs two to four weeks of warming up before real volume.
+
+## What happened when we took Clay out
+
+We'd already run 147 software companies through Clay, all of them newly launched, looking for a way to reach each one. That means a checked address for the person who decides, or if there wasn't one, an address the company publishes. A week later we ran the same 147 again without Clay, and without looking at the old answers.
+
+![Bar chart of companies reached out of 147. With Clay: 104, of which 86 through a checked personal address and 18 through a published one. Without Clay, first try: 96, of which 90 and 6. Without Clay, after one fix: 109, of which 89 and 20.](/images/blog/apollo-vs-clay-147-companies.webp)
+
+The first try lost. We reached 96 companies and Clay had reached 104. We had a good explanation ready, too: our run found more checked addresses for real people, and the missing ones were only info@ and hello@ addresses. We nearly left it there.
+
+Then I asked why a program that reads websites would find fewer published addresses than Clay did, when they're sitting on the page. It wouldn't, if it works. Ours kept the words on each page and threw away the code behind them. A link that says "Contact us" has the email address in the code. We'd built a reader that couldn't see it. We took 30 companies we'd failed to reach and looked again: 3 of them had an address in the visible words, and 14 did once we read the links as well.
+
+With that one thing fixed we reached 109, five more than Clay. (The 90 and the 89 in the chart come from two separate runs.)
+
+**What we use now** is four plain steps. A database tells us who decides. Several data vendors are asked for the address, one after the other, and we pay the ones that find it. If nobody has it, a program reads the company's own site. Then an independent checker looks at every address before anything is sent. That is close to what Clay does for you behind the table. What's ours is the software around it, and somebody has to look after that.
+
+If you want to know whether you still need Clay, or any tool like it, copy the test:
+
+1. Take about 150 companies you've already run through it.
+2. Run them again the other way, from nothing. Don't let the new way see the old answers.
+3. Count companies you can reach, and not email addresses. Ten addresses at one company is one company.
+4. Count checked personal addresses and info@ addresses separately, for both. The first time, we set our total of 96 against Clay's 86 checked addresses and called it a 12% win. Like for like we were 8 companies behind.
+5. If the new way loses, find out what it lost before you explain it away.
 
 ## Apollo charges for people, Clay charges for work
 
@@ -60,7 +84,7 @@ We used Clay for our own lists and our clients' lists until August, so the Clay 
 
 Every Apollo plan is priced per seat. Every Clay plan has unlimited seats and a limit on how much it does for you each month. The chart uses Clay Launch, at $185. The next plan up, Clay Growth, is $495, which is what five people on Apollo Professional cost, and fifty people can log in to it.
 
-That sounds like a win for Clay until you see what it counts. Clay has two meters. Data credits pay for the data, and actions pay for Clay doing something, one action for every step on every row. If you load 10,000 contacts and run four steps on each, that's 40,000 actions, [the whole month's allowance on the $495 Growth plan](https://university.clay.com/docs/actions-data-credits). A user [posted that exact sum](https://community.clay.com/x/general/msg_6hWmtnT0nOiB/how-clays-new-actions-quota-severely-limits-high-v) in Clay's own community in July 2026, after it had happened to them.
+Clay has two meters. Data credits pay for the data, and actions pay for Clay doing something, one action for every step on every row. If you load 10,000 contacts and run four steps on each, that's 40,000 actions, [the whole month's allowance on the $495 Growth plan](https://university.clay.com/docs/actions-data-credits). A user [posted that exact sum](https://community.clay.com/x/general/msg_6hWmtnT0nOiB/how-clays-new-actions-quota-severely-limits-high-v) in Clay's own community in July 2026, after it had happened to them.
 
 Clay counts an action even when you bring your own data vendor's key. Most email and phone finders give the credits back when they find nothing, but [plenty of other steps don't](https://university.clay.com/docs/credit-refunds).
 
@@ -81,7 +105,7 @@ Clay counts an action even when you bring your own data vendor's key. Most email
 
 Source: [Apollo's price page](https://www.apollo.io/pricing), read 23 December 2026. An email costs 1 credit and a phone number costs 8. The top plan was listed as Organization at $119 a seat until recently, and a lot of articles still say so.
 
-**Basic is tight for cold email.** You get one mailbox per person and a limit of 250 emails a day. A safe number for one mailbox is around 50 a day, by [Apollo's own advice](https://knowledge.apollo.io/hc/en-us/articles/4409233349005-Configure-Email-Sending-Limits), so one mailbox means about 1,000 emails a month. Professional removes both limits, and I'd treat that as the real price.
+**Basic is tight for cold email.** You get one mailbox per person and a limit of 250 emails a day. [Apollo's own advice](https://knowledge.apollo.io/hc/en-us/articles/4409233349005-Configure-Email-Sending-Limits) is around 50 a day from one mailbox, and we keep ours to 30, so one mailbox means somewhere between 600 and 1,000 emails a month. Professional removes both limits, and I'd treat that as the real price.
 
 **Credits don't carry over.** That includes extra ones you bought.
 
@@ -120,17 +144,15 @@ Source: [Clay's price page](https://www.clay.com/pricing), read 23 December 2026
 
 Judge it on the price of a usable address. Take what you paid for the data and divide it by the addresses that passed a check and didn't bounce. That number is different for every list, so the tests other people publish only tell you so much.
 
-The only public one I found with its method shown is [ZoomInfo's, from October 2026](https://pipeline.zoominfo.com/sales/clay-vs-apollo), and ZoomInfo competes with both. It looked for 20 named people at 10 companies and ran the results through one outside checker. Clay found an email for all 20, of which 17 checked out. Apollo found 16, and 14 checked out. At 5 cents a credit that's roughly 4 cents a good address from Clay, before its action charges, and about 2 cents from Apollo on its $49 plan. It's a very small test.
+The only public one we found with its method shown is [ZoomInfo's, from October 2026](https://pipeline.zoominfo.com/sales/clay-vs-apollo), and ZoomInfo competes with both. It looked for 20 named people at 10 companies and ran the results through one outside checker. Clay found an email for all 20, of which 17 checked out. Apollo found 16, and 14 checked out. At 5 cents a credit that's roughly 4 cents a good address from Clay, before its action charges, and about 2 cents from Apollo on its $49 plan. It's a very small test.
 
-I can add one of ours, on a different question. In August 2026 we took 147 software companies that had just launched and looked for a way to reach each one: a checked address for whoever decides, or if there was none, an address the company publishes. We did it first through Clay and a week later through data vendors we pay per lookup. Clay got us to 104 companies and the separate vendors to 109.
-
-That's a tie, and the reason is boring. Clay doesn't own most of the data it sells you, it asks other companies in a sensible order, and several of the companies it asks will sell to you directly. If you want to see who they are, Reverse Contact, which is one of them, keeps a comparison of [Hunter.io alternatives](https://www.reversecontact.com/blog/hunter-alternatives). What you pay Clay for is the asking.
+Our own 147 companies came out close to a tie between Clay and the vendors behind it, and the reason is boring. Clay doesn't own most of the data it sells you. It asks other companies in a sensible order, and several of them will sell to you directly. If you want to see who they are, Reverse Contact, which is one of them, keeps a comparison of [Hunter.io alternatives](https://www.reversecontact.com/blog/hunter-alternatives). What you pay Clay for is the asking.
 
 ## Why we left Clay, and why you probably shouldn't copy us
 
-Four days before our plan ended we still had 13,739 credits in it. We'd been paying every month for a tool we were using less and less, because one after another the steps had moved into our own software, where a lookup costs what the vendor charges and nothing on top. We spent that last week finding things to do with the credits before they disappeared.
+Those 13,739 credits had piled up because we'd been paying every month for a tool we used less and less. The steps had moved into our own software, where a lookup costs what the vendor charges and nothing on top.
 
-It works for us because we build lists every working day and we have people who fix the software when a vendor changes something. If you build a list once a quarter, that's a terrible trade. Pay Clay the $50, or pay Apollo.
+It works for us because we build lists every working day and we have people who fix the software when a vendor changes something, or when it can't see a contact link. If you build a list once a quarter, that's a terrible trade. Pay Clay the $50, or pay Apollo.
 
 <a id="when-to-use-apollo-when-to-use-clay-decision-matrix"></a>
 

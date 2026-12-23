@@ -8,7 +8,6 @@ keywords:
   - short vs long cold email
   - cold email length test
   - how long should a cold email be
-  - is a 200 word cold email too long
 banner: "/images/blog/does-a-longer-cold-email-get-more-replies.png"
 date: "2026-12-23"
 author: "Taha Anwar"
@@ -16,10 +15,8 @@ noindex: false
 faqs:
   - question: "Do shorter cold emails get more replies?"
     answer: "Not in our tests. Across 24 same-time A/B tests on about 37,000 people, counted by BleedAI in October 2026, the shorter email got a reply from 0.62% of people and the longer one from 0.66%. That gap is well within luck."
-  - question: "Is a 200 word cold email too long?"
-    answer: "For the reader, not necessarily. For Microsoft's spam filter, probably. In BleedAI's inbox test of September 2026 a 173 word email reached none of the Microsoft inboxes, while a 58 word one reached 89.8% of them. Google did not care either way."
   - question: "What gets more replies than changing the length?"
-    answer: "A true detail about the reader came closest. In one comparison across two of our campaigns, a short email with a true, personal number in it got replies from 0.67% of people, and a short email with nothing personal got 0.23%. That is 16 replies in total, so treat it as a hint."
+    answer: "A true detail about the reader came closest. In one comparison across two of our campaigns, a short email with a true, personal number in it got replies from 0.67% of people, and a short email with nothing personal got 0.23%. Those two emails got 16 replies between them, so treat it as a hint."
 ---
 
 Shorter won ten times. Longer won nine. Five were dead level.
@@ -49,19 +46,21 @@ One pair of campaigns gets near to separating the two. Same offer, same week, bo
 
 The first and the last are nearly the same length. One had something in it that could only have been written to that person, and it got close to three times the replies.
 
-I wouldn't tattoo that on anything. It's 16 replies in total, the plain email went to the people whose number we couldn't find, and it only just clears the bar for not being luck.
+I wouldn't tattoo that on anything. The first and the last got 16 replies between them, the plain email went to the people whose number we couldn't find, and it only just clears the bar for not being luck.
 
-## So how long should yours be?
+## What about the spam filter?
 
-Under about 60 words if much of your list is on Outlook, for a reason that has nothing to do with the reader.
+This is where length does count. If much of your list is on Outlook, aim for about 65 words and don't go over 77, for a reason that has nothing to do with the reader.
 
-Microsoft's spam filter seems to count. We sent emails of six lengths to a panel of test inboxes. At Microsoft, 58 words got through 89.8% of the time, 77 words a little over half, and 173 words never. Google let nearly everything in at any length. Our reply counts don't show the damage clearly, so call it a risk. It's one you can avoid for nothing. [The whole test, from September 2026, is here](/blog/cold-email-length-microsoft-spam/).
+Microsoft's spam filter seems to count. We sent emails of six lengths to a panel of test inboxes. At Microsoft, 58 words got through 89.8% of the time, 77 words a little over half, and 173 words never. Google let nearly everything in at any length. Our reply counts don't show the damage clearly, so call it a risk. It's one you can avoid for nothing. [How long a cold email should be](/blog/cold-email-length-microsoft-spam/) has the whole test, from September 2026, and a counter for your own email.
 
 Within that limit, spend the words like this. Say what you do, plainly. Put in one thing that's true of them and nobody else. Ask for one thing. If you still have words left, leave them out.
 
 Bare questions, 20 or 30 words with no explanation, are the one kind of short I'd be careful with. In the two we've run they got about twice the replies of the longer email, and hardly a yes among them. Mostly it was people saying no, or asking whether we were trying to sell them leads. (Those two aren't in the 24, because the versions ran one after the other and not side by side.)
 
 ## What's missing from this
+
+These rates count answers to the first email only. Over whole campaigns between April and December, follow-ups included, [1.9% of the people we emailed](/blog/best-cold-email-agencies-2026/) wrote back.
 
 One of the 24 went to people who already knew the sender. The rest were cold.
 

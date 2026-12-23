@@ -1,6 +1,6 @@
 ---
 title: "Best Cold Email Agencies in 2026: Prices, Terms and Who Keeps Your Domains"
-excerpt: "Twelve cold email agencies, scored on what they tell you before the sales call: the price, the minimum term, who keeps the domains and their own reply rate. Every answer links to where they said it. We're an agency too, so our own row is there with the point we miss."
+excerpt: "Twelve cold email agencies, scored on what they tell you before the sales call: the price, the minimum term, who keeps the domains and their own reply rate. Every answer links to where they said it. We're an agency too, so our own row is there with the two points we miss."
 metaTitle: "Best Cold Email Agencies 2026: Prices and Terms"
 metaDescription: "12 cold email agencies compared on 23 December 2026: published prices from $1,499 a month, minimum terms, who keeps the domains, and real reply rates."
 keywords:
@@ -29,14 +29,14 @@ faqs:
   - question: "Are guaranteed meetings a good deal?"
     answer: "Only if the contract says what counts as a meeting: the job title, the company size, and that the person showed up. Without that you pay for a full calendar and not for buyers."
   - question: "Is BleedAI on this list?"
-    answer: "Yes, on the last row and not ranked, because we wrote the scoring. We get three of the four points. The one we miss is domains: ours stay with us unless we set them up in your name."
+    answer: "Yes, on the last row and not ranked, because we wrote the scoring. We get two of the four points. We miss the price, which is changing, and domains: ours stay with us unless we set them up in your name."
 ---
 
-*Rewritten 23 December 2026. Every price and term was read on the agency's own site that day.*
+*Every price and term was read on the agency's own site on 23 December 2026.*
 
-This is a list of cold email agencies written by a cold email agency, which should make you suspicious. It makes me suspicious, and I wrote it.
+This is a list of cold email agencies written by a cold email agency. So everything on it can be checked, in about [ten minutes per agency](#ten-minutes-per-agency).
 
-I didn't choose the starting list. In November and December we put [the 20 questions a small company asks when it wants outside help](/blog/ai-search-citation-study-2026/) to ChatGPT, Claude, Perplexity and Google's AI, five times over, which makes 400 answers. The twelve agencies here were all recommended in them, and they all still sell cold email. I scored each one on four things you can look up yourself.
+We didn't choose the starting list. In November and December we put [the 20 questions a small company asks when it wants outside help](/blog/ai-search-citation-study-2026/) to ChatGPT, Claude, Perplexity and Google's AI, five times over, which makes 400 answers. The twelve agencies here were all recommended in them, and they all still sell cold email. We scored each one on four things you can look up yourself.
 
 "Best" here means easiest to check before you sign. I can't tell you whose emails are better written, and neither can anyone else who hasn't paid all twelve.
 
@@ -68,11 +68,11 @@ One point each for: a published price for a plan with cold email in it, a publis
 | **Growth Engine X** | 1 | Not published | Not found | [You do](https://coldoutbound.com/) | Not found |
 | **Leadium** | 1 | Not published | [Monthly](https://www.leadium.com/pricing) | Not found | Not found |
 | **Martal Group** | 1 | [By quote](https://martal.ca/pricing/) | 3 month pilot | Not found | Not found |
-| *BleedAI (us, not ranked)* | *3* | *[On our pricing page](/pricing/)* | *Monthly* | *We do, unless we set them up in your name* | *1.6% to 1.9%, below* |
+| *BleedAI (us, not ranked)* | *2* | *Changing now, ask us* | *Monthly* | *We do, unless we set them up in your name* | *1.6% to 1.9%, below* |
 
 </div>
 
-"Not found" means I couldn't find it on their site on 23 December 2026. They may tell you on a call. A low score says nothing about the work, only about how much you'll have to ask.
+"Not found" means we couldn't find it on their site on 23 December 2026. They may tell you on a call. A low score says nothing about the work, only about how much you'll have to ask.
 
 ## How to pick one that won't burn your domain
 
@@ -80,9 +80,47 @@ If somebody sends a few thousand cold emails from yourcompany.com and enough peo
 
 A decent agency never touches your main domain. It buys separate ones that look like yours, warms them for two to four weeks and sends from those. I'd now assume that of anybody on this page. The question that still separates them is what happens on the day you leave.
 
-If the domains are in the agency's name, the next agency starts the warm-up from zero. Three of the twelve say in plain words that you keep them: Belkins, OutreachBloom and Growth Engine X. SalesBread says it as a rule for everybody: "[The agency should NEVER own your domain](https://salesbread.com/10-questions-to-ask-before-choosing-a-cold-email-agency/)." OneAway, Sales.co, CIENCE and Outbound System all write articles telling you to ask who owns them, and I couldn't find their own answer.
+If the domains are in the agency's name, the next agency starts the warm-up from zero. Three of the twelve say in plain words that you keep them: Belkins, OutreachBloom and Growth Engine X. SalesBread says it as a rule for everybody: "[The agency should NEVER own your domain](https://salesbread.com/10-questions-to-ask-before-choosing-a-cold-email-agency/)." OneAway, Sales.co, CIENCE and Outbound System all write articles telling you to ask who owns them, and we couldn't find their own answer.
 
-Here's what I'd ask on the call, whoever it's with:
+## Ten minutes per agency
+
+You can find out most of what matters before you talk to anyone. We did the first eight minutes of this with all twelve, and it works on any agency that isn't here.
+
+**Minutes 1 and 2: price and term.** Look for a pricing page. Eight of the twelve print a price for cold email. If yours doesn't, write them one line before you book anything: "What does it cost a month, and how long am I tied in?" If all you get back is a calendar link, expect the same after you've signed.
+
+**Minutes 3 and 4: the domains.** Search Google for `site:theiragency.com who owns the domains`. You'll often find an article of theirs telling you to ask exactly that. See whether they answer it for themselves.
+
+**Minutes 5 and 6: the reviews.** Skip the star rating. Every agency here that has one on Clutch is between 4.2 and 5. Look at how many reviews there are and how old the newest is, then read the two worst.
+
+<div style="overflow-x:auto">
+
+| On Clutch | Rating | Reviews | Newest we saw |
+|---|---:|---:|---|
+| [Belkins](https://clutch.co/profile/belkins) | 4.9 | 234 | July 2026 |
+| [CIENCE](https://clutch.co/profile/cience-technologies) | 4.2 | 142 | September 2024 |
+| [Martal](https://clutch.co/profile/martal-group) | 4.8 | 111 | November 2026 |
+| [Leadium](https://clutch.co/profile/leadium) | 5.0 | 91 | December 2026 |
+| [Cleverly](https://clutch.co/profile/cleverly) | 4.2 | 86 | August 2026 |
+| [SalesRoads](https://clutch.co/profile/salesroads) | 4.9 | 69 | September 2026 |
+| [Outbound System](https://clutch.co/profile/outbound-system) | 5.0 | 8 | April 2026 |
+| [OutreachBloom](https://clutch.co/profile/outreachbloom) | 4.9 | 5 | December 2026 |
+| [Sales.co](https://clutch.co/profile/salesco) | 4.4 | 5 | September 2026 |
+| [OneAway](https://clutch.co/profile/oneaway) | 5.0 | 4 | August 2026 |
+| *[BleedAI](https://clutch.co/profile/bleed-ai) (us)* | *5.0* | *5* | *December 2026* |
+
+</div>
+
+Read on 23 December 2026. SalesBread and Growth Engine X have no profile where we looked. Four or five reviews, ours included, tell you that a few clients were happy enough to write one. Two hundred tell you what usually happens. An old newest review is a question to ask, and with CIENCE there's a reason to ask it, because the company has changed hands.
+
+**Minutes 7 and 8: one result.** Open one case study and see whether it names the client. Then go to that client's own site and check that it exists and sells what the story says. Some of these you can check today: Belkins with [CustomChannels](https://belkins.io/blog/best-cold-email-agencies) (115 appointments in nine months), CIENCE with [Learning Ally](https://www.cience.com/case-studies/learning-ally) (over 60 in four months), Martal with [Website Closers](https://martal.ca/case-studies/website-closers/) (880 meetings in three years). If every story is about "a leading software company", ask for one name.
+
+**Minutes 9 and 10: write to them as a buyer.** Use their contact form and ask something that needs a thought: "We sell this to these people. When would cold email not work for us?" Then see how long the answer takes, whether it answers the question, and who signed it. You're about to pay them to write to strangers for you, so this is a fair sample.
+
+Do the same to us. You'll find five reviews, three of them marked as verified, and a price that's changing.
+
+## Five questions for the call
+
+Whoever it's with, I'd ask these:
 
 1. Whose name are the sending domains in, and do I keep them?
 2. Across all your clients this year, how many people did you email and how many answered with interest?
@@ -108,7 +146,9 @@ Five of the twelve publish enough to work it out, using their own averages:
 
 </div>
 
-Don't read down the last column as if it were one thing. An interested reply is somebody saying "sure, send it", and most of those never become a meeting. That's why a meeting costs so much more. The use of this table is on a call: ask them which of the two they're counting. (We're not in it. Our price covers LinkedIn and articles as well, so I can't split out the email part, and that makes us one more agency you have to ask. About 3 to 5 in every 1,000 people we email come back interested, so you can start the sum yourself.)
+Don't read down the last column as if it were one thing. An interested reply is somebody saying "sure, send it", and most of those never become a meeting. That's why a meeting costs so much more. The use of this table is on a call: ask them which of the two they're counting.
+
+We're not in the table. Our price covers LinkedIn and articles as well, so I can't split out the email part. About 3 to 5 in every 1,000 people we email come back interested, so you can start the sum yourself.
 
 ## Reply rates, from the few who publish them
 
@@ -116,7 +156,7 @@ Don't read down the last column as if it were one thing. An interested reply is 
 
 You can't rank these against each other, because some divide by emails and some by people. Instantly and Smartlead aren't agencies either. They're sending tools reporting on their own users, which is the nearest thing to an average anybody prints. A campaign that sends three emails to each person looks about three times worse when you count per email. OneAway's plans allow two emails a person, so its 1.24% could be close to 2.5% counted our way, and that would put it ahead of us.
 
-Ours is on there because it would be cheap to ask everyone else for theirs and hide our own. Between April and December 2026 we emailed about 120,000 people, for clients and for ourselves. 1.9% sent back something a human wrote, and 0.5% were interested. Our best campaign lifts that. Leave it out, which is what the chart does, and it's about 112,000 people, 1.6% and 0.3%. The word interested is decided by our own software. We checked 45 of those replies by hand and about nine in ten were right. I wrote up [what comes back from a cold email](/blog/what-people-reply-to-cold-emails/) separately, and most of it isn't from a person at all.
+Ours is on there because it would be cheap to ask everyone else for theirs and hide our own. Between April and December 2026 we emailed about 120,000 people, for clients and for ourselves. 1.9% sent back something a human wrote, and 0.5% were interested. Our best campaign lifts that. Leave it out, which is what the chart does, and it's about 112,000 people, 1.6% and 0.3%. The word interested is decided by our own software. We checked 45 of those replies by hand and about nine in ten were right. We wrote up [what comes back from a cold email](/blog/what-people-reply-to-cold-emails/) separately, and most of it isn't from a person at all.
 
 If an agency promises you 10% or 15% before it has seen your list, ask it in writing how many people it emailed this year and how many of them answered.
 
@@ -174,14 +214,14 @@ Email, LinkedIn and phone together, more like borrowing part of a sales departme
 
 ## Where we fit, and where we don't
 
-We get three of our own four points. The one we miss is domains, and it's the one I'd care about most. By default we send from domains we bought and warmed. When you leave, those stay with us and your next agency starts the warm-up again. What you get for it is a start this week and not next month. If you'd rather own them, we set them up in your name and you take them with you, so ask for that at the start.
+We get two of our own four points. One we miss is the price. It's changing as this is written, so ask, and it's the first thing we'll tell you. The other is domains, and it's the one I'd care about most. By default we send from domains we bought and warmed. When you leave, those stay with us and your next agency starts the warm-up again. What you get for it is a start this week and not next month. If you'd rather own them, we set them up in your name and you take them with you, so ask for that at the start.
 
-[Our price is public](/pricing/) and it's month to month. We put cold email next to LinkedIn, articles and AI search, and move the effort each month to whatever is bringing people in.
+It's month to month. We put cold email next to LinkedIn, articles and AI search, and move the effort each month to whatever is bringing people in.
 
 Pick somebody else if you need people on the phone (SalesRoads), if you want a big company with hundreds of reviews behind it (Belkins), if you want one channel run at very high volume (Growth Engine X), or if a customer is worth less than about $5,000 to you, because then I doubt any agency on this page pays for itself.
 
-And if you haven't sold the thing yourself yet, don't hire any of us. Write to fifty people by hand first. An agency can send a good offer to more people, but it can't work out from the outside what your offer is. If you're weighing this against hiring someone, I worked out [what a salesperson costs next to an agency](/blog/sdr-agency-vs-in-house-sdr/).
+And if you haven't sold the thing yourself yet, don't hire any of us. Write to fifty people by hand first. An agency can send a good offer to more people, but it can't work out from the outside what your offer is. If you're weighing this against hiring someone, we worked out [what a salesperson costs next to an agency](/blog/sdr-agency-vs-in-house-sdr/).
 
 ## Who we left out
 
-ColdIQ was recommended too, but its homepage now leads with a data product. SalesHive leads with the phone, and so does SalesRoads. I kept one of the two and took SalesRoads because it prints its price. SalesHive's bigger plans include email, so ask both if you want callers. If we've got something wrong about your agency, email contact@bleedai.com with the page that shows it and I'll fix it.
+ColdIQ was recommended too, but its homepage now leads with a data product. SalesHive leads with the phone, and so does SalesRoads. We kept one of the two and took SalesRoads because it prints its price. SalesHive's bigger plans include email, so ask both if you want callers. If we've got something wrong about your agency, email contact@bleedai.com with the page that shows it and we'll fix it.

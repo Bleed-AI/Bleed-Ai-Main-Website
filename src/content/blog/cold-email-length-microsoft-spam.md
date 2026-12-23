@@ -32,9 +32,9 @@ faqs:
 
 *First published 31 October 2026. Updated 23 December 2026 with a word counter, more detail on the test, and everybody else's data, including the part that disagrees with us.*
 
-At the end of August we had four campaigns running and the replies were too low for how good the lists were. I assumed the copy was weak, because that's what everybody assumes first.
+At the end of August we had four campaigns running and the replies were too low for how good the lists were. We assumed the copy was weak, because that's what everybody assumes first.
 
-Then I looked at eight placement tests that had run overnight. A placement test sends your email to a set of test inboxes and tells you which folder it ended up in, and ours looked fine on average, somewhere between 59% and 79% in the inbox. When we split the same tests by who runs the mailbox, Google was at 98% to 100% on our real copy and Microsoft was at 0%, on every single test.
+Then we looked at eight placement tests that had run overnight. A placement test sends your email to a set of test inboxes and tells you which folder it ended up in, and ours looked fine on average, somewhere between 59% and 79% in the inbox. When we split the same tests by who runs the mailbox, Google was at 98% to 100% on our real copy and Microsoft was at 0%, on every single test.
 
 So as far as we could tell, the companies on those lists that use Outlook had never seen a word from us. We were rewriting subject lines for people who didn't know we'd emailed.
 
@@ -135,7 +135,7 @@ So run a placement test on your own email. If it disagrees with our chart, belie
 
 ## Where "50 to 125 words" comes from
 
-Most guides say 50 to 125 words. I followed the links back and they end at [a study Boomerang published in 2016](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/). It covers 40 million ordinary emails, sent by people who used its app and wanted an answer, so it isn't about cold email and it doesn't look at which folder anything ended up in.
+Most guides say 50 to 125 words. We followed the links back and they end at [a study Boomerang published in 2016](https://blog.boomerangapp.com/2016/02/7-tips-for-getting-more-responses-to-your-emails-with-data/). It covers 40 million ordinary emails, sent by people who used its app and wanted an answer, so it isn't about cold email and it doesn't look at which folder anything ended up in.
 
 The newer studies are about replies and they don't agree with each other. [Gong](https://www.gong.io/blog/does-cold-email-even-work-any-more-heres-what-the-data-says) says 100 words or fewer, and [Smartlead](https://www.smartlead.ai/benchmarks/ideal-cold-email-length), on 850 million emails, has first emails under 50 words doing best. [lemlist's November numbers](https://www.lemlist.com/blog/cold-email-length) go our way in Europe and against us in the US, where 101 to 150 words did best.
 
@@ -177,7 +177,7 @@ Only the first row comes out of the test, and it's 77 because that's the longest
 
 ## Did cutting cost us replies
 
-This was the argument inside our team, so we went back through every first email we'd sent from six accounts and pulled out the 24 fair tests, where a shorter and a longer version went to an even split of the same list in the same week. About 37,000 people in total. Counting every human reply, yes or no, 0.62% answered the shorter emails and 0.66% the longer ones. That's no difference. [All 24 tests are drawn here](/blog/does-a-longer-cold-email-get-more-replies/), one line each. (Published averages for cold email run from [0.45% at Belkins](https://belkins.io/blog/cold-email-response-rates) to [3.43% at Instantly](https://instantly.ai/cold-email-benchmark-report-2026), and no two of them count the same way.)
+This was the argument inside our team, so we went back through every first email we'd sent from six accounts and pulled out the 24 fair tests, where a shorter and a longer version went to an even split of the same list in the same week. About 37,000 people in total. Counting every human reply, yes or no, 0.62% answered the shorter emails and 0.66% the longer ones, counting the first email only. (Over whole campaigns this year it's 1.9%.) That's no difference. [All 24 tests are drawn here](/blog/does-a-longer-cold-email-get-more-replies/), one line each. (Published averages for cold email run from [0.45% at Belkins](https://belkins.io/blog/cold-email-response-rates) to [3.43% at Instantly](https://instantly.ai/cold-email-benchmark-report-2026), and no two of them count the same way.)
 
 Those tests can't confirm the cliff, because on the lists with a lot of Microsoft nearly every pair had both versions over 77 words. If we're right, both were in junk. Most of the short ones weren't that short either. The typical pair was 93 words against 145.
 
@@ -191,4 +191,4 @@ Take the last email you sent to a cold list and put it through the counter. Then
 
 If any of them is over 77 and your list has Microsoft in it, rewrite that one first. Then run one placement test on the new version and read the Google and Microsoft numbers separately, because the average is what fooled us.
 
-If you'd rather somebody else watched this, it's part of how we run [outbound for clients](/outbound/). And if you're choosing who should do it, [how to pick a cold email agency](/blog/best-cold-email-agencies-2026/) has the questions I'd ask, including the ones I'd ask us.
+If you'd rather somebody else watched this, it's part of how we run [outbound for clients](/outbound/). And if you're choosing who should do it, [how to pick a cold email agency](/blog/best-cold-email-agencies-2026/) has the questions I'd ask.

@@ -75,7 +75,7 @@ So, in order:
 1. **Pick a narrow question you should be the answer to.** Your trade, your city, your size of customer. If you can't name ten customers who fit it, pick another.
 2. **Write one page for it, with that question as the heading.** What you do for them, what it connects to, who it's wrong for, what it costs.
 3. **Put a price on the site.** A range is fine. "From" is fine. "Contact us" gives it nothing to say.
-4. **Then ask ten times** and write down who gets named. [One ask tells you very little](/blog/chatgpt-same-question-different-answers/).
+4. **Then ask ten times** and write down who gets named. [One ask tells you very little](/blog/chatgpt-same-question-different-answers/). [The full check, on four assistants](/blog/does-chatgpt-recommend-your-company/), comes with a tool that writes the questions.
 
 Step 2 is where people go wrong, by making thirty of them. Thirty copies of one page with the trade swapped is the kind of thing Google has been [removing from its results](https://developers.google.com/search/docs/essentials/spam-policies), and a reader can smell it. Write the first one properly. Do the second when the first one works.
 

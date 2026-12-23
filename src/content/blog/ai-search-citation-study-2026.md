@@ -19,11 +19,11 @@ faqs:
   - question: "Which agency do AI assistants recommend most for B2B?"
     answer: "It depends on the job. In 400 answers from ChatGPT, Claude, Perplexity and Google's Gemini between 3 November and 7 December 2026, Omniscient Digital was in 18 of 20 answers about SEO articles, Cleverly in 15 of 20 about LinkedIn outreach, Windmill Growth in 14 of 20 about LinkedIn ghostwriting and Belkins in 13 of 20 about cold email for a small software company. Across all 20 questions the most recommended was Cleverly, in 65 of 400."
   - question: "Does ChatGPT cite Reddit?"
-    answer: "It didn't for these questions. Across 60 ChatGPT answers in November and December 2026, asked through developer access and not the app, its search returned 2,629 results and 710 of them (27%) were Reddit pages. It gave 204 links in the answers and none went to Reddit. The text may still have influenced what it wrote."
+    answer: "It didn't for these questions. Across 60 ChatGPT answers in November and December 2026, asked through developer access and not the app, its search returned 2,629 results and 710 of them (27%) were Reddit pages. It gave 204 links in the answers and none went to Reddit. On a wider set of 180 answers it was the same, and our article on what sources ChatGPT uses has that count."
   - question: "Do AI assistants give the same answer twice?"
     answer: "Rarely, for questions like these. In December 2026 we asked 20 questions three times on each of four assistants. In 75 of those 80 combinations somebody was recommended, and not one of the 75 gave the same list all three times. 645 of the 962 names (67%) came up in only one of the three."
   - question: "How many pages does ChatGPT link to in an answer?"
-    answer: "3.4 on average in our 60 answers, out of about 44 results its search returned each time. The 204 links went to 148 different sites."
+    answer: "3.4 on average in our 60 answers, out of about 44 results its search returned each time. The 204 links went to 148 different sites. On a wider set of 180 answers, which also asks about software, it was 36 results and 3 links."
   - question: "How was this study run?"
     answer: "20 questions written the way a small company asks them. Each was asked five times on each of four assistants between 3 November and 7 December 2026, with web search on, through developer access and not the apps. A second AI model marked which companies each answer recommended. BleedAI's own name was left out of every count."
 ---
