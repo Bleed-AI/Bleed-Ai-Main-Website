@@ -1,58 +1,113 @@
-import { Btn, FinalCta, PageHero, PaperShell, Section, SectionHead, Steps, Strip, TextLink } from "@/components/paper";
+import type { ReactNode } from "react";
+import { Btn, Example, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
 import { FREE_BUILD } from "@/lib/offer";
 import AppointmentBook from "./AppointmentBook";
 import DeadlinePad from "./DeadlinePad";
 import DispatchBoard from "./DispatchBoard";
+import FullEmail from "./FullEmail";
 import IndexCards from "./IndexCards";
 import PermitBoard from "./PermitBoard";
-import ReleaseNote from "./ReleaseNote";
+import PermitForm from "./PermitForm";
 import Register from "./Register";
-import type { Industry } from "./industry";
+import ReleaseNote from "./ReleaseNote";
+import ReturnTrip from "./ReturnTrip";
+import TeamSizes from "./TeamSizes";
+import WallPlanner from "./WallPlanner";
+import Words from "./Words";
+import type { Industry, Part } from "./industry";
+import c from "./IndustryPage.module.css";
 
-/** Each industry opens with its own object. Two sit next to the words, three take the full width under them. */
-const SCENES = {
-  book: { Scene: AppointmentBook, wide: true },
-  permits: { Scene: PermitBoard, wide: false },
-  board: { Scene: DispatchBoard, wide: true },
-  pad: { Scene: DeadlinePad, wide: false },
-  release: { Scene: ReleaseNote, wide: true },
-} as const;
+function Facts({ items }: { items: Part[][] }) {
+  return <Section id="facts" width="text"><div className={`${c.facts} rv`}>{items.map((parts, i) => <p key={i}><Words parts={parts} /></p>)}</div></Section>;
+}
+
+/** Every industry has its own opening object and its own order under it. `wide` puts the object below the words instead of beside them. */
+function pageOf(d: Industry): { wide: boolean; scene: ReactNode; rest: ReactNode } {
+  switch (d.scene) {
+    case "book":
+      return {
+        wide: true,
+        scene: <AppointmentBook items={d.moments} />,
+        rest: (
+          <>
+            <Section id="who"><SectionHead title={d.second} /><IndexCards items={d.folders} /></Section>
+            <Section id="count"><Register r={d.count} /></Section>
+            <FullEmail e={d.email} tone="paper" at="right" />
+          </>
+        ),
+      };
+    case "permits":
+      return {
+        wide: false,
+        scene: <PermitBoard items={d.moments} />,
+        rest: (
+          <>
+            <Section id="count" tone="paper" seed={14}><Register r={d.count} /></Section>
+            <Section id="permit"><SectionHead title={d.second} /><PermitForm p={d.permit} /></Section>
+            <FullEmail e={d.email} at="left" />
+          </>
+        ),
+      };
+    case "pad":
+      return {
+        wide: false,
+        scene: <DeadlinePad items={d.moments} />,
+        rest: (
+          <>
+            <Section id="planner" tone="paper" seed={8}><SectionHead title={d.second} /><WallPlanner items={d.planner} /></Section>
+            <FullEmail e={d.email} at="center" />
+            <Facts items={d.facts} />
+          </>
+        ),
+      };
+    case "board":
+      return {
+        wide: true,
+        scene: <DispatchBoard items={d.moments} />,
+        rest: (
+          <>
+            <Section id="trip"><SectionHead title={d.second} /><ReturnTrip route={d.route} stops={d.stops} /></Section>
+            <FullEmail e={d.email} tone="ink" at="right" />
+            <Section id="count"><Register r={d.count} /></Section>
+          </>
+        ),
+      };
+    case "release":
+      return {
+        wide: true,
+        scene: <ReleaseNote log={d.log} items={d.moments} />,
+        rest: (
+          <>
+            <FullEmail e={d.email} tone="paper" at="left" />
+            <Section id="who"><SectionHead title={d.second} /><TeamSizes items={d.sizes} /></Section>
+            <Facts items={d.facts} />
+          </>
+        ),
+      };
+  }
+}
 
 export default function IndustryPage({ data }: { data: Industry }) {
-  const { Scene, wide } = SCENES[data.scene];
+  const { wide, scene, rest } = pageOf(data);
   const [before, after] = data.title.split(data.on);
   return (
     <PaperShell>
-      <PageHero stack={wide} title={<>{before}<Strip>{data.on}</Strip>{after}</>} sub={data.sub} art={<Scene items={data.moments} />}
-        actions={<><Btn href={`${FREE_BUILD.href}?outcome=outbound`}>Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink></>} />
-
-      <Section id="buyers">
-        <SectionHead title={data.cards} />
-        <IndexCards items={data.segments} />
-      </Section>
-
-      <Section id="register">
-        <SectionHead title="This kind of news is public." />
-        <Register r={data.register} />
-      </Section>
-
-      <Section id="how" tone="paper" seed={data.title.length}>
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+      <PageHero
+        stack={wide}
+        title={<>{before}<Strip>{data.on}</Strip>{after}</>}
+        sub={<>{data.sub}<span className="mt-3 block"><Words parts={data.inTrade} /></span></>}
+        actions={<><Btn href={`${FREE_BUILD.href}?outcome=outbound`}>Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink></>}
+        art={
           <div>
-            <SectionHead title="Who does what." sub="Outbound opens in small groups, because every inbox has to be warmed up first. Join the list and you hear from us when yours can start." />
-            <p className="mt-7 grid justify-items-start gap-4 text-[16.5px]">
-              <TextLink href="/outbound/">How outbound works today</TextLink>
-              <TextLink href="/pass-system/">The Pass System, how we used to run it</TextLink>
-            </p>
+            <div className={`${c.say} ${wide ? c.mid : ""}`}>
+              <p><b>{data.seller.say}</b> {data.seller.from}</p>
+              <Example>Example, all names made up</Example>
+            </div>
+            {scene}
           </div>
-          <Steps items={[
-            { title: "We watch", body: "For the weeks when a company on your list opens something, hires someone or files something." },
-            { title: "We find the person who signs", body: "And we check that the address works before anything is sent to it." },
-            { title: "We write, you say yes", body: "You see the letters before the first one goes out." },
-            { title: "We answer the replies", body: "And follow up with the quiet ones. You get the meetings." },
-          ]} />
-        </div>
-      </Section>
+        }
+      />
+      {rest}
       <FinalCta />
     </PaperShell>
   );

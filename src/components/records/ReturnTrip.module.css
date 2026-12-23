@@ -1,0 +1,34 @@
+.trip { margin-top: 44px; }
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 0; align-items: center; }
+.map svg { grid-column: 1 / -1; grid-row: 2; display: block; width: 100%; height: auto; overflow: visible; }
+.city { font-size: clamp(24px, 6vw, 38px); font-weight: 650; letter-spacing: -.025em; line-height: 1.1; }
+.far { text-align: right; }
+.road { fill: none; stroke: var(--p-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.roadBack { fill: none; stroke: var(--p-ink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 15 13; }
+.full { fill: var(--p-ink); }
+.empty { fill: #fff; stroke: var(--p-red); stroke-width: 3; stroke-dasharray: 9 6; }
+.cab { fill: #CFC6B2; }
+.wheel { fill: #3A352B; }
+.cap { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 30px; font-size: 17px; font-weight: 600; }
+.cap span { display: inline-flex; align-items: center; gap: 10px; }
+.cap i { width: 30px; height: 16px; border-radius: 2px; }
+.boxFull { background: var(--p-ink); }
+.boxEmpty { border: 2px dashed var(--p-red); }
+.stops { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 34px; }
+.stops h3 { font-size: 22px; font-weight: 650; letter-spacing: -.018em; line-height: 1.28; }
+.stops li > p { margin-top: 7px; font-size: 17px; line-height: 1.55; color: #3A3A42; }
+.stops .to { font-weight: 600; color: var(--p-ink); }
+@media (max-width: 640px) { .road, .roadBack { stroke-width: 5; } .empty { stroke-width: 5; } }
+@media (min-width: 900px) {
+  .map { grid-template-columns: auto 1fr auto; gap: 34px; }
+  .map svg { grid-column: 2; grid-row: 1; }
+  .cap { justify-content: center; }
+  .stops { grid-template-columns: 1.15fr 1fr 1.1fr; gap: 56px; margin-top: 60px; }
+}
+/* full trucks pull out, empty ones come home */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .out, .home { transition: transform 1.3s cubic-bezier(.2,.8,.3,1) .15s, opacity .4s .15s; }
+  .home { transition-delay: .55s; }
+  .trip:not(:global(.in)) .out { transform: translateX(-90px); opacity: 0; }
+  .trip:not(:global(.in)) .home { transform: translateX(90px); opacity: 0; }
+}

@@ -1,5 +1,5 @@
 import { Quote, Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import Envelope from "../scenes/Envelope";
 import WarmUp from "../scenes/WarmUp";
 import c from "./email-campaign.module.css";
@@ -8,7 +8,7 @@ const ID = "email-campaign";
 const BOOK: { n: string; what: string; from: string; sent: number }[] = [
   { n: "529", what: "people marked interested in a software company's signup offer", from: "out of 11,436 we wrote to", sent: 11436 },
   { n: "102", what: "people marked interested in tickets for a paid event", from: "out of 17,181 we wrote to", sent: 17181 },
-  { n: "48", what: "people wrote back to a video studio", from: "out of 423 we wrote to", sent: 423 },
+  { n: "43", what: "people wrote back to a video studio", from: "out of 423 we wrote to", sent: 423 },
 ];
 
 export default function Page() {
@@ -31,7 +31,7 @@ export default function Page() {
         <p className="sv-src max-w-[660px]">Counted by the sending tool. One slip of paper is 100 people. Interested means they answered and wanted to hear more, which is still a long way from a signed deal.</p>
       </Section>
 
-      <Section id="client" width="mid">
+      <Section id="client">
         <Quote by="John Speights" role="JAMS Media">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
       </Section>
 
@@ -42,18 +42,18 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="Set up in month one, full size from month two." seed={6} />
+      <Months id={ID} look="cal" seed={6} />
 
-      <Straight title="Your side, and the part nobody controls."
-        need={["Who buys from you today, and one or two results we can mention", "Your yes on the list and on every email before the first one goes out", "Someone to take the calls. We hand you the conversation and you do the selling"]}
-        wont={["A number of replies or meetings. The three campaigns above show how much that moves", "That every email lands in the inbox. Spam filters change, so we check ours every week and adjust", "Anything in week one. New inboxes that rush end up in spam"]}
+      <Fit id={ID}
+        need={["Who buys from you today, and one or two results we can mention","You go through the list and every email before the first one goes out","Someone to take the calls. We hand you the conversation and you do the selling"]}
+        wont={["A number of replies or meetings. The three campaigns above show how much that moves","That every email lands in the inbox. Spam filters change, so we check ours every week and adjust"]}
+        line="The signal list. The best email to the wrong 750 people gets nothing. And let the same buyers run into you on LinkedIn."
       />
-      <GoesWith id={ID} title="It starts with the list." line="The best email to the wrong 750 people gets nothing. Build the list on a signal, and let the same buyers run into you on LinkedIn." />
       <Questions items={[
-        { q: "What happens when somebody replies?", text: "We answer in your voice and keep following up. When a buyer is interested, you get the conversation and the meeting." },
+        { q: "What happens when somebody replies?", text: "Penn, our AI, reads it and writes the answer in your voice, and keeps following up. You choose whether you want to see each answer first. When a buyer is interested, you get the conversation and the meeting." },
         { q: "Who writes the emails?", text: "We do, with you. You approve every one before the first goes out, and you can change any word." },
         { q: "What if nobody replies?", text: "Then the list, the offer or the words are wrong and we change them. Month two keeps the angle that got replies and replaces the weak one. If email turns out to be the wrong channel for you, we put the effort somewhere else." },
-        { q: "Why is there a list to join?", text: "Every outbound client needs their own inboxes and those take time to get ready, so we open outbound in small groups. Join the list and we tell you when yours are ready." },
+        { q: "Why is there a list to join?", text: "Every client needs their own inboxes, and those warm up for about two weeks, so we open outbound in small groups. Join the list and we tell you when it is your turn." },
       ]} />
     </ServiceShell>
   );

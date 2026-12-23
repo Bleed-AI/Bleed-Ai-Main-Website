@@ -1,5 +1,5 @@
 import { Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import RedPen from "../scenes/RedPen";
 import TearLine from "../scenes/TearLine";
 
@@ -7,7 +7,7 @@ const ID = "page-revamp", PIC = "/images/services/page-revamp";
 export default function Page() {
   return (
     <ServiceShell id={ID}>
-      <ServiceHero id={ID} on="visits into calls" stack sub="We did our own first. Take hold of the tear and pull. The dark page is bleedai.com in September 2025, the white one is how it looks now."
+      <ServiceHero id={ID} on="visits into calls" stack sub="We rebuild the page people land on, so they understand it and get in touch. The dark one is bleedai.com in September 2025, the white one is how it looks now. Pull the tear."
         art={<TearLine
           before={{ src: `${PIC}/before.webp`, name: "The old page", date: "6 September 2025, from the web archive", alt: "Our old homepage: dark blue, everything in the middle, the headline We Build Growth Systems for B2B Companies and a glowing blue button. Two lines are covered with paper strips." }}
           after={{ src: `${PIC}/after.webp`, name: "The new page", date: "December 2026", alt: "Our new homepage: white, black type, the headline The last marketing team you'll ever hire with marketing on a red paper strip, and one red button." }} />} />
@@ -27,13 +27,13 @@ export default function Page() {
           ]} />
       </Section>
 
-      <Months id={ID} title="One page a month, the one that matters first." seed={9} />
+      <Months id={ID} look="ruler" seed={9} />
 
-      <Straight title="What it takes, and what it can't do."
-        need={["Your customers' own words on why they picked you", "Your yes on the mock before we build anything", "Access to your site, or the person who has it"]}
-        wont={["A conversion rate. Our own new page is too young to have a number, and we won't borrow someone else's", "That a new page fixes an empty one. If hardly anyone visits, we'll tell you to spend the month on getting visitors", "A redesign for its own sake. If your page is fine and only the headline is wrong, we change the headline"]}
+      <Fit id={ID}
+        need={["Your customers' own words on why they picked you","You approve the mock before we build anything","Access to your site, or the person who has it"]}
+        wont={["A conversion rate. Our own new page is too young to have one, and we won't borrow someone else's","That a new page fixes an empty one. If hardly anyone visits, we'll tell you to spend the month on getting visitors"]}
+        line="Articles and LinkedIn posts, which bring your buyers to the page, and a small tool on it for the ones who aren't ready to talk."
       />
-      <GoesWith id={ID} title="Then send people to it." line="Articles and LinkedIn posts bring your buyers to the page. A small tool on it gives the ones who aren't ready to talk a reason to leave their email." />
       <Questions items={[
         { q: "Will we lose our place in Google?", text: "That is the thing to be careful with. Addresses, titles and main headings that already bring people in stay as they are. If an address has to change, the old one forwards to the new one. We compare every page with a copy of the old site before anything goes live." },
         { q: "What does the technical SEO part cover?", text: "The things a search engine or an AI assistant needs to read you: the words are there without scripts, each page has one clear title, pictures are small enough to load fast, and the page says in its code what company it belongs to." },

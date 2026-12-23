@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Btn, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, Tag, TextLink } from "@/components/paper";
 import { FREE_BUILD, PRICING_LINK } from "@/lib/offer";
+import { lineFor } from "@/lib/service-lines";
 import { OUTCOMES, SLOTS, THEMES, slotHref, type Slot, type ThemeId } from "@/lib/slots";
 import sizes from "./thumbs.json";
 import c from "./ServicesIndex.module.css";
@@ -15,7 +16,7 @@ const CROP: Record<string, [number, number, number]> = {
   "lead-magnet-app": [1.8, 96, 84], "page-revamp": [1.45, 45, 16], "buyer-list": [1.15, 40, 60], "linkedin-outreach": [2.05, 2, 26],
   "direct-mail": [1.4, 52, 28], "website-visitors": [1.75, 6, 22], "job-signals": [1.35, 8, 92], reactivation: [1.12, 50, 70],
 };
-const PILE = ["citations", "linkedin-posts", "direct-mail", "ai-search", "job-signals"];
+const PILE = ["direct-mail", "citations", "ai-search", "job-signals", "linkedin-posts"];
 
 function Thumb({ id, eager }: { id: string; eager?: boolean }) {
   const [w, h] = SIZES[id] ?? [640, 440];
@@ -32,7 +33,7 @@ function Row({ s, big, i }: { s: Slot; big?: boolean; i: number }) {
         <span className={c.txt}>
           <span className={c.name}>{s.name}{s.status === "soon" && <Tag>Coming soon</Tag>}</span>
           <h3>{s.title}</h3>
-          <span className={c.month}>{s.monthly.replace(/\.\s*$/, "")}.</span>
+          <span className={c.month}>{lineFor(s.id).month}</span>
         </span>
       </a>
     </li>
@@ -44,9 +45,9 @@ export default function ServicesIndex() {
     <PaperShell>
       <PageHero
         title={<>Pick your services. <Strip>Swap any</Strip> of them, any month.</>}
-        sub="Twenty kinds of work, one team that runs all of it. You don't need to know which ones you need. We start with the few that fit, look at what moves, and change the mix every month."
+        sub="Twenty kinds of work, one team and one monthly plan. You don't need to know which ones you need: we start with the few that fit and change the mix every month."
         actions={<><Btn href={FREE_BUILD.href}>{FREE_BUILD.label}</Btn><TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></>}
-        art={<div className={c.pile} aria-hidden="true">{PILE.map((id, i) => <span key={id} className={c[`p${i}`]}><Thumb id={id} eager /></span>)}</div>}
+        art={<div className={c.fan} aria-hidden="true">{PILE.map((id, i) => <span key={id} className={c[`f${i}`]}><b>{SLOTS.find((s) => s.id === id)!.name}</b><Thumb id={id} eager /></span>)}</div>}
       />
 
       <Section id="start-from">

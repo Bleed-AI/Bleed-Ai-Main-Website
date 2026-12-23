@@ -1,0 +1,8 @@
+.sizes { list-style: none; margin: 40px 0 0; padding: 0; }
+.sizes > li { display: grid; gap: 20px; padding: 28px 0 32px; border-top: 1px solid var(--p-hair); }
+.team p { font-size: 17px; font-weight: 600; color: #55555F; }
+/* one dot is one person, twenty to a row */
+.dots { display: block; margin-top: 12px; width: var(--w); height: var(--h); background: radial-gradient(circle at 5px 5px, var(--p-ink) 4.4px, transparent 5px) 0 0 / 13px 13px; }
+.sizes h3 { font-size: clamp(25px, 3.4vw, 36px); font-weight: 650; letter-spacing: -.025em; line-height: 1.2; }
+.text { margin: 8px 0 14px; max-width: 520px; font-size: 18px; line-height: 1.55; color: #3A3A42; }
+@media (min-width: 860px) { .sizes > li { grid-template-columns: 300px 1fr; gap: 72px; align-items: center; padding: 34px 0 36px; } }

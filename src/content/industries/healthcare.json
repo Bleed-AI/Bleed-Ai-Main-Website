@@ -2,50 +2,171 @@
   "title": "Outbound for healthcare",
   "on": "healthcare",
   "buyers": "Clinics, practices and medtech teams that already have paying patients or customers and want more of the right ones.",
-  "sub": "For companies that sell to clinics, dentists and medtech teams. We write to the person who signs, in the week something changes there.",
   "scene": "book",
-  "moments": [
-    { "when": "Mon", "who": "Dental group, 6 locations", "what": "adds 3 chairs", "to": "Owner dentist", "by": "Email", "line": "Three more chairs is a lot more phone calls. Is the front desk ready for that, or is it next month's problem?" },
-    { "when": "Tue", "who": "Family clinic, 2 locations", "what": "signs the lease on a third", "to": "Practice owner", "by": "Email", "line": "Saw the third location opens in March. Who picks up the phone there until you've hired?" },
-    { "when": "Wed", "who": "Children's practice, 9 doctors", "what": "still looking for front desk staff", "to": "Operations lead", "by": "Email", "line": "The front desk job has been up for five weeks. What happens to the calls in the meantime?" },
-    { "when": "Thu", "who": "Heart monitor maker, 45 people", "what": "gets a device cleared by the FDA", "to": "Head of regulatory", "by": "LinkedIn", "line": "Congrats on the FDA clearance. Who looks after the paperwork now that the device can ship?" },
-    { "when": "Fri", "who": "Orthodontist, 3 locations", "what": "switches booking software", "to": "Office manager", "by": "LinkedIn", "line": "Three locations moving to new booking software at once is brave. Which one goes first?" }
+  "sub": "For companies that sell to clinics, dentists and medtech teams. We write to the person who signs, in the week something changes there.",
+  "inTrade": [
+    "If you are the medtech company, we write to the clinics for you in the same way."
   ],
-  "cards": "Who buys in healthcare, and when to write.",
-  "register": { "big":"283","text":"medical devices were cleared by the FDA through its 510(k) route in November 2026. Each one is listed with the company, the city and the date of the decision.","counted":"Counted in the FDA's open data on 23 December 2026.","link":{"href":"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm","label":"Search the FDA list"}},
-  "segments": [
+  "seller": {
+    "say": "Say you sell phone answering to dental groups.",
+    "from": "These emails come from Nora at Harbour Answering."
+  },
+  "moments": [
     {
-      "name": "Healthcare practices",
-      "when": "They open a new location, add a service or look for front office staff.",
-      "signs": "Practice owner or operations lead",
-      "doors": ["Email", "LinkedIn", "Post"],
+      "when": "Mon",
+      "who": "Dental group, 6 locations",
+      "what": "adds 3 chairs",
+      "to": "Owner dentist",
+      "by": "Email",
+      "line": "Congratulations on the three new chairs. In my experience the phones get busy before the new front desk person starts. We pick up the calls your team can't get to, in the practice's name, and book them into your diary. Ring our test line tonight if you want to hear what a patient would hear."
+    },
+    {
+      "when": "Tue",
+      "who": "",
+      "what": "Nothing worth an email.",
+      "to": "",
+      "line": ""
+    },
+    {
+      "when": "Wed",
+      "who": "Family dentist, 1 location",
+      "what": "puts the same receptionist ad up again",
+      "to": "Practice manager",
+      "by": "LinkedIn",
+      "line": "I run an answering service for dentists, so a receptionist ad that goes up twice catches my eye. We could look after your calls until you find the right person. You pay by the week and stop when they start."
+    },
+    {
+      "when": "Thu",
+      "who": "Orthodontist, 3 locations",
+      "what": "opens on Saturdays from January",
+      "to": "Office manager",
+      "by": "Email",
+      "line": "Quick one about your Saturdays. If nobody is down to answer calls that morning yet, give them to us. We cover dental offices outside normal hours, and your bookings are in the diary by Monday. I can have it running before the first Saturday."
+    },
+    {
+      "when": "Fri",
+      "who": "",
+      "what": "Nothing here either.",
+      "to": "",
+      "line": ""
+    }
+  ],
+  "second": "Who we'd write to for Nora.",
+  "folders": [
+    {
+      "name": "Dental groups",
+      "when": "Write when they add chairs or buy another practice.",
+      "signs": "Owner dentist or practice manager",
+      "by": [
+        "Email",
+        "LinkedIn",
+        "Post"
+      ],
       "rows": [
-        { "who": "Family clinic, 2 locations", "what": "Opening a third", "to": "Practice owner" },
-        { "who": "Children's practice, 9 doctors", "what": "Hiring front desk staff", "to": "Operations lead" },
-        { "who": "Physio group, 4 locations", "what": "Adding sports injuries", "to": "Clinic director" }
+        {
+          "who": "Dental group, 9 locations",
+          "what": "Bought two practices",
+          "to": "Practice manager"
+        },
+        {
+          "who": "Orthodontist, 3 locations",
+          "what": "Opens on Saturdays",
+          "to": "Office manager"
+        },
+        {
+          "who": "Dental group, 4 locations",
+          "what": "Front desk ad up for five weeks",
+          "to": "Owner dentist"
+        }
       ]
     },
     {
-      "name": "Dental front office",
-      "when": "They add chairs, hire, or switch practice software.",
-      "signs": "Owner dentist or office manager",
-      "doors": ["Email", "LinkedIn", "Phone"],
+      "name": "Family clinics",
+      "when": "Write when another location opens or a receptionist job goes up.",
+      "signs": "Practice owner",
+      "by": [
+        "Email",
+        "Post"
+      ],
       "rows": [
-        { "who": "Dental group, 6 locations", "what": "Adding 3 chairs", "to": "Owner dentist" },
-        { "who": "Family dentist, 1 location", "what": "New office manager", "to": "Office manager" },
-        { "who": "Orthodontist, 3 locations", "what": "Switching booking software", "to": "Office manager" }
+        {
+          "who": "Family clinic, 2 locations",
+          "what": "Signed the lease on a third",
+          "to": "Practice owner"
+        },
+        {
+          "who": "Children's practice, 9 doctors",
+          "what": "Looking for front desk staff",
+          "to": "Operations lead"
+        }
       ]
     },
     {
-      "name": "Medtech regulatory",
-      "when": "They get a device cleared, hire for regulatory or quality, or raise money.",
-      "signs": "Head of regulatory or VP of quality",
-      "doors": ["Email", "LinkedIn", "Post"],
+      "name": "Physio and eye clinics",
+      "when": "Write when a new service starts and the questions come in all at once.",
+      "signs": "Clinic manager",
+      "by": [
+        "Email",
+        "LinkedIn"
+      ],
       "rows": [
-        { "who": "Heart monitor maker, 45 people", "what": "Device cleared by the FDA", "to": "Head of regulatory" },
-        { "who": "Surgical tool maker, 120 people", "what": "Hiring a regulatory lead", "to": "VP of quality" },
-        { "who": "Blood test startup, 30 people", "what": "Raised a Series B", "to": "Head of regulatory" }
+        {
+          "who": "Physio group, 4 locations",
+          "what": "Started with sports injuries",
+          "to": "Clinic manager"
+        },
+        {
+          "who": "Eye clinic, 22 people",
+          "what": "New laser treatment on the website",
+          "to": "Clinic manager"
+        }
       ]
     }
-  ]
+  ],
+  "count": {
+    "look": "side",
+    "title": "This part is real.",
+    "lead": "For a dental software company we looked for UK practices hiring a receptionist or somebody for the front desk. In 30 days there were plenty.",
+    "figures": [
+      {
+        "n": "105",
+        "text": "employers that had just decided to pay for front desk help"
+      },
+      {
+        "n": "87",
+        "text": "of those were independent"
+      }
+    ],
+    "note": "Our own count, October 2026.",
+    "link": {
+      "label": "See how we found them",
+      "href": "/services/job-signals/"
+    }
+  },
+  "email": {
+    "title": "One of Nora's emails, all of it.",
+    "from": "Nora, Harbour Answering",
+    "to": "Karen, practice manager at a dental group",
+    "subject": "The two practices you just bought",
+    "body": [
+      "Hi Karen,",
+      "When a group takes over a practice, the old number tends to keep ringing at a desk where nobody sits any more.",
+      "I run Harbour Answering. We take the overflow calls for dental groups, in the name of the practice, and the booking goes straight into your diary.",
+      "Give me the two new numbers and I'll ring both on Thursday at lunch, then tell you what a new patient gets to hear. That costs you nothing.",
+      "Nora"
+    ],
+    "services": [
+      "We find practices like these with ",
+      {
+        "label": "Job signals",
+        "href": "/services/job-signals/"
+      },
+      ", and the emails go out as an ",
+      {
+        "label": "Email campaign",
+        "href": "/services/email-campaign/"
+      },
+      "."
+    ]
+  }
 }

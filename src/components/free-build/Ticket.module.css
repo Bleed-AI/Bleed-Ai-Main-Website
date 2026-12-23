@@ -101,3 +101,5 @@
   .fields { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 28px; }
   .done { margin: 0; min-height: 0; }
 }
+/* a faint first piece, so the stub never starts empty */
+.blank { position: relative; overflow: hidden; } .ghost { position: absolute; inset: 0; opacity: .17; pointer-events: none; } .blank p { position: relative; z-index: 1; }

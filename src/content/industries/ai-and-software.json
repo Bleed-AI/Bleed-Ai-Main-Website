@@ -2,49 +2,181 @@
   "title": "Outbound for AI and software",
   "on": "AI and software",
   "buyers": "SaaS and AI products that already have paying customers and want more of the right accounts.",
-  "sub": "For companies that sell to software teams. Release notes, job pages and funding news say what a company needs next, so we read them.",
   "scene": "release",
-  "moments": [
-    { "when": "New", "who": "Single sign-on and user roles", "what": "They want bigger customers now.", "to": "Head of revenue", "by": "Email", "line": "Saw single sign-on went live. Is that for a deal you already have, or for the ones you want?" },
-    { "when": "New", "who": "The app in German and French", "what": "They are opening two markets at once.", "to": "VP of sales", "by": "LinkedIn", "line": "You launched German and French on the same day. Who's selling in the two markets, or is that the open job?" },
-    { "when": "Fixed", "who": "14 small things", "what": "Nothing here for us.", "to": "", "by": "", "line": "" },
-    { "when": "Jobs", "who": "Our first salesperson, reports to the founder", "what": "The founder still does the selling.", "to": "Founder", "by": "Email", "line": "You're hiring your first salesperson. What are they supposed to sell to in week one?" }
+  "sub": "For companies that sell to software teams. Release notes and job pages say what a company needs next, so we read them.",
+  "inTrade": [
+    "If you make software yourself: we run outbound for software companies too. One campaign for a software product brought 529 interested replies from 11,436 people. ",
+    {
+      "label": "See outbound",
+      "href": "/outbound/"
+    }
   ],
-  "cards": "A startup and a platform don't buy in the same week.",
-  "register": { "big":"15 days","text":"is how long a US company has, after the first sale, to file a notice with the SEC when it raises private money under Regulation D. The SEC then puts the data from those notices online for anyone to use.","counted":"From the SEC's own pages on Form D, read on 23 December 2026.","link":{"href":"https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice","label":"Read the rule at the SEC"}},
-  "segments": [
+  "seller": {
+    "say": "Say you do security reviews for software companies.",
+    "from": "These emails come from Tess at Northmoor Security."
+  },
+  "moments": [
     {
-      "name": "Early stage SaaS",
-      "when": "They raise money, launch a product or make a first sales hire.",
-      "signs": "Founder or head of growth",
-      "doors": ["Email", "LinkedIn", "Phone"],
-      "rows": [
-        { "who": "Scheduling app, 8 people", "what": "Raised a seed round", "to": "Founder" },
-        { "who": "Design feedback tool, 14 people", "what": "Launched a second product", "to": "Head of growth" },
-        { "who": "Payroll software, 20 people", "what": "First sales hire", "to": "Founder" }
+      "when": "4.0",
+      "who": "Single sign-on and user roles",
+      "what": "Bigger customers are coming, and they ask hard questions.",
+      "to": "CTO",
+      "by": "Email",
+      "line": "Single sign-on is where our reviews tend to find something, because two systems have to trust each other and one of them is new. We look at it for a week and you get the list of fixes. I can send you what we found at another company, names taken out."
+    },
+    {
+      "when": "4.0",
+      "who": "Public API, open to everyone",
+      "what": "Strangers can knock on the door now.",
+      "to": "Head of engineering",
+      "by": "LinkedIn",
+      "line": "I spent ten minutes in your API docs this morning, with a coffee and good intentions. It's a nice API. Checking new ones before somebody less friendly does is my job. Two weeks, one report, and your team can argue with every line of it."
+    },
+    {
+      "when": "3.9",
+      "who": "Hiring our first security engineer",
+      "what": "Nobody owns this yet.",
+      "to": "Founder",
+      "by": "Email",
+      "line": "It can take months to hire a first security engineer, and releases won't wait for that. We can be the person who signs off on them, one day a week, and hand over our notes when yours starts."
+    }
+  ],
+  "second": "Who signs depends on how many people work there.",
+  "log": [
+    {
+      "version": "4.0",
+      "when": "this week",
+      "lines": [
+        {
+          "tag": "New",
+          "text": "Dark mode for the settings page"
+        },
+        {
+          "tag": "New",
+          "text": "Single sign-on and user roles",
+          "mark": 1
+        },
+        {
+          "tag": "Changed",
+          "text": "Faster search in long lists"
+        },
+        {
+          "tag": "Fixed",
+          "text": "Export no longer drops the last row"
+        },
+        {
+          "tag": "New",
+          "text": "Public API, open to everyone",
+          "mark": 2
+        },
+        {
+          "tag": "Fixed",
+          "text": "Dates in the Australian format"
+        },
+        {
+          "tag": "Changed",
+          "text": "New icons in the side menu"
+        },
+        {
+          "tag": "Fixed",
+          "text": "14 small things"
+        }
       ]
     },
     {
-      "name": "Scaling B2B platforms",
-      "when": "They open a new market, hire salespeople or launch a new module.",
-      "signs": "VP of sales or head of revenue",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Field service platform, 150 people", "what": "Now selling to hospitals too", "to": "VP of sales" },
-        { "who": "Data platform, 90 people", "what": "Hiring 6 account executives", "to": "Head of revenue" },
-        { "who": "Procurement software, 200 people", "what": "New contracts module", "to": "VP of sales" }
-      ]
-    },
-    {
-      "name": "AI tooling and infra",
-      "when": "They release a model, close a big round or hire for go-to-market.",
-      "signs": "Founder or head of go-to-market",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Speech model company, 25 people", "what": "Released a new model", "to": "Founder" },
-        { "who": "Vector database, 60 people", "what": "Raised a Series B", "to": "Head of go-to-market" },
-        { "who": "Prompt testing tool, 11 people", "what": "First marketing hire", "to": "Founder" }
+      "version": "3.9",
+      "when": "last month",
+      "lines": [
+        {
+          "tag": "New",
+          "text": "Import from a spreadsheet"
+        },
+        {
+          "tag": "Fixed",
+          "text": "Login page on older tablets"
+        },
+        {
+          "tag": "Jobs",
+          "text": "Hiring our first security engineer",
+          "mark": 3
+        },
+        {
+          "tag": "Changed",
+          "text": "Help texts in plainer English"
+        },
+        {
+          "tag": "Fixed",
+          "text": "9 small things"
+        }
       ]
     }
-  ]
+  ],
+  "sizes": [
+    {
+      "n": 8,
+      "who": "The founder",
+      "text": "Still reads every email. Three lines is plenty.",
+      "by": [
+        "Email"
+      ]
+    },
+    {
+      "n": 40,
+      "who": "Head of engineering",
+      "text": "Keeps a list of things that should have been fixed by now. Offer to make it shorter.",
+      "by": [
+        "Email",
+        "LinkedIn"
+      ]
+    },
+    {
+      "n": 200,
+      "who": "Head of security",
+      "text": "Already has a supplier, so ask about the one product they haven't got round to.",
+      "by": [
+        "LinkedIn",
+        "Post"
+      ]
+    }
+  ],
+  "facts": [
+    [
+      "New money is public in the US. A company that raises privately under Regulation D has 15 days after the first sale to file a notice with the SEC, and the data from those notices goes online. ",
+      {
+        "label": "Read the rule at the SEC",
+        "href": "https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice"
+      }
+    ]
+  ],
+  "email": {
+    "title": "Tess writes to a CTO.",
+    "from": "Tess, Northmoor Security",
+    "to": "Jonas, CTO at a company with 40 people",
+    "subject": "The security form your next customer sends",
+    "body": [
+      "Hi Jonas,",
+      "User roles in 4.0 tell me you're talking to bigger customers. They'll send a very long security form, and somebody on your team loses a week to it.",
+      "We do security reviews for software companies. Two of us spend that week in your product, and you get a report you can attach to the form.",
+      "I can send you one with the names blacked out. Your team will know after two pages whether we're any good.",
+      "Tess"
+    ],
+    "services": [
+      "Release notes and job pages feed a ",
+      {
+        "label": "Signal list",
+        "href": "/services/buyer-list/"
+      },
+      ", and the message goes out by ",
+      {
+        "label": "Email campaign",
+        "href": "/services/email-campaign/"
+      },
+      " or ",
+      {
+        "label": "LinkedIn outreach",
+        "href": "/services/linkedin-outreach/"
+      },
+      "."
+    ]
+  }
 }

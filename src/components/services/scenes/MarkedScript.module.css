@@ -17,3 +17,4 @@
 }
 @media (min-width: 640px) { .sheet { padding: 40px 38px 32px; } }
 @media (max-width: 520px) { .rows > div { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rows > .cols { display: none; } .rows dd { padding-left: 14px; border-left: 3px solid var(--p-hair); } }
+@media (max-width: 520px) { .small { display: block; width: 172px; height: auto; margin-top: 8px; } }

@@ -1,5 +1,5 @@
 import { Section, SectionHead, Sheet, TextLink } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import LengthRuler from "../scenes/LengthRuler";
 
 const ID = "articles";
@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="quoted by AI" stack art={<LengthRuler />}
-        sub="Two a month, on your own site, each one answering a question your buyers really type. The numbers below come from one of ours. Go on, drag the ruler." />
+        sub="Two a month, on your own site, each one answering a question your buyers really type." />
 
       <Section id="inside">
         <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -27,13 +27,13 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="Month one is two finished articles." seed={5} />
+      <Months id={ID} look="press" seed={5} />
 
-      <Straight title="How it splits."
-        need={["One short call about the questions your buyers ask", "Your yes on each article before it goes live. Change anything you like", "Access to your site, or someone who can press publish. Without either, you get the finished page as a file"]}
-        wont={["A Google position by a date. Long, specific questions often start showing after two or three months, and broad ones take longer", "That an AI assistant quotes you. We build the kind of page they tend to use, and we measure whether they do", "Twenty posts a month. Google acts against sites that publish piles of pages that add nothing"]}
+      <Fit id={ID}
+        need={["One short call about the questions your buyers ask","You read each article before it goes live and change what you like","Access to your site, or someone who can press publish. Without either, you get the finished page as a file"]}
+        wont={["A place in Google by a date. Long, specific questions often start showing after two or three months, broad ones take longer","That an AI assistant quotes you. We build the kind of page they tend to use, and we measure whether they do"]}
+        line="LinkedIn posts, which bring your buyers to the article, and Get cited, which gets other sites to link to it."
       />
-      <GoesWith id={ID} title="Give the article some company." line="LinkedIn posts bring your buyers to it, the lists that AI reads give it links, and the monthly reading tells you if assistants picked it up." />
       <Questions items={[
         { q: "Do you write them with AI?", text: "Mostly, yes. AI agents do most of the production. The question, the data and the point of view come from real work, and you approve every piece of content before it goes live." },
         { q: "Will Google punish that?", text: "Not for being made with AI. Google says it rewards quality content however it is produced. It does act against lots of pages that add nothing, so we publish a few in-depth articles, each with its sources." },

@@ -48,7 +48,7 @@ export default function TearFlyer() {
       </div>
       <noscript><ul className={c.all}>{TABS.map((t) => t && <li key={t.short}>{t.q}</li>)}</ul></noscript>
       <figcaption className={c.cap}>
-        <span>Seven of our own eight questions.{torn.length === ALL && <> <button type="button" onClick={() => setTorn([0])}>Put the tabs back</button></>}</span>
+        <span>Seven of our own eight questions. Tear one off.{torn.length === ALL && <> <button type="button" onClick={() => setTorn([0])}>Put the tabs back</button></>}</span>
         <TextLink href="https://www.linkedin.com/posts/taha-outbound_we-asked-chatgpt-who-to-hire-activity-7523753821756420096-P91F">Our post, 4 November 2026</TextLink>
       </figcaption>
     </figure>

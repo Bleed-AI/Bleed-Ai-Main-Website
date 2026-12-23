@@ -82,7 +82,7 @@ export default function AddingMachine() {
           <p key={`t${key(9)}`} className={`${c.total} ${cls(9)}`} style={late(9)} aria-live="polite"><b>{usd(s.year)}</b><span>a year in new business</span></p>
         </div></div>
       </div>
-      <figcaption className="sv-src">Honest estimates to sanity-check the opportunity, not a guarantee. <a className="pp-link" href="/free-tools/cold-email-roi-calculator/">Open the full calculator</a></figcaption>
+      <figcaption className="sv-src">A rough sum to test the idea. We can't promise it. <a className="pp-link" href="/free-tools/cold-email-roi-calculator/">Open the full calculator</a></figcaption>
     </figure>
   );
 }
@@ -94,7 +94,7 @@ export function LeadSlip() {
     <div className={`${c.slip} rv`}>
       <p className={c.head}>While you were out <Example /></p>
       <dl>
-        <div><dt>Who</dt><dd>Dana at Fernhill Pumps</dd></div>
+        <div><dt>Who</dt><dd>Ruth at Fernhill Pumps</dd></div>
         <div><dt>Did what</dt><dd>Used your calculator and asked for the full version by email</dd></div>
         <div><dt>Told you</dt><dd><b>{usd(n.worth)}</b> is what one client is worth, <b>{n.close}%</b> of their meetings turn into one, and they could write to <b>{num(n.people)}</b> people a month</dd></div>
         <div><dt>Saw</dt><dd><b>{usd(s.year)}</b> a year</dd></div>

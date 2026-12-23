@@ -1,5 +1,5 @@
 import { Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import Cuttings from "../scenes/Cuttings";
 import WantAds from "../scenes/WantAds";
 import c from "./job-signals.module.css";
@@ -27,8 +27,7 @@ export default function Page() {
       </Section>
 
       <Section id="week" tone="ink" seed={21}>
-        <p className={c.said}>&ldquo;An open req is the one moment someone has already admitted the work is piling up.&rdquo;</p>
-        <p className="pp-small mt-5">From an email we sent in October 2026. A req is an open job.</p>
+        <h2 className="pp-h2">What we do in a normal week</h2>
         <ol className={c.week}>
           <li><b>We read what is new</b>Job posts and new hires from the past few days, for the titles we agreed with you.</li>
           <li><b>We throw most of it out</b>Wrong size, wrong country, a recruiter posting for somebody else. What is left gets a name: the person we should write to.</li>
@@ -36,16 +35,16 @@ export default function Page() {
         </ol>
       </Section>
 
-      <Straight title="What helps, and what a job ad can't tell you."
-        need={["The job titles that mean somebody needs you. We come with a first list, you know it better", "Your yes on the messages before the first week goes out", "Time for a call when one of them bites. It is a now thing"]}
-        wont={["That a job ad means they will buy. Some of them just want the person", "The same number every week. Some weeks are full and some are thin", "That nobody else noticed. The ad is public, so being quick and useful is what counts"]}
+      <Fit id={ID}
+        need={["The job titles that mean somebody needs you. We bring a first list, and you know it better","You approve the messages before the first week goes out","Time for a call the same week one of them answers"]}
+        wont={["That a job ad means they will buy. Some of them just want the person","The same number every week. Some weeks are full and some are thin"]}
+        line="Email campaign or LinkedIn outreach to carry the message. A signal list adds companies that show some other sign, for the weeks with few ads."
       />
 
-      <Months id={ID} title="A fresh page every week." seed={18} />
+      <Months id={ID} look="press" seed={18} />
 
-      <GoesWith id={ID} title="The ad tells us when to write." line="Email and LinkedIn carry the message. A signal list adds the companies that show some other sign, for the weeks when the jobs page is thin." />
       <Questions items={[
-        { q: "Isn't it strange to write to someone about their job ad?", text: "They posted it so people would read it. We write about the work behind the job and keep it short, and we don't pretend to be a candidate." },
+        { q: "What do you say to them?", text: "Something short about the work behind the job. They posted the ad so people would read it, and we don't pretend to be a candidate." },
         { q: "Which jobs count for me?", text: "It depends on what you sell. A receptionist, if you make dental software. A head of demand generation, if you make a marketing tool. We agree the titles in month one and later keep the ones that led to replies." },
         { q: "Do new hires count too?", text: "Yes. Somebody who has just started running sales or marketing is still choosing tools and suppliers, so we watch for those as well." },
         { q: "What does joining the outbound list mean?", text: "Outbound opens in small groups, because every client needs their own setup before the first message. Join, and we tell you when it is your turn." },

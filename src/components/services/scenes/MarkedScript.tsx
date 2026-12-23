@@ -29,7 +29,7 @@ export default function MarkedScript() {
           <dt><del className={c.cut}>&ldquo;We implemented a revised pickup protocol.&rdquo;</del> <Pen id="pen-a" from={500} text="We moved the pickup to sunrise" className={c.big} /></dt>
           <dd>Your route planner, on your own screen</dd>
         </div>
-        <div><dt>&ldquo;The trucks were fine. It was the dock.&rdquo;</dt><dd>The same dock, empty<Pen id="pen-b" from={2300} text="use my photo" className={c.small} /></dd></div>
+        <div><dt>&ldquo;The trucks were fine. It was the dock.&rdquo;</dt><dd>The same dock, empty<Pen id="pen-b" from={1100} text="use my photo" className={c.small} /></dd></div>
       </dl>
     </figure>
   );

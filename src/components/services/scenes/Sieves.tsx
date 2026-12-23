@@ -53,7 +53,7 @@ export default function Sieves() {
       </ol>
       <figcaption>
         <button type="button" data-shake className="pp-btn is-plain is-small" onClick={() => setRun((n) => n + 1)}>Shake it again</button>
-        <span>One scrap is one person. The 123 we could write to are red in every pile.</span>
+        <span>Our own run on one popular investor's posts, August 2026. One scrap is one person, and the 123 we could write to are red in every pile.</span>
       </figcaption>
     </figure>
   );

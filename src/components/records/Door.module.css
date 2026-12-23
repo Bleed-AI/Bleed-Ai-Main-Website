@@ -1,0 +1,4 @@
+.door { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+.door svg { flex: none; width: 25px; height: 25px; color: var(--p-red); }
+.by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.by > span:first-child { font-size: 15px; color: #6A6558; }

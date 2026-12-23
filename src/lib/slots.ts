@@ -362,7 +362,7 @@ export const OUTCOMES: Outcome[] = [
     title: "Turn your website into a lead source",
     name: "Inbound Engine",
     href: "/inbound-engine/",
-    summary: "A homepage that converts, articles that rank and a tool on your site that collects leads.",
+    summary: "A clearer homepage, two articles a month and a tool on your site that collects emails.",
   },
 ];
 

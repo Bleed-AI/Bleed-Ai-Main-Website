@@ -1,5 +1,5 @@
 import { Example, Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import AddingMachine, { LeadSlip } from "../scenes/AddingMachine";
 import c from "./lead-magnet-app.module.css";
 
@@ -14,11 +14,11 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="collects leads" stack art={<AddingMachine />}
-        sub="This one is ours and it works. It adds up what a cold email campaign could bring in. Move a slider and watch the strip." />
+        sub="A calculator, a report or a small app that answers something your buyers want to know. This one adds up what a cold email campaign could bring in. Move a slider." />
 
       <Section id="slip" tone="paper" seed={16}>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <SectionHead title="Now look at it from the other side." sub="If that calculator were yours, this would be on your desk now, with the numbers you just picked. A contact form gives you a name. This tells you what to talk about." />
+          <SectionHead title="Now look at it from the other side." sub="If that calculator were yours, this would be on your desk now, with the numbers you just picked. You would know what to talk about before you call." />
           <div>
             <LeadSlip />
             <p className="sv-src">Your numbers stay in your browser. We don&apos;t get them.</p>
@@ -38,13 +38,13 @@ export default function Page() {
         </ul>
       </Section>
 
-      <Months id={ID} title="A first version in month one." seed={11} />
+      <Months id={ID} look="receipt" seed={11} />
 
-      <Straight title="What we need, and where we stop."
-        need={["The sum you always do on sales calls. Often that is the tool", "The real numbers behind it, so it doesn't make things up", "Your yes on the first version before it goes live"]}
-        wont={["A number of leads. That depends on how many people see it", "A tool that always says yes. If the honest answer is \u201cnot worth it for you\u201d, it says so", "An email wall in front of the answer. People see their result first"]}
+      <Fit id={ID}
+        need={["The sum you always do on sales calls. Often that is the tool","The real numbers behind it, so it doesn't make things up","You try the first version and approve it before it goes live"]}
+        wont={["A number of leads. That depends on how many people see it","A tool that always says yes. If the answer is “not worth it for you”, it says so"]}
+        line="Articles, LinkedIn posts or your homepage. One tool can sit in all three."
       />
-      <GoesWith id={ID} title="Put it where people already are." line="Inside an article, under a LinkedIn post, or on your homepage. One tool can do all three." />
       <Questions items={[
         { q: "What does a visitor have to leave?", text: "Their email, if they want the full version sent to them. The answer itself shows right away." },
         { q: "Where does it live?", text: "On your own site, or on a hosted link that you put behind a button." },

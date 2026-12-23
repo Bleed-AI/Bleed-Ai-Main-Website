@@ -1,5 +1,5 @@
 import { Mark, Section, SectionHead, Sheet, TextLink } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import CardHand from "../scenes/CardHand";
 import Clippings from "../scenes/Clippings";
 
@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="every week" art={<CardHand />}
-        sub="Eight posts a month in your own voice, each with something in it people didn't know. This one is ours. Flick through it." />
+        sub="Eight posts a month in your own voice, each with something in it people didn't know." />
 
       <Section id="words">
         <div className="grid items-start gap-14 lg:grid-cols-[1.08fr_1fr] lg:gap-20">
@@ -53,13 +53,13 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="Eight posts in month one, too." seed={9} />
+      <Months id={ID} look="cal" seed={9} />
 
-      <Straight title="Your part, and what is out of our hands."
-        need={["A short kickoff call, and any old posts or call recordings that sound like you", "A yes or a change on each post before it goes out", "Your profile connected, or you press post yourself"]}
-        wont={["A number of likes or followers. Good posts go quiet sometimes", "That one post brings a customer. We look at what the whole month did", "That what worked in March works in June. We change the mix when the numbers do"]}
+      <Fit id={ID}
+        need={["A short kickoff call, and any old posts or call recordings that sound like you","You read each post and approve or change it before it goes out","Your profile connected, or you press post yourself"]}
+        wont={["A number of likes or followers. Good posts go quiet sometimes","That one post brings a customer. We look at what the whole month did"]}
+        line="Buyer network growth, which puts the people you sell to in front of your posts, and engager follow-up, which turns a reader into a conversation."
       />
-      <GoesWith id={ID} title="Somebody has to see them." line="Buyer network growth puts the people you sell to in front of your posts. Lead magnet posts and engager follow-up turn a reader into a conversation." />
       <Questions items={[
         { q: "Do you write them with AI?", text: "Mostly, yes. AI agents do most of the production. The topics, the numbers and the opinions come from you and your market, and you approve every post before it goes live." },
         { q: "What if I have nothing to say?", text: "Then we ask. What do customers get wrong before they come to you? What did you stop doing, and why? If you have no numbers yet, we look for a small test you can run. That is how the carousel on this page started." },

@@ -1,5 +1,5 @@
 import { Section, SectionHead } from "@/components/paper";
-import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
+import { Fit, Months, Questions, ServiceHero, ServiceShell } from "../parts";
 import { CardStack, MailBag } from "../scenes/CardStack";
 import Postcard from "../scenes/Postcard";
 
@@ -30,13 +30,13 @@ export default function Page() {
         </div>
       </Section>
 
-      <Months id={ID} title="First your list, then the printer." seed={7} />
+      <Months id={ID} look="post" seed={7} />
 
-      <Straight title="Before anything gets printed."
-        need={["The names of the accounts you want most, and what happened with each one so far", "Your yes on the card and on the words", "A booking page, or a person who picks up when the code gets scanned"]}
-        wont={["A reply rate. 22 cards are too few to make a number from, so we don't give you one", "The day it arrives. The post decides that", "That it wakes up someone who never heard of you. Start those with an email"]}
+      <Fit id={ID}
+        need={["The accounts you want most, and what happened with each one so far","You approve the card and the words","A booking page, or a person who picks up when the code gets scanned"]}
+        wont={["A reply rate. We have sent 22 so far, too few to give you one","That it wakes up someone who never heard of you. Start those with an email"]}
+        line="The signal list, which says who is worth a card, and email or LinkedIn in the weeks before. What people answer there gives us the first line."
       />
-      <GoesWith id={ID} title="By then they should know your name." line="The signal list says who is worth a card. Email and LinkedIn do the first weeks, and what people answer there gives us the first line." />
       <Questions items={[
         { q: "Is it really handwritten?", text: "A machine that holds a pen writes it, with different words on every card. Nobody sits at a desk writing them, and we won't tell your buyers that somebody did." },
         { q: "What does the code do?", text: "It opens your booking page, and it tells us who scanned. Each card has its own." },

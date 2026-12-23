@@ -1,6 +1,27 @@
-.row { margin-top: 34px; display: grid; gap: 14px; }
-.big { font-size: clamp(76px, 22vw, 104px); line-height: .95; font-weight: 700; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--p-ink); }
-.text { font-size: 20px; line-height: 1.5; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
-.src { margin-top: 14px; font-size: 15px; line-height: 1.6; color: #6A6558; }
-.src a { display: inline-block; color: var(--p-ink); padding: 9px 0; }
-@media (min-width: 960px) { .row { margin-top: 30px; grid-template-columns: auto minmax(0, 1fr); gap: 64px; align-items: center; } .big { font-size: 164px; } .text { font-size: 22px; } }
+.count { display: grid; gap: 40px; }
+.lead { margin-top: 14px; max-width: 560px; font-size: 18px; line-height: 1.6; color: #3A3A42; text-wrap: pretty; }
+.src { margin-top: 12px; font-size: 15px; line-height: 1.6; color: #6A6558; }
+.src a { display: inline-block; padding: 9px 0; color: var(--p-ink); }
+.figures { margin: 0; display: grid; gap: 26px; }
+.figures > div:not(.bar) { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.figures dd { margin: 0; line-height: .95; font-weight: 700; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.figures dt { margin-top: 10px; max-width: 360px; font-size: 17.5px; line-height: 1.5; color: #3A3A42; }
+.all dd { font-size: clamp(84px, 24vw, 112px); }
+.part dd { font-size: clamp(56px, 15vw, 72px); color: var(--p-red); }
+/* the strip is the whole count, the red end is its real share */
+.bar { height: 30px; background: var(--p-paper2) var(--p-grain); border-radius: 2px 5px 3px 4px; box-shadow: var(--p-sh1); }
+.bar i { display: block; height: 100%; background: var(--p-red); border-radius: 2px 0 0 4px; }
+@media (min-width: 900px) {
+  .side { grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: center; }
+  .side .figures { grid-template-columns: auto auto; justify-content: start; gap: 56px; align-items: end; }
+  .side .all dd { font-size: 148px; } .side .part dd { font-size: 84px; }
+  .side .figures dt { max-width: 230px; min-height: 5em; }
+  .scale .figures { grid-template-columns: 1.4fr 1fr; gap: 30px 60px; align-items: end; }
+  .scale .all dd { font-size: min(190px, 15.5vw); } .scale .part { grid-row: 1; grid-column: 2; } .scale .part dd { font-size: 104px; }
+  .scale .bar { grid-column: 1 / -1; height: 40px; }
+  .stack .figures { order: -1; grid-template-columns: 1fr auto; gap: 60px; align-items: end; }
+  .stack .all dd { font-size: min(232px, 17.5vw); } .stack .part dd { font-size: 92px; }
+  .stack .part dt { max-width: 270px; }
+  .stack .words { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; align-items: baseline; }
+  .stack .words .lead { margin-top: 0; } .stack .words .src { grid-column: 2; }
+}

@@ -1,0 +1,18 @@
+.row { display: grid; gap: 34px; }
+.mail { color: var(--p-ink); font-size: 17.5px; line-height: 1.64; }
+.mail > p { margin-top: 1em; text-wrap: pretty; }
+.top { margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--p-hair); display: grid; gap: 4px; font-size: 16px; line-height: 1.5; }
+.top > div { display: grid; grid-template-columns: 68px 1fr; gap: 10px; }
+.top dt { color: #6A6558; }
+.top dd { margin: 0; }
+.top b { font-weight: 600; }
+.services { margin-top: 30px; font-size: 16.5px; line-height: 1.6; }
+.center { max-width: 680px; margin: 0 auto; }
+.center .services { text-align: center; }
+@media (min-width: 640px) { .mail { padding: 38px 42px 40px !important; } }
+@media (min-width: 960px) {
+  .left, .right { gap: 80px; align-items: center; }
+  .right { grid-template-columns: 1fr 1.35fr; }
+  .left { grid-template-columns: 1.35fr 1fr; }
+  .left .head { order: 2; }
+}

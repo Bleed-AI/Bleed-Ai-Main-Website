@@ -79,7 +79,7 @@ export default function CardTray() {
       </div>
       <figcaption className={c.nav}>
         <button type="button" onClick={() => show(i === 0 ? LAST : i - 1)} aria-label="Card before"><Arrow back /></button>
-        <span aria-live="polite">Card {i + 1} of {CARDS.length}<span className="sr-only">: {CARDS[i].what}</span></span>
+        <span aria-live="polite">Real card {i + 1} of {CARDS.length}<span className="sr-only">: {CARDS[i].what}</span></span>
         <button type="button" onClick={next} aria-label="Next card"><Arrow /></button>
       </figcaption>
     </figure>

@@ -2,48 +2,143 @@
   "title": "Outbound for compliance",
   "on": "compliance",
   "buyers": "Compliance, risk and audit teams that already serve clients and want more of the right accounts.",
-  "sub": "For companies that sell to compliance, risk and audit teams. Their year runs on deadlines, so the date decides when we write and when we stay quiet.",
   "scene": "pad",
-  "moments": [
-    { "when": "90", "who": "Food manufacturer, 3 plants", "what": "They have read the new rule and found the gaps.", "to": "Chief compliance officer", "by": "Email", "line": "The new labelling rule applies in 90 days. Do you know yet which of your suppliers it touches?", "status": "Write now" },
-    { "when": "60", "who": "Hospital group, 5 sites", "what": "The audit has a date and they advertise for a risk lead.", "to": "Head of risk", "by": "LinkedIn", "line": "Saw you're looking for a risk lead. Who prepares the audit until that person starts?", "status": "Write now" },
-    { "when": "30", "who": "Medical device maker, 80 people", "what": "Whoever is going to help them is already in the building.", "to": "Nobody yet", "by": "", "line": "We hold this one, and write the week after the audit, when the list of findings is fresh.", "status": "Wait" }
+  "sub": "For companies that sell to compliance, risk and audit teams. Their year runs on deadlines, so the date decides when we write and when we stay quiet.",
+  "inTrade": [
+    "If you're the compliance adviser, your own buyers live by the same dates, and we write to them for you."
   ],
-  "cards": "Consultants, software makers and the risk team inside.",
-  "register": { "big":"6 a.m.","text":"By then the day's Federal Register, the US government's book of new rules, is online, Monday to Friday except federal holidays. A document that changes a rule has to say on which date the change starts.","counted":"From the US Government Publishing Office, read on 23 December 2026.","link":{"href":"https://www.govinfo.gov/app/collection/fr","label":"Open the Federal Register"}},
-  "segments": [
+  "seller": {
+    "say": "Say you make audit software.",
+    "from": "These emails come from Ines at Ashdown Audit Software."
+  },
+  "moments": [
     {
-      "name": "Compliance consultancies",
-      "when": "A new regulation lands, they win a client or they hire consultants.",
-      "signs": "Managing partner or practice lead",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Privacy advisers, 12 people", "what": "New rule in their market", "to": "Managing partner" },
-        { "who": "Food safety consultants, 30 people", "what": "Won a supermarket chain", "to": "Practice lead" },
-        { "who": "Export control advisers, 18 people", "what": "Hiring 3 consultants", "to": "Managing partner" }
+      "when": "90",
+      "who": "Food manufacturer, 3 plants",
+      "what": "The new labelling rule is out and covers all three.",
+      "to": "Quality director",
+      "by": "Email",
+      "status": "Write now",
+      "line": "The new labelling rule starts in 90 days and covers all three of your plants. We make software that keeps the evidence for it, so the auditor gets one link and your team keeps its evenings. The rule is already in our checklist. You can have that checklist now, whether or not we ever talk."
+    },
+    {
+      "when": "60",
+      "who": "Hospital group, 5 sites",
+      "what": "The audit has a date and they're hiring a risk lead.",
+      "to": "Head of risk",
+      "by": "LinkedIn",
+      "status": "Write now",
+      "line": "You're heading into an audit with an empty chair. I make audit software, and it does the chasing: each site gets asked for its documents and the late ones get asked again. I can show you with your own five sites in it. Twenty minutes, any day this week."
+    },
+    {
+      "when": "30",
+      "who": "Medical device maker, 80 people",
+      "what": "They're busy, and whoever helps them is already in the building.",
+      "to": "Nobody yet",
+      "status": "Wait",
+      "line": "We leave this one alone. A month before an audit is a bad time to change software, so the email goes out the week after, when the list of findings is on the desk."
+    }
+  ],
+  "second": "When we write for Ines, and when we don't.",
+  "planner": [
+    {
+      "who": "Advisers who get others ready",
+      "weeks": "16 to 12 weeks before",
+      "from": 16,
+      "until": 12,
+      "text": "Their own clients start asking as soon as the rule is out.",
+      "to": "Managing partner",
+      "by": [
+        "Email",
+        "LinkedIn"
       ]
     },
     {
-      "name": "RegTech and audit tools",
-      "when": "They launch a product, raise money or bring in a new head of sales.",
-      "signs": "VP of sales or founder",
-      "doors": ["Email", "LinkedIn", "Phone"],
-      "rows": [
-        { "who": "Identity check software, 40 people", "what": "Launched a second product", "to": "VP of sales" },
-        { "who": "Audit trail software, 16 people", "what": "Raised a Series A", "to": "Founder" },
-        { "who": "Policy training platform, 55 people", "what": "New head of sales", "to": "VP of sales" }
+      "who": "The risk team inside a company",
+      "weeks": "12 to 8 weeks before",
+      "from": 12,
+      "until": 8,
+      "text": "They've read it by now and know what is missing.",
+      "to": "Head of risk",
+      "by": [
+        "Email",
+        "Post"
       ]
     },
     {
-      "name": "In-house risk teams",
-      "when": "They have a new framework to adopt, an audit coming or a risk lead to hire.",
-      "signs": "Head of risk or chief compliance officer",
-      "doors": ["Email", "LinkedIn", "Post"],
-      "rows": [
-        { "who": "Food manufacturer, 3 plants", "what": "New framework to adopt", "to": "Chief compliance officer" },
-        { "who": "Hospital group, 5 sites", "what": "Audit in 60 days", "to": "Head of risk" },
-        { "who": "Regional airline, 900 people", "what": "Hiring a risk lead", "to": "Head of risk" }
+      "who": "Somebody new in the job",
+      "weeks": "8 to 6 weeks before",
+      "from": 8,
+      "until": 6,
+      "text": "They get two weeks to find their desk, then we write.",
+      "to": "New head of risk",
+      "by": [
+        "LinkedIn"
+      ]
+    },
+    {
+      "who": "Everybody",
+      "weeks": "the last 4 weeks",
+      "from": 4,
+      "until": 0,
+      "text": "Quiet. No emails from us until it is over.",
+      "to": "",
+      "by": [],
+      "quiet": true
+    },
+    {
+      "who": "Companies with findings",
+      "weeks": "the two weeks after",
+      "from": 0,
+      "until": -2,
+      "text": "The list is fresh, so we write again.",
+      "to": "Head of risk",
+      "by": [
+        "Email"
       ]
     }
-  ]
+  ],
+  "facts": [
+    [
+      "The dates are public. The Federal Register, the US government's book of new rules, is online by 6 a.m. from Monday to Friday, except on federal holidays. A document that changes a rule has to say on which date the change starts. ",
+      {
+        "label": "Open the Federal Register",
+        "href": "https://www.govinfo.gov/app/collection/fr"
+      }
+    ],
+    [
+      "If you would rather read a real thread than an example, there is one from October with a US cybersecurity company on the ",
+      {
+        "label": "email campaign page",
+        "href": "/services/email-campaign/"
+      },
+      "."
+    ]
+  ],
+  "email": {
+    "title": "The email Ruth gets.",
+    "from": "Ines, Ashdown Audit Software",
+    "to": "Ruth, head of risk at a hospital group",
+    "subject": "The audit on 12 March",
+    "body": [
+      "Hi Ruth,",
+      "Five hospitals with five ways of filing things, and an audit on 12 March. I used to do that job, so I can guess what your January looks like.",
+      "I'm with Fernhill now. Our software asks every site for the documents it owes you and keeps after the late ones.",
+      "I could load your five sites this week and show you on Friday what's missing. If it tells you nothing new, that's good news too.",
+      "Ines"
+    ],
+    "services": [
+      "This takes an ",
+      {
+        "label": "Email campaign",
+        "href": "/services/email-campaign/"
+      },
+      ", plus ",
+      {
+        "label": "LinkedIn outreach",
+        "href": "/services/linkedin-outreach/"
+      },
+      " for people who have just changed jobs."
+    ]
+  }
 }

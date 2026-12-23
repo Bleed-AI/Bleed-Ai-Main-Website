@@ -100,7 +100,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
   const company = from.company || siteName(f.website);
   const size = company.length > 34 ? t.small : company.length > 20 ? t.mid : "";
   const piece = picked < 0
-    ? <div className={t.blank}><p>Pick a piece and it lands here, with your name on it.</p></div>
+    ? <div className={t.blank}><div className={t.ghost} aria-hidden="true"><Piece i={0} company={company} name={f.name.trim()} /></div><p>Pick a piece and it lands here, with your name on it.</p></div>
     : <div key={picked} className={t.laid}><Piece i={picked} company={company} name={f.name.trim()} /></div>;
 
   if (state === "done") {

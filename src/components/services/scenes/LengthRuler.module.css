@@ -22,3 +22,5 @@
 .ticks button { width: 34px; min-height: 36px; padding: 0; background: none; border: 0; font: inherit; font-size: 15px; color: #6A6558; font-variant-numeric: tabular-nums; cursor: pointer; }
 .ticks button[data-on="true"] { color: var(--p-ink); font-weight: 700; }
 @media (max-width: 899px) { .side { order: -1; } .letter { min-height: 0; padding: 40px 22px 26px; } .letter { font-size: 15px; line-height: 1.62; } }
+/* on a phone the part that is cut off folds away to two lines */
+@media (max-width: 640px) { .para[data-off="true"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } }
