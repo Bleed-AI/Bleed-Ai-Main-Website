@@ -116,4 +116,5 @@
 /* the report */
 .hm-report { padding: 24px 22px 22px; } .hm-report-t { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; letter-spacing: -.01em; } .hm-report-k { margin-top: 16px; font-size: 14px; color: #6A6558; } .hm-report ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; } .hm-report li { display: grid; grid-template-columns: 1fr auto; font-size: 15px; } .hm-report li b { font-weight: 600; } .hm-report li i { grid-column: 1 / -1; height: 11px; margin-top: 5px; background: #17171A; border-radius: 1px 2px 1px 2px; } .hm-report li:first-child i { background: var(--p-red); } .hm-report-n { margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed #D9D3C5; font-size: 15px; line-height: 1.45; }
 @media (min-width: 1024px) { .hm-how { grid-template-columns: minmax(0, 1.1fr) 262px minmax(0, .95fr); align-items: start; } .hm-how-l { padding-top: 8px; } .hm-report { margin-top: 84px; } }
-@media (max-width: 1023px) { .hero-hand { width: 124px; } }
+/* small and without its shadow on phones: the headline has to stay the largest thing the browser paints */
+@media (max-width: 1023px) { .hero-hand { width: 108px; filter: none; } }
