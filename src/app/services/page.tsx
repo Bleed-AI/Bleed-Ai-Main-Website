@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
+import ServicesIndex from "@/components/services/index-page/ServicesIndex";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import SlotIndex from "@/components/slot-page/SlotIndex";
 
 export const metadata: Metadata = buildMeta({
   title: "Every service",
@@ -11,12 +9,6 @@ export const metadata: Metadata = buildMeta({
   noindex: false,
 });
 
-export default function ServicesIndexPage() {
-  return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
-      <SlotIndex />
-      <Footer />
-    </main>
-  );
+export default function Page() {
+  return <ServicesIndex />;
 }
