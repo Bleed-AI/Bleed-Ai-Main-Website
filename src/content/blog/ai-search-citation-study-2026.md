@@ -1,7 +1,7 @@
 ---
 title: "Who Does AI Name? We Asked ChatGPT and Three Others Which Agency to Hire, 400 Times"
 excerpt: "20 questions a small company asks before it hires outside help, put to ChatGPT, Claude, Perplexity and Google from November to December 2026. No agency gets named for everything. A few get named for one job in 13 to 18 answers out of 20."
-metaTitle: "Which Agencies Does ChatGPT Recommend? 400 Answers (2026)"
+metaTitle: "Which Agencies Do ChatGPT and 3 Other AIs Recommend? (2026)"
 metaDescription: "We put 20 agency questions to four AI assistants, 400 answers in all. No agency is named for everything, but one is named for a single job 18 times in 20."
 keywords:
   - ai search study
@@ -19,7 +19,7 @@ faqs:
   - question: "Which agency do AI assistants recommend most for B2B?"
     answer: "It depends on the job. In 400 answers from ChatGPT, Claude, Perplexity and Google's Gemini between 3 November and 7 December 2026, Omniscient Digital was in 18 of 20 answers about SEO articles, Cleverly in 15 of 20 about LinkedIn outreach, Windmill Growth in 14 of 20 about LinkedIn ghostwriting and Belkins in 13 of 20 about cold email for a small software company. Across all 20 questions the most recommended was Cleverly, in 65 of 400."
   - question: "Does ChatGPT cite Reddit?"
-    answer: "It didn't for these questions. Across 60 ChatGPT answers in November and December 2026, its search returned 2,629 results and 710 of them (27%) were Reddit pages. It gave 204 links in the answers and none went to Reddit. The text may still have influenced what it wrote."
+    answer: "It didn't for these questions. Across 60 ChatGPT answers in November and December 2026, asked through developer access and not the app, its search returned 2,629 results and 710 of them (27%) were Reddit pages. It gave 204 links in the answers and none went to Reddit. The text may still have influenced what it wrote."
   - question: "Do AI assistants give the same answer twice?"
     answer: "Rarely, for questions like these. In December 2026 we asked 20 questions three times on each of four assistants. In 75 of those 80 combinations somebody was recommended, and not one of the 75 gave the same list all three times. 645 of the 962 names (67%) came up in only one of the three."
   - question: "How many pages does ChatGPT link to in an answer?"
@@ -105,7 +105,7 @@ Across the 60 answers ChatGPT gave us in the same three rounds (through develope
 
 What it did link to was spread very thin, 204 links to 148 different sites. The most linked was sales.co, an agency's own site, with nine.
 
-I can't tell you that Reddit makes no difference, because the model may take something from a page it doesn't link. [Ahrefs looked at 1.4 million ChatGPT prompts](https://ahrefs.com/blog/why-chatgpt-cites-pages/) in the app itself, and it points the same way: over 16 million results came in from Reddit, and 1.93% of them were cited. I'd answer people on Reddit because they asked a question. I wouldn't pay anyone to do it for ChatGPT's sake.
+I can't tell you that Reddit makes no difference, because the model may take something from a page it doesn't link. [Ahrefs looked at 1.4 million ChatGPT prompts](https://ahrefs.com/blog/why-chatgpt-cites-pages/) in the app itself, and it points the same way: over 16 million results came in from Reddit, and 1.93% of them were cited. We've since gone through the rest of that pile, [what ChatGPT pulls up and what it shows](/blog/what-sources-does-chatgpt-use/). I'd answer people on Reddit because they asked a question. I wouldn't pay anyone to do it for ChatGPT's sake.
 
 An earlier version of this page called all 908 results from the first round "citations". They were pages its search returned. The number it linked was 72. We've also taken out a table that sorted the sources by kind of page, because we couldn't repeat the sorting and get the same result.
 
@@ -123,7 +123,7 @@ So if you typed your question into ChatGPT once and didn't see your company, or 
 
 1. **Pick the one job you want to be named for.** Look for it in the first table. If it's at the top, go narrower, with a trade or a city in it. This isn't only about agencies: put a trade into a question about CRMs and [a small specialist beats the giants](/blog/how-small-companies-get-recommended-by-chatgpt/).
 2. **Say it plainly on your own page,** with the price and who it's for. The site ChatGPT linked to most in this study was an agency's own, with nine links of the 204.
-3. **Get other people to write it.** A [University of Toronto paper](https://arxiv.org/abs/2610.15033) looked at small software vendors. When ChatGPT cited somebody else's page that named one, the odds of the answer naming them were about 40 times higher.
+3. **Get other people to write it.** A [University of Toronto paper](https://arxiv.org/abs/2610.15033) looked at small software vendors. When ChatGPT cited somebody else's page that named one, the odds of the answer naming them were about 40 times higher. That shows the two go together, not that one causes the other, but it's the best lead there is.
 4. **Make sure they can open your site.** [This free check](/blog/does-chatgpt-read-your-website/) takes a minute.
 
 Then [run the check on your own company](/blog/does-chatgpt-recommend-your-company/), more than once.
