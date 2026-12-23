@@ -44,6 +44,7 @@ export default async function BoardPage({ params }: { params: Promise<{ category
   const { category } = await params;
   const b = load(category);
   if (!b) notFound();
+  const leaders = b.providers.filter((p) => p.total === b.providers[0].total).map((p) => p.name);
 
   return (
     <main className="relative min-h-screen overflow-x-clip">
@@ -55,7 +56,7 @@ export default async function BoardPage({ params }: { params: Promise<{ category
         <p className={`mt-4 ${P}`}>{b.description}</p>
 
         <div className={`mt-8 grid grid-cols-3 gap-px overflow-hidden ${BOX}`}>
-          {[[String(b.answers), `answers over ${b.days.length} days`], [`${b.providers[0].total}`, `answers named ${b.providers[0].name}, at the top`], [`${b.sources.readAList} of ${b.sources.answersWithSources}`, 'answers with sources had a best-of list among them']].map(([n, label]) => (
+          {[[String(b.answers), `answers over ${b.days.length} days`], [`${b.providers[0].total}`, `answers named ${leaders.join(", and as many named ")}`], [`${b.sources.readAList} of ${b.sources.answersWithSources}`, 'answers with sources had a best-of list among them']].map(([n, label]) => (
             <div key={label} className="p-3 sm:p-5">
               <div className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">{n}</div>
               <div className="mt-1 text-xs leading-snug text-[var(--text-muted)]">{label}</div>
