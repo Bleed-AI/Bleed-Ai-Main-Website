@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { generateMetadata as buildMeta } from '@/lib/seo';
 import { getAllPostSlugs, getPost, getRelatedPosts } from '@/lib/blog';
-import { DEFINING_SENTENCE, FACT_SENTENCE } from '@/lib/brand';
+import { DEFINING_SENTENCE } from '@/lib/brand';
 import Navigation from '@/components/Navigation';
 import BackgroundOrbs from '@/components/BackgroundOrbs';
 import Footer from '@/components/Footer';
@@ -255,7 +255,7 @@ export default async function BlogPostPage({
                     </div>
                   </div>
                   <p className="mt-5 text-[15px] leading-relaxed text-[var(--text-primary)]">{DEFINING_SENTENCE}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{FACT_SENTENCE}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month.</p>
                 </aside>
 
                 {/* End-of-article CTA */}
