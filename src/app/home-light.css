@@ -254,9 +254,10 @@ body:has(.bai-light) .bai-bg, body:has(.bai-light) .cursor-glow { display: none;
 .r-row { display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px 12px; border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); }
 .r-tag { font-size: 10px; font-weight: 600; color: #fff; background: #0E0E10; padding: 3px 8px; border-radius: 3px; }
 /* 5 bigger section motion + scroll snap (proximity only, never mandatory; off for reduced motion) */
-html:has(.bai-light) { scroll-snap-type: y proximity; scroll-padding-top: 58px; }
 .bai-light .snap { scroll-snap-align: start; }
-@media (prefers-reduced-motion: reduce) { html:has(.bai-light) { scroll-snap-type: none; } }
+html:has(.bai-light) { scroll-padding-top: 74px; }
+/* gentle section snap, homepage only (class home-snap); off for reduced motion */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) { html:has(.home-snap) { scroll-snap-type: y proximity; } }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .rv { transform: translateY(40px) scale(.98); transition: opacity .6s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--d, 0ms); }
   .rv.in { transform: none; }
@@ -343,7 +344,6 @@ html:has(.bai-light) { scroll-snap-type: y proximity; scroll-padding-top: 58px; 
 .proof-light :is(.sec-h2, .sec-sub, .sec-label, .wall-label) { text-align: center; margin-left: auto; margin-right: auto; }
 .proof-light .email-label-row { justify-content: center !important; }
 .founder-bio { max-width: 60ch; }
-body:has(.bai-light) footer { --bg-secondary: #F4F1EA; --text-primary: #0E0E10; --text-secondary: #5B5B66; background: #F4F1EA; color: #0E0E10; }
 @media (max-width: 767px) {
   .proof-light .testi-grid { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; padding: 0 20px 8px; -webkit-overflow-scrolling: touch; }
   .proof-light .testi-grid > * { flex: 0 0 84%; scroll-snap-align: center; }
@@ -390,12 +390,6 @@ body:has(.bai-light) footer { --bg-secondary: #F4F1EA; --text-primary: #0E0E10; 
   .tile p { font-size: 14px; }
 }
 
-/* footer on the paper homepage: ink and grey text on the paper background (Footer.tsx hard-codes white text, so override here, homepage only) */
-body:has(.bai-light) footer { --border-color: #D9D4C8; --border: #D9D4C8; }
-body:has(.bai-light) footer [class*="text-white"] { color: #3F3F48; }
-body:has(.bai-light) footer [class*="text-white/55"] { color: #5B5B66; }
-body:has(.bai-light) footer h4, body:has(.bai-light) footer .font-display { color: #0E0E10; }
-body:has(.bai-light) footer a:hover { color: #B1130F; }
 
 /* gift icon: lid lifts 2px once when the price card enters view; still under reduced motion */
 .gift-lid { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -438,7 +432,6 @@ body:has(.bai-light) footer a:hover { color: #B1130F; }
 .camp-shot { aspect-ratio: 16 / 10; overflow: hidden; }
 .camp-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 /* paper footer wrapper: no dark band above it */
-body:has(.bai-light) .bai:not(.bai-light) { padding-top: 0; background: #F4F1EA; }
 /* gift line */
 .gift-line { flex-wrap: nowrap; }
 /* founder: LinkedIn button under the paragraph */
@@ -453,10 +446,7 @@ body:has(.bai-light) .bai:not(.bai-light) { padding-top: 0; background: #F4F1EA;
   #final-cta { padding-top: 64px; padding-bottom: 56px; }
   #faq { padding-top: 56px; padding-bottom: 56px; }
   .faq-toggle { min-height: 44px; }
-  footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .hl-link { display: inline-flex; align-items: center; min-height: 44px; }
-  nav a[data-penn-cta] { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; padding-left: 14px; padding-right: 14px; }
-  nav button[aria-label="Toggle menu"] { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .bai-light .camp-track, .bai-light .email-track, .bai-light .wall-track { margin-left: 16px; }
   .bai-light :is(.camp-marquee, .email-marquee, .wall-marquee) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 92%, transparent); }
 }
@@ -505,7 +495,6 @@ body:has(.bai-light) .bai:not(.bai-light) { padding-top: 0; background: #F4F1EA;
   #results-section { padding-top: var(--g); }
 }
 /* footer: hairline, not a heavy rule */
-body:has(.bai-light) footer { border-top: 1px solid #D9D5CC; }
 /* one left edge: header, content grid, founder all on the 1088px content box */
 .bai-light .sec-inner { max-width: 1088px; }
 

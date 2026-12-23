@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import Preloader from "@/components/Preloader";
-import NavigationProgress from "@/components/NavigationProgress";
-import CursorGlow from "@/components/CursorGlow";
 import StartModal from "@/components/start/StartModal";
 import { generateMetadata, organizationSchema, viewport as defaultViewport } from "@/lib/seo";
 import { BRAND_DESCRIPTION } from "@/lib/brand";
@@ -30,13 +28,8 @@ export const metadata: Metadata = generateMetadata({
   ],
 });
 
-// Script to set theme before hydration to prevent flash
-const themeScript = `
-  (function() {
-    const theme = localStorage.getItem('bleedai-theme') || 'dark';
-    document.documentElement.classList.add(theme);
-  })();
-`;
+// One face for the whole site, served from our own domain (no outside font request, no layout jump).
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: "variable" });
 
 export default function RootLayout({
   children,
@@ -44,10 +37,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-
         {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-EV5EF53JYP"></script>
         <script
@@ -74,27 +65,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
 
-        {/* Clash Display (display face) from the Fontshare API, the delivery the ITF Free Font License names. */}
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
-
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2" />
         <link rel="shortcut icon" href="/favicon.png?v=2" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
       </head>
-      <body className="antialiased bg-white dark:bg-[#050508] text-black dark:text-white transition-colors" suppressHydrationWarning>
+      <body className="bg-white text-[#0E0E10] antialiased" suppressHydrationWarning>
         <ThemeProvider>
-          {/* Site-wide fixed glow layer + cursor glow (uniform bg across every page) */}
-          <div className="bai-bg" aria-hidden="true">
-            <div className="bai-orb1" />
-            <div className="bai-orb2" />
-            <div className="bai-orb3" />
-          </div>
-          <CursorGlow />
-          <Preloader />
-          <NavigationProgress />
           {children}
           <StartModal />
           {/* PopupNotifications retired 2026-10-30: it sold the Sprint with "Limited Spots" (slot model rules). */}

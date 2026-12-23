@@ -3,179 +3,167 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { OUTCOMES, TRIAL } from "@/lib/slots";
+import { OUTCOMES, SLOTS, TRIAL } from "@/lib/slots";
 
-// Nav (2026-10-30): packages menu, pricing, results, free first build CTA. The ROI calculator lives on /outbound only (Taha).
-// The Sprint link is retired; its successor (Outbound Specialist) lives on /outbound.
-
-function trialHrefFor(pathname: string | null): string {
-  // Carry the outcome page the visitor came from so /trial can preselect it.
+/**
+ * The one header, on paper, for every page (23 Dec 2026). What we do opens a menu of the four outcome pages plus the full
+ * list of services; then pricing, results, articles and the free build. The menu opens on hover and on click or Enter,
+ * closes on Escape, on a click outside and when focus leaves it. On a phone it is a full sheet.
+ */
+function freeBuildHref(pathname: string | null): string {
+  // Carry the outcome page the visitor came from so /free-build/ can preselect it.
   const hit = OUTCOMES.find((o) => pathname?.startsWith(o.href.replace(/\/$/, "")));
   return hit ? `${TRIAL.href}?outcome=${hit.id}` : TRIAL.href;
 }
 
-// light: the 2026-12-22 white homepage preview passes it; every other page keeps the dark nav.
-export default function Navigation({ light = false }: { light?: boolean } = {}) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+const LINKS = [
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/#results-section", label: "Results" },
+  { href: "/blog/", label: "Articles" },
+  { href: "/about/", label: "About" },
+];
+
+// `light` is accepted so older pages keep compiling; there is only the paper header now.
+export default function Navigation(_props: { light?: boolean } = {}) {
+  const [drawer, setDrawer] = useState(false);
+  const [menu, setMenu] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wrap = useRef<HTMLDivElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const burger = useRef<HTMLButtonElement | null>(null);
   const pathname = usePathname();
-  const trialHref = trialHrefFor(pathname);
+  const cta = freeBuildHref(pathname);
+  const here = (href: string) => (!href.includes("#") && pathname?.startsWith(href.replace(/\/$/, "")) ? ("page" as const) : undefined);
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    document.body.style.overflow = drawer ? "hidden" : "";
+    if (drawer) drawerRef.current?.querySelector<HTMLElement>("a,button")?.focus();
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileMenuOpen]);
+  }, [drawer]);
 
-  const openServices = () => {
+  useEffect(() => {
+    if (!menu && !drawer) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        if (drawer) {
+          setDrawer(false);
+          burger.current?.focus();
+        }
+      }
+      if (e.key === "Tab" && drawer && drawerRef.current) {
+        const f = Array.from(drawerRef.current.querySelectorAll<HTMLElement>("a,button"));
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    const onDown = (e: PointerEvent) => {
+      if (menu && wrap.current && !wrap.current.contains(e.target as Node)) setMenu(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [menu, drawer]);
+
+  const open = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    setServicesOpen(true);
+    setMenu(true);
   };
-  const closeServicesSoon = () => {
-    closeTimer.current = setTimeout(() => setServicesOpen(false), 160);
+  const closeSoon = () => {
+    closeTimer.current = setTimeout(() => setMenu(false), 180);
   };
-
-  const linkCls =
-    "text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-300";
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 transition-all duration-500 ${mobileMenuOpen ? "z-[9990]" : "z-50"}`}>
-        <div className={`border-b border-[var(--border-color)] backdrop-blur-xl ${light ? "bg-white/90" : "bg-[#07070d]/90"}`}>
-          <div className={light ? "max-w-6xl mx-auto px-5 sm:px-8" : "max-w-7xl mx-auto px-6 lg:px-8"}>
-            <div className="h-14 sm:h-[58px] flex justify-between items-center">
-              <a href="/" className="relative group">
-                <Image
-                  src={light ? "/images/bleed-ai-logo-ink.svg" : "/images/bleed-ai-logo.svg"}
-                  alt="BleedAI"
-                  width={160}
-                  height={48}
-                  className="h-8 sm:h-9 lg:h-11 w-auto transition-transform duration-300 group-hover:scale-105"
-                />
-              </a>
+      <header className="pp-nav">
+        <div className="pp-in flex h-[58px] items-center justify-between">
+          <a href="/" aria-label="BleedAI, home" className="flex min-h-[44px] items-center">
+            <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={140} height={48} className="h-9 w-auto" priority />
+          </a>
 
-              {/* Desktop */}
-              <div className="hidden lg:flex items-center gap-7">
-                <div className="relative" onMouseEnter={openServices} onMouseLeave={closeServicesSoon}>
-                  <button
-                    type="button"
-                    className={`${linkCls} inline-flex items-center gap-1`}
-                    aria-expanded={servicesOpen}
-                    onClick={() => setServicesOpen((v) => !v)}
-                  >
-                    Packages
-                    <svg className={`w-3.5 h-3.5 transition-transform ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-                  {servicesOpen && (
-                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[440px]">
-                      <div className={light ? "rounded-2xl border border-[#ECECEF] bg-white p-2 shadow-[0_18px_40px_rgba(14,14,16,0.12)]" : "rounded-2xl border border-[#2a2a3e] bg-[#0d0d16]/95 backdrop-blur-xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.55)]"}>
-                        {OUTCOMES.map((o) => (
-                          <a key={o.id} href={o.href} className={`flex flex-col gap-0.5 rounded-xl px-4 py-3 transition-colors ${light ? "hover:bg-[#F6F6F8]" : "hover:bg-white/[0.04]"}`}>
-                            <span className={`text-[14px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}</span>
-                            <span className={`text-[12.5px] leading-snug ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.name}: {o.summary}</span>
-                          </a>
-                        ))}
-                        <a href="/pricing/#builder" className={`mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t ${light ? "border-[#ECECEF] hover:bg-[#F6F6F8]" : "border-white/5 hover:bg-white/[0.04]"}`}>
-                          <span className={`text-[13px] font-semibold ${light ? "text-[#C4161C]" : "text-[#ff6b67]"}`}>Build your own from services</span>
-                          <span className={light ? "text-[#C4161C]" : "text-[#ff6b67]"}>&rarr;</span>
-                        </a>
-                      </div>
-                    </div>
-                  )}
-                </div>
-                <a href="/pricing/" className={linkCls}>Pricing</a>
-                <a href="/#results-section" className={linkCls}>Results</a>
-                <a
-                  href={trialHref}
-                  data-penn-cta=""
-                  className={`group relative px-5 py-2.5 text-white rounded-full text-sm font-semibold overflow-hidden transition-all duration-300 ${light ? "bg-[#C4161C] hover:bg-[#a31217]" : "bg-[#B1130F] btn-glow"}`}
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    <span>{TRIAL.short}</span>
-                    <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </span>
-                </a>
-              </div>
-
-              {/* Mobile */}
-              <div className="flex lg:hidden items-center gap-2 sm:gap-3">
-                <a
-                  href={trialHref}
-                  data-penn-cta=""
-                  className={`px-3 sm:px-4 py-1.5 sm:py-2 text-white rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap ${light ? "bg-[#C4161C]" : "bg-[#B1130F] btn-glow"}`}
-                >
-                  {TRIAL.short}
-                </a>
-                <button
-                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="text-[var(--text-primary)] p-1.5 sm:p-2 -mr-1"
-                  aria-label="Toggle menu"
-                >
-                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    {mobileMenuOpen ? (
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    ) : (
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    )}
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
-      <div className="h-14 sm:h-[58px]" aria-hidden="true" />
-
-      {mobileMenuOpen && (
-        <>
-          <div className={`fixed inset-0 backdrop-blur-sm z-[9990] lg:hidden ${light ? "bg-black/30" : "bg-black/70"}`} onClick={() => setMobileMenuOpen(false)} />
-          <div className={`fixed top-0 right-0 bottom-0 w-full sm:w-[400px] border-l border-[var(--border-color)] z-[9991] lg:hidden overflow-y-auto shadow-2xl h-screen ${light ? "bg-white" : "bg-[#0d0d16]"}`}>
-            <div className="p-6 sm:p-8 min-h-full flex flex-col">
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className={`absolute top-5 right-5 text-[var(--text-secondary)] p-2 rounded-lg ${light ? "hover:text-[#0E0E10]" : "hover:text-white"}`}
-                aria-label="Close menu"
-              >
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+            <div
+              ref={wrap}
+              className="relative"
+              onPointerEnter={(e) => e.pointerType === "mouse" && open()}
+              onPointerLeave={(e) => e.pointerType === "mouse" && closeSoon()}
+              onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setMenu(false)}
+            >
+              <button type="button" className="pp-nav-link" aria-expanded={menu} aria-controls="nav-what" onClick={(e) => (e.detail === 0 || !menu ? setMenu((m) => !m) : null)}>
+                What we do
+                <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ rotate: menu ? "180deg" : "0deg", transition: "rotate .2s" }}>
+                  <path d="M4 7.2C6 9.4 8 11.4 10.1 13.4 12 11.3 14 9.3 16.2 7.1" />
                 </svg>
               </button>
-              <nav className="mt-14 flex flex-col gap-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#505570] mb-2">Packages</p>
-                {OUTCOMES.map((o) => (
-                  <a key={o.id} href={o.href} onClick={() => setMobileMenuOpen(false)} className={`rounded-xl px-3 py-3 ${light ? "hover:bg-[#F6F6F8]" : "hover:bg-white/[0.04]"}`}>
-                    <span className={`block text-[16px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}</span>
-                    <span className={`block text-[13px] ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.name}</span>
-                  </a>
-                ))}
-                <div className={`my-4 h-px ${light ? "bg-[#ECECEF]" : "bg-white/5"}`} />
-                {[
-                  ["/pricing/", "Pricing"],
-                  ["/pricing/#builder", "Build your own from services"],
-                  ["/#results-section", "Results"],
-                ].map(([href, label]) => (
-                  <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-3 text-[16px] font-semibold ${light ? "text-[#0E0E10] hover:text-[#C4161C]" : "text-white hover:text-[#ff6b67]"}`}>
-                    {label}
-                  </a>
-                ))}
-                <a
-                  href={trialHref}
-                  data-penn-cta=""
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`mt-6 flex items-center justify-center gap-2 w-full px-6 py-4 text-white rounded-full font-bold text-base ${light ? "bg-[#C4161C]" : "bg-[#B1130F] btn-glow"}`}
-                >
-                  {TRIAL.label} &rarr;
+              <div id="nav-what" className="pp-menu" hidden={!menu}>
+                <div className="grid grid-cols-2 gap-1">
+                  {OUTCOMES.map((o) => (
+                    <a key={o.id} href={o.href} className="pp-menu-item">
+                      <b>{o.title}</b>
+                      <span>{o.summary}</span>
+                    </a>
+                  ))}
+                </div>
+                <a href="/services/" className="pp-menu-item mt-1 border-t border-[#E4E0D7]">
+                  <b>All {SLOTS.length} services</b>
+                  <span>Everything the team can run for you, and what arrives each month.</span>
                 </a>
-              </nav>
+              </div>
             </div>
+            {LINKS.map((l) => (
+              <a key={l.href} href={l.href} className="pp-nav-link" aria-current={here(l.href)}>
+                {l.label}
+              </a>
+            ))}
+            <a href={cta} data-penn-cta="" className="pp-btn is-small">
+              {TRIAL.short}
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <a href={cta} data-penn-cta="" className="pp-btn is-small" style={{ paddingLeft: 14, paddingRight: 14, fontSize: 14 }}>
+              {TRIAL.short}
+            </a>
+            <button ref={burger} type="button" onClick={() => setDrawer(true)} className="-mr-2 grid h-11 w-11 place-items-center" aria-label="Open menu" aria-expanded={drawer}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+                <path d="M3.6 7.2C9 6.6 15 7.4 20.4 7M3.5 12.2C9 11.7 15 12.5 20.3 12M3.7 17.1C9 16.7 15 17.4 20.4 17" />
+              </svg>
+            </button>
           </div>
-        </>
+        </div>
+      </header>
+      <div className="h-[58px]" aria-hidden="true" />
+
+      {drawer && (
+        <div ref={drawerRef} className="pp-drawer lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <button type="button" onClick={() => { setDrawer(false); burger.current?.focus(); }} className="absolute right-3 top-2 grid h-11 w-11 place-items-center" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+              <path d="M5.2 5.4C10 9.8 14.4 14.2 18.9 18.7M18.7 5.2C14.2 9.9 9.8 14.3 5.3 18.8" />
+            </svg>
+          </button>
+          <nav aria-label="Menu">
+            {OUTCOMES.map((o) => (
+              <a key={o.id} href={o.href} className="pp-dl" onClick={() => setDrawer(false)}>
+                {o.title}
+                <span>{o.name}</span>
+              </a>
+            ))}
+            {[{ href: "/services/", label: `All ${SLOTS.length} services` }, ...LINKS].map((l) => (
+              <a key={l.href} href={l.href} className="pp-dl" onClick={() => setDrawer(false)}>
+                {l.label}
+              </a>
+            ))}
+            <a href={cta} data-penn-cta="" className="pp-btn mt-7 w-full" onClick={() => setDrawer(false)}>
+              {TRIAL.label}
+            </a>
+          </nav>
+        </div>
       )}
     </>
   );

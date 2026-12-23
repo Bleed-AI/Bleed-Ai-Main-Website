@@ -1,6 +1,6 @@
 import SiteFooter from "./SiteFooter";
 
-/** Homepage footer (paper). Same layout as the shared dark footer on every other page: see SiteFooter.tsx. */
+/** Kept so every page that imports Footer or FooterCompact gets the one paper footer. */
 export default function FooterCompact() {
   return <SiteFooter />;
 }
