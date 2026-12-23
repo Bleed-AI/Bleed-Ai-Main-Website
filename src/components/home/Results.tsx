@@ -7,19 +7,17 @@ import hills from "./hills.json";
  * opens under it. Numbers are the ones on those dashboards, nothing else.
  */
 const CAMPAIGNS = [
-  { k: "saas", big: "529", what: "interested replies", who: "A software company offering a free trial", from: "11,436 people emailed, 952 replied (8.32%), and 55.57% of those replies were positive.", when: "Middle of March to late April", img: "/images/saas-signup-trial-offer.png", w: 1507, h: 667, alt: "SaaS Signup Trial Offer campaign dashboard" },
-  { k: "events", big: "102", what: "interested replies", who: "Tickets for a paid conference", from: "17,181 people emailed. 65.8% of the replies were positive.", when: "Two weeks in December", img: "/images/onezerotwo-oppurtunity-snaps.png", w: 1558, h: 874, alt: "Paid Events Tickets Offer campaign dashboard" },
+  { k: "saas", big: "529", what: "interested replies", who: "A software company offering a free trial", from: "952 of 11,436 people wrote back (8.32%), and 55.57% of those replies were positive.", when: "Middle of March to late April", img: "/images/saas-signup-trial-offer.png", w: 1507, h: 667, alt: "SaaS Signup Trial Offer campaign dashboard" },
+  { k: "events", big: "102", what: "interested replies", who: "Tickets for a paid conference", from: "65.8% of the replies were positive, from 17,181 people written to.", when: "Two weeks in December", img: "/images/onezerotwo-oppurtunity-snaps.png", w: 1558, h: 874, alt: "Paid Events Tickets Offer campaign dashboard" },
   { k: "video", big: "43", what: "replies from 423 people", who: "A video production studio selling to software companies", from: "A small, careful list. One in ten people wrote back (10.17%).", when: "The second half of April", img: "/images/video-production-camp.png", w: 1511, h: 505, alt: "SaaS / Tech: Video Production campaign dashboard" },
-  { k: "agency", big: "16", what: "interested replies", who: "An offer for marketing agencies", from: "1,572 people emailed in one month. 43.2% of the replies were positive.", when: "September", img: "/images/sixteen-oppurtunity-snapshot.png", w: 1558, h: 874, alt: "Marketing Agency campaign dashboard" },
+  { k: "agency", big: "16", what: "interested replies", who: "An offer for marketing agencies", from: "43.2% of the replies were positive, from 1,572 people in one month.", when: "September", img: "/images/sixteen-oppurtunity-snapshot.png", w: 1558, h: 874, alt: "Marketing Agency campaign dashboard" },
 ];
 type Note = { pre?: string; hl: string; post?: string; name: string; co: string; img?: string; photo?: boolean };
 const NOTES: Note[] = [
-  { hl: "1st confirmed ticket sale through you!", name: "Martijn Versteeg", co: "Group Effort" },
   { pre: "Great job on the emails boss. I have a ", hl: "letter of intent coming from a big player!", name: "John Speights", co: "JAMS Media" },
   { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", img: "/hunter-owens.jpg", photo: true },
   { hl: "Excited about the stats!", post: " Now it's about converting them to paid users.", name: "Jayanthi Raja", co: "Rebus AI" },
   { pre: "Generated ", hl: "a lot of great leads", post: " with a very targeted list. Excellent work.", name: "Client review", co: "On Upwork", img: "/images/upwork-icon.svg" },
-  { pre: "Strong understanding of cold email infrastructure, copy rotation, and best practices. ", hl: "Responds quickly", post: ", stays highly knowledgeable.", name: "Client review", co: "On Upwork", img: "/images/upwork-icon.svg" },
 ];
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
 
@@ -53,8 +51,8 @@ export default function Results() {
         <TornEdge tone="paper" seed={22} />
         <div className="pp-in">
           <div className="pp-head rv">
-            <h2 className="pp-h2">We don&apos;t hope for replies. We engineer them.</h2>
-            <p className="pp-sub">Four campaigns we ran, counted in the sending dashboard. Each red hill is that campaign&apos;s own sending curve, cut out of paper.</p>
+            <h2 className="pp-h2">Four campaigns, counted.</h2>
+            <p className="pp-sub">What came back when we wrote to buyers first. Each red hill is that campaign&apos;s own sending curve.</p>
           </div>
           <div className="hm-camps">
             {CAMPAIGNS.map((c, i) => (

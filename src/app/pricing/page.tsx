@@ -24,15 +24,15 @@ const MONTH: [string, string][] = [
 ];
 
 const WHAT = [
-  { t: "Get found", b: "Articles that answer what your buyers ask, and your name on the lists, directories and review pages that Google and AI assistants read." },
-  { t: "Get known", b: "Your founder in the feed every week. Researched posts, in their own words, seen by a network that is made of buyers." },
-  { t: "Get in touch", b: "Email and LinkedIn messages to the buyers you pick, at the moment they have a reason to care. We handle the replies and hand you the ones who want to talk." },
+  { t: "Named by AI and Google", b: "Articles that answer what your buyers ask, and your name on the lists, directories and review pages that Google and AI assistants read." },
+  { t: "A founder people recognise", b: "Your founder in the feed every week. Researched posts, in their own words, seen by a network that is made of buyers." },
+  { t: "Messages to the buyers you pick", b: "Email and LinkedIn messages to the buyers you pick, at the moment they have a reason to care. We handle the replies and hand you the ones who want to talk." },
 ];
 
 const SIZES = [
-  { t: "One market", p: <>From {FROM} <small>a month</small></>, b: "Everything on the receipt above, aimed at one kind of buyer.", l: ["Found, known and in touch, all three", "A report and a call every month", "Change the mix any month, same price"], main: true },
-  { t: "More going at once", p: <>Up to $4,000 <small>a month</small></>, b: "For when one part clearly works and you want more of it.", l: ["A second market, or double the articles or outreach", "Video and a tool on your site can join in", "You only move up when the report says it is worth it"] },
-  { t: "Heavy outbound", p: <>Priced with you</>, b: "Several markets at once, with constant tests and a list built for every account.", l: ["For outbound that already works", "Built around your numbers, on a call"] },
+  { t: "One market", p: <>From {FROM} <small>a month</small></>, b: "Everything on the receipt above, aimed at one kind of buyer.", l: ["All three jobs from the start", "A report and a call every month", "Change the mix any month, same price"], go: ["/free-build/", "Start with a free build"] },
+  { t: "More going at once", p: <>Up to $4,000 <small>a month</small></>, b: "For when one part clearly works and you want more of it.", l: ["A second market, or double the articles or outreach", "Video and a tool on your site can join in", "You only move up when the report says it is worth it"], go: ["/book-call/", "Talk it through"] },
+  { t: "Heavy outbound", p: <>Priced with you</>, b: "Several markets at once, with constant tests and a list built for every account.", l: ["For outbound that already works", "Built around your numbers, on a call"], go: ["/book-call/", "Ask for a price"] },
 ];
 
 const QUESTIONS: QA[] = [
@@ -78,7 +78,7 @@ export default function PricingPage() {
     <PaperShell>
       <PageHero
         title={<>One team, one plan, from {FROM} a month.</>}
-        sub="All of it aims at one thing: being the name your buyers and AI assistants bring up. We build you something free first, so you see the work before you pay for any."
+        sub="All of it aims at one thing: being the name your buyers and AI assistants bring up. We build you something free first, so you see the work before you pay for any. After that it is month to month."
         actions={<><FreeBuildBtn /><TextLink href="/book-call/">Book a call</TextLink></>}
         art={<Receipt />}
       />
@@ -104,13 +104,14 @@ export default function PricingPage() {
                 <p className="pl-price">{s.p}</p>
                 <p className="pl-t">{s.b}</p>
                 <Ticks items={s.l} />
+                <p className="pl-go"><TextLink href={s.go[0]}>{s.go[1]}</TextLink></p>
               </Sheet>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section width="mid">
+      <Section>
         <SectionHead title="What is in it, and what is not" />
         <div className="pl-in rv mt-10">
           <div><h3>In the price</h3><Ticks items={["The research, writing, design, building and publishing", "The lists of buyers and the outreach to them", "Every reply answered and followed up", "Your say on every piece of content before it goes live", "The monthly report and the call about it"]} /></div>
@@ -118,7 +119,7 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Section width="mid">
+      <Section>
         <SectionHead title="What agencies charge for one of these" sub="So you can compare. These are other people's published numbers, each for a single channel." />
         <div className="rv mt-9">
           <PaperTable label="What agencies charge for one channel">
@@ -138,7 +139,7 @@ export default function PricingPage() {
 
       <Section tone="paper" seed={37}>
         <div className="pl-proof">
-          <Quote by="Martijn Versteeg" role="Group Effort">What I found is I don&apos;t need to worry about anything, and you actually challenge me, which is good.</Quote>
+          <Quote by="John Speights" role="JAMS Media">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
           <div className="rv">
             <Steps items={[
               { title: "We build one thing, free", body: "You tell us what. It is finished work, not a sample." },

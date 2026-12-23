@@ -3,8 +3,8 @@ import gsap from "gsap";
 
 /**
  * Looping journey for a tile. The static HTML is the finished frame (the poster). The loop never shows an empty frame
- * on first paint: it holds the poster for 1.6s once the tile is 30% in view, fades the tile out for 250ms, resets and
- * plays the journey while fading back in over 300ms, then repeats (no hard cut). Paused off screen. Skipped under
+ * on first paint: it holds the poster for 3s once the tile is 30% in view, blinks the tile out for 120ms, resets and
+ * plays the journey while coming back in 140ms, then repeats (no hard cut). Paused off screen. Skipped under
  * reduced motion. build() may return a function that restores text the timeline empties (typed lines).
  */
 export function useLoop(
@@ -18,8 +18,8 @@ export function useLoop(
       const tl = gsap.timeline({ repeat: -1, paused: true });
       const inner = gsap.timeline();
       const restore = build(inner, (s) => gsap.utils.toArray(s, el) as Element[]);
-      tl.to({}, { duration: 1.6 }).to(el, { opacity: 0, duration: 0.25, ease: "power1.in" });
-      tl.add(inner, ">").to(el, { opacity: 1, duration: 0.3, ease: "power1.out" }, "<");
+      tl.to({}, { duration: 3 }).to(el, { opacity: 0, duration: 0.12, ease: "none" });
+      tl.add(inner, ">").to(el, { opacity: 1, duration: 0.14, ease: "none" }, "<");
       // render once to the end and back so every element returns to its finished poster state
       tl.progress(1, true).progress(0, true);
       if (restore) restore();

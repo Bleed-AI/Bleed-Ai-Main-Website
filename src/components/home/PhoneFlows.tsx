@@ -7,7 +7,7 @@ import { useLoop } from "./useLoop";
 /**
  * Journey visuals for four "One team" tiles (round 2, Sophiya 22 Dec): each plays a short flow in its own frame so the
  * grid is mixed, not four phones. LinkedIn = phone, outbound = desktop inbox window, AI search = desktop chat window,
- * replies = stacked cards. Only generic interface words are used, no figures, no names. The static HTML is the finished
+ * replies = stacked cards. The small messages are examples. The static HTML is the finished
  * state (last frame); the timeline sets the earlier frames when it plays, only while the tile is on screen.
  */
 const EASE = "power3.out";
@@ -60,7 +60,7 @@ export function PhoneLinkedin() {
                 <span className="text-[9px] font-semibold">Bleed AI</span>
               </div>
               <div className="li-post-t">{TITLE}</div>
-              <div className="li-img" />
+              <div className="li-img" style={{ backgroundImage: "url(/images/home/tile-linkedin.webp)" }} />
             </div>
           </div>
           <div className="li-react">
@@ -84,10 +84,10 @@ export function WindowOutbound() {
   const ref = useRef<HTMLDivElement>(null);
   useLoop(ref, (tl, q) => {
     tl.set(q(".em-compose"), { opacity: 1 })
-      .set(q(".em-line"), { scaleX: 0 })
+      .set(q(".em-line"), { opacity: 0, x: -8 })
       .set(q(".em-row"), { opacity: 0, x: 30 })
       .set(q(".em-send"), { scale: 1 })
-      .to(q(".em-line"), { scaleX: 1, duration: 0.5, ease: EASE, stagger: 0.35 })
+      .to(q(".em-line"), { opacity: 1, x: 0, duration: 0.3, ease: EASE, stagger: 0.4 })
       .to(q(".em-send"), { scale: 0.9, duration: 0.08 }, "+=0.2")
       .to(q(".em-send"), { scale: 1, duration: 0.15 })
       .to(q(".em-compose"), { opacity: 0, x: 40, duration: 0.35, ease: "power2.in" })
@@ -98,19 +98,19 @@ export function WindowOutbound() {
   return (
     <div ref={ref} className="ta ta-flow">
       <div className="win">
-        <div className="win-bar"><i /><i /><i /><span>Inbox</span></div>
+        <div className="win-bar"><i /><i /><i /><span>Inbox</span><em className="ex-in">Example</em></div>
         <div className="win-body">
           <div className="em-compose">
-            <div className="em-to">To</div>
-            <span className="em-line w-full" />
-            <span className="em-line w-[85%]" />
-            <span className="em-line w-[60%]" />
+            <div className="em-to">To a buyer you picked</div>
+            <span className="em-line">You opened a second office in May.</span>
+            <span className="em-line">Two teams, one price list?</span>
+            <span className="em-line">Worth ten minutes this week?</span>
             <span className="em-send">Send</span>
           </div>
           {[0, 1, 2].map((k) => (
             <div key={k} className="em-row">
               <span className="ta-av">{["A", "B", "C"][k]}</span>
-              <span className="em-bars"><b /><b /></span>
+              <span className="em-say">{["Not for us right now, thanks.", "Yes, can you do Thursday?", "What would it cost for 12?"][k]}</span>
               {k === 1 ? <span className="em-int">Interested</span> : <span className="em-re">Reply</span>}
             </div>
           ))}
@@ -173,11 +173,11 @@ export function CardsReplies() {
     <div ref={ref} className="ta ta-flow ta-cards">
       <div className="rc">
         <span className="rc-k">New reply</span>
-        <span className="em-bars"><b /><b /></span>
+        <span className="em-say">What would it cost for 12?</span>
       </div>
       <div className="rc rc-red">
-        <span className="rc-k">Our answer, drafted</span>
-        <span className="em-bars"><b /><b /></span>
+        <span className="rc-k">Our answer</span>
+        <span className="em-say">Here is the sheet for 12. Thursday at 3?</span>
       </div>
       <div className="rc rc-cal">
         <span className="rc-k">Call booked</span>

@@ -1,14 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import gsap from "gsap";
 import InkName from "@/components/ink/InkName";
 import { cleanName, drawn, tipAt, type Alphabet, type Ink } from "@/components/ink/ink";
 import { TornEdge } from "@/components/paper/Pieces";
+import { Logo } from "@/components/home/Logos";
+import Opening from "./Opening";
 
 /**
- * "Written in": the one moment people remember (23 Dec 2026). A buyer asks an AI assistant who to call and it names a
- * competitor. Real kinds of our work land on the table, a line is cut out of each, and each line pushes one of the
+ * The opening of the site and its one story, "Written in", on one table. The headline stands beside an AI assistant's answer
+ * that names a competitor; scrolling keeps the answer there and tells how a name gets into it. Real kinds of our work land on the table, a line is cut out of each, and each line pushes one of the
  * competitor's off the answer. Then a paper hand writes the visitor's company name in the gap, stroke by stroke. The visitor
  * can type their own name, and /?for=Name opens with that name already in the story.
  *
@@ -25,11 +27,12 @@ const BEATS = [
 ];
 const FPS = 12;
 const TIP = { x: 13, y: 13, w: 560 }; // where the marker tip sits in hand.webp
-const AT = [0, 0.05, 0.27, 0.48, 0.68]; // share of the scroll where each beat starts
+const AT = [0, 0.035, 0.2, 0.385, 0.565, 0.75]; // share of the scroll where each beat starts; 0 is the opening
+const LAST = AT.length - 1;
 
 type Scene = { tl: gsap.core.Timeline; labels: number[]; ctx: gsap.Context; ink: [number, number]; sway: (w: number) => void };
 
-export default function WrittenIn({ first }: { first: Ink }) {
+export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNode }) {
   const root = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
   const [ink, setInk] = useState(first);
@@ -82,17 +85,19 @@ export default function WrittenIn({ first }: { first: Ink }) {
       const sources = gsap.utils.toArray<HTMLElement>(".wi-src"), strips = gsap.utils.toArray<HTMLElement>(".wi-strip"), theirs = gsap.utils.toArray<HTMLElement>(".wi-theirs");
       const lines = gsap.utils.toArray<HTMLElement>(".wi-line"), top = $(".wi-sc-top"), under = $(".wi-sc-under"), sc = $(".wi-sc"), hand = $(".wi-hand"), rival = $(".wi-rival"), chat = $(".wi-chat");
       const spots = strips.map((s, i) => { const a = rel(s), b = rel(lines[i]); return { dx: b.x + b.w / 2 - (a.x + a.w / 2), dy: b.y + b.h / 2 - (a.y + a.h / 2), line: b }; });
-      const scw = sc?.offsetWidth ?? 120, sch = sc?.offsetHeight ?? 92, small = S.width < 560;
-      gsap.set(sources, { y: S.height + 260, rotation: (i) => [16, -14, 12][i] });
+      const off = Math.max(S.height + 260, window.innerHeight + 120), scw = sc?.offsetWidth ?? 120, sch = sc?.offsetHeight ?? 92, small = S.width < 560;
+      gsap.set(sources, { y: off, rotation: (i) => [16, -14, 12][i] });
       gsap.set(strips, { autoAlpha: 0, x: (i) => spots[i].dx, y: (i) => spots[i].dy, rotation: (i) => [-3, 2.4, -1.6][i] });
       gsap.set(theirs, { autoAlpha: 1 }); gsap.set(rival, { autoAlpha: 1 });
       gsap.set(sc, { autoAlpha: 0 }); gsap.set(hand, { autoAlpha: 0 }); gsap.set(chat, { autoAlpha: 0, y: 60, rotation: 9 });
       tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
       labels.push(0);
-      gsap.set(".wi-empty", { autoAlpha: 1 }); tl.to(".wi-empty", { autoAlpha: 0, duration: 0.2 }, 0.1);
+      gsap.set(".wi-empty", { autoAlpha: 0 }); tl.to(".wi-empty", { autoAlpha: 1, duration: 0.25 }, 0.05);
+      labels.push(0.4); tl.to(".wi-empty", { autoAlpha: 0, duration: 0.2 }, 0.5);
       strips.forEach((strip, i) => {
-        const L = spots[i].line, t0 = labels[i] + 0.05;
-        // the sheet is set down
+        const L = spots[i].line, t0 = labels[i + 1] + 0.05;
+        // the sheet is set down; on a small table the one before makes room
+        if (small && i) tl.to(sources[i - 1], { y: off, rotation: "+=12", duration: 0.4, ease: "power2.in" }, t0);
         tl.to(sources[i], { y: 0, rotation: [-3, 2.4, -1.6][i], duration: 0.62, ease: "power3.out" }, t0);
         // scissors come in from the right and cut along the line
         const y = L.y + L.h - sch * 0.57, xs = L.x + L.w - scw * 0.12, xe = L.x - scw * 0.2, c0 = t0 + 0.72, cut = 0.86;
@@ -115,8 +120,8 @@ export default function WrittenIn({ first }: { first: Ink }) {
         labels.push(c1 + 0.98);
       });
       // the hand takes the competitor's name off and writes yours
-      const t4 = labels[3] + 0.1, hush = 0.45, W = 1.1 + Math.min(1.7, inkRef.current.total / 11000);
-      if (small) tl.to(sources, { y: S.height + 260, rotation: "+=10", duration: 0.45, stagger: 0.05, ease: "power2.in" }, t4);
+      const t4 = labels[LAST - 1] + 0.1, hush = 0.45, W = 1.1 + Math.min(1.7, inkRef.current.total / 11000);
+      if (small) tl.to(sources, { y: off, rotation: "+=10", duration: 0.45, stagger: 0.05, ease: "power2.in" }, t4);
       tl.to(rival, { x: small ? 90 : 170, y: S.height, rotation: 34, duration: 0.6, ease: "power2.in" }, t4).set(rival, { autoAlpha: 0 }, t4 + 0.6);
       const from = { v: 1 };
       tl.set(hand, { autoAlpha: 1 }, t4 + 0.6 + hush)
@@ -132,7 +137,7 @@ export default function WrittenIn({ first }: { first: Ink }) {
     scene.current = { tl, labels, ctx, ink: [ink0, ink1], sway };
     clock.current.w = 0; pen(0);
     const t = labels[beatRef.current]; clock.current.t = t; tl.time(t);
-    if (beatRef.current === 4) pen(1);
+    if (beatRef.current === LAST) pen(1);
   }, [$, pen, placeHand]);
 
   const play = useCallback((k: number) => {
@@ -149,7 +154,7 @@ export default function WrittenIn({ first }: { first: Ink }) {
   const put = useCallback(async (raw: string) => {
     const name = cleanName(raw).trim(); if (!name) return "";
     const { layInk } = await import("@/components/ink/ink");
-    const next = layInk(name, await letters()); inkRef.current = next; setInk(next); setMine(name);
+    const next = layInk(name, await letters()); inkRef.current = next; setInk(next); setMine(name); window.dispatchEvent(new CustomEvent("wi-name", { detail: next }));
     return name;
   }, [letters]);
 
@@ -162,41 +167,44 @@ export default function WrittenIn({ first }: { first: Ink }) {
   useEffect(() => {
     if (still.current || !scene.current) return;
     const again = rewrite.current; rewrite.current = false;
-    beatRef.current = again ? 4 : beatRef.current; build();
+    beatRef.current = again ? LAST : beatRef.current; build();
     if (!again) return;
     const sc = scene.current!, hand = $(".wi-hand"), patch = $(".wi-patch");
     const start = sc.ink[0] - 0.56; clock.current.t = start; pen(0);
     gsap.set(".wi-rival", { autoAlpha: 0 });
-    gsap.fromTo(patch, { autoAlpha: 1, y: -46, rotation: -7 }, { y: 0, rotation: -0.6, duration: 0.34, ease: "steps(4)", onComplete: () => { gsap.set(hand, { autoAlpha: 1 }); play(4); } });
+    gsap.fromTo(patch, { autoAlpha: 1, y: -46, rotation: -7 }, { y: 0, rotation: -0.6, duration: 0.34, ease: "steps(4)", onComplete: () => { gsap.set(hand, { autoAlpha: 1 }); play(LAST); } });
   }, [ink, build, play, pen, $]);
 
   // scroll picks the beat
   useEffect(() => {
     const el = root.current; if (!el) return;
     still.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still.current) { setBeat(4); return; }
+    if (still.current) { setBeat(LAST); return; }
     let ready = false, raf = 0, wide = 0;
     const which = () => {
       const r = el.getBoundingClientRect(), p = -r.top / Math.max(1, r.height - window.innerHeight);
-      let k = 0; for (let i = 0; i < AT.length; i++) if (p >= AT[i] && (i > 0 || p > -1)) k = i;
-      return p < 0 ? 0 : k;
+      let k = 0; for (let i = 0; i < AT.length; i++) if (p >= AT[i]) k = i;
+      return k;
     };
     const look = () => { raf = 0; if (!ready) return; const k = which(); if (k !== beatRef.current) { beatRef.current = k; setBeat(k); play(k); } };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(look); };
-    const start = () => { if (ready) return; ready = true; wide = window.innerWidth; beatRef.current = which(); setBeat(beatRef.current); build(); };
+    const drop = () => { const a = el.querySelector<HTMLElement>(".wi-open"), c = el.querySelector<HTMLElement>(".wi-say"); if (a && c && window.innerWidth < 1024) el.style.setProperty("--drop", `${Math.max(0, a.offsetHeight - c.offsetHeight + 14)}px`); };
+    const start = () => { if (ready) return; ready = true; drop(); wide = window.innerWidth; beatRef.current = which(); setBeat(beatRef.current); build(); };
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start(); io.disconnect(); } }, { rootMargin: "900px 0px" });
     io.observe(el);
-    let rs: ReturnType<typeof setTimeout>; const onSize = () => { if (window.innerWidth === wide) return; wide = window.innerWidth; clearTimeout(rs); rs = setTimeout(() => ready && build(), 180); };
+    // a shared link with a name in it tells the whole story by itself
+    if (window.location.hash === "#written-in" && new URLSearchParams(window.location.search).get("for")) setTimeout(() => { if (window.scrollY < 40) window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.9, behavior: "instant" as ScrollBehavior }); }, 1200);
+    let rs: ReturnType<typeof setTimeout>; const onSize = () => { if (window.innerWidth === wide) return; wide = window.innerWidth; clearTimeout(rs); rs = setTimeout(() => { if (ready) { drop(); build(); } }, 180); };
     window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onSize);
     return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onSize); clearTimeout(rs); if (raf) cancelAnimationFrame(raf); gsap.killTweensOf(clock.current); scene.current?.ctx.revert(); scene.current = null; };
   }, [build, play]);
 
   const jump = () => { // someone tabs into the form early: take them to the end of the story
-    const el = root.current; if (!el || still.current || beatRef.current === 4) return;
+    const el = root.current; if (!el || still.current || beatRef.current === LAST) return;
     window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * 0.9, behavior: "instant" as ScrollBehavior });
   };
   const submit = async (e: FormEvent) => {
-    e.preventDefault(); setCopied(false); rewrite.current = true;
+    e.preventDefault(); if (!value.trim()) { document.getElementById("wi-name")?.focus(); return; } setCopied(false); rewrite.current = true;
     const n = await put(value); if (!n) { rewrite.current = false; return; }
     (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "wrote_name_in");
   };
@@ -204,18 +212,21 @@ export default function WrittenIn({ first }: { first: Ink }) {
     const url = `${window.location.origin}/?for=${encodeURIComponent(mine)}#written-in`;
     try { await navigator.clipboard.writeText(url); setCopied(true); } catch { window.prompt("Copy this link", url); }
   };
+  const go = (share: number) => { const el = root.current; if (el) window.scrollTo({ top: el.offsetTop + (el.offsetHeight - window.innerHeight) * share, behavior: "smooth" }); };
   const who = mine || "Your company";
 
   return (
     <section ref={root} id="written-in" className="wi pp-tone-paper" data-beat={beat} data-penn="written">
-      <TornEdge tone="paper" seed={12} />
       <div className="wi-stick">
         <div className="pp-in wi-grid">
+          <div className="wi-first" onFocus={() => { if (beatRef.current && !still.current) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior }); }}>
+            <Opening who={mine} onNext={() => (still.current ? document.querySelector(".wi-say")?.scrollIntoView() : go(0.12))} />
+          </div>
           <div className="wi-say">
             <h2 className="pp-h2">How a name gets into the answer.</h2>
             <ol className="wi-caps">
               {BEATS.map((b, i) => (
-                <li key={b.t} data-on={i === beat ? "1" : "0"}>
+                <li key={b.t} data-on={i === beat - 1 ? "1" : "0"}>
                   <p className="wi-t">{b.t}</p>
                   <p className="wi-s">{b.s}</p>
                 </li>
@@ -227,7 +238,7 @@ export default function WrittenIn({ first }: { first: Ink }) {
             <label htmlFor="wi-name">See your own name written in</label>
             <div className="wi-row">
               <input id="wi-name" className="pp-input" value={value} onChange={(e) => setValue(cleanName(e.target.value))} placeholder="Your company" autoComplete="organization" maxLength={26} enterKeyHint="go" />
-              <button type="submit" className="pp-btn" disabled={!value.trim()}>Write it</button>
+              <button type="submit" className="pp-btn">Write it</button>
             </div>
             <div className="wi-next" aria-live="polite">
               {mine ? (
@@ -250,9 +261,9 @@ export default function WrittenIn({ first }: { first: Ink }) {
             </div>
             <div className="wi-src wi-l">
               <div className="wi-who"><b /><span><strong>Your founder</strong>Founder at {who}</span></div>
-              <p>We turned down a job last week. It was good money.</p>
+              <p>A customer showed me the contract they nearly signed.</p>
               <p className="wi-line"><span>The one question to ask before you sign</span></p>
-              <p>It takes a minute and it would have saved them a year.</p>
+              <p>Theirs should have been: who keeps the data if we leave?</p>
               <div className="wi-re"><i /><i /><i />Comment · Repost · Send</div>
             </div>
             <div className="wi-src wi-d">
@@ -264,7 +275,7 @@ export default function WrittenIn({ first }: { first: Ink }) {
             </div>
 
             <div className="wi-answer">
-              <div className="pp-win-bar"><i /><i /><i /><b>AI assistant</b><span className="pp-ex">Example</span></div>
+              <div className="pp-win-bar">{(["chatgpt", "claude", "perplexity", "google"] as const).map((k) => <Logo key={k} k={k} eager className="h-[22px] w-[22px]" />)}<span className="pp-ex">Example</span></div>
               <div className="wi-body">
                 <div className="pp-ask">Who should we call for this?</div>
                 <p className="wi-call">I&apos;d call</p>
@@ -291,12 +302,13 @@ export default function WrittenIn({ first }: { first: Ink }) {
               <img className="wi-sc-top" src="/images/paper/scissor-top.webp" alt="" width={420} height={322} loading="lazy" />
             </div>
             <div className="wi-hand">
-              <svg viewBox="0 0 560 578" className="wi-sleeve"><path d="M334 572L556 494L1500 1590L1130 1590Z" /></svg>
+              <svg viewBox="0 0 560 578" className="wi-sleeve"><path d="M334 572L556 494L3140 3490L2770 3490Z" /></svg>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/paper/hand.webp" alt="" width={560} height={578} loading="lazy" />
             </div>
           </div>
         </div>
+        {foot && <div className="wi-foot">{foot}</div>}
       </div>
       <TornEdge tone="paper" side="bottom" seed={15} />
     </section>
