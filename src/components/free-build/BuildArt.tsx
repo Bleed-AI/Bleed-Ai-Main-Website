@@ -81,8 +81,8 @@ export function Piece({ i, company, name }: { i: number; company: string; name: 
   const body = [
     <>
       <p className={c.ask}>Who should I hire for this?</p>
-      <ol className={c.named}><li><i style={{ width: "62%" }} /></li><li><i style={{ width: "46%" }} /></li><li className={c.you}><b>{co}</b></li></ol>
-      <p className={`${c.cap} ${c.last}`}>Who gets named today, and the article that gives you a place on the list.</p>
+      <ol className={c.named}><li><i style={{ width: "62%" }} /></li><li><i style={{ width: "46%" }} /></li><li className={c.you}><b>{co}?</b></li></ol>
+      <p className={`${c.cap} ${c.last}`}>Who gets named today, and an article aimed at the biggest gap.</p>
     </>,
     <>
       <p className={c.mast}>{co}</p>

@@ -19,6 +19,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
   const [f, setF] = useState<F>({ name: "", email: "", website: "", want: "", note: "", hp: "" });
   const [state, setState] = useState<"form" | "sending" | "done">("form");
   const [preview, setPreview] = useState(false);
+  const [up, setUp] = useState(false); // the button wakes up with the script, a press before that would only reload the page
   const [touched, setTouched] = useState(false);
   const [failed, setFailed] = useState(false);
   const [from, setFrom] = useState({ company: "", outbound: false });
@@ -35,6 +36,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
 
   // A link can bring a company name and a choice. Anything already typed wins.
   useEffect(() => {
+    setUp(true);
     const l = readLink(window.location.search);
     setFrom({ company: l.company, outbound: l.outbound });
     setF((p) => ({ ...p, want: p.want || l.want, note: p.note || l.note }));
@@ -43,12 +45,13 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
   const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setF((p) => ({ ...p, [k]: e.target.value }));
   const emailOk = /^\S+@\S+\.\S+$/.test(f.email.trim());
-  const ready = f.name.trim() && emailOk && f.website.trim() && f.want;
+  const siteOk = /^[^\s@]+\.[^\s@]{2,}$/.test(f.website.trim());
+  const ready = f.name.trim() && emailOk && siteOk && f.want;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    if (!ready) document.getElementById(!f.want ? "fb-want-0" : !f.website.trim() ? "fb-website" : !f.name.trim() ? "fb-name" : "fb-email")?.focus();
+    if (!ready) document.getElementById(!f.want ? "fb-want-0" : !siteOk ? "fb-website" : !f.name.trim() ? "fb-name" : "fb-email")?.focus();
     if (!ready || state === "sending" || busy.current) return;
     if (f.hp) {
       setState("done");
@@ -105,11 +108,11 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
 
   if (state === "done") {
     return (
-      <div className={`${t.ticket} ${t.done}`} role="status">
+      <div className={`${t.ticket} ${t.done}`}>
         <div className={t.after}>
           <h3 ref={doneRef} tabIndex={-1} className="pp-h2 outline-none">{C.doneTitle}</h3>
           <p className="pp-sub mt-4">{C.doneBody}</p>
-          <p className="mt-4 text-[17px]">We write to <b className={t.wrap}>{f.email.trim()}</b>.</p>
+          <p className="mt-4 text-[17px]">We write to <b className={t.wrap}>{f.email.trim()}</b>. Not right? <button type="button" className="pp-link" onClick={() => { busy.current = false; setPreview(false); setState("form"); requestAnimationFrame(() => document.getElementById("fb-email")?.focus()); }}>Change it and send again</button></p>
           {preview && <p className={t.preview}>Preview site: nothing was sent. On bleedai.com this goes to the team.</p>}
           <p className="mt-7 text-[16.5px]"><a href={BOOK.href} className="pp-link">{C.doneCall}</a></p>
         </div>
@@ -124,9 +127,9 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
     );
   }
 
-  const err = (id: string, show: boolean, msg: string) => (show ? <span id={id} className="pp-err">{msg}</span> : null);
-  const miss = { want: touched && !f.want, site: touched && !f.website.trim(), name: touched && !f.name.trim(), email: touched && !emailOk };
-  const gaps = [miss.want && "what we build", miss.site && "your website", miss.name && "your name", miss.email && (f.email.trim() ? "a working email" : "your email")].filter(Boolean) as string[];
+  const err = (id: string, show: boolean, msg: string) => (show ? <span id={id} className="pp-err" aria-hidden={id !== "fb-want-e" || undefined}>{msg}</span> : null);
+  const miss = { want: touched && !f.want, site: touched && !siteOk, name: touched && !f.name.trim(), email: touched && !emailOk };
+  const gaps = [miss.want && "what we build", miss.site && (f.website.trim() ? "a working website address" : "your website"), miss.name && "your name", miss.email && (f.email.trim() ? "a working email" : "your email")].filter(Boolean) as string[];
 
   return (
     <form id="ticket" onSubmit={submit} noValidate className={t.ticket} aria-label="Get your first build free">
@@ -161,7 +164,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
             <label className={`pp-field ${t.wide}`} htmlFor="fb-website">
               {C.fields.website}
               <input id="fb-website" className="pp-input" value={f.website} onChange={set("website")} placeholder="yourcompany.com" autoComplete="url" inputMode="url" autoCapitalize="none" spellCheck={false} required aria-invalid={miss.site} aria-describedby={miss.site ? "fb-website-e" : undefined} />
-              {err("fb-website-e", miss.site, "Your site, so we can read it first.")}
+              {err("fb-website-e", miss.site, f.website.trim() ? "Your site address, like yourcompany.com." : "Your site, so we can read it first.")}
             </label>
             <label className="pp-field" htmlFor="fb-name">
               {C.fields.name}
@@ -197,10 +200,10 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
               </p>
             )}
             {gaps.length > 0 && <p className={t.gaps}>Still missing: {gaps.join(", ")}.</p>}
-            <button type="submit" className={`pp-btn ${t.send}`} disabled={state === "sending"}>
+            <button type="submit" id="fb-send" className={`pp-btn ${t.send}`} disabled={!up || state === "sending"}>
               {state === "sending" ? C.sending : C.submit} <Arrow />
             </button>
-            <noscript><p className={t.gaps}>This form needs JavaScript. Without it, email contact@bleedai.com with your website and what you want built.</p></noscript>
+            <noscript><style>{"#fb-send{display:none}"}</style><p className={t.gaps}>This form needs JavaScript. Without it, email contact@bleedai.com with your website and what you want built.</p></noscript>
             <p className={t.fine}>{C.replyLine} {C.privacy}</p>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}

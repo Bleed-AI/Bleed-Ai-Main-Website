@@ -8,7 +8,7 @@
 .kept { width: var(--keep); box-shadow: 0 1px 1px rgba(40,32,20,.12), 0 5px 9px rgba(40,32,20,.13); clip-path: polygon(-10px -10px, calc(100% - 1px) -10px, calc(100% - 5px) 22%, calc(100% - 1px) 41%, calc(100% - 7px) 63%, calc(100% - 2px) 81%, calc(100% - 5px) calc(100% + 20px), -10px calc(100% + 20px)); }
 .kept.red { background: var(--p-red) var(--p-grain); color: #fff; }
 .kept i, .off i { font-style: normal; padding-left: 16px; }
-.off { width: var(--off); color: #A79E8A; background: #EFEBE1; box-shadow: 0 1px 2px rgba(40,32,20,.16); clip-path: polygon(3px 0, 0 22%, 5px 41%, 0 63%, 4px 81%, 0 100%, 100% 100%, 100% 0); rotate: var(--tilt); translate: 16px 10px; opacity: .85; transform-origin: 0 50%; }
+.off { width: var(--off); color: #5F5A4E; background: #EFEBE1; box-shadow: 0 1px 2px rgba(40,32,20,.16); clip-path: polygon(3px 0, 0 22%, 5px 41%, 0 63%, 4px 81%, 0 100%, 100% 100%, 100% 0); rotate: var(--tilt); translate: 16px 10px; transform-origin: 0 50%; }
 
 /* the off-cut starts joined to the strip, then the cut lets it drop */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

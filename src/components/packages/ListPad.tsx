@@ -39,10 +39,12 @@ export default function ListPad({ first }: { first: Ink }) {
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const load = async () => (letters.current ??= (await import("@/components/ink/alphabet.json")).default as unknown as Alphabet);
+  const [said, setSaid] = useState("");
   const put = async (e: React.FormEvent) => {
     e.preventDefault();
     const name = cleanName(value).trim();
-    if (name) setInk(layInk(name, await load()));
+    if (!name) { setSaid("Type your company name first."); return; }
+    try { setInk(layInk(name, await load())); setSaid(`Line 3 now reads ${name}.`); } catch { setSaid("The pen did not load. Press it once more."); }
   };
 
   return (
@@ -59,6 +61,7 @@ export default function ListPad({ first }: { first: Ink }) {
       <form onSubmit={put} className={c.form}>
         <label htmlFor={`n-${id}`}>Try your own name on it</label>
         <div><input id={`n-${id}`} className="pp-input" value={value} onFocus={load} onChange={(e) => setValue(e.target.value)} maxLength={26} placeholder="Your company" autoComplete="organization" /><button type="submit" className="pp-btn is-plain is-small">Write it</button></div>
+        <p role="status" className={said.startsWith("Line") || !said ? "sr-only" : "mt-2 text-[15px]"}>{said}</p>
       </form>
     </div>
   );

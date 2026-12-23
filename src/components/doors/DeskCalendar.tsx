@@ -44,7 +44,7 @@ export default function DeskCalendar() {
         </div>
         <iframe ref={frame} src={SRC} width="100%" height="700" title="Schedule a call" className={c.frame} />
       </div>
-      <p className={c.out}>Calendar not showing? <a href={OPEN} target="_blank" rel="noopener noreferrer" className="pp-link">Open it in a new tab</a></p>
+      <p className={c.out}>Calendar not showing? <a href={OPEN} target="_blank" rel="noopener noreferrer" className="pp-link">Open it in a new tab</a> or email contact@bleedai.com with two times that suit you.</p>
     </div>
   );
 }

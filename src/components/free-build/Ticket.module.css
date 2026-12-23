@@ -26,11 +26,11 @@
 .pick { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 4px 6px 5px 4px; box-shadow: var(--p-sh1); cursor: pointer; transition: translate .18s var(--ease-out), box-shadow .18s var(--ease-out); }
 .pick:nth-child(3n + 2) { rotate: .35deg; } .pick:nth-child(3n + 1) { rotate: -.3deg; }
 @media (hover: hover) and (pointer: fine) { .pick:hover { translate: 0 -3px; box-shadow: var(--p-sh2); } }
-.pick:has(:focus-visible) { outline: 2px solid var(--p-ink); outline-offset: 3px; }
+.pick:has(:focus-visible) { outline: 2px dashed var(--p-ink); outline-offset: 5px; }
 .on, .on:hover { box-shadow: 0 0 0 2.5px var(--p-ink), var(--p-sh2); }
 .art { display: block; padding: 14px 10px 6px; }
 .words { display: grid; grid-template-columns: 21px 1fr; gap: 10px; padding: 4px 14px 15px; font-size: 15px; line-height: 1.38; font-weight: 500; text-wrap: pretty; }
-.box { position: relative; width: 20px; height: 20px; border: 1.8px solid #8b8576; border-radius: 3px 4px 3px 5px; background: #fff; }
+.box { position: relative; width: 20px; height: 20px; border: 1.8px solid #8b8576; border-radius: 50%; background: #fff; }
 .on .box { border-color: var(--p-ink); }
 .box svg { position: absolute; left: -2px; top: -8px; width: 28px; height: 28px; fill: none; stroke: var(--p-red); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; scale: .5; transition: opacity .1s, scale .22s var(--ease-out); }
 .on .box svg { opacity: 1; scale: 1; }

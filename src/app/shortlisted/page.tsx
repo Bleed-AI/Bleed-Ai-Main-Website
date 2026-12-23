@@ -1,3 +1,4 @@
+import ButtonNote from "@/components/free-build/ButtonNote";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import alphabet from "@/components/ink/alphabet.json";
@@ -45,8 +46,8 @@ export default function ShortlistedPage() {
     <PaperShell>
       <PageHero
         title={<>When your buyers ask ChatGPT who to hire, be on the <span className="whitespace-nowrap"><Strip>list</Strip>.</span></>}
-        sub="Shortlisted is the monthly work that gets companies recommended by ChatGPT, Claude, Perplexity and Google's AI, and puts them in front of the same buyers on LinkedIn. Done for you, about 10 minutes a week of your time."
-        actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=shortlisted">or book a call</TextLink></>}
+        sub="Shortlisted is the monthly work that gives ChatGPT, Claude, Perplexity and Google's AI good reasons to recommend you, and puts you in front of the same buyers on LinkedIn. Done for you, about 10 minutes a week of your time."
+        actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=shortlisted">or book a call</TextLink><ButtonNote /></>}
         art={<ListPad first={first} />}
       />
 
