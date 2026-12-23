@@ -1,48 +1,32 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
-import Navigation from "@/components/Navigation";
+import { PaperShell } from "@/components/paper";
 import HeroLight from "@/components/home/HeroLight";
 import TrustStrip from "@/components/home/TrustStrip";
+import WrittenIn from "@/components/written";
 import ServiceTiles from "@/components/home/ServiceTiles";
 import ProofBlock from "@/components/home/ProofBlock";
 import HowPrice from "@/components/home/HowPrice";
 import HomeFounder from "@/components/home/HomeFounder";
 import FaqLight from "@/components/home/FaqLight";
 import FinalAsk from "@/components/home/FinalAsk";
-import HomeMotion from "@/components/home/HomeMotion";
-import FooterCompact from "@/components/FooterCompact";
-import "./home-light.css";
 
-// Homepage redesign PREVIEW (branch site-redesign-2026-12-22, campaign-master direction-2026-12/website-22dec-slop-audit
-// DESIGN-PLAN.md): white page, ink and red pen, 7 sections, one face (Plus Jakarta Sans, self-hosted by next/font so the
-// headline font can no longer fail to load). Proof components stay intact inside ProofBlock (D12 veto). The previous dark
-// homepage lives on branch site-motion-2026-12-18 and its components are still in src/components/home/.
-// Inherits indexed SEO metadata from app/layout.tsx; do not add noindex here.
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
-
+// The homepage in the paper style: Sophiya's page of 22 Dec 2026 with the story "Written in", Penn, the client names and the
+// current offer. Title, description and schema come from app/layout.tsx; do not add noindex here.
+// data-penn says which line Penn has while that part is mid screen.
 export default function Home() {
   return (
-    <div className={`${jakarta.variable} bai-jakarta`}>
-      <main className="bai bai-light relative overflow-x-clip">
-        <Navigation light />
-        {/* data-penn: which line Penn shows while that section is mid-screen (PennGuide). */}
-        <div data-penn="hero" className="snap">
-          <HeroLight />
-          <TrustStrip />
-        </div>
-        <div data-penn="outcomes" className="snap"><ServiceTiles /></div>
-        <div className="snap"><ProofBlock part="video" /></div>
-        <div data-penn="how" className="snap"><HowPrice /></div>
-        <div className="snap"><ProofBlock part="results" /></div>
-        <div data-penn="founder" className="snap"><HomeFounder creds={false} short /></div>
-        <div data-penn="faq" className="snap"><FaqLight /></div>
-        <div data-penn="close" className="snap"><FinalAsk /></div>
-        <HomeMotion />
-        {/* Penn removed for now (Sophiya 2026-12-22); component file and data-penn attributes kept. */}
-      </main>
-      {/* the one dark band */}
-      <div className="bai">
-        <FooterCompact />
+    <PaperShell>
+      <div data-penn="hero">
+        <HeroLight />
+        <TrustStrip />
       </div>
-    </div>
+      <WrittenIn />
+      <div data-penn="outcomes"><ServiceTiles /></div>
+      <ProofBlock part="video" />
+      <div data-penn="how"><HowPrice /></div>
+      <ProofBlock part="results" />
+      <div data-penn="founder"><HomeFounder creds={false} short /></div>
+      <div data-penn="faq"><FaqLight /></div>
+      <div data-penn="close"><FinalAsk /></div>
+    </PaperShell>
   );
 }

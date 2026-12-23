@@ -15,8 +15,8 @@
 export const DEFINING_SENTENCE =
   "BleedAI is the last marketing team you'll ever hire: it measures what is actually growing your business and moves its effort there every month, without changing what you pay.";
 
-/** Category and terms. The price left this sentence on 23 Dec 2026 (Taha: the per-service price goes, a price sits on the pricing page only). */
-export const FACT_SENTENCE = `For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, done for you, month to month.`;
+/** Category and terms. No price in this sentence: prices live on /pricing/ only. */
+export const FACT_SENTENCE = `For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month.`;
 
 /** Both sentences as one description (meta description, structured data). */
 export const BRAND_DESCRIPTION = `${DEFINING_SENTENCE} ${FACT_SENTENCE}`;

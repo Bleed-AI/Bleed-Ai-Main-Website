@@ -1171,7 +1171,7 @@ body {
 }
 
 @media (max-width: 760px) {
-  .bai { padding-top: 56px; }
+  .bai { padding-top: 0; }
   .bai .sec { padding: 56px 22px; }
   .bai .hero { padding: 40px 22px 48px; }
   .bai .testi-grid { grid-template-columns: 1fr; }

@@ -1,0 +1,107 @@
+/* "Written in" (src/components/written). The stylesheet lays out the FINISHED picture; the script only moves things away and back. */
+.wi { position: relative; margin-top: calc(var(--g) * .7); --sw: 296px; --sh: 40px; }
+.wi-stick { overflow: clip; overflow-clip-margin: 0px; padding: 72px 0 84px; }
+.wi-grid { display: grid; gap: 28px 44px; }
+.wi-caps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 18px; }
+.wi-t { font-size: 19px; line-height: 1.38; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.wi-s { margin-top: 5px; font-size: 16px; line-height: 1.55; color: var(--p-grey); }
+.wi-form label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.wi-row { display: flex; gap: 10px; }
+.wi-row .pp-input { flex: 1; min-width: 0; }
+.wi-row .pp-btn { min-height: 50px; padding: 10px 20px; white-space: nowrap; }
+.wi-next { margin-top: 12px; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; font-size: 15px; }
+.wi-copy { background: none; border: 0; padding: 8px 0; font: inherit; color: var(--p-grey); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #cfc8b8; cursor: pointer; }
+.wi-copy:hover { color: var(--p-ink); }
+
+.wi-stage { position: relative; height: 600px; font-size: 13.5px; line-height: 1.5; }
+.wi-src { position: absolute; width: 326px; background: #fff; border-radius: var(--p-cut); box-shadow: var(--p-sh2); padding: 18px 20px 22px; color: #33333A; }
+.wi-src > p + p { margin-top: 9px; }
+.wi-a { left: 0; top: 34px; rotate: -.6deg; transform: rotate(-3deg); z-index: 1; }
+.wi-l { left: 16px; top: 152px; transform: rotate(2.4deg); z-index: 2; }
+.wi-d { left: 2px; top: 292px; transform: rotate(-1.6deg); z-index: 3; }
+.wi-site { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #7a7568; margin-bottom: 10px; }
+.wi-site i { width: 12px; height: 12px; border-radius: 3px 4px 3px 5px; background: var(--p-ink); }
+.wi-big { font-size: 18px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; color: var(--p-ink); }
+.wi-line, .wi-strip { display: flex; align-items: center; width: var(--sw); height: var(--sh); padding: 0 12px; font-weight: 600; color: var(--p-ink); font-size: 13.5px; white-space: nowrap; }
+.wi-line { margin: 9px 0 0 -12px; border-radius: 2px; }
+.wi-line em, .wi-strip em { font-style: normal; color: var(--p-red); letter-spacing: 1px; font-size: 12px; margin-left: 6px; }
+.wi-line.is-cut { background: var(--p-paper2) var(--p-grain); box-shadow: inset 0 2px 3px rgba(40,32,20,.22); }
+.wi-line.is-cut span { visibility: hidden; }
+.wi-who { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #7a7568; line-height: 1.35; }
+.wi-who b { width: 34px; height: 34px; border-radius: 50%; background: var(--p-ink); position: relative; overflow: hidden; }
+.wi-who b::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: -9px; height: 20px; border-radius: 50% 50% 0 0; background: var(--p-paper); box-shadow: 0 -13px 0 -4.5px var(--p-paper); }
+.wi-who strong { display: block; color: var(--p-ink); font-size: 13.5px; }
+.wi-re { display: flex; align-items: center; gap: 0; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--p-hair); font-size: 12px; color: #7a7568; }
+.wi-re i { width: 15px; height: 15px; border-radius: 50%; background: var(--p-red); margin-right: -4px; box-shadow: 0 0 0 1.5px #fff; } .wi-re i:nth-child(2) { background: #17171A; } .wi-re i:nth-child(3) { background: #CFC8B8; margin-right: 10px; }
+.wi-rank { display: flex; align-items: center; gap: 12px; min-height: 34px; margin-top: 6px; }
+.wi-rank b { width: 16px; font-size: 14px; color: #7a7568; } .wi-rank u { height: 8px; width: 62%; background: #E6E1D5; border-radius: 4px; }
+.wi-rank .wi-line { margin: 0 0 0 -8px; width: calc(var(--sw) - 14px); }
+
+.wi-answer { position: absolute; right: 0; top: 0; width: 392px; background: #fff; border-radius: 8px 11px 7px 10px; box-shadow: 6px 8px 0 -1px #FBF9F5, 6px 8px 0 0 rgba(40,32,20,.13), var(--p-sh3); z-index: 4; }
+.wi-answer .pp-win-bar { border-radius: 8px 11px 0 0; }
+.wi-body { padding: 22px 26px 26px; }
+.wi-body .pp-ask { font-size: 15px; }
+.wi-call { margin-top: 20px; font-size: 17px; font-weight: 600; }
+.wi-gap { position: relative; height: 92px; margin-top: 2px; }
+.wi-gap .ink { position: absolute; inset: 4px 0 8px; width: 100%; height: calc(100% - 12px); overflow: visible; }
+.wi-gap .ink path { transition: none; }
+.wi-under { position: absolute; left: 0; right: 0; bottom: 2px; width: 100%; height: 9px; fill: none; stroke: var(--p-red); stroke-width: 3; stroke-linecap: round; transform-origin: 0 50%; opacity: .9; }
+.wi-patch { position: absolute; inset: -4px -10px -2px; background: #fff var(--p-grain); border-radius: 3px 5px 4px 6px; box-shadow: var(--p-sh1); visibility: hidden; rotate: -.4deg; }
+.wi-rival { position: absolute; left: -8px; top: 14px; display: flex; align-items: center; height: 58px; padding: 0 20px; font-size: 27px; font-weight: 600; letter-spacing: -.02em; background: var(--p-paper) var(--p-grain); border-radius: var(--p-cut); box-shadow: var(--p-sh1); rotate: -1deg; visibility: hidden; }
+.wi-because { margin-top: 18px; font-size: 14px; color: #6A6558; }
+.wi-why { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 9px; }
+.wi-why li { position: relative; height: var(--sh); }
+.wi-why li::before { content: ""; position: absolute; inset: 0; border-radius: 3px; background: #F7F5F0; }
+.wi-theirs { position: absolute; left: 0; top: 0; display: flex; align-items: center; height: 100%; padding: 0 14px; background: var(--p-paper2) var(--p-grain); color: #55514A; border-radius: 2px 4px 3px 2px; box-shadow: var(--p-sh1); font-weight: 500; visibility: hidden; }
+.wi-strip { position: absolute; left: 0; top: 0; background: #fff; box-shadow: 0 1px 1px rgba(40,32,20,.10), 0 3px 6px rgba(40,32,20,.14); border-radius: 1px 2px 1px 3px; clip-path: none; }
+.wi-s1 { border-left: 5px solid var(--p-ink); } .wi-s2 { border-left: 5px solid var(--p-red); } .wi-s3 { border-left: 5px solid #CFC8B8; }
+.wi-chat { position: absolute; right: -14px; bottom: -8px; width: 300px; background: #17171A var(--p-grain); color: #F4F1EA; border-radius: 9px 12px 8px 11px; padding: 14px 18px 15px; box-shadow: var(--p-sh3); z-index: 6; transform: rotate(1.8deg); }
+.wi-chat p { font-size: 14px; line-height: 1.45; } .wi-chat p + p { margin-top: 8px; font-weight: 600; }
+.wi-chat b { display: block; font-size: 12px; font-weight: 500; color: #B9B3A6; }
+.wi-sc { position: absolute; left: 0; top: 0; width: 176px; aspect-ratio: 420 / 322; z-index: 7; visibility: hidden; filter: drop-shadow(0 8px 7px rgba(40,32,20,.24)); pointer-events: none; }
+.wi-sc img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50.6% 38.6%; }
+.wi-empty { position: absolute; left: 4px; top: 150px; width: 300px; padding: 74px 40px; text-align: center; font-size: 15px; color: #7a7568; border: 2px dashed #CFC7B6; border-radius: 8px 12px 9px 11px; visibility: hidden; }
+.wi-sleeve { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: #19191B; }
+.wi-hand img { position: relative; display: block; width: 100%; height: auto; }
+.wi-hand { position: absolute; left: 0; top: 0; width: 340px; z-index: 8; visibility: hidden; transform-origin: 2% 2%; filter: drop-shadow(-8px 18px 12px rgba(40,32,20,.26)); pointer-events: none; }
+
+@media (min-width: 1024px) {
+  .wi-grid { grid-template-columns: 330px minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .wi-say { grid-area: 1 / 1; padding-top: 34px; }
+  .wi-form { grid-area: 2 / 1; align-self: start; }
+  .wi-stage { grid-area: 1 / 2 / span 2; }
+}
+@media (min-width: 1024px) and (max-width: 1179px) { .wi { --sw: 280px; } .wi-grid { column-gap: 24px; grid-template-columns: 280px minmax(0, 1fr); } .wi-src { width: 306px; } .wi-answer { width: 350px; } .wi-body { padding: 20px; }
+}
+@media (max-width: 1023px) {
+  .wi { --sw: 262px; --sh: 34px; }
+  .wi-stage { height: 540px; max-width: 520px; width: 100%; margin: 0 auto; font-size: 12.5px; }
+  .wi-answer { left: 0; right: 0; width: auto; }
+  .wi-body { padding: 14px 18px 18px; } .wi-body .pp-ask { font-size: 14px; padding: 9px 13px; }
+  .wi-call { margin-top: 10px; font-size: 15.5px; } .wi-gap { height: 70px; margin-top: 0; }
+  .wi-rival { font-size: 23px; height: 48px; top: 10px; } .wi-because { margin-top: 10px; font-size: 13px; }
+  .wi-why { gap: 7px; margin-top: 6px; } .wi-line, .wi-strip { font-size: 12.5px; padding: 0 10px; }
+  .wi-src { width: 292px; padding: 14px 16px 18px; z-index: 5; } .wi-empty { left: 20px; right: 20px; top: 352px; width: auto; padding: 44px 20px; font-size: 14px; } .wi-big { font-size: 15.5px; }
+  .wi-a { left: 6px; top: 330px; } .wi-l { left: 40px; top: 326px; } .wi-d { left: 14px; top: 336px; }
+  .wi-sc { width: 132px; } .wi-hand { width: 250px; }
+  .wi-chat { display: none; }
+}
+/* the told version: a tall section with a sticky table. Only when scripts run and motion is welcome. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .wi { height: 430vh; }
+  .wi-stick { position: sticky; top: 58px; height: calc(100vh - 58px); height: calc(100svh - 58px); padding: 0; display: flex; align-items: center; }
+  .wi-stick > .pp-in { width: 100%; }
+  .wi-caps { gap: 0; } .wi-caps li { grid-area: 1 / 1; opacity: 0; translate: 0 10px; transition: opacity .28s, translate .4s var(--ease-out); pointer-events: none; }
+  .wi-caps li[data-on="1"] { opacity: 1; translate: 0 0; transition-delay: .12s; }
+  .wi-form { opacity: 0; translate: 0 14px; transition: opacity .4s, translate .5s var(--ease-out); }
+  .wi-form:focus-within, .wi[data-beat="4"] .wi-form { opacity: 1; translate: 0 0; }
+  .wi:not([data-beat="4"]) .wi-form:not(:focus-within) { pointer-events: none; }
+  .wi-t { font-size: 21px; }
+  @media (max-width: 1023px) {
+    .wi { height: 400vh; }
+    .wi-stick { align-items: flex-start; padding-top: clamp(14px, 3svh, 34px); }
+    .wi-grid { gap: 12px; } .wi-say h2 { font-size: 25px; } .wi-caps { margin-top: 8px; } .wi-t { font-size: 17px; } .wi-s { font-size: 14.5px; margin-top: 3px; }
+    .wi-form { position: absolute; left: 20px; right: 20px; bottom: clamp(8px, 2svh, 22px); z-index: 9; max-width: 520px; margin: 0 auto; }
+  }
+}
+@media (max-width: 1023px) and (max-height: 700px) { .wi-because { display: none; } }
