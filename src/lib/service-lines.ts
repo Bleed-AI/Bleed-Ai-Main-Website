@@ -44,7 +44,7 @@ export const LINES: Record<string, Line> = {
     ["The second reading, next to the first", "Which fixes are done"],
     ["The third reading, and which way it is going", "Which pages the assistants show now"]] },
   citations: { month: "We write to the lists, roundups and publications AI assistants quote, 40 a month at most. Our own first run ended at 18 emails, and a narrow market will have fewer.", larger: "about 80 a month", months: [
-    ["We find the pages AI quotes for companies like yours, and who runs them", "You approve the emails", "About 40 go out"],
+    ["We find the pages AI quotes for companies like yours, and who runs them", "You approve the emails", "Up to 40 go out"],
     ["Follow-ups, new pages, and answers to whoever writes back", "If a list wants money, you decide"],
     ["What we won so far, and what each one cost", "The next list"]] },
   "lead-magnet-app": { month: "We build a calculator, a report or a small app and put it live on your site.", larger: "a more complex app", months: [
