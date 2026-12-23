@@ -96,7 +96,7 @@ export default function Navigation(_props: { light?: boolean } = {}) {
               onPointerLeave={(e) => e.pointerType === "mouse" && closeSoon()}
               onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setMenu(false)}
             >
-              <button type="button" className="pp-nav-link" aria-expanded={menu} aria-controls="nav-what" onClick={(e) => (e.detail === 0 || !menu ? setMenu((m) => !m) : null)}>
+              <button type="button" className="pp-nav-link" aria-expanded={menu} aria-controls="nav-what" onClick={(e) => (e.detail === 0 ? setMenu((m) => !m) : open())}>
                 What we do
                 <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ rotate: menu ? "180deg" : "0deg", transition: "rotate .2s" }}>
                   <path d="M4 7.2C6 9.4 8 11.4 10.1 13.4 12 11.3 14 9.3 16.2 7.1" />
