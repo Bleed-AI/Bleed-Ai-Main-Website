@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Btn, Example, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
-import PaperCrowd from "@/components/services/scenes/PaperCrowd";
+import { PaperCrowd } from "@/components/services/scenes/PaperCrowd";
 import WeekPlanner from "@/components/packages/WeekPlanner";
 import p from "@/components/packages/packages.module.css";
 import l from "@/components/packages/linkedin.module.css";
