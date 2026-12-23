@@ -13,7 +13,6 @@ const OURS = [
   "Product pages taking the citations makes sense, and the names underneath move fast too. We ran the same buyer questions through AI assistants 8 days apart: 341 providers were named the first time, and only 146 of them showed up again.",
   "Of the [release] list, I'd pick multi-AZ by default. Dashboards tell you something is going wrong, but spreading the nodes is the job everyone means to do and keeps putting off. Making it the default takes that decision away.",
 ];
-const DAYS = ["21 December 2026", "22 December 2026"];
 const BOT = ["Great insights! Thank you so much for sharing this with the community.", "So true. This is a really valuable perspective, more people need to read it."];
 
 const Clip = () => <svg className={c.clip} viewBox="0 0 34 84" aria-hidden="true"><path d="M9 26V63c0 11 16 11 16 0V17C25 4 4.500 4 4.500 17v48c0 18 25 18 25 0V24" /></svg>;
@@ -34,7 +33,7 @@ export default function ClippedNotes() {
               <blockquote key={`${n}${bot}`} className={c.note} data-off={!bot && swapped} data-bot={bot}>
                 <Clip />
                 <p>{(bot ? BOT : OURS)[n]}</p>
-                <footer>{bot ? <Example>Example of an automatic comment</Example> : <>From Taha&apos;s profile, {DAYS[n]}</>}</footer>
+                <footer>{bot ? <Example>Example of a lazy automatic comment</Example> : <>One of ours, December 2026</>}</footer>
               </blockquote>
             </div>
           );
@@ -44,11 +43,11 @@ export default function ClippedNotes() {
         <button type="button" data-do="swap" className="pp-btn is-plain" onClick={() => setSwapped((s) => !s)}>{swapped ? "Swap them back" : "Swap the two notes"}</button>
         <fieldset><legend className="sr-only">Which comments to look at</legend>
           <label><input type="radio" name="notes" data-do="ours" checked={!bot} onChange={() => setBot(false)} />Ours</label>
-          <label><input type="radio" name="notes" data-do="bad" checked={bot} onChange={() => setBot(true)} />The usual bot</label>
+          <label><input type="radio" name="notes" data-do="bad" checked={bot} onChange={() => setBot(true)} />A lazy one</label>
         </fieldset>
         <p aria-live="polite">{verdict}</p>
       </figcaption>
-      <noscript><p className="sv-src">Two comments we left from Taha&apos;s profile in December 2026. Read the left one under the right post: it makes no sense there.</p></noscript>
+      <noscript><p className="sv-src">Two comments we left in December 2026. Read the left one under the right post: it makes no sense there.</p></noscript>
     </figure>
   );
 }

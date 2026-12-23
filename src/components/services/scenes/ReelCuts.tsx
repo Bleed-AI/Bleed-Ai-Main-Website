@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import c from "./ReelCuts.module.css";
 
 /** A recording as a strip of film, to scale: nine chapters, and the two stretches that were cut out as vertical shorts. */
@@ -9,7 +9,7 @@ const SHORTS = [
 ];
 const pc = (s: number) => `${((s / TOTAL) * 100).toFixed(2)}%`;
 
-export default function ReelCuts() {
+export default function ReelCuts({ children }: { children: ReactNode }) {
   return (
     <figure className={`${c.fig} rv`}>
       <div className={c.reel} role="img" aria-label="A strip of film 4 minutes 20 long, split into nine chapters. Two stretches are cut out of it.">
@@ -19,6 +19,7 @@ export default function ReelCuts() {
         </div>
       </div>
       <p className={c.ends} aria-hidden="true"><span>0:00</span><span>4:20</span></p>
+      <div className={c.under}>
       <ul className={c.shorts}>
         {SHORTS.map((s, i) => (
           <li key={s.from} style={{ "--mid": pc((s.from + s.to) / 2), "--r": `${[-2, 1.8][i]}deg`, "--d": `${i * 260 + 350}ms` } as CSSProperties}>
@@ -27,6 +28,8 @@ export default function ReelCuts() {
           </li>
         ))}
       </ul>
+      <div className={c.side}>{children}</div>
+      </div>
     </figure>
   );
 }

@@ -1,5 +1,5 @@
 .fig { margin: 0 auto; max-width: 520px; }
-.tower { position: relative; list-style: none; margin: 0; padding: 0 0 20px; display: grid; gap: 16px; }
+.tower { position: relative; isolation: isolate; list-style: none; margin: 0; padding: 0 0 20px; display: grid; gap: 16px; }
 /* the two posts the sieves hang on, and the foot */
 .tower::before { content: ""; position: absolute; z-index: -1; left: 12px; right: 12px; top: 96px; bottom: 9px; border: solid #17171A; border-width: 0 9px; }
 .tower::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 0; height: 13px; background: #17171A var(--p-grain); border-radius: 3px 5px 4px 6px; box-shadow: var(--p-sh2); }

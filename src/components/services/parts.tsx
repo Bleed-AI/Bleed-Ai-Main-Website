@@ -54,7 +54,7 @@ export function Months({ id, seed = 3, title }: { id: string; seed?: number; tit
   const s = slotById(id);
   return (
     <Section id="months" tone="paper" seed={seed}>
-      <SectionHead title={title} sub={`${s.monthly}.`} />
+      <SectionHead title={title} sub={`${s.monthly.replace(/\.\s*$/, "")}.`} />
       {s.months && (
         <ol className="sv-cal">
           {([1, 2, 3] as const).map((n) => (

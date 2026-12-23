@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Example } from "@/components/paper";
 import c from "./SlipChain.module.css";
 
 /** Four slips on one red thread: the post, a comment, the sheet that gets sent, the conversation. All of it is an example with made up people. */
@@ -29,7 +28,7 @@ export default function SlipChain() {
           </li>
         ))}
       </ol>
-      <figcaption className="sv-src"><Example /> Dana, Priya and both of their companies are made up.</figcaption>
+      <figcaption className="sv-src">An example. Dana, Priya and both of their companies are made up.</figcaption>
     </figure>
   );
 }

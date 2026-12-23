@@ -13,7 +13,7 @@ const LENGTH = 25;
 const SCENES: Scene[] = [
   { at: 0, line: "Outlook let in 89.8% at 58 words. At 173: 0%.", see: "The answer, straight away" },
   { at: 3.5, line: "Microsoft inbox rate by email length", see: "Six bars, 54 words to 173. At 84 it falls off a cliff" },
-  { at: 11, line: "Google did not care", see: "Google at its worst length, next to Microsoft at 173 words" },
+  { at: 11, line: "Google did not care", see: "Its worst length, beside Microsoft at 173 words" },
   { at: 16.5, line: "Over 30% on Outlook? Stay under 77 words.", see: "And count the signature and every follow-up too" },
   { at: 21, line: "Count your words first.", see: "Our name, and out" },
 ];

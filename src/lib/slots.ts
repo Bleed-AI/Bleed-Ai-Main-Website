@@ -1,18 +1,8 @@
-// The slot model: ONE source for prices, slots, outcomes and packages (Taha, 2026-10-30).
-// Every page reads this file. Never hardcode a price or a slot count in a component.
-// Rulings and reasons: bleedai-campaign-master clients/bleedai/strategy/shortlisted/DECISIONS.md #34 to #44,
-// build plan: clients/bleedai/strategy/company-model-2026-10/BUILD-PLAN.md.
-//
-// NAMING (Taha 2026-10-30, second pass): the code says "slot", the SITE says "service". A visitor never
-// reads the word slot. One unit = one service ($495). An outcome page = a PACKAGE (Shortlisted, Outbound...).
-// The presets inside a package = PLANS (Starter, Full...). Use unitLabel() for counts in copy.
-//
-// PUBLIC FILE (it ships to the browser). Disclosure rule (#32): slot names, outcomes, monthly units,
-// slot counts, prices and the swap only. Never write a vendor or tool name, our costs, inbox counts,
-// pools, playbooks or prompts here. A pass-through cost is described by what it is, never by brand.
+// The services, the outcomes they add up to, and what arrives every month. Every page reads this file.
+// The code says "slot", the site says "service". An outcome page is a package (Shortlisted, Outbound...).
+// This file ships to the browser.
 
 export const SLOT_PRICE = 495;
-// Minimum 4 services, one of them free; 6 or 8 recommended (Taha 2026-12-17, campaign-master direction-2026-12 DECISIONS #76).
 export const MIN_SLOTS = 4;
 export const RECOMMENDED_SIZES = [6, 8];
 /** Every 4th slot is free. */
@@ -71,7 +61,7 @@ export interface Slot {
   /** Optional "more volume": each extra unit is one more slot. */
   volume?: string;
   passThrough?: PassThrough;
-  /** Months 1 to 3, GENERATED from campaign-master services.json (scripts/services/catalog-check.cjs --write-site). */
+  /** What happens in months 1 to 3. */
   months?: { 1: string; 2: string; 3: string };
 }
 
@@ -130,7 +120,7 @@ export const SLOTS: Slot[] = [
     name: "Competitor audience",
     title: "Win your competitors' audience",
     monthly: "People engaging with your competitors' posts, reached on LinkedIn and email",
-    tooltip: "Anyone commenting on a competitor's post is shopping in your category right now. We reach them before your competitor does.",
+    tooltip: "People commenting on a competitor's post already care about your category. We find the ones who fit your buyer and reach them.",
     weight: 1,
     status: "live",
     months: {1: "Your competitors picked with you; the people engaging with their posts listed and filtered to your buyer; the messages approved by you; the first ones sent.",2: "Weekly sends to new engagers; replies handled.",3: "The same, with competitors added or dropped on what replied."},
@@ -481,9 +471,7 @@ export const BOOK = {
   label: "Book a call to get started",
 };
 
-// The free door is the first build (Taha 2026-12-16 and 2026-12-17, campaign-master direction-2026-12 DECISIONS #18 #33 #75):
-// one finished thing made for the company, free, no clock, no card. The 2 free weeks are retired; never "trial" on a button.
-// The name TRIAL is kept so every page that imports it follows. /trial/ (old links) shows the same free build page.
+// The free door: one finished thing made for the company. /trial/ (old links) shows the same page.
 export const TRIAL = {
   href: "/free-build/",
   label: "Get your first build free",

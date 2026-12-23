@@ -29,7 +29,7 @@ export default function Page() {
 
       <Straight title="Who does which part."
         need={["A yes or a no on the topic, then your red pen on the script", "A shared screen, if the video shows your product or your work", "One real thing from your business: a number, a job that went wrong, a customer who said yes to being named"]}
-        wont={["Views by a date. A new channel starts quiet", "A film crew. You get your screen, clear writing and a careful edit", "That one video sells for you. It gives a buyer who is already looking a good ten minutes of how you think"]}
+        wont={["Views by a date. A new channel starts quiet", "A film crew. It's your screen, good writing and a clean edit", "That one video sells for you. It gives a buyer who is already looking a good ten minutes of how you think"]}
       />
       <GoesWith id={ID} title="Cut it up, then post it." line="Video everywhere turns the same recording into cuts for other channels, and LinkedIn posts put it in front of your buyers." />
       <Questions items={[

@@ -1,4 +1,4 @@
-.fig { position: relative; margin: 60px 0 0; }
+.fig { position: relative; margin: 34px 0 0; max-width: 640px; }
 .thread { display: none; }
 .chain { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
 .chain::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 120px; width: 2.5px; background: var(--p-red); border-radius: 2px; }
@@ -18,8 +18,8 @@
 .link[data-kind="talk"] .slip { background: none; box-shadow: none; padding: 0; rotate: 0deg; display: grid; gap: 12px; }
 .link[data-kind="talk"] .slip p { margin: 0; padding: 15px 18px; background: #fff; border-radius: 3px 6px 5px 4px; box-shadow: var(--p-sh2); rotate: -.8deg; }
 .link[data-kind="talk"] .slip p + p { margin-left: 22px; background: var(--p-paper) var(--p-grain); rotate: 1deg; }
-@media (min-width: 960px) {
-  .fig { margin-top: 72px; }
+@media (min-width: 1100px) {
+  .fig { margin-top: 44px; max-width: none; }
   .thread { position: absolute; z-index: 2; display: block; left: 0; top: -12px; width: 100%; height: 120px; overflow: visible; fill: none; stroke: var(--p-red); stroke-width: 2.6; pointer-events: none; }
   .thread path { filter: drop-shadow(0 2px 1px rgba(40,32,20,.25)); }
   .chain { grid-template-columns: 1.16fr .92fr 1.06fr 1.02fr; gap: 28px; align-items: start; }
