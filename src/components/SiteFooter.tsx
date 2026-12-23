@@ -77,7 +77,7 @@ export default function SiteFooter(_props: { dark?: boolean } = {}) {
           </nav>
         </div>
         <div className="pp-foot-legal mt-12 flex flex-wrap items-center gap-x-6 border-t border-[#D9D3C5] pt-4 text-[14px] text-[#6A6558]">
-          <span className="py-2">&copy; Bleed AI 2021 to 2026</span>
+          <span className="w-full py-2 sm:w-auto">&copy; Bleed AI 2021 to 2026</span>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/terms/">Terms</a>
         </div>

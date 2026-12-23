@@ -54,7 +54,7 @@ export default function Opening({ who, onNext }: { who: string; onNext: () => vo
         </span>
       </h1>
       <p className="pp-sub">{TAGLINE}</p>
-      <div className="wi-do">
+      <div className="wi-do" style={who.length > 6 ? { flexWrap: "wrap" } : undefined}>
         <Btn href={who ? `${FREE_BUILD.href}?for=${encodeURIComponent(who)}` : FREE_BUILD.href}>{FREE_BUILD.label}</Btn>
         <a href="#written-in" className="wi-down" onClick={(e) => { e.preventDefault(); onNext(); }}>
           {who ? `See how ${who} gets into the answer` : "See how your name gets into the answer"}

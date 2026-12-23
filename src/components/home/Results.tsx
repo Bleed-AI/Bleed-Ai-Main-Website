@@ -15,7 +15,7 @@ const CAMPAIGNS = [
 type Note = { pre?: string; hl: string; post?: string; name: string; co: string; img?: string };
 const NOTES: Note[] = [
   { pre: "Great job on the emails boss. I have a ", hl: "letter of intent coming from a big player!", name: "John Speights", co: "JAMS Media" },
-  { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", img: "/hunter-owens.jpg" },
+  { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", img: "/images/home/hunter-owens.webp" },
   { hl: "Excited about the stats!", post: " Now it's about converting them to paid users.", name: "Jayanthi Raja", co: "Rebus AI" },
 ];
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
