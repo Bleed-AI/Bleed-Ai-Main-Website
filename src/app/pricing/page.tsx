@@ -5,9 +5,10 @@ import Navigation from "@/components/Navigation";
 import FooterCompact from "@/components/FooterCompact";
 import PricingStyles from "@/components/pricing/PricingStyles";
 import PricingHero from "@/components/pricing/PricingHero";
-import OutcomePicker from "@/components/pricing/OutcomePicker";
+import PricingCards from "@/components/pricing/PricingCards";
+import ComparePlans from "@/components/pricing/ComparePlans";
+import BuilderToggle from "@/components/pricing/BuilderToggle";
 import SlotBuilder from "@/components/pricing/SlotBuilder";
-import PriceTable from "@/components/pricing/PriceTable";
 import SmallPrintFaq from "@/components/pricing/SmallPrintFaq";
 import { money, SLOT_PRICE } from "@/lib/slots";
 import "../home-light.css";
@@ -31,9 +32,11 @@ export default function PricingPage() {
         <Navigation light />
         <div className="pr-body">
         <PricingHero />
-        <OutcomePicker />
-        <SlotBuilder />
-        <PriceTable />
+        <PricingCards />
+        <ComparePlans />
+        <BuilderToggle>
+          <SlotBuilder />
+        </BuilderToggle>
         <SmallPrintFaq />
         </div>
       </main>
