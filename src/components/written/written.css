@@ -136,7 +136,7 @@
     .wi-on .wi-form { position: absolute; left: 20px; right: 20px; bottom: clamp(8px, 2svh, 22px); z-index: 9; max-width: 520px; margin: 0 auto; }
   }
 /* a phone with its browser bars showing: one line of heading, no second line, so the cut and the name field stay on screen */
-@media (max-width: 1023px) { .wi-short .wi-because { display: none; } .wi-short .wi-stage { --under: 312px; } }
+@media (max-width: 1023px) { .wi-short .wi-because { display: none; } .wi-short .wi-stage { --under: clamp(312px, calc(100svh - 470px), 350px); } }
 @media (max-width: 1023px) { .wi-on.wi-short .wi-say h2 { font-size: 20px; } .wi-on.wi-short .wi-say h2 br { display: none; } .wi-on.wi-short .wi-caps { margin-top: 5px; } .wi-on.wi-short .wi-caps .wi-s { display: none; } .wi-on.wi-short .wi-form label { margin-bottom: 5px; font-size: 14px; } .wi-on.wi-short .wi-form .wi-next { margin-top: 4px; } }
 
 /* big screens: the same table, larger */
@@ -171,6 +171,7 @@
 .wi-on .wi:not([data-beat="0"]) :is(.wi-first, .wi-foot) { visibility: hidden; transition: opacity .28s, translate .4s var(--ease-out), visibility 0s .3s; }
 html:not(.wi-on) .wi-foot { padding-top: 34px; }
 .wi-say h2:focus { outline: none; }
+.wi-a .wi-line + p { margin-top: 22px; }
 @media print {
   .wi-on .wi { height: auto; } .wi-on .wi-stick { position: static; height: auto; overflow: visible; display: block; } .wi-on .wi-stage, .wi-on .wi-form { display: none; }
   .wi-on .wi-first { position: static; opacity: 1 !important; visibility: visible !important; } .wi-on .wi-say, .wi-on .wi-caps li { opacity: 1 !important; translate: none; } .wi-on .wi-caps li { grid-area: auto; margin-top: 12px; }
