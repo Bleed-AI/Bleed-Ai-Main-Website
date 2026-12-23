@@ -3,7 +3,7 @@
  * eyes can follow you, blink and close, and his mouth can change. Works on the server as a still picture.
  */
 export type Mood = "calm" | "waving" | "thinking" | "reading" | "happy" | "proud" | "celebrating" | "sleeping";
-const LID = "#D84C47", LID2 = "#C43A38", INK = "#5A1015", NAVY = "#232E40";
+const LID = "#CE3936", LID2 = "#B92B2B", INK = "#5A1015", NAVY = "#232E40";
 // how far the upper lid is down (0 open, 1 shut) and where he looks when nobody moves the pointer
 const EYES: Record<Mood, { lid: number; x: number; y: number }> = {
   calm: { lid: 0.24, x: 0, y: 2 }, waving: { lid: 0.12, x: 6, y: -2 }, thinking: { lid: 0.2, x: 16, y: -20 }, reading: { lid: 0.46, x: 0, y: 26 },
@@ -18,7 +18,7 @@ export default function PennFace({ mood = "calm", className = "", alt = "Penn, B
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="penn-arm" src="/images/paper/penn-arm.webp" alt="" width={64} height={104} draggable={false} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="penn-body" src="/images/paper/penn-body.webp" alt={alt} width={320} height={366} draggable={false} />
+      <img className="penn-body" src="/images/paper/penn-flat.webp" alt={alt} width={320} height={366} draggable={false} />
       <svg className="penn-face" viewBox="131 62 750 858" aria-hidden="true" focusable="false">
         {EYE.map((c, i) => (
           <g key={i} transform={`translate(${c.cx} ${c.cy})`}>

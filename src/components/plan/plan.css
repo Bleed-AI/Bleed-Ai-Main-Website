@@ -7,7 +7,7 @@
 .pl-shadow { filter: drop-shadow(0 7px 8px rgba(40,32,20,.18)); }
 .pl-rec-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; font-size: 17px; }
 .pl-rec ul { list-style: none; margin: 18px 0 0; padding: 0; }
-.pl-rec li { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 10px 0; border-top: 1.5px dashed #D9D3C5; font-size: 15px; line-height: 1.4; }
+.pl-rec li { display: grid; grid-template-columns: 62px 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1.5px dashed #D9D3C5; font-size: 15px; line-height: 1.4; }
 .pl-rec li b { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pl-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 2.5px solid var(--p-ink); margin-top: 4px; padding-top: 14px; }
 .pl-total span { font-size: 15px; } .pl-total strong { font-size: 35px; line-height: 1; letter-spacing: -.035em; font-weight: 700; }
@@ -30,10 +30,11 @@
 /* one sheet, cut: what you keep on the left, the strip that was cut off on the right */
 .pl-in { display: grid; gap: 22px; } .pl-in > div { padding: 30px 28px 32px; filter: drop-shadow(0 1px 1px rgba(40,32,20,.12)) drop-shadow(0 7px 9px rgba(40,32,20,.13)); position: relative; } .pl-in > div > * { position: relative; }
 .pl-in > div::before { content: ""; position: absolute; inset: 0; background: #fff var(--p-grain); } .pl-cut::before { background: var(--p-paper) var(--p-grain) !important; }
-@media (min-width: 900px) { .pl-in { grid-template-columns: 1.08fr 1fr; gap: 16px; } .pl-in > div { padding: 38px 44px 42px; } .pl-kept::before { clip-path: polygon(0 0, 98.6% 0, 99.4% 14%, 98.2% 31%, 99.6% 48%, 98.5% 66%, 99.7% 83%, 98.4% 100%, 0 100%); } .pl-cut { rotate: 1.1deg; translate: 0 9px; } .pl-cut::before { clip-path: polygon(1.4% 0, 100% 0, 100% 100%, 1.2% 100%, .3% 83%, 1.5% 66%, .4% 48%, 1.8% 31%, .6% 14%); } }
+@media (min-width: 900px) { .pl-in { grid-template-columns: 1.08fr 1fr; gap: 16px; } .pl-in > div { padding: 38px 44px 42px; } .pl-kept::before { clip-path: polygon(0 0, 98.6% 0, 99.4% 14%, 98.2% 31%, 99.6% 48%, 98.5% 66%, 99.7% 83%, 98.4% 100%, 0 100%); } .pl-cut { translate: 0 9px; } .pl-cut::before { rotate: 1.1deg; } .pl-cut::before { clip-path: polygon(1.4% 0, 100% 0, 100% 100%, 1.2% 100%, .3% 83%, 1.5% 66%, .4% 48%, 1.8% 31%, .6% 14%); } }
 .pl-size .pp-sheet { display: flex; flex-direction: column; } .pl-go { margin-top: auto; padding-top: 22px; font-size: 16px; }
 .pl-in h3 { font-size: 20px; font-weight: 600; margin-bottom: 18px; }
 .pl-table td:first-child { font-weight: 600; } .pl-table tr.is-us td { background: #FBEDEC; font-weight: 600; } .pl-table a { text-decoration: underline; text-decoration-color: rgba(196,22,28,.5); text-underline-offset: 3px; }
 .pl-table .pl-num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .pl-table thead { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; } .pl-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 15px 18px; border-top: 1px solid var(--p-hair); } .pl-table tr:first-child { border-top: 0; } .pl-table tr.is-us { background: #FBEDEC; } .pl-table td, .pl-table tr.is-us td { display: block; padding: 0; border: 0; background: none; } .pl-table td:last-child { grid-column: 1 / -1; font-size: 14.5px; color: var(--p-grey); } .pl-table td.pl-num { font-weight: 600; } }
-.pl-proof { display: grid; gap: 40px; align-items: center; } @media (min-width: 900px) { .pl-proof { grid-template-columns: 1.35fr 1fr; gap: 72px; } }
+.pl-proof { display: grid; gap: 40px; align-items: start; } @media (min-width: 900px) { .pl-proof { grid-template-columns: 1.35fr 1fr; gap: 72px; } }
+.pl-ring { position: relative; display: inline-block; } .pl-ring svg { position: absolute; left: -16px; top: -11px; width: calc(100% + 32px); height: calc(100% + 22px); overflow: visible; fill: none; stroke: var(--p-red); stroke-width: 2.6; stroke-linecap: round; pointer-events: none; } .pl-ring path { vector-effect: non-scaling-stroke; }

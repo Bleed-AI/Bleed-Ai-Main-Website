@@ -17,22 +17,16 @@ export const metadata: Metadata = buildMeta({
 const MONTH: [string, string][] = [
   ["In-depth articles, written, designed and published on your site", "2"],
   ["LinkedIn posts in your founder's voice, each with a picture", "8"],
-  ["Of your buyers' questions checked in ChatGPT, Claude, Perplexity and Google AI, with a fix list", "20"],
+  ["Questions your buyers ask, checked in ChatGPT, Claude, Perplexity and Google AI, with a fix list", "20"],
   ["Outlets that AI tools quote, asked to include you", "up to 40"],
   ["Emails to about 750 buyers you pick, every reply handled", "1,500"],
-  ["People who like or comment on your posts, followed up", "weekly"],
+  ["Follow-up with people who like or comment on your posts", "weekly"],
   ["One report you can read in two minutes, and a call about it", "1"],
-];
-
-const WHAT = [
-  { t: "What AI and Google read", b: "Articles that answer what your buyers ask, and your name on the lists, directories and review pages that Google and AI assistants read." },
-  { t: "A founder people recognise", b: "Your founder in the feed every week. Researched posts, in their own words, seen by a network that is made of buyers." },
-  { t: "Messages to the buyers you pick", b: "Email and LinkedIn messages to the buyers you pick, at the moment they have a reason to care. We handle the replies and hand you the ones who want to talk." },
 ];
 
 const SIZES = [
   { t: "One market", p: <>{FROM} <small>a month</small></>, b: "Everything on the receipt above, aimed at one kind of buyer.", l: ["Articles, LinkedIn, AI search and outreach from the start", "A report and a call every month", "Change the mix any month, same price"], go: ["/free-build/", "Start with a free build"] },
-  { t: "More going at once", p: <>Up to $4,000 <small>a month</small></>, b: "For when one part clearly works and you want more of it.", l: ["A second market, or double the articles or outreach", "Video and a tool on your site can join in", "You only move up when the report says it is worth it"], go: ["/book-call/", "Talk it through"] },
+  { t: "More going at once", p: <>Up to $4,000 <small>a month</small></>, b: "For when one part clearly works and you want more of it.", l: ["A second market, or double the articles or outreach", "A monthly video or a calculator on your site can join in", "You only move up when the report says it is worth it"], go: ["/book-call/", "Talk it through"] },
 ];
 
 const QUESTIONS: QA[] = [
@@ -64,8 +58,8 @@ function Receipt() {
       <div className="pl-clip">
         <div className="pl-shadow">
           <div className="pl-rec">
-            <div className="pl-rec-top"><span>One month</span><span className="pp-ex">Example</span></div>
-            <ul>{MONTH.map(([t, n]) => <li key={t}><span>{t}</span><b>{n}</b></li>)}</ul>
+            <div className="pl-rec-top"><span>A typical month</span><span className="pp-ex">You can change the mix</span></div>
+            <ul>{MONTH.map(([t, n]) => <li key={t}><b>{n}</b><span>{t}</span></li>)}</ul>
             <div className="pl-total"><span>All of it</span><strong>{FROM}</strong></div>
           </div>
         </div>
@@ -83,13 +77,6 @@ export default function PricingPage() {
         actions={<><FreeBuildBtn /><TextLink href="/book-call/">Book a call</TextLink></>}
         art={<Receipt />}
       />
-
-      <Section>
-        <SectionHead title="What the money does." />
-        <div className="rv mt-9"><Sheet tape="left" tilt={-0.25} className="pl-jobs">
-          <dl>{WHAT.map((w) => <div key={w.t}><dt>{w.t}</dt><dd>{w.b}</dd></div>)}</dl>
-        </Sheet></div>
-      </Section>
 
       <Section tone="paper" seed={31}>
         <SectionHead title="How it grows." sub="You start with one market. You pay more only when you want more running at the same time." />
@@ -127,7 +114,7 @@ export default function PricingPage() {
                 <tr><td>A B2B content agency</td><td className="pl-num">$5,000 to $15,000</td><td><a href="https://www.columnfivemedia.com/content-marketing-agency-pricing/" target="_blank" rel="noopener">Column Five, October 2026</a></td></tr>
                 <tr><td>An AI search agency</td><td className="pl-num">$6,850 in the middle</td><td><a href="https://firstpagesage.com/reports/geo-aeo-pricing-statistics/" target="_blank" rel="noopener">First Page Sage, October 2026</a>, quotes from 214 agencies</td></tr>
                 <tr><td>A LinkedIn ghostwriter</td><td className="pl-num">$2,000 to $5,000</td><td><a href="https://www.sproutworth.com/linkedin-ghostwriting-for-b2b-saas-founders/" target="_blank" rel="noopener">Sproutworth, October 2026</a>, for funded software companies</td></tr>
-                <tr className="is-us"><td>One BleedAI plan, all of these and outreach</td><td className="pl-num">from {FROM}</td><td>This page</td></tr>
+                <tr className="is-us"><td>One BleedAI plan, all of these and outreach</td><td className="pl-num"><span className="pl-ring">from {FROM}<svg viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true"><path d="M58 4C26 3 5 11 4 22 3 35 32 41 64 40 96 39 117 32 116 20 115 8 88 3 44 6" /></svg></span></td><td>This page</td></tr>
               </tbody>
             </table>
           </PaperTable>
@@ -151,7 +138,7 @@ export default function PricingPage() {
 
       <Section width="text">
         <SectionHead title="Questions about the price." align="center" />
-        <div className="rv mt-9"><Faq schema items={QUESTIONS} /></div>
+        <div className="pp-sheet hm-faq rv mt-9"><Faq schema items={QUESTIONS} /></div>
         <p className="mt-9 text-center text-[16px]"><TextLink href="/#results-section">See the campaigns behind this</TextLink></p>
       </Section>
 

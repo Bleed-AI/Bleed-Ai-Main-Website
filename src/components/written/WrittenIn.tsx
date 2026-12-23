@@ -35,7 +35,7 @@ type Scene = { tl: gsap.core.Timeline; labels: number[]; ctx: gsap.Context; ink:
 /** Is there room and permission to tell the story? Otherwise the page keeps the plain, finished picture. */
 const gate = () => {
   const x = window.innerWidth, y = window.innerHeight, ok = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && y >= (x < 1024 ? 600 : 560), c = document.documentElement.classList;
-  clearTimeout((window as unknown as { __wi?: number }).__wi); c.toggle("wi-on", ok); c.toggle("wi-short", ok && x < 1024 && y <= 760);
+  clearTimeout((window as unknown as { __wi?: number }).__wi); c.toggle("wi-on", ok); c.toggle("wi-short", ok && x < 1024 && y <= 860);
   return ok;
 };
 const KEEP = "wi-name";
@@ -267,7 +267,7 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
                   <a className="pp-link" href={`/free-build/?for=${encodeURIComponent(mine)}`}>Get {mine}&apos;s first build free</a>
                   <button type="button" className="wi-copy" onClick={copy}>{copied ? "Link copied" : "Copy this with your name in it"}</button>
                 </>
-              ) : <span className="pp-small">Nothing is saved or sent.</span>}
+              ) : <span className="pp-small">Nothing is saved or sent. An example, not a promise.</span>}
             </div>
           </form>
 
@@ -276,7 +276,7 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
             <div className="wi-src wi-a">
               <div className="wi-site"><i />yoursite.com/guide</div>
               <p className="wi-big">Choosing one without regrets</p>
-              <p>Most buyers compare three quotes and pick the middle one. Here is what to compare in its place.</p>
+              <p>Most buyers compare three quotes and take the one in the middle.</p>
               <p className="wi-line"><span>What it costs, and how to choose</span></p>
               <p>Prices move with three things. We list all three, with the numbers we see each month.</p>
             </div>
@@ -290,7 +290,7 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
             <div className="wi-src wi-d">
               <p className="wi-big">The best teams for the job, reviewed</p>
               <div className="wi-rank"><b>1</b><u /></div>
-              <div className="wi-rank"><b>2</b><p className="wi-line"><span>Best for growing teams <em>★★★★★</em></span></p></div>
+              <div className="wi-rank"><b>2</b><p className="wi-line"><span>{who}, reviewed</span></p></div>
               <div className="wi-rank"><b>3</b><u /></div>
               <div className="wi-rank"><b>4</b><u style={{ width: "46%" }} /></div>
             </div>
@@ -310,12 +310,12 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
                 <ol className="wi-why">
                   <li><span className="wi-theirs">Their buying guide</span><span className="wi-strip wi-s1">What it costs, and how to choose</span></li>
                   <li><span className="wi-theirs">Their founder&apos;s posts</span><span className="wi-strip wi-s2">The one question to ask before you sign</span></li>
-                  <li><span className="wi-theirs">Two best-of lists</span><span className="wi-strip wi-s3">Best for growing teams <em>★★★★★</em></span></li>
+                  <li><span className="wi-theirs">Two best-of lists</span><span className="wi-strip wi-s3"><span>{who}, reviewed</span></span></li>
                 </ol>
               </div>
             </div>
 
-            <div className="wi-chat"><p><b>Ana</b>Who should we talk to about this?</p><p><b>Tom</b>{who}. I keep seeing them.</p></div>
+            <div className="wi-chat"><p>Who should we talk to about this?</p><p>{who}.</p></div>
             <div className="wi-sc">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="wi-sc-under" src="/images/paper/scissor-under.webp" alt="" width={420} height={322} loading="lazy" />

@@ -87,11 +87,10 @@ export default function ServiceTiles() {
             </a>
           ))}
         </div>
-        <p className="rv mt-10 text-center text-[16px] text-[#5B5B66]">
-          Which of these we run for you can change every month.{" "}
-          <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
-            See every service
-          </a>
+        <p className="rv mt-10 text-center text-[16px] leading-[1.9] text-[#5B5B66]">
+          Which of these we run for you can change every month. <a href="/services/" className="pp-link">See every service</a>
+          <br />
+          The first three are ours and finished. Open <a href="/who-ai-names/managed-it-providers/" className="pp-link">the AI check</a>, <a href="/blog/cold-email-length-microsoft-spam/" className="pp-link">the article</a> or <a href="https://www.linkedin.com/posts/taha-outbound_your-cold-email-is-probably-too-long-for-activity-7523029411617583106-JMbo" className="pp-link" target="_blank" rel="noopener noreferrer">the post</a>.
         </p>
       </div>
     </section>

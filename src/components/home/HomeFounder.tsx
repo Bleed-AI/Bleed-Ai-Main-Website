@@ -11,7 +11,7 @@ export default function HomeFounder(_props: { creds?: boolean; short?: boolean }
         <div className="rv" style={{ "--d": "90ms" } as React.CSSProperties}>
           <h2 className="pp-h2">Hi, I&apos;m Taha.</h2>
           <p className="hm-lead">I&apos;m an engineer. Before BleedAI I built AI systems and taught them to more than a million students.</p>
-          <p className="pp-sub">I run marketing the same way I built those: make one thing properly, measure what it does, keep what works, drop what doesn&apos;t. When you book a call, you talk to me.</p>
+          <p className="pp-sub">I run marketing the same way I built those: make one thing properly, then measure what it does. When you book a call, you talk to me.</p>
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
             <a className="pp-link" href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
             <a className="pp-link" href="/about/">Who else is on the team</a>

@@ -187,3 +187,6 @@ a.pp-sheet { display: block; color: inherit; text-decoration: none; transition: 
   a.pp-sheet, .pp-btn, .pp-arrow, .pp-faq summary::after, .pp-faq details::details-content { transition: none; }
 }
 @media print { .pp-nav, .pp-foot, .pp-skip { display: none; } .rv { opacity: 1 !important; transform: none !important; } }
+
+/* questions on their own sheet */
+.hm-faq { padding: 6px clamp(18px, 3vw, 36px) 10px; } .hm-faq .pp-faq { border: 0; } .hm-faq .pp-faq > details:first-child { border-top: 0; } .hm-faq .pp-faq > details:last-child { border-bottom: 0; }
