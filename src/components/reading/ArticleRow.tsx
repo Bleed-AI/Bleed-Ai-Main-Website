@@ -10,7 +10,7 @@ export default function ArticleRow({ post }: { post: PostSummary }) {
     <li className={c.row}>
       <div className={c.rowMark} aria-hidden="true">
         {point ? (
-          <span className={c.figure} data-long={point.figure.length > 6 ? '' : undefined}>{point.figure}</span>
+          <span className={c.figure} data-long={point.figure.length > 8 ? 'very' : point.figure.length > 6 ? 'yes' : undefined}>{point.figure}</span>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={banner.small} alt="" width={banner.width} height={banner.height} loading="lazy" decoding="async" className={c.thumb} />

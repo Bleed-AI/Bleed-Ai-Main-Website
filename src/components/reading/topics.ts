@@ -48,9 +48,10 @@ export const topicOf = (slug: string): Topic => ORDER.map((id) => TOPICS.find((t
 
 /**
  * The one figure a post is worth opening for, with the sentence it stands in. Read from the post's own descriptions,
- * so it always says what the article says today. No figure there, no figure shown.
+ * so it always says what the article says today. Prices and zeros are left out: a price is rarely the finding.
+ * No figure there, no figure shown.
  */
-const FIGURES = [/\b\d+ (?:of|out of) \d+\b/, /\b\d[\d.,]*%/, /\$\d[\d,]*(?:\.\d+)?(?![\d.,]*[KMkm+])/, /\b\d{1,3}(?:,\d{3})+\b/];
+const FIGURES = [/\b[1-9]\d* (?:of|out of) \d+\b/, /(?<![\d.,])[1-9][\d.,]*%/, /(?<![$\d.,])[1-9]\d{0,2}(?:,\d{3})+\b/];
 export function pointOf(post: PostSummary): Point | null {
   if (post.point) return post.point;
   const lines = [post.metaDescription, post.excerpt].flatMap((t) => (t ?? '').split(/(?<=[.!?])\s+/));

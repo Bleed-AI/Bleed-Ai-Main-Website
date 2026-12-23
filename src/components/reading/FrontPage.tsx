@@ -32,7 +32,7 @@ export default function FrontPage({ title, count, newest, lead, banner }: {
                 <picture className={c.leadPicture}>
                   {banner.small !== banner.src && <source srcSet={banner.small} type="image/webp" />}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={banner.src} alt="" width={banner.width} height={banner.height} decoding="async" />
+                  <img src={banner.src} alt={lead.title} width={banner.width} height={banner.height} decoding="async" />
                 </picture>
               )}
             </article>

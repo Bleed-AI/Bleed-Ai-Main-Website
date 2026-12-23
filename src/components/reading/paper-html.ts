@@ -88,9 +88,13 @@ function paperTable(table: Element, label: string): Element {
 
   // Phone layout: "fit" squeezes, "stack" turns each row into a short list, "slide" keeps the first column in view.
   const colMax = names.map((_, i) => Math.max(0, ...col(i).map((t) => t.length)));
-  const oneLong = n === 3 && colMax[0] <= 18 && colMax.slice(1).filter((m) => m > 14).length <= 1;
+  const oneLong = n === 3 && colMax[0] <= 18 && Math.max(...colMax) <= 45 && colMax.slice(1).filter((m) => m > 14).length <= 1;
   const pair = n === 2 && mean > 48 && colMax[0] > 14;
-  const layout = pair ? 'stack' : n <= 2 || (n === 3 && longest <= 18) || oneLong ? 'fit' : longest > 24 || mean > 13 ? 'stack' : n <= 4 && longest <= 9 ? 'fit' : 'slide';
+  // The narrowest the table can get on a phone, guessed from the longest word in each column.
+  const word = (t: string) => Math.max(0, ...t.split(/[\s-]+/).map((w) => w.length));
+  const narrowest = names.reduce((sum, name, i) => sum + 22 + Math.max(word(name) * 8.8, ...col(i).map((t) => word(t) * 9.3)), 0);
+  const squeezed = pair ? 'stack' : n <= 2 || (n === 3 && longest <= 18) || oneLong ? 'fit' : longest > 24 || mean > 13 ? 'stack' : n <= 4 && longest <= 9 ? 'fit' : 'slide';
+  const layout = squeezed === 'fit' && n > 2 && narrowest > 350 ? 'slide' : squeezed;
   const numeric = names.map((_, i) => { const v = col(i).filter(Boolean); return i > 0 && v.length > 0 && v.filter((t) => NUMBER.test(t)).length / v.length > 0.7; });
 
   cells(head).forEach((c, i) => {
@@ -102,6 +106,7 @@ function paperTable(table: Element, label: string): Element {
       c.properties = { ...c.properties };
       const cls: string[] = [];
       if (numeric[i]) cls.push('rd-num');
+      if (i > 0 && NUMBER.test(textOf(c).trim())) cls.push('rd-tight');
       if (i === 0) cls.push('rd-first');
       const start = c.children[0];
       if (i > 0 && isEl(start) && start.properties?.role === 'img' && textOf(c).trim()) cls.push('rd-marked');
@@ -127,7 +132,7 @@ function paperImage(img: Element): Element {
   const size = imageSize(src);
   const title = img.properties?.title ? String(img.properties.title) : '';
   img.properties = { ...img.properties, title: undefined, loading: 'lazy', decoding: 'async', ...(size ? { width: size.width, height: size.height } : {}) };
-  return el('figure', { className: ['rd-fig', ...(size && size.width >= 1000 ? ['is-wide'] : [])] }, [img, ...(title ? [el('figcaption', {}, [{ type: 'text', value: title }])] : [])]);
+  return el('figure', { className: ['rd-fig', ...(size && size.width >= 1000 && size.width / size.height >= 1.6 ? ['is-wide'] : [])] }, [img, ...(title ? [el('figcaption', {}, [{ type: 'text', value: title }])] : [])]);
 }
 
 /* ---- the whole article ---- */

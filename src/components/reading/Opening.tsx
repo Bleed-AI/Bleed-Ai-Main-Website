@@ -27,6 +27,14 @@ export default function Opening({ post }: { post: Post }) {
           </a>
           <h1 className={`${c.title} ${size}`}>{post.title}</h1>
         </div>
+        <figure className={c.print}>
+          <span aria-hidden="true" className="pp-tape" />
+          <picture>
+            {banner.small !== banner.src && <source srcSet={banner.small} type="image/webp" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={banner.src} alt={post.title} width={banner.width} height={banner.height} decoding="async" />
+          </picture>
+        </figure>
         <div className={c.openingText}>
           <p className={c.excerpt}>{post.excerpt}</p>
           <div className={c.byline}>
@@ -53,14 +61,6 @@ export default function Opening({ post }: { post: Post }) {
             </p>
           </div>
         </div>
-        <figure className={c.print}>
-          <span aria-hidden="true" className="pp-tape" />
-          <picture>
-            {banner.small !== banner.src && <source srcSet={banner.small} type="image/webp" />}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={banner.src} alt={post.title} width={banner.width} height={banner.height} decoding="async" />
-          </picture>
-        </figure>
       </div>
       <TornEdge tone="paper" side="bottom" seed={(post.slug.length % 17) + 2} />
     </header>
