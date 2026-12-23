@@ -221,7 +221,7 @@ export default function AiAnswerDemo({ onStateChange }: { onStateChange?: (s: "b
         <ExampleTag>Example, invented companies</ExampleTag>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,#12121b,#0b0b12)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+      <div className="pp-mock overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,#12121b,#0b0b12)] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
         {/* Header */}
         <div className="flex items-center gap-2 overflow-x-auto border-b border-white/[0.06] bg-white/[0.02] px-4 py-2.5 [scrollbar-width:none]">
           {ASSISTANTS.map((a, i) => (

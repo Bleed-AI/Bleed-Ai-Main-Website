@@ -203,7 +203,7 @@ export default function LinkedInFeedPost({
   return (
     <div
       ref={ref}
-      className={`overflow-hidden rounded-xl bg-white text-[#191919] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(0,0,0,0.08)] ${className}`}
+      className={`pp-mock overflow-hidden rounded-xl bg-white text-[#191919] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95),0_0_0_1px_rgba(0,0,0,0.08)] ${className}`}
       style={{ fontFamily: SYS_FONT }}
     >
       {/* Header */}
