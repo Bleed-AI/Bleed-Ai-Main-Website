@@ -50,7 +50,10 @@ export default function CardHand() {
   const up = () => {
     const d = drag.current; if (!d) return; drag.current = null;
     delete d.el.dataset.held;
-    if (Math.abs(d.dx) > 56) next(d.dx > 0 ? 1 : -1); else { d.el.style.setProperty("--dx", "0px"); if (!dragged.current) next(); }
+    if (Math.abs(d.dx) > 56) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.el.style.setProperty("--dx", "0px"); // no flick, so nothing else resets it
+      next(d.dx > 0 ? 1 : -1);
+    } else { d.el.style.setProperty("--dx", "0px"); if (!dragged.current) next(); }
   };
   const cancel = () => { const d = drag.current; drag.current = null; if (d) { delete d.el.dataset.held; d.el.style.setProperty("--dx", "0px"); } };
 
@@ -78,7 +81,7 @@ export default function CardHand() {
           <button type="button" onClick={() => next()} aria-label="Next card"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1.5 7.4C7 6.6 14 7.3 22 7M16.6 1.6C18.2 3.8 20 5.6 22.3 7 20 8.4 18.4 10.2 16.9 12.4" /></svg></button>
           <span aria-live="polite">Card {top + 1} of {N}</span>
         </div>
-        <p>Rebuilt here from the post of 2 November 2026. <TextLink href="https://www.linkedin.com/posts/taha-outbound_your-cold-email-is-probably-too-long-for-activity-7523029411617583106-JMbo">See it on LinkedIn</TextLink></p>
+        <p>Rebuilt from our post of 2 November 2026, a little shorter. <TextLink href="https://www.linkedin.com/posts/taha-outbound_your-cold-email-is-probably-too-long-for-activity-7523029411617583106-JMbo">See it on LinkedIn</TextLink></p>
       </figcaption>
     </figure>
   );

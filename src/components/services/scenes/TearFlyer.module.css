@@ -33,6 +33,7 @@
 }
 @keyframes land { from { opacity: 0; transform: translateY(-34px) rotate(4deg); } }
 @media (max-width: 560px) {
+  .flyer { margin: 0 -9px; }
   .body { padding: 38px 22px 22px; } .ask { font-size: 23px; } .free { font-size: 116px; } .what { font-size: 15.5px; gap: 10px; }
   .slip { font-size: 18px; padding: 18px 20px; min-height: 128px; } .slot { min-height: 140px; margin: 18px 2px 0; }
 }

@@ -13,9 +13,12 @@
 .tall { display: flex; flex-direction: column; justify-content: space-between; width: 124px; aspect-ratio: 9 / 16; padding: 16px 13px 12px; background: var(--p-red) var(--p-grain); color: #fff; border-radius: 5px 8px 6px 7px; box-shadow: var(--p-sh2); rotate: var(--r); }
 .tall b { font-size: 18px; line-height: 1.22; font-weight: 600; letter-spacing: -.015em; }
 .tall span { font-size: 14.5px; }
+.under { position: relative; }
+.side { margin-top: 36px; }
 .when { font-size: 14.5px; font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) {
   .frames { height: 104px; } .shorts { height: 318px; }
+  .side { position: absolute; left: 0; top: 24px; width: 33%; margin: 0; }
   .shorts li { width: 160px; margin-left: -80px; left: clamp(80px, var(--mid), calc(100% - 76px)); } .tall { width: 152px; padding: 20px 17px 15px; } .tall b { font-size: 21px; }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

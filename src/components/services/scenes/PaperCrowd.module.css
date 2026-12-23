@@ -1,0 +1,19 @@
+.fig { margin: 0; text-align: left; }
+.crowd { display: block; width: 100%; height: auto; fill: var(--crowd, #DBD3C0); filter: drop-shadow(0 1px 1px rgba(40,32,20,.24)); }
+.row { transform-box: fill-box; transform-origin: 0 50%; }
+.red { fill: var(--p-red); }
+.desk { display: none; }
+@media (min-width: 760px) { .desk { display: block; } .phone { display: none; } }
+
+.cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 40px; margin-top: 28px; font-size: 18px; line-height: 1.4; }
+.cap b { margin-right: 6px; font-size: clamp(44px, 5.4vw, 68px); line-height: 1; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.yes b { color: var(--p-red); }
+@media (max-width: 759px) { .cap { gap: 10px; font-size: 17px; } }
+
+/* each row unfolds from the left edge, then the ones who said yes turn red */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .row { transition: transform .6s var(--d) cubic-bezier(.2,.85,.3,1); }
+  .red use { transition: opacity .3s calc(620ms + var(--t)); }
+  :global(.rv):not(:global(.in)) .row { transform: scaleX(.05); }
+  :global(.rv):not(:global(.in)) .red use { opacity: 0; }
+}

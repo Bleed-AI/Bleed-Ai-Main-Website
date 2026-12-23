@@ -1,5 +1,7 @@
-.fig { margin: 0 auto; max-width: 1040px; text-align: left; }
-.table { display: grid; gap: 44px; }
+.fig { display: flex; flex-direction: column; gap: 36px; margin: 0 auto; max-width: 1040px; text-align: left; }
+/* on a phone the controls sit between the two posts, so both change in view */
+.post:nth-child(2) { order: 2; }
+.table { display: contents; }
 .post { position: relative; background: #fff; border-radius: 3px 6px 4px 5px; padding: 26px 24px 34px; box-shadow: 6px 7px 0 -1px var(--p-paper), 6px 7px 0 0 rgba(40,32,20,.10), var(--p-sh2); rotate: var(--r); }
 .top { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 15px; align-items: center; }
 /* a head and shoulders cut from grey paper: nobody in particular */
@@ -18,16 +20,17 @@
 .note[data-bot="true"] p { font-weight: 400; }
 .clip { position: absolute; z-index: 2; right: 26px; top: -33px; width: 27px; height: 67px; fill: none; stroke: #6F6A5F; stroke-width: 3.4; stroke-linecap: round; rotate: 5deg; filter: drop-shadow(0 2px 1px rgba(40,32,20,.3)); }
 /* the controls */
-.desk { display: grid; justify-items: start; gap: 14px 26px; margin-top: 40px; }
+.desk { order: 1; display: grid; justify-items: start; gap: 10px 26px; }
 .desk fieldset { display: flex; gap: 22px; margin: 0; padding: 0; border: 0; }
 .desk label { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16px; font-weight: 500; cursor: pointer; }
 .desk input { width: 20px; height: 20px; margin: 0; accent-color: #17171A; }
-.desk > p { font-size: 17px; line-height: 1.45; min-height: 50px; }
+.desk > p { font-size: 17px; line-height: 1.45; min-height: 74px; }
 @media (min-width: 900px) {
-  .table { grid-template-columns: 1fr 1fr; gap: 54px; }
+  .fig { display: block; }
+  .table { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; }
   .post { display: flex; flex-direction: column; padding: 30px 30px 38px; }
   .note { flex: 1; min-height: 262px; margin: 36px -18px 0 14px; padding: 30px 28px 20px; }
-  .desk { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; } .desk > p { min-height: 0; }
+  .desk { margin-top: 40px; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; } .desk > p { min-height: 0; }
 }
 @media (scripting: none) { .desk { display: none; } }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

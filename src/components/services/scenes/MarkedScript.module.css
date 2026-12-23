@@ -1,6 +1,7 @@
 .sheet { position: relative; margin: 0; background: #fff; border-radius: 3px 6px 4px 5px; padding: 34px 24px 26px; rotate: .7deg; box-shadow: 6px 7px 0 -1px var(--p-paper), 6px 7px 0 0 rgba(40,32,20,.10), var(--p-sh2); }
 .sheet figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 20px; }
 .sheet figcaption b { font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.012em; }
+.sheet figcaption :global(.pp-ex) { font-size: 14px; }
 .rows { margin: 0; }
 .rows > div { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; padding: 18px 0; border-top: 1px solid var(--p-hair); }
 .rows > .cols { padding: 0 0 8px; border: 0; font-size: 14px; color: #6A6558; }

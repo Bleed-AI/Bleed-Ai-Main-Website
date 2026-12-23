@@ -1,4 +1,4 @@
-import { Section, SectionHead } from "@/components/paper";
+import { Section, SectionHead, Tag } from "@/components/paper";
 import { GoesWith, Months, Questions, ServiceHero, ServiceShell, Straight } from "../parts";
 import SlipChain from "../scenes/SlipChain";
 import TearFlyer from "../scenes/TearFlyer";
@@ -11,7 +11,8 @@ export default function Page() {
         sub="Three posts a month, each giving away something your buyers want enough to ask for. We gave away this check. Tear off a question." />
 
       <Section id="chain">
-        <SectionHead title="From a post to a conversation, in four steps." sub="A like tells you nothing. Somebody who asks for your checklist has told you what they are working on this week." />
+        <SectionHead title="From a post to a conversation, in four steps." sub="A like tells you a little. Somebody who asks for your checklist has told you what they are working on this week." />
+        <p className="mt-7"><Tag>Example</Tag></p>
         <SlipChain />
       </Section>
 
@@ -19,7 +20,7 @@ export default function Page() {
         <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.12fr] lg:gap-20">
           <div className="rv">
             <p className="text-[clamp(110px,14vw,184px)] font-bold leading-[.84] tracking-[-.06em]">118</p>
-            <p className="mt-6 max-w-[400px] text-[18px] leading-[1.55]">different websites turned up as sources when three assistants answered our eight questions. Clutch and G2 profiles, agencies&apos; own comparison pages, roundups, LinkedIn posts. Whoever asks for the check gets that list for their own market.</p>
+            <p className="mt-6 max-w-[400px] text-[18px] leading-[1.55]">different websites turned up as sources when three assistants answered our eight questions. Clutch and G2 profiles, agencies&apos; own comparison pages, roundups, LinkedIn posts. Whoever asks for the check gets walked through what it found for their own company.</p>
           </div>
           <div>
             <SectionHead title="What makes a free thing worth asking for." />

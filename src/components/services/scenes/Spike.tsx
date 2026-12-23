@@ -13,7 +13,7 @@ export default function Spike() {
         {BIN.map((t, i) => <li key={t} style={{ "--r": `${[-4, 3, -2.4, 1.6][i]}deg`, "--x": `${[10, -14, 8, -4][i]}px`, "--d": `${(BIN.length - 1 - i) * 170}ms` } as CSSProperties}>{t}</li>)}
       </ul>
       <span className={c.foot} aria-hidden="true" />
-      <figcaption><Example>Examples of automatic comments</Example></figcaption>
+      <figcaption><Example>Examples of lazy automatic comments</Example></figcaption>
     </figure>
   );
 }

@@ -15,23 +15,23 @@ const PIECES: Piece[] = [
   { kind: "An article", date: "31 October", status: <a href="/blog/cold-email-length-microsoft-spam/">Live on our site</a>,
     mini: <span className={c.page}><b>How Long Should a Cold Email Be? We Found a Cliff at Microsoft</b><i /><i /><i /><i /></span> },
   { kind: "A carousel, 7 slides", date: "2 November", status: "Published on LinkedIn",
-    mini: <span className={c.fan}><i /><i /><b>Your cold email is probably <em>too long</em> for Outlook.</b></span> },
-  { kind: "A chart video, 25 seconds", date: "16 November", status: <a href="/services/video/">Made. Watch it here</a>,
+    mini: <span className={c.fan}><i /><i /><b><span>Your cold email is probably <em>too long</em> for Outlook.</span></b></span> },
+  { kind: "A chart video, 25 seconds", date: "16 November", status: <>Made, not posted yet<br /><a href="/services/video/">Watch it</a></>,
     mini: <span className={c.chart}>{[85.2, 89.8, 55.9, 9.5, 3.1].map((v) => <i key={v} style={{ "--v": `${v}%` } as CSSProperties} />)}<Play /></span> },
   { kind: "A words-only video, 23 seconds", date: "16 November", status: "Made, not posted yet",
     mini: <span className={c.words}><b>89.8%</b>into the Outlook inbox at 58 words<Play /></span> },
   { kind: "5 slides from the chart video", date: "16 November", status: "Made, not posted yet",
-    mini: <span className={c.slides}><i /><i /><i /><i /><b>Stay under <em>77 words</em>.</b></span> },
+    mini: <span className={c.slides}><i /><i /><i /><i /><b><span>Stay under <em>77 words</em>.</span></b></span> },
 ];
 
 export default function CutSheet() {
   const [at, setAt] = useState<number | null>(null); // null until the visitor takes the scissors
   const cut = at ?? 100, loose = (i: number) => cut >= (i + 1) * 20 - 3, n = PIECES.filter((_, i) => loose(i)).length;
   return (
-    <figure className={`${c.fig} rv`} data-held={at !== null || undefined} style={{ "--at": cut, "--open": `${(Math.abs(Math.sin(cut * 0.55)) * 14).toFixed(1)}deg` } as CSSProperties}>
+    <figure className={`${c.fig} rv`} data-held={at !== null || undefined} style={{ "--at": cut, "--shut": cut % 10 ? "14deg" : "0deg" } as CSSProperties}>
       <div className={c.head}>
         <p className={c.big}>One test</p>
-        <p>1 September 2026. We sent emails of six lengths to 84 test inboxes, and 58 words reached 89.8% of the Microsoft ones.</p>
+        <p>1 September 2026. We sent emails of six lengths to 84 test inboxes. At 58 words, 89.8% landed in the inbox at Microsoft.</p>
       </div>
       <div className={c.lane}>
         <input id="scissors" type="range" min={0} max={100} step={5} value={cut} onChange={(e) => setAt(+e.target.value)} aria-label="Cut the sheet into pieces" aria-valuetext={`${n} of 5 pieces cut`} />
@@ -52,7 +52,7 @@ export default function CutSheet() {
           </li>
         ))}
       </ol>
-      <figcaption className={`sv-src ${c.cap}`}><span className={c.hint}>Take the scissors and cut it again. </span>All ours, all from 2026, all from that one test.</figcaption>
+      <figcaption className={`sv-src ${c.cap}`}><span className={c.hint}>Take the scissors and cut it again. </span>All five are ours, made in 2026 from that one test.</figcaption>
     </figure>
   );
 }
