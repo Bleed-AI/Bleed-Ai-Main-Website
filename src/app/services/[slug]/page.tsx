@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import SlotPage from "@/components/slot-page/SlotPage";
 import { SERVICE_PAGES } from "@/components/services/pages";
 import { SLOTS } from "@/lib/slots";
 
@@ -29,12 +26,6 @@ export default async function SlotRoute({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   if (!SLOTS.some((x) => x.id === slug)) notFound();
   const Own = SERVICE_PAGES[slug];
-  if (Own) return <Own />;
-  return (
-    <main className="bai relative overflow-x-clip">
-      <Navigation />
-      <SlotPage id={slug} />
-      <Footer />
-    </main>
-  );
+  if (!Own) throw new Error(`The service "${slug}" has no page yet. Add one in components/services/pages.`);
+  return <Own />;
 }

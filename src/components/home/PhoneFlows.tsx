@@ -5,7 +5,7 @@ import { Logo } from "./Logos";
 import { useLoop } from "./useLoop";
 
 /**
- * Journey visuals for four "One team" tiles (round 2, Sophiya 22 Dec): each plays a short flow in its own frame so the
+ * Journey visuals for four "One team" tiles: each plays a short flow in its own frame so the
  * grid is mixed, not four phones. LinkedIn = phone, outbound = desktop inbox window, AI search = desktop chat window,
  * replies = stacked cards. The small messages are examples. The static HTML is the finished
  * state (last frame); the timeline sets the earlier frames when it plays, only while the tile is on screen.

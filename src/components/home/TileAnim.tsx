@@ -5,7 +5,7 @@ import { useLoop } from "./useLoop";
 import { PhoneLinkedin, WindowOutbound, WindowAiSearch, CardsReplies } from "./PhoneFlows";
 
 /**
- * Moving visuals for the six "One team" tiles (round 2, Sophiya: "the static photos should move, like Mobbin's tiles").
+ * Moving visuals for the six "One team" tiles.
  * Each one is built from real facts already on the page (numbers and titles from our own dashboard, post, article and
  * video; the buyer question from the hero) and loops with GSAP only while the tile is on screen. Static HTML shows the
  * finished state; reduced motion keeps it that way.

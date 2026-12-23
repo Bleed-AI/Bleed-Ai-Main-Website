@@ -1,5 +1,4 @@
 /* ===== The paper kit: every page of bleedai.com is built from these pieces (23 Dec 2026) =====
-   Grown from Sophiya's paper cut-outs homepage (branch site-redesign-2026-12-22-paper, STYLE-GUIDE-PAPER.md).
    White table, cream paper, black ink, one red. Real paper has grain, a torn edge and a short shadow: nothing else.
    Components: src/components/paper/. Page theme tokens (.bai-light) stay in home-light.css. */
 :root {

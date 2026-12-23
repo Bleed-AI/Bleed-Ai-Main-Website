@@ -3,8 +3,8 @@ import { DEFINING_SENTENCE, FACT_SENTENCE } from "@/lib/brand";
 import { TornEdge } from "@/components/paper/Pieces";
 
 /**
- * The one footer, a torn sheet of paper, for every page (Sophiya's layout of 22 Dec 2026, medium size, four short parts).
- * The two sentences that say what BleedAI is are back on every page (Taha's rule in lib/brand.ts: AI assistants quote the
+ * The one footer, a torn sheet of paper, for every page.
+ * The two sentences that say what BleedAI is are back on every page (lib/brand.ts says why: AI assistants quote the
  * words they meet most often), small and quiet under the logo. The AI Agency Radar badge stays and links to our profile,
  * which is their condition for using it.
  */

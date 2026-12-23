@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ENDING, FREE_BUILD } from "@/lib/offer";
 
 /**
- * The paper kit. Every page of the site is built from these (docs: campaign-master, night-2026-12-23/rooms/01a-site-home/SHARED.md).
+ * The paper kit. Every page of the site is built from these.
  * All of them render on the server and read without JavaScript. Styles: src/app/paper.css.
  */
 type Tone = "white" | "paper" | "ink" | "red";
@@ -162,7 +162,7 @@ export function Quote({ children, by, role }: { children: ReactNode; by: string;
   return <figure className="pp-quote rv"><blockquote>&ldquo;{children}&rdquo;</blockquote><figcaption>{by}{role ? `, ${role}` : ""}</figcaption></figure>;
 }
 
-/** The ending of every page. The words are locked (Sophiya, 22 Dec). `link` adds a second, quiet way out. */
+/** The ending of every page. The words are fixed. `link` adds a second, quiet way out. */
 export function FinalCta({ link = { href: "/book-call/", label: "or book a call" } }: { link?: { href: string; label: string } | null }) {
   return (
     <section id="final-cta" className="pp-sec" style={{ paddingBottom: "clamp(72px, 9vw, 112px)" }}>

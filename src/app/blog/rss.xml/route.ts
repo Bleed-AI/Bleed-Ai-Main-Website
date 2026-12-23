@@ -1,7 +1,6 @@
 // RSS 2.0 feed of every indexable blog post, full content, canonical links.
 // Served at https://bleedai.com/blog/rss.xml (static export: written to out/blog/rss.xml at build).
-// Why: syndication (LinkedIn Article, Medium import, any RSS tool) reads it; built 2026-11-18,
-// campaign-master Notion 41addcc6 / brand-2026-11 DECISIONS C10.
+// Why: syndication (LinkedIn Article, Medium import, any RSS tool) reads it.
 import { getAllPosts, getPost } from '@/lib/blog';
 
 export const dynamic = 'force-static';

@@ -1274,7 +1274,7 @@ body {
 }
 .font-serif-it { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
 
-/* Penn, the homepage guide (2026-12-17, campaign-master direction-2026-12 DECISIONS #75). Since 2026-12-18 GSAP in PennGuide.tsx
+/* Penn, the homepage guide. Since 2026-12-18 GSAP in PennGuide.tsx
    moves him (blink, breath, hop, lean, wave); CSS only draws him: rim light, ground shadow, eyelids (open = scaleY 0). */
 .penn-img { filter: drop-shadow(0 0 1px rgba(255, 90, 82, 0.15)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45)); }
 .penn-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0)); }
@@ -1301,7 +1301,7 @@ body {
   .penn-zzz, .penn-float { animation: none !important; }
 }
 
-/* 2026-12-18 motion pass (website-18dec-motion/DESIGN-PLAN.md). Both are CSS only, nothing to load.
+/* 2026-12-18 motion pass. Both are CSS only, nothing to load.
    1. The hand-drawn red underline that draws itself under "you'll ever hire." */
 .hd-underline { position: absolute; left: 0; right: 0.3em; bottom: -0.08em; width: calc(100% - 0.3em); height: 0.22em; overflow: visible; pointer-events: none; }
 .hd-underline path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hd-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards; }
