@@ -11,6 +11,7 @@
     { "when": "Jobs", "who": "Our first salesperson, reports to the founder", "what": "The founder still does the selling.", "to": "Founder", "by": "Email", "line": "You're hiring your first salesperson. What are they supposed to sell to in week one?" }
   ],
   "cards": "A startup and a platform don't buy in the same week.",
+  "register": { "big":"15 days","text":"is how long a US company has, after the first sale, to file a notice with the SEC when it raises private money under Regulation D. The SEC then puts the data from those notices online for anyone to use.","counted":"From the SEC's own pages on Form D, read on 23 December 2026.","link":{"href":"https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice","label":"Read the rule at the SEC"}},
   "segments": [
     {
       "name": "Early stage SaaS",

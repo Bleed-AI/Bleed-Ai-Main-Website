@@ -8,7 +8,7 @@ import r from "@/components/doors/RoiCalculator.module.css";
  * The first sum is in the page itself, so it reads without JavaScript.
  */
 const money = (n: number) =>
-  n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, "")}M` : `$${Math.round(n).toLocaleString("en-US")}`;
+  n >= 1e9 ? `$${(n / 1e9).toFixed(1).replace(/\.0$/, "")}B` : n >= 1e6 ? `$${(n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, "")}M` : `$${Math.round(n).toLocaleString("en-US")}`;
 const count = (n: number) => (n < 10 ? n.toFixed(2).replace(/\.?0+$/, "") : Math.round(n).toLocaleString("en-US"));
 const digits = (v: string) => v.replace(/[^\d]/g, "").replace(/^0+(?=\d)/, "").slice(0, 8);
 const commas = (v: string) => (v ? Number(v).toLocaleString("en-US") : "");
@@ -51,12 +51,12 @@ export default function RoiCalculator() {
 
   const replies = people * (reply / 100), meetings = replies * (book / 100), customers = meetings * (close / 100);
   const month = customers * Number(worth || 0), year = month * 12, spend = Number(cost || 0);
-  const back = spend ? month / spend : 0;
+  const back = spend ? month / spend : 0, perYear = Math.round(customers * 12);
   const envelopes = 2 + Math.round(((people - 750) / 11750) * 10);
 
   return (
-    <div className={`${r.machine} rv`}>
-      <div className={r.feed} aria-hidden="true">
+    <div className={r.machine}>
+      <div className={`${r.feed} rv`} aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => (
           <svg key={i} viewBox="0 0 92 62" className={i < envelopes ? r.in : ""} style={{ "--t": `${[-7, 5, -3, 8, -5, 4, -8, 6, -2, 7, -6, 3][i]}deg`, "--h": `${[14, 2, 24, 8, 18, 0, 20, 6, 26, 10, 16, 4][i]}px` } as CSSProperties}>
             <path d="M2 3l88-1 1 57-88 1z" className={r.env} /><path d="M3 4l43 31L90 3" className={r.flap} />
@@ -66,9 +66,9 @@ export default function RoiCalculator() {
       <div className={r.body}>
         <div className={r.controls}>
           <Slider id="roi-people" label="People you email each month" value={people} display={people.toLocaleString("en-US")} min={750} max={12500} step={250} onChange={setPeople}
-            why="Each person counts once, however many follow-ups they get." />
+            why="Each person counts once, however many emails they get." />
           <Slider id="roi-reply" label="Reply and are interested" value={reply} display={`${reply}%`} min={0.1} max={5} step={0.1} onChange={(v) => setReply(Math.round(v * 10) / 10)}
-            why="We start low, at 3 people in 1,000. Two campaigns we ran got 6 in 1,000 (102 of 17,181 people) and 46 in 1,000 (529 of 11,436)." />
+            why="We start at 3 people in 1,000. That is half of what one campaign of ours got (102 of 17,181 people). Another got 46 in 1,000 (529 of 11,436)." />
           <Slider id="roi-book" label="Of those, book a meeting" value={book} display={`${book}%`} min={10} max={50} step={1} onChange={setBook}
             why="One in four is a guess to start from. Answering the same day helps." />
           <Slider id="roi-close" label="Of those, become customers" value={close} display={`${close}%`} min={5} max={45} step={1} onChange={setClose}
@@ -90,14 +90,15 @@ export default function RoiCalculator() {
                 <Line n={money(month)}>revenue a month</Line>
               </ul>
               <p className={r.total}><span>In a year</span><b className={money(year).length > 9 ? r.wide : undefined}>{money(year)}</b></p>
+              <p className={r.about}>{perYear < 1 ? "Less than one new customer a year." : `About ${perYear.toLocaleString("en-US")} new ${perYear === 1 ? "customer" : "customers"} a year.`}</p>
               {spend === 0 && <p className={r.hint}>Type what outbound costs you a month and the strip adds what each meeting costs and what comes back.</p>}
               {spend > 0 && (
                 <ul className={r.spend}>
                   <Line n={meetings ? money(spend / meetings) : "$0"}>each meeting costs you</Line>
-                  <Line n={`$${back.toFixed(2)}`}>comes back for every $1 you spend</Line>
+                  <Line n={`$${back.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}>comes back for every $1 you spend</Line>
                 </ul>
               )}
-              {spend > 0 && back < 1 && <p className={r.under}>At these numbers it costs more than it brings in.</p>}
+              {spend > 0 && month > 0 && back < 1 && <p className={r.under}>At these numbers it costs more than it brings in.</p>}
             </div>
           </div>
         </div>

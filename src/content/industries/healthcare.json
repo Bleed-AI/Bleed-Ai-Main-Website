@@ -8,10 +8,11 @@
     { "when": "Mon", "who": "Dental group, 6 locations", "what": "adds 3 chairs", "to": "Owner dentist", "by": "Email", "line": "Three more chairs is a lot more phone calls. Is the front desk ready for that, or is it next month's problem?" },
     { "when": "Tue", "who": "Family clinic, 2 locations", "what": "signs the lease on a third", "to": "Practice owner", "by": "Email", "line": "Saw the third location opens in March. Who picks up the phone there until you've hired?" },
     { "when": "Wed", "who": "Children's practice, 9 doctors", "what": "still looking for front desk staff", "to": "Operations lead", "by": "Email", "line": "The front desk job has been up for five weeks. What happens to the calls in the meantime?" },
-    { "when": "Thu", "who": "Heart monitor maker, 45 people", "what": "files a device with the FDA", "to": "Head of regulatory", "by": "LinkedIn", "line": "Congrats on the filing. When the FDA comes back with questions, who pulls the documents together on your side?" },
+    { "when": "Thu", "who": "Heart monitor maker, 45 people", "what": "gets a device cleared by the FDA", "to": "Head of regulatory", "by": "LinkedIn", "line": "Congrats on the FDA clearance. Who looks after the paperwork now that the device can ship?" },
     { "when": "Fri", "who": "Orthodontist, 3 locations", "what": "switches booking software", "to": "Office manager", "by": "LinkedIn", "line": "Three locations moving to new booking software at once is brave. Which one goes first?" }
   ],
   "cards": "Who buys in healthcare, and when to write.",
+  "register": { "big":"283","text":"medical devices were cleared by the FDA through its 510(k) route in November 2026. Each one is listed with the company, the city and the date of the decision.","counted":"Counted in the FDA's open data on 23 December 2026.","link":{"href":"https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm","label":"Search the FDA list"}},
   "segments": [
     {
       "name": "Healthcare practices",
@@ -37,11 +38,11 @@
     },
     {
       "name": "Medtech regulatory",
-      "when": "They file a device, hire for regulatory or quality, or raise money.",
+      "when": "They get a device cleared, hire for regulatory or quality, or raise money.",
       "signs": "Head of regulatory or VP of quality",
       "doors": ["Email", "LinkedIn", "Post"],
       "rows": [
-        { "who": "Heart monitor maker, 45 people", "what": "Filed a 510(k) with the FDA", "to": "Head of regulatory" },
+        { "who": "Heart monitor maker, 45 people", "what": "Device cleared by the FDA", "to": "Head of regulatory" },
         { "who": "Surgical tool maker, 120 people", "what": "Hiring a regulatory lead", "to": "VP of quality" },
         { "who": "Blood test startup, 30 people", "what": "Raised a Series B", "to": "Head of regulatory" }
       ]

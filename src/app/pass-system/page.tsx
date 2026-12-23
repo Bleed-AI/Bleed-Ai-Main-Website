@@ -15,7 +15,7 @@ const PASSES: Pass[] = [
   { day: 0, title: "LinkedIn", send: "A connection request with a note that fits them.", counts: "they accept, or write back.", behind: "note" },
   { day: 3, title: "Email", send: "Something useful, made for them. No pitch yet.", counts: "they answer, or click to see it.", behind: "gift" },
   { day: 12, title: "A colleague", send: "Someone else on their team, from another angle.", counts: "it gets forwarded, or someone wants to talk.", behind: "pair" },
-  { day: 20, title: "Post and phone", send: "A card on their desk, then a call from someone they know by now.", counts: "there is a meeting in the calendar.", behind: "card" },
+  { day: 20, title: "Mail and phone", send: "A card on their desk, then a call from someone they know by now.", counts: "there is a meeting in the calendar.", behind: "card" },
 ];
 
 const WAYS: Way[] = [

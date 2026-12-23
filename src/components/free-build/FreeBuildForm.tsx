@@ -23,6 +23,8 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
   const [failed, setFailed] = useState(false);
   const [from, setFrom] = useState({ company: "", outbound: false });
   const doneRef = useRef<HTMLHeadingElement>(null);
+  // Set at once, before the next redraw, so a fast second click cannot send twice.
+  const busy = useRef(false);
 
   // The confirmation is shorter than the form it replaces, so it can land above the screen: bring it into view and focus it.
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
     e.preventDefault();
     setTouched(true);
     if (!ready) document.getElementById(!f.want ? "fb-want-0" : !f.website.trim() ? "fb-website" : !f.name.trim() ? "fb-name" : "fb-email")?.focus();
-    if (!ready || state === "sending") return;
+    if (!ready || state === "sending" || busy.current) return;
     if (f.hp) {
       setState("done");
       return;
@@ -58,6 +60,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
       setFailed(true);
       return;
     }
+    busy.current = true;
     setState("sending");
     const live = LIVE_HOSTS.includes(window.location.hostname);
     if (live) {
@@ -80,6 +83,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
         if (!r.ok) throw new Error(`webhook ${r.status}`);
       } catch {
         // A network failure or a server error means nothing arrived: keep the form and let them send again.
+        busy.current = false;
         setState("form");
         setFailed(true);
         return;

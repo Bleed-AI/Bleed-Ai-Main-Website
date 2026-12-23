@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const REST: [string, string, string][] = [
   ["/", "Home", "What we do and who for"],
-  ["/services/", "Services", "All 20, with real samples of the work"],
+  ["/services/", "Services", "Each one, and what arrives every month"],
   ["/blog/", "Articles", "Tests we ran and what came out"],
   ["/book-call/", "Book a call", "15 minutes with Taha"],
 ];
