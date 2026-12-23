@@ -21,7 +21,7 @@ const NOTES: Record<string, { mood: Mood; line?: string }> = {
   results: { mood: "reading" },
   founder: { mood: "waving", line: "That's Taha. He's the one you talk to on the call." },
   faq: { mood: "thinking" },
-  close: { mood: "celebrating", line: "Tell us what to build. I'll be here." },
+  close: { mood: "celebrating" },
 };
 const HELLO = "Hi, I'm Penn, BleedAI's AI assistant. I help the team research, write and answer replies.";
 const CTA = "One finished piece of work, free.";

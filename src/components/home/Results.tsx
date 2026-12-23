@@ -18,8 +18,8 @@ const NOTES: Note[] = [
   { pre: "Great job on the emails boss. I have a ", hl: "letter of intent coming from a big player!", name: "John Speights", co: "JAMS Media" },
   { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", img: "/hunter-owens.jpg", photo: true },
   { hl: "Excited about the stats!", post: " Now it's about converting them to paid users.", name: "Jayanthi Raja", co: "Rebus AI" },
-  { pre: "Generated ", hl: "a lot of great leads", post: " with a very targeted list. Excellent work.", name: "Client review", co: "Upwork" },
-  { pre: "Strong understanding of cold email infrastructure, copy rotation, and best practices. ", hl: "Responds quickly", post: ", stays highly knowledgeable.", name: "Client review", co: "Upwork" },
+  { pre: "Generated ", hl: "a lot of great leads", post: " with a very targeted list. Excellent work.", name: "Client review", co: "On Upwork", img: "/images/upwork-icon.svg" },
+  { pre: "Strong understanding of cold email infrastructure, copy rotation, and best practices. ", hl: "Responds quickly", post: ", stays highly knowledgeable.", name: "Client review", co: "On Upwork", img: "/images/upwork-icon.svg" },
 ];
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
 
@@ -35,7 +35,7 @@ export function ClientNotes({ title = "What clients write when it works.", id = 
               <blockquote>&ldquo;{n.pre}<span className="pp-mark">{n.hl}</span>{n.post}&rdquo;</blockquote>
               <p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {n.img ? <img src={n.img} alt={`${n.name} photo`} width={40} height={40} loading="lazy" /> : <i aria-hidden="true">{initials(n.name)}</i>}
+                {n.img ? <img src={n.img} alt={n.photo ? `${n.name} photo` : ""} width={40} height={40} loading="lazy" className={n.photo ? undefined : "is-mark"} /> : <i aria-hidden="true">{initials(n.name)}</i>}
                 <span><b>{n.name}</b>{n.co}</span>
               </p>
             </li>

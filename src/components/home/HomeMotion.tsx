@@ -4,6 +4,16 @@ import { useEffect } from "react";
 
 /** Adds .in to every .rv block the first time it is seen. Blocks are visible by default; the CSS hides them only when scripting is on. */
 export default function HomeMotion() {
+  // Pictures further down wait until the page has opened, then load quietly, so nobody scrolls into an empty box.
+  // Not on data saver, and not the full size dashboards that sit behind a closed "see the dashboard".
+  useEffect(() => {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const warm = () => document.querySelectorAll<HTMLImageElement>("img[loading='lazy']").forEach((i) => { if (!i.closest("details:not([open])")) i.loading = "eager"; });
+    const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number };
+    const later = () => (w.requestIdleCallback ? w.requestIdleCallback(warm, { timeout: 2000 }) : setTimeout(warm, 600));
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+    return () => window.removeEventListener("load", later);
+  }, []);
   useEffect(() => {
     document.documentElement.classList.add("rv-ok"); // failsafe in CSS only fires when this never ran
     const els = Array.from(document.querySelectorAll<HTMLElement>(".rv"));
