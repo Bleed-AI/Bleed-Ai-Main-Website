@@ -27,7 +27,7 @@
 .hm-id { font-size: 15px; line-height: 1.45; color: var(--p-grey); } .hm-id b { display: block; font-size: 17px; font-weight: 600; color: var(--p-ink); letter-spacing: -.01em; } .hm-id u { display: block; margin-top: 7px; font-weight: 600; font-size: 14.5px; color: var(--p-ink); text-decoration-color: rgba(196,22,28,.5); text-underline-offset: 4px; }
 .hm-video blockquote { margin: 26px 0 0; font-size: 17px; line-height: 1.55; color: #2E2E34; }
 .hm-pull { margin: 76px auto 0; text-align: center; }
-.hm-pull blockquote { max-width: 17em; margin: 0 auto; text-wrap: balance; font-size: clamp(31px, 4.9vw, 62px); line-height: 1.14; font-weight: 600; letter-spacing: -.032em; } .hm-pull blockquote span { color: var(--p-red); }
+.hm-pull blockquote { max-width: 17em; margin: 0 auto; text-wrap: balance; font-size: clamp(29px, 3.9vw, 50px); line-height: 1.16; font-weight: 600; letter-spacing: -.032em; } .hm-pull blockquote span { color: var(--p-red); }
 .hm-pull figcaption { margin-top: 18px; font-size: 16px; color: var(--p-grey); }
 
 .hm-how { display: grid; gap: 52px 44px; align-items: center; }
@@ -70,7 +70,7 @@
 .hm-founder .pp-sub { margin-top: 16px; max-width: 34em; }
 
 /* one square per name an assistant gave */
-.hm-study { display: grid; gap: 40px 64px; align-items: center; } @media (min-width: 960px) { .hm-study { grid-template-columns: 1fr 1.08fr; } }
+.hm-study { display: grid; gap: 26px 64px; align-items: start; } @media (min-width: 960px) { .hm-study { grid-template-columns: 1fr 1.08fr; grid-template-rows: auto 1fr; row-gap: 18px; } .hm-study > figure { grid-column: 2; grid-row: 1 / 3; } .hm-study > h2 { padding-top: 22px; } }
 .hm-jobs { margin: 0; padding: 26px 28px 22px; } .hm-jobs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 17px; }
 .hm-jobs li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 7px 12px; font-size: 15.5px; font-weight: 600; } .hm-jobs b { font-size: 19px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .hm-jobs small { font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--p-grey); }
 .hm-jobs i { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; } .hm-jobs u { aspect-ratio: 1; max-height: 20px; width: 100%; background: #E6E0D3; border-radius: 1px 2px 1px 2px; } .hm-jobs u.is-in { background: var(--p-red); }
@@ -86,3 +86,9 @@
 .li-img { background: #17171A; color: #fff; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 9px; font-weight: 600; } .li-img b { font-size: 19px; letter-spacing: -.04em; color: #fff; }
 .s-check { display: grid; grid-template-columns: 1fr repeat(4, 22px); gap: 9px 6px; align-items: center; font-size: 10.5px; font-weight: 500; line-height: 1.25; color: #2E2E34; } .s-check svg, .s-check img { width: 19px; height: 19px; justify-self: center; } .s-check i { width: 14px; height: 14px; justify-self: center; background: #E6E0D3; border-radius: 1px 2px 1px 2px; } .s-check i.is-in { background: #C4161C; }
 .s-key { display: flex; align-items: center; gap: 6px; margin-top: 3px; padding-top: 8px; border-top: 1px solid #E6E1D5; font-size: 10.5px; font-weight: 600; } .s-key i { width: 11px; height: 11px; background: #C4161C; }
+
+/* one red button on a screen: everything that is only a picture stays black and white */
+.bai-light .phone { rotate: -2.2deg; } .pj-pick.is-picked { background: #fff; color: #0E0E10; box-shadow: inset 0 0 0 2px #0E0E10; } .pj-cta { background: #F4F1EA; color: #0E0E10; box-shadow: inset 0 0 0 1.5px #0E0E10; }
+.ta-art { background: #fff; } .tile .shot:has(.ta-art) { background: var(--p-paper); padding: 14px 16px 0; } .tile .shot .ta-art { border-radius: 3px 5px 0 0; box-shadow: 0 1px 3px rgba(14,14,16,.24); }
+.swap { margin-left: .1em; }
+.hm-note p img { filter: grayscale(1); } .hm-note p i { background: var(--p-paper) var(--p-grain); color: var(--p-ink); border-radius: 3px 5px 4px 6px; box-shadow: var(--p-sh1); rotate: -3deg; }

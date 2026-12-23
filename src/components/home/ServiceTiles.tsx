@@ -88,7 +88,7 @@ export default function ServiceTiles() {
           ))}
         </div>
         <p className="rv mt-10 text-center text-[16px] text-[#5B5B66]">
-          What we run for you can change every month.{" "}
+          Which of these we run for you can change every month.{" "}
           <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
             See every service
           </a>

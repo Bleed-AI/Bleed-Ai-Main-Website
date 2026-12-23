@@ -9,7 +9,7 @@ import { Btn } from "@/components/paper/Pieces";
 const WORDS = ["marketing", "AI search", "content", "LinkedIn", "outbound", "website"];
 
 /**
- * The first words of the site, on the same table as the story that follows. The word on the red strip changes by itself; a
+ * The first words of the site, on the same table as the story that follows. The word on the red strip runs through its list once and comes to rest on the first; a
  * paper hand draws the red line under the headline once and leaves. Only the first word is in the page as text, the others are drawn by the stylesheet, so everybody who reads the code gets one clean sentence.
  */
 export default function Opening({ who, onNext }: { who: string; onNext: () => void }) {
@@ -18,8 +18,11 @@ export default function Opening({ who, onNext }: { who: string; onNext: () => vo
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => { if (window.scrollY < 200 && !document.hidden) setI((c) => { setPrev(c); return (c + 1) % WORDS.length; }); }, 2800);
-    return () => clearInterval(id);
+    // "marketing" stands first and last: it holds, the other five pass once, then it stays
+    let c = 0, id: ReturnType<typeof setTimeout>;
+    const next = () => { if (window.scrollY < 200 && !document.hidden) { setPrev(c); c = (c + 1) % WORDS.length; setI(c); if (c === 0) return; } id = setTimeout(next, 2300); };
+    id = setTimeout(next, 4200);
+    return () => clearTimeout(id);
   }, []);
 
   useEffect(() => {
@@ -54,10 +57,11 @@ export default function Opening({ who, onNext }: { who: string; onNext: () => vo
       <div className="wi-do">
         <Btn href={FREE_BUILD.href}>{FREE_BUILD.label}</Btn>
         <a href="#written-in" className="wi-down" onClick={(e) => { e.preventDefault(); onNext(); }}>
-          {who ? `See how ${who} gets in there` : "See how your name gets in there"}
+          {who ? `See how ${who} gets into the answer` : "See how your name gets into the answer"}
           <svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="#C4161C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7.2 1.5C6.6 6 7.3 11 7 15.8M1.6 10.6C3.6 12 5.4 13.9 7 16.2 8.5 13.8 10.3 12 12.4 10.7" /></svg>
         </a>
       </div>
+      <p className="wi-what">One finished piece of work for your company. Two minutes to ask, no card.</p>
       <div className="hero-hand" aria-hidden="true">
         <svg viewBox="0 0 560 578"><path d="M334 572L556 494L3140 3490L2770 3490Z" /></svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}

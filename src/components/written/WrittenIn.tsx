@@ -23,7 +23,7 @@ const BEATS = [
   { t: "So we write the page that answers the question.", s: "A real article on your site, built from what you know." },
   { t: "We put your founder in front of buyers every week.", s: "Researched posts, in their own words, on LinkedIn." },
   { t: "We get you onto the lists and reviews it reads.", s: "The directories, round-ups and review pages assistants quote." },
-  { t: "And the name that comes up is yours.", s: "In the answer, and in the group chat. It takes a few months of steady work." },
+  { t: "Now it has reasons to name you.", s: "Nobody can promise what an assistant says. This is what it gets to read, and it takes a few months of steady work." },
 ];
 const FPS = 12;
 const TIP = { x: 13, y: 13, w: 560 }; // where the marker tip sits in hand.webp
@@ -238,7 +238,7 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
             <label htmlFor="wi-name">See your own name written in</label>
             <div className="wi-row">
               <input id="wi-name" className="pp-input" value={value} onChange={(e) => setValue(cleanName(e.target.value))} placeholder="Your company" autoComplete="organization" maxLength={26} enterKeyHint="go" />
-              <button type="submit" className="pp-btn">Write it</button>
+              <button type="submit" className="pp-btn is-ink">Write it</button>
             </div>
             <div className="wi-next" aria-live="polite">
               {mine ? (

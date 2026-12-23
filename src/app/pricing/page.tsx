@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
 import { PLAN_FROM } from "@/lib/offer";
-import { Faq, FreeBuildBtn, PageHero, PaperShell, PaperTable, Quote, Section, SectionHead, Sheet, Steps, TextLink, Ticks, type QA } from "@/components/paper";
+import { Btn, Faq, FreeBuildBtn, PageHero, PaperShell, PaperTable, Quote, Section, SectionHead, Sheet, Steps, TextLink, Ticks, type QA } from "@/components/paper";
 import { HomeEnding } from "@/components/written";
 import "@/components/plan/plan.css";
 
@@ -25,22 +25,23 @@ const MONTH: [string, string][] = [
 ];
 
 const WHAT = [
-  { t: "Named by AI and Google", b: "Articles that answer what your buyers ask, and your name on the lists, directories and review pages that Google and AI assistants read." },
+  { t: "What AI and Google read about you", b: "Articles that answer what your buyers ask, and your name on the lists, directories and review pages that Google and AI assistants read." },
   { t: "A founder people recognise", b: "Your founder in the feed every week. Researched posts, in their own words, seen by a network that is made of buyers." },
   { t: "Messages to the buyers you pick", b: "Email and LinkedIn messages to the buyers you pick, at the moment they have a reason to care. We handle the replies and hand you the ones who want to talk." },
 ];
 
 const SIZES = [
-  { t: "One market", p: <>From {FROM} <small>a month</small></>, b: "Everything on the receipt above, aimed at one kind of buyer.", l: ["All three jobs from the start", "A report and a call every month", "Change the mix any month, same price"], go: ["/free-build/", "Start with a free build"] },
+  { t: "One market", p: <>{FROM} <small>a month</small></>, b: "Everything on the receipt above, aimed at one kind of buyer.", l: ["Articles, LinkedIn, AI search and outreach from the start", "A report and a call every month", "Change the mix any month, same price"], go: ["/free-build/", "Start with a free build"] },
   { t: "More going at once", p: <>Up to $4,000 <small>a month</small></>, b: "For when one part clearly works and you want more of it.", l: ["A second market, or double the articles or outreach", "Video and a tool on your site can join in", "You only move up when the report says it is worth it"], go: ["/book-call/", "Talk it through"] },
 ];
 
 const QUESTIONS: QA[] = [
-  { q: "What does BleedAI cost?", text: `Plans start at ${FROM} a month and run to about $4,000, depending on how much we run at once. It is one price for the whole plan, agreed before anything starts. Heavy outbound across several markets is priced separately.` },
+  { q: "What does BleedAI cost?", text: `Plans start at ${FROM} a month for one market and go up to $4,000, depending on how much we run at once. It is one price for the whole plan, agreed before anything starts. Heavy outbound across several markets is priced separately.` },
   { q: "Why is it one plan and not a menu?", text: "Because the parts work together. An article gives your founder something to post, the post brings people to the article, and the outreach has something worth sending. You still see and choose what is in your month." },
   { q: "Can I change what is in it?", text: "Yep. Any month, same price. The report shows what each part brought in, and we move the effort to what works." },
   { q: "Is there a contract?", text: "No. Month to month, cancel any time." },
   { q: "What if I only want one thing?", text: "Tell us on the call. If one thing is really all you need, we will say so, and tell you if someone else would do it better." },
+  { q: "Will you email people in our name?", text: "Only the buyers you pick, and you see the emails before the first one goes out. They are sent from separate domains, never from your main one. We answer the replies and hand you the people who want to talk." },
   { q: "How do I pay?", text: "By card, once a month. Bank transfer works too." },
   { q: "Who owns the work?", text: "You do. The articles, posts, lists and pages we make for you stay yours, also if you stop." },
 ];
@@ -85,9 +86,9 @@ export default function PricingPage() {
 
       <Section>
         <SectionHead title="What the money does." />
-        <dl className="pl-jobs rv">
-          {WHAT.map((w) => <div key={w.t}><dt>{w.t}</dt><dd>{w.b}</dd></div>)}
-        </dl>
+        <div className="rv mt-9"><Sheet tape="left" tilt={-0.25} className="pl-jobs">
+          <dl>{WHAT.map((w) => <div key={w.t}><dt>{w.t}</dt><dd>{w.b}</dd></div>)}</dl>
+        </Sheet></div>
       </Section>
 
       <Section tone="paper" seed={31}>
@@ -100,7 +101,7 @@ export default function PricingPage() {
                 <p className="pl-price">{s.p}</p>
                 <p className="pl-t">{s.b}</p>
                 <Ticks items={s.l} />
-                <p className="pl-go"><TextLink href={s.go[0]}>{s.go[1]}</TextLink></p>
+                <p className="pl-go">{i === 0 ? <Btn href={s.go[0]}>{s.go[1]}</Btn> : <Btn href={s.go[0]} plain>{s.go[1]}</Btn>}</p>
               </Sheet>
             </div>
           ))}
@@ -111,8 +112,8 @@ export default function PricingPage() {
       <Section>
         <SectionHead title="What is in it, and what is not." />
         <div className="pl-in rv mt-10">
-          <div><h3>In the price</h3><Ticks items={["The research, writing, design, building and publishing", "The lists of buyers and the outreach to them", "Every reply answered and followed up", "Your say on every piece of content before it goes live", "The monthly report and the call about it"]} /></div>
-          <div><h3>Not in the price</h3><Ticks no items={["Money for ads, if you ever run them", "The LinkedIn sending seat, $50 a month at cost, when we message people from your profile", "Your own branded sending domains and inboxes, if you want them", "Your own software, like your CRM or website host"]} /></div>
+          <div className="pl-kept"><h3>In the price</h3><Ticks items={["The research, writing, design, building and publishing", "The lists of buyers and the outreach to them", "Every reply answered and followed up", "Your say on the emails and on every piece of content before it goes out", "The monthly report and the call about it"]} /></div>
+          <div className="pl-cut"><h3>Not in the price</h3><Ticks no items={["Money for ads, if you ever run them", "The LinkedIn tool we send through, $50 a month at cost, when we message people from your profile", "Sending domains and inboxes with your own name on them. Without them the emails go from ours", "Your own software, like your CRM or website host"]} /></div>
         </div>
       </Section>
 
@@ -126,11 +127,11 @@ export default function PricingPage() {
                 <tr><td>A B2B content agency</td><td className="pl-num">$5,000 to $15,000</td><td><a href="https://www.columnfivemedia.com/content-marketing-agency-pricing/" target="_blank" rel="noopener">Column Five, October 2026</a></td></tr>
                 <tr><td>An AI search agency</td><td className="pl-num">$6,850 in the middle</td><td><a href="https://firstpagesage.com/reports/geo-aeo-pricing-statistics/" target="_blank" rel="noopener">First Page Sage, October 2026</a>, quotes from 214 agencies</td></tr>
                 <tr><td>A LinkedIn ghostwriter</td><td className="pl-num">$2,000 to $5,000</td><td><a href="https://www.sproutworth.com/linkedin-ghostwriting-for-b2b-saas-founders/" target="_blank" rel="noopener">Sproutworth, October 2026</a>, for funded software companies</td></tr>
-                <tr className="is-us"><td>One BleedAI plan, all three and outreach</td><td className="pl-num">from {FROM}</td><td>This page</td></tr>
+                <tr className="is-us"><td>One BleedAI plan, all of these and outreach</td><td className="pl-num">from {FROM}</td><td>This page</td></tr>
               </tbody>
             </table>
           </PaperTable>
-          <p className="pl-why"><b>Why ours costs less.</b> AI agents do a lot of the research and production here, so a small team can run all of it. You approve every piece of content before it goes live.</p>
+          <p className="pl-why"><b>Why ours costs less.</b> AI agents do a lot of the research and production here, so a small team can run all of it. You approve every piece of content before it goes live. <TextLink href="/blog/ai-search-citation-study-2026/">See a finished article of ours</TextLink></p>
           <p className="pp-small mt-4">Bigger agencies often do more of one thing than we do. If you need ten articles a month and nothing else, hire one of them.</p>
         </div>
       </Section>
@@ -140,7 +141,7 @@ export default function PricingPage() {
           <Quote by="John Speights" role="JAMS Media">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
           <div className="rv">
             <Steps items={[
-              { title: "We build one thing, free", body: "You tell us what. You can use it the same day." },
+              { title: "We build one thing, free", body: "You tell us what. It is ready to use the day you get it." },
               { title: "A 15 minute call", body: "If you liked it. We ask what you are after and tell you honestly if we fit." },
               { title: "Your plan on one page", body: "What we do each month, and the price. Say yes and we start." },
             ]} />
