@@ -35,7 +35,7 @@
   --p-mark-filter: brightness(0);
   /* old names other pages already use, now derived */
   --paper: var(--p-paper); --line-2: var(--p-line3); --on-red: var(--p-on-red);
-  --paper-line: var(--p-paper-line2); --red-tint: var(--p-red-wash); --red-edge: var(--p-red-deep); --tape: var(--p-tape);
+  --paper-line: var(--p-paper-line2); --red-text: var(--p-red-text); --fill: var(--p-fill); --red-tint: var(--p-red-wash); --red-edge: var(--p-red-deep); --tape: var(--p-tape);
   /* names the page helpers use: --line-2 (borders, underlines), --on-red (text on red), --shadow-rgb (rgb(var(--shadow-rgb) / a)) */
   --sh1: 0 1px 1px rgba(var(--p-shadow), calc(.10 * var(--p-sk))), 0 3px 6px rgba(var(--p-shadow), calc(.12 * var(--p-sk)));
   --sh2: 0 1px 1px rgba(var(--p-shadow), calc(.12 * var(--p-sk))), 0 5px 10px rgba(var(--p-shadow), calc(.14 * var(--p-sk)));
@@ -124,7 +124,7 @@ html[data-paper-theme="dark"] .bai-light :is(input, textarea)::placeholder { col
 .bai.bai-light .testi-quote { font-size: 14px; }
 .bai.bai-light .testi-thumb { background: var(--p-line6); }
 .bai.bai-light .wall-quote .hl { color: var(--ink); background: var(--p-red-wash); padding: 0 3px; border-radius: 4px; }
-.bai.bai-light .testi-metric { background: var(--p-red-wash); border-color: var(--p-red-line); color: var(--red); }
+.bai.bai-light .testi-metric { background: var(--p-red-wash); border-color: var(--p-red-line); color: var(--p-red-text); }
 .bai.bai-light .wall-av-initials { background: var(--p-fill); }
 .bai.bai-light .founder-linkedin:hover { background: var(--p-red-wash); }
 .bai.bai-light .founder-photo { background: var(--p-wash); }
@@ -587,3 +587,11 @@ html[data-paper-theme="dark"] .pt-btn .pt-sun { display: block; }
 .bai.bai-light .email-name { color: var(--p-gm-name); }
 .bai.bai-light :is(.email-addr, .email-to) { color: var(--p-gm-sub); }
 .bai.bai-light .email-body { color: var(--p-gm-body); }
+
+/* ===== COMPAT for page CSS written before the tokens existed (dark only; light is untouched). Each line goes away
+   when its page uses var(--p-red-text) / var(--p-fill) itself. Found by paper-dark-audit.cjs R2 and R1. ===== */
+html[data-paper-theme="dark"] .bai.bai-light :is(.sp-red, .sp-box.sp-free, .pc .gift em) { color: var(--p-red-text); }
+html[data-paper-theme="dark"] .bai.bai-light .ps .ps-num { background: var(--p-fill); color: var(--p-on-ink); }
+html[data-paper-theme="dark"] .bai.bai-light .ps-prose figure.not-prose { background: var(--p-paper) !important; box-shadow: var(--sh1) !important; }
+html[data-paper-theme="dark"] .bai.bai-light .ps-prose figure.not-prose figcaption { color: var(--p-ink) !important; }
+html[data-paper-theme="dark"] .bai.bai-light .ps-prose figure.not-prose p { color: var(--p-sub) !important; }

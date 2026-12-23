@@ -15,7 +15,7 @@
 .bai.bai-light .ps-sub { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--sub); }
 .bai.bai-light .ps-h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
 .bai.bai-light .ps-body { font-size: 15px; line-height: 1.55; color: var(--sub); }
-.bai.bai-light .ps-hl { color: var(--red); }
+.bai.bai-light .ps-hl { color: var(--red-text); }
 
 /* hero */
 .bai.bai-light .ps-hero { padding: 118px 20px 0; text-align: center; }
@@ -23,7 +23,7 @@
 .bai.bai-light .ps-hero h1 { margin: 0 auto; max-width: 768px; font-size: 40px; line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 @media (min-width: 640px) { .bai.bai-light .ps-hero h1 { font-size: 52px; } }
 @media (min-width: 1024px) { .bai.bai-light .ps-hero h1 { font-size: 64px; line-height: 72px; } }
-.bai.bai-light .ps-hero h1 .hd-em { color: var(--red); }
+.bai.bai-light .ps-hero h1 .hd-em { color: var(--red-text); }
 .bai.bai-light .ps-hero .ps-lead { margin: 24px auto 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--sub); }
 .bai.bai-light .ps-hero .ps-slug { margin: 0 0 20px; font-size: 15px; font-weight: 500; color: var(--sub); }
 .bai.bai-light .ps-hero .ps-price { margin: 20px auto 0; max-width: 680px; font-size: 16px; color: var(--sub); }
@@ -43,7 +43,7 @@
 .bai.bai-light .ps-sheet { position: relative; background: var(--bg); border-radius: 3px 6px 4px 5px; box-shadow: 5px 6px 0 -1px var(--paper), 5px 6px 0 0 color-mix(in srgb, var(--shadow-c, var(--ink)) 10%, transparent), 0 1px 1px color-mix(in srgb, var(--shadow-c, var(--ink)) 12%, transparent), 0 5px 10px color-mix(in srgb, var(--shadow-c, var(--ink)) 14%, transparent); }
 .bai.bai-light .ps-taped::before { content: ""; position: absolute; z-index: 2; top: -9px; left: 50%; width: 64px; height: 18px; margin-left: -32px; background: color-mix(in srgb, var(--paper) 92%, transparent); rotate: -2deg; box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-c, var(--ink)) 16%, transparent); }
 .bai.bai-light .ps-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); padding: 6px 14px; border-radius: 3px 6px 4px 5px; box-shadow: var(--sh1); font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; }
-.bai.bai-light a.ps-chip:hover { color: var(--red); }
+.bai.bai-light a.ps-chip:hover { color: var(--red-text); }
 .bai.bai-light .ps-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex: none; }
 .bai.bai-light .ps-soon { margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--sub); background: var(--bg); padding: 1px 6px; border-radius: 3px 5px 3px 4px; }
 .bai.bai-light .ps-ex { display: inline-flex; align-items: center; white-space: nowrap; font-size: 11px; line-height: 1; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
@@ -67,7 +67,7 @@
 .bai.bai-light .ps-infra .lead { font-size: 16px; font-weight: 600; color: var(--ink); }
 .bai.bai-light .ps-infra .pts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
 .bai.bai-light .ps-infra .pt { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--sub2, #3F3F48); }
-.bai.bai-light .ps-infra .pt svg { color: var(--red); flex: none; }
+.bai.bai-light .ps-infra .pt svg { color: var(--red-text); flex: none; }
 @media (max-width: 560px) { .bai.bai-light .ps-infra { flex-direction: column; gap: 12px; } }
 
 /* faq */
@@ -123,7 +123,7 @@
 .bai.bai-light .pc .price b { font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
 .bai.bai-light .pc .price span { font-size: 16px; color: var(--sub); }
 .bai.bai-light .pc .gift { margin: 14px 0 0; font-size: 16px; font-weight: 600; color: var(--ink); }
-.bai.bai-light .pc .gift em { font-style: normal; color: var(--red); }
+.bai.bai-light .pc .gift em { font-style: normal; color: var(--red-text); }
 .bai.bai-light .pc .boxes { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
 .bai.bai-light .pc .boxes i { width: 44px; height: 28px; border-radius: 3px 5px 3px 4px; background: var(--paper); box-shadow: var(--sh1); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 700; }
 .bai.bai-light .pc .boxes i.free { background: var(--red); color: var(--on-red, #fff); }

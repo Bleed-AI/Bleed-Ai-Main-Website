@@ -46,7 +46,7 @@
 .ps .ps-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .ps .ps-trust .trust-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; min-height: 44px; }
 .ps .ps-trust .trust-tag b { font-weight: 600; }
-.ps .ps-star { color: var(--red); }
+.ps .ps-star { color: var(--red-text); }
 .ps .ps-trust img { width: 20px; height: 20px; }
 
 /* about: facts + team */
@@ -99,7 +99,7 @@
 .ps .ps-radio { flex: none; width: 18px; height: 18px; margin-top: 2px; border: 1.5px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface-elevated, #fff); }
 .ps .ps-opt.is-on .ps-radio { border-color: var(--red); }
 .ps .ps-radio i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-.ps .ps-err { display: block; margin-top: 6px; font-size: 14px; color: var(--red); }
+.ps .ps-err { display: block; margin-top: 6px; font-size: 14px; color: var(--red-text); }
 .ps .ps-alert { margin: 24px 0 0; padding: 12px 16px; font-size: 15px; color: var(--ink); background: var(--paper); border-left: 3px solid var(--red); border-radius: 3px 6px 4px 5px; }
 .ps button.hl-btn:disabled { opacity: .6; cursor: default; }
 .ps .ps-done-mark { width: 44px; height: 44px; margin-bottom: 16px; }
