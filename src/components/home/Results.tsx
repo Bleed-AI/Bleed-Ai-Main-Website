@@ -12,41 +12,43 @@ const CAMPAIGNS = [
   { k: "video", big: "43", what: "replies from 423 people", who: "A video production studio selling to software companies", from: "A small, careful list. One in ten people wrote back (10.17%).", when: "The second half of April", img: "/images/video-production-camp.png", w: 1511, h: 505, alt: "SaaS / Tech: Video Production campaign dashboard" },
   { k: "agency", big: "16", what: "interested replies", who: "An offer for marketing agencies", from: "43.2% of the replies were positive, from 1,572 people in one month.", when: "September", img: "/images/sixteen-oppurtunity-snapshot.png", w: 1558, h: 874, alt: "Marketing Agency campaign dashboard" },
 ];
-type Note = { pre?: string; hl: string; post?: string; name: string; co: string; img?: string; photo?: boolean };
+type Note = { pre?: string; hl: string; post?: string; name: string; co: string; img?: string };
 const NOTES: Note[] = [
   { pre: "Great job on the emails boss. I have a ", hl: "letter of intent coming from a big player!", name: "John Speights", co: "JAMS Media" },
-  { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", img: "/hunter-owens.jpg", photo: true },
+  { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", img: "/hunter-owens.jpg" },
   { hl: "Excited about the stats!", post: " Now it's about converting them to paid users.", name: "Jayanthi Raja", co: "Rebus AI" },
-  { pre: "Generated ", hl: "a lot of great leads", post: " with a very targeted list. Excellent work.", name: "Client review", co: "On Upwork", img: "/images/upwork-icon.svg" },
 ];
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
 
-/** Messages and reviews from clients, word for word. */
-export function ClientNotes({ title = "What clients write when it works.", id = "replies-section" }: { title?: string; id?: string }) {
+/** Messages from clients, word for word. */
+export function Notes({ id = "replies-section" }: { id?: string }) {
   return (
-    <section id={id} className="pp-sec" data-penn="results">
-      <div className="pp-in">
-        <h2 className="pp-h2 rv text-center">{title}</h2>
-        <ul className="hm-notes">
+        <ul id={id} className="hm-notes" aria-label="Messages from clients">
           {NOTES.map((n, i) => (
             <li key={n.hl} className="hm-note rv" style={{ "--rot": `${[-1.1, 0.8, -0.5, 0.9, -0.8, 0.6][i]}deg`, "--d": `${(i % 3) * 70}ms` } as CSSProperties}>
               <blockquote>&ldquo;{n.pre}<span className="pp-mark">{n.hl}</span>{n.post}&rdquo;</blockquote>
               <p>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {n.img ? <img src={n.img} alt={n.photo ? `${n.name} photo` : ""} width={40} height={40} loading="lazy" className={n.photo ? undefined : "is-mark"} /> : <i aria-hidden="true">{initials(n.name)}</i>}
+                {n.img ? <img src={n.img} alt={`${n.name} photo`} width={40} height={40} loading="lazy" /> : <i aria-hidden="true">{initials(n.name)}</i>}
                 <span><b>{n.name}</b>{n.co}</span>
               </p>
             </li>
           ))}
         </ul>
-      </div>
+  );
+}
+
+/** The same messages as a part of their own, for other pages. */
+export function ClientNotes({ title = "What clients write to us.", id = "replies-section" }: { title?: string; id?: string }) {
+  return (
+    <section id={id} className="pp-sec">
+      <div className="pp-in"><h2 className="pp-h2 rv text-center">{title}</h2><Notes id={`${id}-list`} /></div>
     </section>
   );
 }
 
 export default function Results() {
   return (
-    <>
       <section id="results-section" className="pp-sec is-band pp-tone-paper" data-penn="results">
         <TornEdge tone="paper" seed={22} />
         <div className="pp-in">
@@ -72,11 +74,9 @@ export default function Results() {
               </article>
             ))}
           </div>
+          <Notes />
         </div>
         <TornEdge tone="paper" side="bottom" seed={25} />
       </section>
-
-      <ClientNotes />
-    </>
   );
 }

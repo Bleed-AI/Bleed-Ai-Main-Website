@@ -71,7 +71,7 @@ export default function PhoneJourney() {
             <div className="pj-in pj-mail">
               <span className="pj-dot" />
               <div className="pj-tag">LinkedIn post</div>
-              <div className="pj-title">ChatGPT&apos;s agency shortlist is wide open</div>
+              <div className="pj-title">Four AIs, four different habits</div>
               <div className="pj-bar" />
               <div className="pj-bar w-2/3" />
             </div>

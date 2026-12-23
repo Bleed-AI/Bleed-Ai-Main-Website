@@ -277,7 +277,7 @@ export default function WrittenIn({ first, foot }: { first: Ink; foot?: ReactNod
             <div className="wi-answer">
               <div className="pp-win-bar">{(["chatgpt", "claude", "perplexity", "google"] as const).map((k) => <Logo key={k} k={k} eager className="h-[22px] w-[22px]" />)}<span className="pp-ex">Example</span></div>
               <div className="wi-body">
-                <div className="pp-ask">Who should we call for this?</div>
+                <div className="pp-ask">We need help. Who should we call?</div>
                 <p className="wi-call">I&apos;d call</p>
                 <div className="wi-gap">
                   <span className="wi-patch" />

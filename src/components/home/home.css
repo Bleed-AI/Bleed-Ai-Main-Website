@@ -55,8 +55,8 @@
   .hm-hill svg { clip-path: inset(100% 0 -2px 0); transition: clip-path 1s steps(11) .25s; } .hm-camp.in .hm-hill svg { clip-path: inset(-20px -12px -2px -4px); }
 }
 
-.hm-notes { list-style: none; margin: 46px 0 0; padding: 0; display: grid; gap: 28px; }
-@media (min-width: 700px) { .hm-notes { grid-template-columns: 1fr 1fr; max-width: 940px; margin-left: auto; margin-right: auto; } }
+.hm-notes { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 28px; }
+@media (min-width: 900px) { .hm-notes { grid-template-columns: repeat(3, 1fr); } }
 .hm-note { position: relative; background: #fff; rotate: var(--rot); border-radius: var(--p-cut); box-shadow: 4px 5px 0 -1px var(--p-paper), 4px 5px 0 0 rgba(40,32,20,.10), var(--p-sh2); padding: 24px 24px 20px; display: flex; flex-direction: column; }
 .hm-note blockquote { font-size: 18px; line-height: 1.5; font-weight: 500; letter-spacing: -.008em; }
 .hm-note p { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 14.5px; color: var(--p-grey); } .hm-note p b { display: block; color: var(--p-ink); font-size: 15px; }
@@ -71,12 +71,18 @@
 
 /* one square per name an assistant gave */
 .hm-study { display: grid; gap: 40px 64px; align-items: center; } @media (min-width: 960px) { .hm-study { grid-template-columns: 1fr 1.08fr; } }
-.hm-names { margin: 0; padding: 26px 26px 22px; } .hm-names svg { display: block; width: 100%; height: auto; } .hm-gone { fill: #DDD6C7; } .hm-came { fill: var(--p-red); }
-.hm-names figcaption { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px; font-size: 15px; color: var(--p-grey); } .hm-names figcaption span { display: inline-flex; align-items: center; gap: 8px; } .hm-names figcaption b { color: var(--p-ink); } .hm-names i { width: 13px; height: 13px; background: var(--p-red); } .hm-names i.is-gone { background: #DDD6C7; }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .hm-came { fill: #DDD6C7; transition: fill .9s steps(6) .7s; } .hm-names.in .hm-came { fill: var(--p-red); } }
+.hm-jobs { margin: 0; padding: 26px 28px 22px; } .hm-jobs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 17px; }
+.hm-jobs li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 7px 12px; font-size: 15.5px; font-weight: 600; } .hm-jobs b { font-size: 19px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .hm-jobs small { font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--p-grey); }
+.hm-jobs i { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; } .hm-jobs u { aspect-ratio: 1; max-height: 20px; width: 100%; background: #E6E0D3; border-radius: 1px 2px 1px 2px; } .hm-jobs u.is-in { background: var(--p-red); }
+.hm-jobs figcaption { margin-top: 18px; font-size: 14.5px; color: var(--p-grey); }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { .hm-jobs u.is-in { background: #E6E0D3; transition: background .01s calc(.35s + var(--k, 0ms)); } .hm-jobs.in u.is-in { background: var(--p-red); } }
 .hm-trust-below { padding-top: 64px; } @media (min-width: 1024px) { .hm-trust-below { display: none; } }
 @media (prefers-reduced-motion: reduce) { @media (min-width: 1024px) { .wi-foot { padding-top: 34px; } } }
 /* the phone and the small windows are paper too */
 .bai-light .phone { background: #17171A var(--p-grain); border-radius: 27px 31px 28px 33px; padding: 7px; box-shadow: 6px 8px 0 -1px var(--p-paper), 6px 8px 0 0 rgba(40,32,20,.12), var(--p-sh2); } .bai-light .phone-screen { border-radius: 22px 25px 21px 26px; }
 .em-say { flex: 1; min-width: 0; font-size: 10.5px; line-height: 1.35; font-weight: 500; color: #2E2E34; } .em-compose .em-line { height: auto; background: none; font-size: 11px; line-height: 1.45; color: #2E2E34; }
 .li-img { background-size: cover; background-position: 50% 78%; height: 46px; }
+
+.li-img { background: #17171A; color: #fff; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 9px; font-weight: 600; } .li-img b { font-size: 19px; letter-spacing: -.04em; color: #fff; }
+.s-check { display: grid; grid-template-columns: 1fr repeat(4, 22px); gap: 9px 6px; align-items: center; font-size: 10.5px; font-weight: 500; line-height: 1.25; color: #2E2E34; } .s-check svg, .s-check img { width: 19px; height: 19px; justify-self: center; } .s-check i { width: 14px; height: 14px; justify-self: center; background: #E6E0D3; border-radius: 1px 2px 1px 2px; } .s-check i.is-in { background: #C4161C; }
+.s-key { display: flex; align-items: center; gap: 6px; margin-top: 3px; padding-top: 8px; border-top: 1px solid #E6E1D5; font-size: 10.5px; font-weight: 600; } .s-key i { width: 11px; height: 11px; background: #C4161C; }

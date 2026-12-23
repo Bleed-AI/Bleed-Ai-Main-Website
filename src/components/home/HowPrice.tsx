@@ -5,7 +5,7 @@ import PhoneJourney from "./PhoneJourney";
 const STEPS = [
   { title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list." },
   { title: "We build it, free", body: "Finished work you can use the same day. If you like it, we talk for 15 minutes." },
-  { title: "Then one plan, every month", body: "One team, one report. The work moves to whatever is bringing you buyers." },
+  { title: "Then one plan, every month", body: "You get one report a month. The work moves to whatever is bringing you buyers." },
 ];
 
 /** How it works: three steps, a phone that plays them, and the free first build as the gift. */
@@ -26,7 +26,7 @@ export default function HowItWorks() {
           <div className="mt-6"><Ticks items={["One finished piece, made for your company", "Yours to use, whatever you decide", "No card"]} /></div>
           <div className="mt-7"><Btn href={FREE_BUILD.href}>{FREE_BUILD.label}</Btn></div>
           <p className="pp-small mt-4">Takes you two minutes: your website and what you want built.</p>
-          <p className="mt-3 text-[15px]"><TextLink href="/pricing/">What a plan looks like after that</TextLink></p>
+          <p className="mt-3 text-[15px]"><TextLink href="/blog/ai-search-citation-study-2026/">See a finished article of ours</TextLink></p>
         </div>
       </div>
     </section>

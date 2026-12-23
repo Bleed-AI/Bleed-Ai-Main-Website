@@ -1,20 +1,28 @@
 import { TextLink } from "@/components/paper/Pieces";
-import names from "./names.json";
 
-/** Our own measurement of AI answers, drawn: one square per provider the assistants named, red when the name came back eight days later. */
+/** Our own reading of 400 AI answers: for each job, in how many of 20 answers the most named company came up. Same numbers as the table in the article. */
+const JOBS: [string, number][] = [["SEO articles", 18], ["LinkedIn outreach", 15], ["LinkedIn ghostwriting", 14], ["Cold email", 13], ["Short founder videos", 10], ["Winning back old customers", 6]];
+
 export default function AiStudy() {
   return (
     <section id="ai-study" className="pp-sec">
       <div className="pp-in hm-study">
         <div className="rv">
-          <h2 className="pp-h2">Nobody owns the answer yet.</h2>
-          <p className="pp-sub mt-4">On 3 November 2026 we asked ChatGPT, Claude, Perplexity and Google&apos;s AI the 20 questions small B2B buyers ask when they look for help. They recommended 341 different providers. Eight days later we asked again.</p>
-          <p className="pp-sub mt-3">Only 146 of those names came back. The four that stood out the first time were still there. We run this same check for you every month, with your buyers&apos; questions.</p>
-          <p className="mt-6 text-[16px]"><TextLink href="/blog/ai-search-citation-study-2026/">Read the study and every question</TextLink></p>
+          <h2 className="pp-h2">Ask AI about one job and the same name keeps coming up.</h2>
+          <p className="pp-sub mt-4">From 3 November to 7 December 2026 we asked ChatGPT, Claude, Perplexity and Google&apos;s Gemini 20 questions a small company asks before it hires help. 400 answers.</p>
+          <p className="pp-sub mt-3">For SEO articles, one agency was in 18 of 20. For winning back old customers the best was in 6, so that place is still open. We run this check every month with your buyers&apos; questions, to find the places still open to you.</p>
+          <p className="mt-6 text-[16px]"><TextLink href="/blog/ai-search-citation-study-2026/">Read the study and see who was named</TextLink></p>
         </div>
-        <figure className="pp-sheet hm-names rv" style={{ "--rot": "0.5deg", "--d": "90ms" } as React.CSSProperties}>
-          <svg viewBox="0 0 620 220" role="img" aria-label="341 squares, one for each provider named on 3 November. 146 of them are red: those were named again on 11 November."><path className="hm-gone" d={names.gone} /><path className="hm-came" d={names.back} /></svg>
-          <figcaption><span><i /><b>146</b> named again on 11 November</span><span><i className="is-gone" /><b>195</b> gone after eight days</span></figcaption>
+        <figure className="pp-sheet hm-jobs rv" style={{ "--rot": "0.5deg", "--d": "90ms" } as React.CSSProperties}>
+          <ul>
+            {JOBS.map(([job, n], r) => (
+              <li key={job}>
+                <span>{job}</span><b>{n}<small> of 20</small></b>
+                <i aria-hidden="true">{Array.from({ length: 20 }, (_, k) => <u key={k} className={k < n ? "is-in" : undefined} style={k < n ? ({ "--k": `${r * 60 + k * 35}ms` } as React.CSSProperties) : undefined} />)}</i>
+              </li>
+            ))}
+          </ul>
+          <figcaption>Answers that named the same company, out of 20 for each job</figcaption>
         </figure>
       </div>
     </section>

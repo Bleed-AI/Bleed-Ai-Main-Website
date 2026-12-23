@@ -11,13 +11,13 @@ import { useLoop } from "./useLoop";
  * state (last frame); the timeline sets the earlier frames when it plays, only while the tile is on screen.
  */
 const EASE = "power3.out";
-const TITLE = "ChatGPT's agency shortlist is wide open"; // real LinkedIn post title already used in the tile
+const TITLE = "We asked four AIs 20 agency questions, twice"; // a real LinkedIn post of ours
 
 const Heart = () => (
   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#C4161C" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.3 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7C12 6.1 13.6 5 15.6 5 19 5 20.8 8.3 21.5 11.7 19.5 16.4 12 21 12 21z" /></svg>
 );
 const Thumb = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#0A66C2" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c1.6 0 2.5 1.2 2.2 2.7L13.6 9H20c1.2 0 2.1 1.1 1.9 2.3l-1.3 7.5c-.2 1.2-1.2 2.2-2.4 2.2H8z" /></svg>
+  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#0E0E10" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c1.6 0 2.5 1.2 2.2 2.7L13.6 9H20c1.2 0 2.1 1.1 1.9 2.3l-1.3 7.5c-.2 1.2-1.2 2.2-2.4 2.2H8z" /></svg>
 );
 const Chat = () => (
   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#0E0E10" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /></svg>
@@ -60,7 +60,7 @@ export function PhoneLinkedin() {
                 <span className="text-[9px] font-semibold">Bleed AI</span>
               </div>
               <div className="li-post-t">{TITLE}</div>
-              <div className="li-img" style={{ backgroundImage: "url(/images/home/tile-linkedin.webp)" }} />
+              <div className="li-img"><b>4</b> AIs <b>20</b> questions</div>
             </div>
           </div>
           <div className="li-react">
@@ -120,39 +120,27 @@ export function WindowOutbound() {
   );
 }
 
-const PROMPT = "Which agency gets us into ChatGPT answers?";
+const ASKED: [string, number[]][] = [["Who is good at this for a team of 12?", [1, 0, 1, 0]], ["What should this cost?", [0, 1, 0, 1]], ["Best one near us?", [0, 0, 1, 1]]];
+/** The monthly check: your buyers' questions down the side, four assistants across, red where your name came up. An example. */
 export function WindowAiSearch() {
   const ref = useRef<HTMLDivElement>(null);
   useLoop(ref, (tl, q) => {
-    const typed = q(".s-typed")[0];
-    const o = { n: 0 };
     tl.set(q(".s-logo"), { opacity: 0, y: 6 })
-      .set(q(".s-answer"), { opacity: 0, y: 8 })
-      .set(q(".s-stream"), { scaleX: 0 })
-      .call(() => { typed.textContent = ""; })
+      .set(q(".s-check .is-in"), { backgroundColor: "#E6E0D3" })
       .to(q(".s-logo"), { opacity: 1, y: 0, duration: 0.35, ease: EASE, stagger: 0.12 })
-      .to(o, { n: PROMPT.length, duration: 1.5, ease: "none", onUpdate: () => { typed.textContent = PROMPT.slice(0, Math.round(o.n)); } }, "+=0.2")
-      .to(q(".s-answer"), { opacity: 1, y: 0, duration: 0.4, ease: EASE }, "+=0.3")
-      .to(q(".s-stream"), { scaleX: 1, duration: 0.5, ease: EASE, stagger: 0.25 }, "<0.15")
-      .to({}, { duration: 2.2 });
-    return () => { typed.textContent = PROMPT; };
+      .to(q(".s-check .is-in"), { backgroundColor: "#C4161C", duration: 0.01, stagger: 0.32 }, "+=0.3")
+      .to({}, { duration: 2.6 });
   });
   return (
     <div ref={ref} className="ta ta-flow">
       <div className="win">
-        <div className="win-bar"><i /><i /><i /><span>Ask AI</span><em className="ex-in">Example</em></div>
+        <div className="win-bar"><i /><i /><i /><span>Your monthly check</span><em className="ex-in">Example</em></div>
         <div className="win-body">
-          <div className="flex items-center justify-center gap-4 pb-1">
-            {(["chatgpt", "claude", "perplexity", "google"] as const).map((k) => (
-              <Logo key={k} k={k} className="s-logo h-[30px] w-[30px]" />
-            ))}
+          <div className="s-check">
+            <span />{(["chatgpt", "claude", "perplexity", "google"] as const).map((k) => <Logo key={k} k={k} className="s-logo" />)}
+            {ASKED.map(([question, on]) => [<span key={question}>{question}</span>, ...on.map((v, k) => <i key={question + k} className={v ? "is-in" : undefined} />)])}
           </div>
-          <div className="s-prompt"><span className="s-typed">{PROMPT}</span></div>
-          <div className="s-answer">
-            Bleed AI runs all of it.
-            <span className="s-stream w-full" />
-            <span className="s-stream w-[70%]" />
-          </div>
+          <div className="s-key"><i /> Your name came up</div>
         </div>
       </div>
     </div>
