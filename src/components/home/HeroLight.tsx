@@ -171,20 +171,20 @@ export default function HeroLight() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div data-depth="-56" className="absolute inset-0">
           <div className="drift-a absolute inset-0">
-            <Sketch key={active.q} v={0} tail="bl" className="pop bubble absolute left-[5%] top-[16%] hidden lg:block" style={d(0.3)}>
+            <Sketch key={active.q} v={0} tail="bl" className="pop bubble b-tl absolute left-[5%] top-[16%] hidden lg:block" style={d(0.3)}>
               {active.q}
             </Sketch>
-            <Sketch v={2} tail="bl" className="pop bubble absolute left-[9%] top-[62%] hidden lg:block" style={d(0.7)}>
+            <Sketch v={2} tail="bl" className="pop bubble b-bl absolute left-[9%] top-[62%] hidden lg:block" style={d(0.7)}>
               Anyone who runs LinkedIn and email together?
             </Sketch>
           </div>
         </div>
         <div data-depth="64" className="absolute inset-0">
           <div className="drift-b absolute inset-0">
-            <Sketch v={1} tail="br" className="pop bubble absolute right-[5%] top-[20%] hidden lg:block" style={d(0.45)}>
+            <Sketch v={1} tail="br" className="pop bubble b-tr absolute right-[5%] top-[20%] hidden lg:block" style={d(0.45)}>
               Who handles our content and video?
             </Sketch>
-            <div className="pop absolute right-[8%] top-[60%] hidden lg:block" style={d(1)}>
+            <div className="pop b-br absolute right-[8%] top-[60%] hidden lg:block" style={d(1)}>
               <span className="ex-label">Example</span>
               <Sketch v={0} tail="br" className="bubble">
                 Bleed AI runs all of it.
@@ -199,7 +199,7 @@ export default function HeroLight() {
         <div data-depth="-40" className="absolute inset-0">
           <div className="drift-c absolute inset-0">
             {ENTRIES.map((e, k) => (
-              <span key={e.k} className={`pop logo-tag absolute ${e.pos}`} style={d([0.2, 0.1, 0.3, 0.15, 0.35, 0.25][k])}>
+              <span key={e.k} className={`pop logo-tag absolute i-${e.k} ${e.pos}`} style={d([0.2, 0.1, 0.3, 0.15, 0.35, 0.25][k])}>
                 <span className="mag">
                   <Logo k={e.k} eager className="h-[46px] w-[46px]" />
                 </span>

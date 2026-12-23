@@ -14,7 +14,7 @@ import "./penn.css";
  */
 const NOTES: Record<string, { mood: Mood; line?: string }> = {
   hero: { mood: "waving" },
-  written: { mood: "reading", line: "Keep scrolling. At the end you can write your own name in." },
+  written: { mood: "reading" },
   outcomes: { mood: "thinking", line: "Pick the one that hurts most. We can start there." },
   testimonials: { mood: "proud" },
   how: { mood: "happy", line: "Step one is free. Really." },
@@ -66,7 +66,7 @@ export default function Penn() {
       const k = (e.target as HTMLElement).dataset.penn!; if (!e.isIntersecting || k === keyRef.current) return;
       keyRef.current = k; setKey(k); hop();
       const line = NOTES[k]?.line; if (line && !phone && !said.current.has(k)) { said.current.add(k); say(line); } else say(null);
-      setAway(phone && k === "written");
+      setAway(k === "written" && window.innerWidth < 1440);
     }), { rootMargin: "-45% 0px -45% 0px" });
     parts.forEach((p) => io.observe(p));
 
