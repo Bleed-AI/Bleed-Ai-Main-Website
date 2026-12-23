@@ -12,22 +12,13 @@ import TileAnim from "./TileAnim";
 type Mark = { kind: "circle" | "underline" | "arrow"; l: number; t: number; w: number; h: number };
 const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video" | "replies"; name: string; img: string; alt: string; line: string; href: string; mark: Mark; rot: number }[] = [
   {
-    kind: "outbound", name: "Outbound email",
-    img: "/images/home/tile-outbound.webp",
-    alt: "A real campaign dashboard from a client campaign",
-    line: "1,500 emails to about 750 buyers a month, every reply handled.",
-    href: slotHref("email-campaign"),
-    mark: { kind: "circle", l: 42, t: 30, w: 30, h: 22 },
-    rot: -0.8,
-  },
-  {
-    kind: "linkedin", name: "LinkedIn",
-    img: "/images/home/tile-linkedin.webp",
-    alt: "A LinkedIn carousel slide we made",
-    line: "8 researched posts a month, each with an image, carousel or GIF.",
-    href: slotHref("linkedin-posts"),
-    mark: { kind: "underline", l: 6, t: 26, w: 52, h: 6 },
-    rot: 0.7,
+    kind: "aisearch", name: "AI search",
+    img: "/images/home/tile-aisearch.webp",
+    alt: "The ChatGPT check: who does the AI name?",
+    line: "20 buyer questions a month checked across ChatGPT, Claude, Perplexity and Google AI.",
+    href: slotHref("ai-search"),
+    mark: { kind: "circle", l: 22, t: 66, w: 56, h: 22 },
+    rot: 1,
   },
   {
     kind: "articles", name: "Articles and website",
@@ -39,22 +30,22 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     rot: -0.5,
   },
   {
-    kind: "aisearch", name: "AI search",
-    img: "/images/home/tile-aisearch.webp",
-    alt: "The ChatGPT check: who does the AI name?",
-    line: "20 buyer questions a month checked across ChatGPT, Claude, Perplexity and Google AI.",
-    href: slotHref("ai-search"),
-    mark: { kind: "circle", l: 22, t: 66, w: 56, h: 22 },
-    rot: 1,
+    kind: "linkedin", name: "LinkedIn",
+    img: "/images/home/tile-linkedin.webp",
+    alt: "A LinkedIn carousel slide we made",
+    line: "8 researched posts a month, each with an image, carousel or GIF.",
+    href: slotHref("linkedin-posts"),
+    mark: { kind: "underline", l: 6, t: 26, w: 52, h: 6 },
+    rot: 0.7,
   },
   {
-    kind: "video", name: "Video",
-    img: "/images/home/tile-video.webp",
-    alt: "A video we produced",
-    line: "One 10 to 12 minute video a month, about 10 minutes of your time.",
-    href: slotHref("video"),
-    mark: { kind: "circle", l: 18, t: 32, w: 66, h: 24 },
-    rot: -1.2,
+    kind: "outbound", name: "Outbound email",
+    img: "/images/home/tile-outbound.webp",
+    alt: "A real campaign dashboard from a client campaign",
+    line: "1,500 emails a month to about 750 buyers you pick.",
+    href: slotHref("email-campaign"),
+    mark: { kind: "circle", l: 42, t: 30, w: 30, h: 22 },
+    rot: -0.8,
   },
   {
     kind: "replies", name: "Reply handling",
@@ -64,6 +55,15 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     href: "/outbound/",
     mark: { kind: "arrow", l: 56, t: 58, w: 38, h: 20 },
     rot: 0.6,
+  },
+  {
+    kind: "video", name: "Video",
+    img: "/images/home/tile-video.webp",
+    alt: "A video we produced",
+    line: "One 10 to 12 minute video a month, about 10 minutes of your time.",
+    href: slotHref("video"),
+    mark: { kind: "circle", l: 18, t: 32, w: 66, h: 24 },
+    rot: -1.2,
   },
 ];
 
@@ -88,7 +88,7 @@ export default function ServiceTiles() {
           ))}
         </div>
         <p className="rv mt-10 text-center text-[16px] text-[#5B5B66]">
-          One team, one plan. What we run for you can change every month.{" "}
+          What we run for you can change every month.{" "}
           <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
             See every service
           </a>

@@ -23,7 +23,7 @@ export default function Ending({ first }: { first: Ink }) {
           </div>
         </div>
         <div className="pp-sheet wi-endcard rv" style={{ "--rot": "0.8deg", "--d": "100ms" } as React.CSSProperties} aria-hidden="true">
-          <div className="pp-ask">Who should we call for this?</div>
+          <div className="pp-ask">We need help. Who should we call?</div>
           <p className="wi-call">I&apos;d call</p>
           <InkName ink={ink} id="wi-ink-end" />
           <svg className="wi-endline" viewBox="0 0 300 10" preserveAspectRatio="none"><path d="M3 6.5C60 3.6 130 4.2 180 5.2 226 6 262 5 297 3.4" /></svg>

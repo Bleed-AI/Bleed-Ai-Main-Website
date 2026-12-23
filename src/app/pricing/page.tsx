@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
 import { PLAN_FROM } from "@/lib/offer";
-import { Faq, FinalCta, FreeBuildBtn, PageHero, PaperShell, PaperTable, Quote, Section, SectionHead, Sheet, Steps, TextLink, Ticks, type QA } from "@/components/paper";
+import { Faq, FreeBuildBtn, PageHero, PaperShell, PaperTable, Quote, Section, SectionHead, Sheet, Steps, TextLink, Ticks, type QA } from "@/components/paper";
+import { HomeEnding } from "@/components/written";
 import "@/components/plan/plan.css";
 
 const FROM = `$${PLAN_FROM.toLocaleString("en-US")}`;
@@ -32,7 +33,6 @@ const WHAT = [
 const SIZES = [
   { t: "One market", p: <>From {FROM} <small>a month</small></>, b: "Everything on the receipt above, aimed at one kind of buyer.", l: ["All three jobs from the start", "A report and a call every month", "Change the mix any month, same price"], go: ["/free-build/", "Start with a free build"] },
   { t: "More going at once", p: <>Up to $4,000 <small>a month</small></>, b: "For when one part clearly works and you want more of it.", l: ["A second market, or double the articles or outreach", "Video and a tool on your site can join in", "You only move up when the report says it is worth it"], go: ["/book-call/", "Talk it through"] },
-  { t: "Heavy outbound", p: <>Priced with you</>, b: "Several markets at once, with constant tests and a list built for every account.", l: ["For outbound that already works", "Built around your numbers, on a call"], go: ["/book-call/", "Ask for a price"] },
 ];
 
 const QUESTIONS: QA[] = [
@@ -65,7 +65,7 @@ function Receipt() {
           <div className="pl-rec">
             <div className="pl-rec-top"><span>One month</span><span className="pp-ex">Example</span></div>
             <ul>{MONTH.map(([t, n]) => <li key={t}><span>{t}</span><b>{n}</b></li>)}</ul>
-            <div className="pl-total"><span>All of it, one team</span><strong>{FROM}</strong></div>
+            <div className="pl-total"><span>All of it</span><strong>{FROM}</strong></div>
           </div>
         </div>
       </div>
@@ -84,22 +84,18 @@ export default function PricingPage() {
       />
 
       <Section>
-        <SectionHead title="What the money does" sub="Three jobs, run together, because each one makes the next one easier." />
-        <div className="pl-goals">
-          {WHAT.map((w, i) => (
-            <div key={w.t} className="rv" style={{ "--d": `${i * 80}ms` } as React.CSSProperties}>
-              <Sheet tape tilt={[-0.7, 0.5, -0.4][i]}><h3 className="pp-h3">{w.t}</h3><p>{w.b}</p></Sheet>
-            </div>
-          ))}
-        </div>
+        <SectionHead title="What the money does." />
+        <dl className="pl-jobs rv">
+          {WHAT.map((w) => <div key={w.t}><dt>{w.t}</dt><dd>{w.b}</dd></div>)}
+        </dl>
       </Section>
 
       <Section tone="paper" seed={31}>
-        <SectionHead title="How it grows" sub="You start with one market. You pay more only when you want more running at the same time." />
+        <SectionHead title="How it grows." sub="You start with one market. You pay more only when you want more running at the same time." />
         <div className="pl-size">
           {SIZES.map((s, i) => (
             <div key={s.t} className="rv" style={{ "--d": `${i * 80}ms` } as React.CSSProperties}>
-              <Sheet tilt={[-0.5, 0.3, 0.6][i]}>
+              <Sheet tilt={[-0.4, 0.4][i]}>
                 <h3>{s.t}</h3>
                 <p className="pl-price">{s.p}</p>
                 <p className="pl-t">{s.b}</p>
@@ -109,10 +105,11 @@ export default function PricingPage() {
             </div>
           ))}
         </div>
+        <p className="pl-heavy rv"><b>Already doing a lot of outbound?</b> Several markets at once, with constant tests and a list built for every account, is priced with you on a call. <TextLink href="/book-call/">Ask for a price</TextLink></p>
       </Section>
 
       <Section>
-        <SectionHead title="What is in it, and what is not" />
+        <SectionHead title="What is in it, and what is not." />
         <div className="pl-in rv mt-10">
           <div><h3>In the price</h3><Ticks items={["The research, writing, design, building and publishing", "The lists of buyers and the outreach to them", "Every reply answered and followed up", "Your say on every piece of content before it goes live", "The monthly report and the call about it"]} /></div>
           <div><h3>Not in the price</h3><Ticks no items={["Money for ads, if you ever run them", "The LinkedIn sending seat, $50 a month at cost, when we message people from your profile", "Your own branded sending domains and inboxes, if you want them", "Your own software, like your CRM or website host"]} /></div>
@@ -120,7 +117,7 @@ export default function PricingPage() {
       </Section>
 
       <Section>
-        <SectionHead title="What agencies charge for one of these" sub="So you can compare. These are other people's published numbers, each for a single channel." />
+        <SectionHead title="What agencies charge for one of these." sub="Other people's published numbers, each for a single channel." />
         <div className="rv mt-9">
           <PaperTable label="What agencies charge for one channel">
             <table className="pl-table">
@@ -133,7 +130,8 @@ export default function PricingPage() {
               </tbody>
             </table>
           </PaperTable>
-          <p className="pp-small mt-5">Bigger agencies often do more of one thing than we do. If you need ten articles a month and nothing else, hire one of them.</p>
+          <p className="pl-why"><b>Why ours costs less.</b> AI agents do a lot of the research and production here, so a small team can run all of it. You approve every piece of content before it goes live.</p>
+          <p className="pp-small mt-4">Bigger agencies often do more of one thing than we do. If you need ten articles a month and nothing else, hire one of them.</p>
         </div>
       </Section>
 
@@ -142,7 +140,7 @@ export default function PricingPage() {
           <Quote by="John Speights" role="JAMS Media">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
           <div className="rv">
             <Steps items={[
-              { title: "We build one thing, free", body: "You tell us what. It is finished work, not a sample." },
+              { title: "We build one thing, free", body: "You tell us what. You can use it the same day." },
               { title: "A 15 minute call", body: "If you liked it. We ask what you are after and tell you honestly if we fit." },
               { title: "Your plan on one page", body: "What we do each month, and the price. Say yes and we start." },
             ]} />
@@ -151,12 +149,12 @@ export default function PricingPage() {
       </Section>
 
       <Section width="text">
-        <SectionHead title="Questions about the price" align="center" />
+        <SectionHead title="Questions about the price." align="center" />
         <div className="rv mt-9"><Faq schema items={QUESTIONS} /></div>
         <p className="mt-9 text-center text-[16px]"><TextLink href="/#results-section">See the campaigns behind this</TextLink></p>
       </Section>
 
-      <FinalCta />
+      <HomeEnding />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offer) }} />
     </PaperShell>
   );

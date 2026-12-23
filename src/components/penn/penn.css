@@ -10,7 +10,7 @@
 .penn-z i { font-style: normal; font-size: 12px; } .penn-z i:nth-child(2) { font-size: 15px; } .penn-z i:nth-child(3) { font-size: 19px; }
 .penn-dock { position: fixed; right: 22px; bottom: 18px; z-index: 40; display: flex; align-items: flex-end; gap: 10px; transition: translate .35s var(--ease-out); }
 .penn-dock[data-away="1"] { translate: 150px 0; }
-.penn-btn { position: relative; width: 94px; background: none; border: 0; padding: 0; cursor: pointer; }
+.penn-btn { position: relative; width: 78px; background: none; border: 0; padding: 0; cursor: pointer; }
 .penn-rig { position: relative; display: block; transform-origin: 50% 100%; filter: drop-shadow(0 3px 3px rgba(40,32,20,.22)); }
 .penn-shadow { position: absolute; left: 14%; right: 14%; bottom: -3px; height: 9px; border-radius: 50%; background: rgba(40,32,20,.18); filter: blur(3px); }
 .penn-note { position: relative; margin-bottom: 40px; max-width: 250px; background: #fff; border-radius: 9px 12px 4px 10px; box-shadow: 4px 5px 0 -1px var(--p-paper), 4px 5px 0 0 rgba(40,32,20,.12), var(--p-sh3); padding: 13px 38px 13px 16px; font-size: 15px; line-height: 1.45; font-weight: 500; }

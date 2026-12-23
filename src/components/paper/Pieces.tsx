@@ -113,13 +113,13 @@ export const PaperTable = ({ label, children }: { label: string; children: React
 export const Prose = ({ children, className }: { children: ReactNode; className?: string }) => <div className={cx("pp-prose", className)}>{children}</div>;
 
 /** Questions. `text` is the plain answer; pass `a` too when the shown answer needs links. `schema` adds FAQPage data built from the same words. */
-export type QA = { q: string; text: string; a?: ReactNode };
+export type QA = { q: string; text: string; a?: ReactNode; /** shown open from the start */ open?: boolean };
 export function Faq({ items, schema = false }: { items: QA[]; schema?: boolean }) {
   return (
     <>
       <div className="pp-faq">
         {items.map((f) => (
-          <details key={f.q}>
+          <details key={f.q} open={f.open}>
             <summary>{f.q}</summary>
             <div className="pp-a">{f.a ?? <p>{f.text}</p>}</div>
           </details>
