@@ -42,7 +42,7 @@ const FAQ = [
 
 export default function SmallPrintFaq() {
   return (
-    <section className="sec">
+    <section className="sec pr-last">
       <div className="sec-inner grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <div className="sec-label">Small print</div>
@@ -52,7 +52,7 @@ export default function SmallPrintFaq() {
           <ul className="mt-8 space-y-5">
             {PRINT.map((p) => (
               <li key={p.h} className="flex gap-3">
-                <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10b981]/15 text-[11px] text-[#34d399]">&#10003;</span>
+                <span aria-hidden="true" className="pr-tick">&#10003;</span>
                 <div>
                   <div className="text-[15px] font-semibold text-white">{p.h}</div>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-[#9099b8]">{p.b}</p>

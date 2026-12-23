@@ -6,7 +6,7 @@ const SIZES = [4, 5, 6, 8, 10, 12];
 /** "What your plan costs": a worked table generated from priceFor, free services marked. */
 export default function PriceTable() {
   return (
-    <section className="sec dark">
+    <section className="sec">
       <div className="sec-inner">
         <div className="sec-label">The maths</div>
         <h2 className="sec-h2">
@@ -16,7 +16,7 @@ export default function PriceTable() {
           Every {FREE_EVERY}th service is free, so a plan never costs more when it grows into its free service. Minimum {unitLabel(MIN_SLOTS)}.
         </p>
 
-        <div className="overflow-hidden rounded-2xl border border-[#1f1f30]">
+        <div className="pr-table">
           <div className="hidden grid-cols-[190px_1fr_140px_150px] gap-4 border-b border-[#1f1f30] bg-[#0b0b14] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#505570] md:grid">
             <span>Services</span>
             <span>Your plan</span>
@@ -35,7 +35,7 @@ export default function PriceTable() {
               >
                 <span className="col-start-1 row-start-1 font-display text-[17px] font-bold text-white md:col-start-auto md:row-start-auto">
                   {unitLabel(n)}
-                  {free > 0 && <span className="ml-2 text-[12px] font-semibold text-[#34d399]">{free} free</span>}
+                  {free > 0 && <span className="ml-2 text-[13px] font-semibold text-[#C4161C]">{free} free</span>}
                   {RECOMMENDED_SIZES.includes(n) && <span className="ml-2 rounded-full bg-[#B1130F]/25 px-2 py-0.5 align-middle text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#ff8a86]">Recommended</span>}
                 </span>
                 <span className="col-span-2 row-start-2 flex flex-wrap gap-1 md:col-span-1 md:row-start-auto">
@@ -58,7 +58,7 @@ export default function PriceTable() {
                 <span className="hidden text-[13.5px] text-[#9099b8] md:block">{unitLabel(paidSlots(n))}</span>
                 <span className="col-start-2 row-start-1 text-right md:col-start-auto md:row-start-auto">
                   <span className="font-display text-[19px] font-bold text-white">{money(priceFor(n))}</span>
-                  {same && <span className="block text-[11px] font-semibold text-[#34d399]">same as {SIZES[ri - 1]}</span>}
+                  {same && <span className="block text-[12px] font-semibold text-[#5B5B66]">same as {SIZES[ri - 1]}</span>}
                 </span>
               </div>
             );
