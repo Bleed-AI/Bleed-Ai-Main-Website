@@ -28,7 +28,7 @@ faqs:
   - question: "Can Apollo replace my CRM?"
     answer: "For early-stage teams: barely, yes. Apollo has lightweight CRM features (pipeline tracking, deal stages) and integrates with HubSpot/Salesforce. But it's a sales engagement platform first, CRM second, once you're past Series A and want serious pipeline reporting or marketing-attribution integration, you'll outgrow it fast and move to HubSpot/Salesforce while keeping Apollo for prospecting."
   - question: "Which one does BleedAI use?"
-    answer: "Both, plus a few others. We use Clay for list-building and AI personalization on signal-based campaigns (hiring intent, funding moves, tech-stack triggers) because the waterfall enrichment matters when you're sending fewer, higher-value emails. We use Apollo as a fallback contact database when Clay's waterfall comes up dry. For sending, we use Smartlead-style infrastructure on our own warmed domains, not Apollo's built-in sender, which we'd never recommend pointing at a client's primary domain."
+    answer: "Neither today. We used Clay until August 2026, then moved the same work to data vendors we pay per lookup, run by our own software. That made sense because we build lists every day and have people who can maintain it. For sending we use separate warmed domains, never a client's primary domain."
 ---
 
 <div class="not-prose my-6 p-5 sm:p-6 rounded-2xl border border-[#B1130F]/30 bg-gradient-to-br from-[rgba(177,19,15,0.10)] via-[rgba(177,19,15,0.04)] to-transparent">
@@ -46,15 +46,15 @@ Every "Apollo vs Clay" article online treats these tools as direct competitors a
 
 This guide cuts past the marketing language and explains what each tool actually does, what it costs at realistic usage, where Apollo's "all-in-one" promise breaks down, where Clay's "build anything" power is wasted on small teams, and which one you should actually start with based on your situation.
 
-We're a cold email agency. We've used both at scale across dozens of client campaigns. We have no affiliate deal with either company. Here's the honest version.
+We're a cold email agency. We used Clay for our own and our clients' lists until August 2026, so that half of this comes from use. What we say about Apollo comes from its own pages and its users.
 
 ## How we tested (and what to ignore in other reviews)
 
 The comparison below is based on:
 
-- **Real campaigns on both platforms**, not feature checklists from sales pages
+- **Our own use of Clay** on live campaigns until August 2026
 - **2026 pricing** (both companies repriced in early 2026, most articles online are using 2024 numbers)
-- **Output quality benchmarks**, we ran the same ICP through Apollo's database and a Clay waterfall on the same week, then compared hit rate, data freshness, and email deliverability after send
+- **What each company publishes** about its data and how it is found
 - **Workflow complexity**, how long does it take a non-technical user to ship a working campaign?
 
 What we ignored:
@@ -107,7 +107,7 @@ The rest of this guide explains the why behind those calls.
 
 **Where it struggles:**
 - **Data freshness is uneven.** With 275M contacts, breadth is genuinely impressive, but you'll regularly find phone numbers from 2019, role changes that didn't update, and "currently working at" companies that someone left 3 years ago. Hit rate on enriched contacts is materially lower than Clay's waterfall approach.
-- **Sender infrastructure is shared.** When you send from Apollo, you're using Apollo's sending infrastructure shared with thousands of other accounts. Get throttled by someone else's spammy behavior, and your sender reputation suffers. We'd never recommend sending high-value campaigns from Apollo's built-in sender.
+- **Sending is limited by plan.** Apollo sends through the mailbox you connect to it, so your own domain and mailbox reputation decide how it goes. Connect a separate domain for cold email, never your main one.
 - **The "all-in-one" tax shows up at scale.** Each feature is *fine*. None are best-in-class. Once you grow past 3-5 SDRs, you'll find yourself wanting tools that specialize.
 
 **2026 pricing:**
@@ -130,7 +130,7 @@ The rest of this guide explains the why behind those calls.
 **What it is:** A data enrichment and workflow platform that orchestrates 100+ data providers (Apollo, Hunter, Snov, Crunchbase, BuiltWith, LinkedIn, etc.) into spreadsheet-like tables, then layers AI prompts on top for personalization at scale. Founded 2017, exploded in popularity 2023-2025, repriced upward in 2026.
 
 **What it does well:**
-- **Waterfall enrichment.** This is the killer feature. Need a verified email? Clay tries Apollo first, falls back to Hunter, falls back to Snov, falls back to Findymail, picking the first successful match per contact. Hit rates we've measured: 78-85% verified emails on a Clay waterfall vs. 55-65% on Apollo alone.
+- **Waterfall enrichment.** This is the killer feature. Need a verified email? Clay tries Apollo first, falls back to Hunter, falls back to Snov, falls back to Findymail, picking the first successful match per contact. Several sources in a row will usually find more addresses than one source alone.
 - **Signal-based prospecting.** Built-in integrations for hiring intent, funding events, tech-stack changes, executive moves. The kind of targeting that drives modern outbound performance.
 - **AI prompts for personalization at scale.** Run a prompt like "based on this LinkedIn bio + recent company news, write a one-line opener" across 5,000 prospects in 20 minutes.
 - **Custom workflows.** If you can describe it in steps, you can probably build it in Clay. Conditional branches, formula columns, lookups across tables.
@@ -202,9 +202,7 @@ The real reason to use Clay over Apollo isn't features, it's data quality. Here'
 
 | Metric | Apollo (single-source) | Clay (waterfall) |
 |---|---|---|
-| **Email verification rate** | 55-65% verified | 78-85% verified |
 | **Phone number freshness** | Uneven (some 2019, some recent) | Better, Clay can preference recent sources |
-| **Contact role accuracy** | Outdated on ~15% of senior roles | Outdated on ~5% (cross-validated) |
 | **Cost per verified contact** | ~$0.01-$0.03 | ~$0.05-$0.15 |
 
 **Translation:** Clay's data is meaningfully better, but it costs 3-5x more per verified contact. Whether that's worth it depends on **what one good reply is worth to your business**. For a $50K ACV SaaS, paying $0.15 vs $0.03 per contact is invisible. For a $200 LTV product, the math gets ugly fast.
@@ -272,11 +270,11 @@ The "all-in-one" promise of Apollo holds for early-stage teams. At scale, it bre
 
 Since this is our blog: here's how we actually use these tools when running client campaigns.
 
-- **For list-building and enrichment:** Clay, every time. The waterfall + AI personalization are non-negotiable for the kind of signal-based campaigns we run.
-- **For sending:** Never from Apollo or Clay directly. We send from our own pre-warmed secondary domains via Smartlead-style infrastructure. This is the single most important variable in client deliverability, and it's the one most agencies get wrong.
-- **For Apollo specifically:** We use it as a backup database when Clay's waterfall comes up dry on a specific ICP, and as a quick research tool. We rarely use its sender.
+- **For list-building and enrichment:** Clay until August 2026. Since then we pay data vendors per lookup and run them with our own software, because we build lists every day.
+- **For sending:** Separate, pre-warmed domains, never a client's primary domain.
+- **For Apollo:** We don't use it. For a first campaign by a small team it is still where we'd tell most people to start.
 
-**Why we're not pitching either tool as the answer:** Because they aren't the answer. The tool stack matters less than the offer + ICP combination. We've seen $5K/month Clay-powered campaigns underperform $50/month Apollo campaigns because the offer was sharper. Tools amplify good targeting; they don't replace it.
+**Why we're not pitching either tool as the answer:** Because they aren't the answer. The tool stack matters less than the offer + ICP combination. A cheap list with a sharp offer beats an expensive list with a vague one. Tools amplify good targeting; they don't replace it.
 
 If you want a partner who's already figured out the tool stack and is focused on the offer/ICP layer instead, [get your first build free](/free-build/): tell us what you want built, we make it and send it to you before you pay anything, no card.
 

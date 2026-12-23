@@ -28,7 +28,7 @@ faqs:
   - question: "What about the AI features both platforms added in 2026?"
     answer: "Both added AI email writing (generate variants from a prompt), AI subject-line optimization, and AI-powered send-time optimization in late 2025. In practice, both are 'fine', useful for first drafts and A/B variants, not a substitute for a real strategist writing angle-based outreach. Don't pick a platform based on AI features; pick based on the fundamentals (deliverability tooling, inbox management, pricing at your scale)."
   - question: "Which one does BleedAI use?"
-    answer: "We use Smartlead across most client campaigns because we're an agency managing many sub-accounts simultaneously, the sub-account architecture and per-client isolation matter for us. For solo founders and small teams asking which they should use, we usually recommend Instantly because the UI is faster to learn and the pricing is friendlier at low volume. The tool matters less than most people think, infrastructure setup and targeting decisions matter more."
+    answer: "We send with Instantly, for ourselves and for clients. We handle the replies ourselves, so most clients never need a login of their own. For an agency whose clients log in and must not see each other's campaigns, Smartlead's client workspaces are the better fit. The tool matters less than most people think, infrastructure setup and targeting decisions matter more."
 ---
 
 <div class="not-prose my-6 p-5 sm:p-6 rounded-2xl border border-[#B1130F]/30 bg-gradient-to-br from-[rgba(177,19,15,0.10)] via-[rgba(177,19,15,0.04)] to-transparent">
@@ -44,14 +44,13 @@ faqs:
 
 Every "Smartlead vs Instantly" article online treats these tools like they're deeply, philosophically different, and then picks one as "the winner" based on whichever the author is affiliated with. The reality: they do the same job, differ on a few real dimensions, and the choice matters less than the surrounding infrastructure. But some real differences do exist, and if you're picking a platform for the next 2 years, they're worth understanding.
 
-We're an outbound agency. We use Smartlead for most client work (agency architecture reasons, explained below). We have no affiliate deal with either company. Here's the honest version.
+We're an outbound agency and we send with Instantly, so read this knowing which one we live with. What we say about Smartlead comes from its own pages and its users.
 
 ## How we compared these
 
-- **Real campaigns on both platforms**, not marketing-page checklists
+- **Daily use of Instantly**, for our own campaigns and for clients
 - **2026 pricing pages** as of publication (both companies repriced in early 2026, most articles online are quoting 2024 numbers)
-- **Deliverability benchmarks**, we ran the same warmed-domain campaign through both platforms on identical ICPs and measured inbox placement, reply rate, and warm-up efficiency
-- **Agency workflow tests**, how each handles 5+ client sub-accounts, per-client reporting, and white-labeling
+- **Agency features**, how each handles several clients, per-client reporting, and white-labeling
 
 What we ignored:
 
@@ -105,7 +104,7 @@ The rest of this article is the "why" behind those calls.
 **Where it struggles:**
 - **Steeper learning curve.** More options, more menus, more configuration. Solo founders often bounce because "there's just a lot."
 - **UI feels more agency-tool than SaaS-product.** Functional but not beautiful.
-- **No built-in lead database.** You need to bring your own list (from Apollo, Clay, ZoomInfo, wherever). This is fine for agencies, it's what we do anyway, but adds friction for solo founders who want one all-in-one tool.
+- **No built-in lead database.** You need to bring your own list (from Apollo, Clay, ZoomInfo, wherever). This is fine for agencies, but adds friction for solo founders who want one all-in-one tool.
 
 **2026 pricing:**
 
@@ -233,9 +232,9 @@ If you're trying to skip ahead:
 
 Since this is our blog: here's how we actually use these tools when running client campaigns.
 
-- **For sending on client campaigns:** Smartlead. The agency-first architecture (sub-accounts per client, white-labeled dashboards for client visibility, per-client isolation) is why we use it. We manage 20+ active client sub-accounts at any time, Instantly's model would require 20+ separate seats.
-- **For solo founders asking us for a tool recommendation before they can afford an agency:** Instantly. It's genuinely the faster path to shipped for a one-person operation. The UX matters when you're learning cold email from scratch.
-- **For enrichment + list-building:** Neither. We use Clay's waterfall (covered in [our Apollo vs Clay article](/blog/apollo-vs-clay/)) and export lists into Smartlead for sending. Both Smartlead and Instantly's built-in list tools are fine for basic prospecting but don't compete with Clay's enrichment quality.
+- **For sending on client campaigns:** Instantly. Some clients have their own workspace and others run inside ours. We read and answer the replies ourselves, so most of them never need a login.
+- **For solo founders asking us for a tool recommendation before they can afford an agency:** Also Instantly. It's the faster start for one person learning cold email from scratch.
+- **For enrichment + list-building:** Neither. We build lists outside the sending tool and load them in (more in [our Apollo vs Clay article](/blog/apollo-vs-clay/)).
 - **For sending on OUR primary domain:** Never. Neither should you. Send from pre-warmed secondary domains (`getbleedai.com`, `bleedai.io`, etc.) that you're willing to burn if things go sideways.
 
 Our position: **the platform choice is real, but downstream of the bigger decisions.** Get your ICP right. Get your offer right. Get your domain infrastructure right. Then pick Smartlead or Instantly based on team shape. The tool is 20% of the outcome; the strategy is 80%.
