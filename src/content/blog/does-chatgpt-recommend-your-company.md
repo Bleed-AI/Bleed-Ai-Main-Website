@@ -32,15 +32,11 @@ faqs:
     answer: "Against big known brands on a broad question, yes. In a narrow market much less so. In the Toronto paper's part on small B2B vendors, how strong a website was made no difference to how often its pages were cited, and being named on other people's pages went with being named in the answer."
 ---
 
-*Rewritten 23 December 2026.*
-
 **The short version:** write five questions the way a buyer would ask them, put each one to ChatGPT, Claude, Perplexity and Google's AI three times, and count how often you're recommended. That's 60 answers and an hour or two. Asking once tells you almost nothing, because the names change from one try to the next.
 
 "It recommended 5 competitors. Mine wasn't on the list." That's [a solo founder on Indie Hackers](https://www.indiehackers.com/post/i-asked-chatgpt-to-recommend-my-product-it-had-no-idea-it-existed-f30e86f4f5) in April 2026, and most founders who try it have the same evening.
 
 The trouble is what they do next. They've asked once, on one assistant, in their own words and not a buyer's, and now they're either crushed or relieved. Both are too early. When we asked the same agency question 12 times across four assistants in December 2026, [32 different companies got recommended](/blog/ai-search-citation-study-2026/). Any single one of those answers would have told us something untrue.
-
-Done properly, you finish knowing what to fix first.
 
 ## Write the questions a buyer would ask
 
@@ -54,7 +50,7 @@ Leave out the huge ones, like "best CRM". Those belong to the giants and will st
 
 ## Ask three times, on four assistants
 
-Put each question to ChatGPT, Claude, Perplexity and Google's AI, three times each. Use a temporary chat, or a window where you're logged out, so it can't be polite to you about your own company. Five questions, four assistants, three tries: 60 answers. Then one more, with your name in it: "What does [your company] do, and who is it for?"
+Put each question to ChatGPT, Claude, Perplexity and Google's AI, three times each. Use a temporary chat, or a window where you're logged out, so it can't be polite to you about your own company. Five questions, four assistants, three tries: 60 answers. Three is the least that tells you anything. If your buyers mostly use one assistant, ask that one [ten times](/blog/chatgpt-same-question-different-answers/). Then one more, with your name in it: "What does [your company] do, and who is it for?"
 
 Then write down who was recommended. This is one question from our own check, filled in. (We ask through developer access and not the apps, so your screen can show something else.)
 
@@ -80,7 +76,7 @@ The first two look the same if you only ask once. We've written up [how to tell 
 
 An assistant that needs something current searches the web, opens some pages and writes an answer from them. So most of the time you're missing because the pages it opened don't mention you.
 
-The best evidence I've found is [a University of Toronto paper](https://arxiv.org/abs/2610.15033) from October 2026. One part of it is close to home: small companies selling software to other businesses, in one niche, proposal software. They put 55 questions to three assistants every day for 90 days, which makes 14,850 answers. When ChatGPT cited somebody else's page that named a vendor, the odds that the answer named them too were 39.7 times higher. How strong a website was made no difference to how often its pages were cited. It's early work on one small corner of the market, and two things happening together doesn't prove that one causes the other. I'd still spend my first month on it.
+The best evidence we've found is [a University of Toronto paper](https://arxiv.org/abs/2610.15033) from October 2026. One part of it is close to home: small companies selling software to other businesses, in one niche, proposal software. They put 55 questions to three assistants every day for 90 days, which makes 14,850 answers. When ChatGPT cited somebody else's page that named a vendor, the odds that the answer named them too were 39.7 times higher. How strong a website was made no difference to how often its pages were cited. It's early work on one small corner of the market, and two things happening together doesn't prove that one causes the other. I'd still spend my first month on it.
 
 They also don't look in the same places:
 
@@ -109,7 +105,7 @@ So a good place in Google covers one of the four at best. Even there, 93% of the
 
 I wouldn't pay for an llms.txt file. Google says [it ignores them](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). I wouldn't pay for FAQ markup either. Google stopped showing it in May 2026, and when the Toronto paper compared pages on the same website, FAQ blocks and structured data made no difference. We still write FAQs, because people read them. Microsoft does recommend structured data, so if your site already has it, leave it alone.
 
-And don't pay anybody who promises you'll be recommended by a certain date. They don't control it, and neither do we.
+And don't pay anybody who promises you'll be recommended by a certain date. They don't control it.
 
 ## How long it takes to get recommended
 
