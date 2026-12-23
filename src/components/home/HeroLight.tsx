@@ -229,7 +229,7 @@ export default function HeroLight() {
           </span>{" "}
           team you&apos;ll ever hire.
         </h1>
-        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#5B5B66]">
+        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[color:var(--p-sub)]">
           One team that runs your outbound, LinkedIn, content, AI search and video. {SLOTS.length} services, done for you every month.
         </p>
         <div className="mt-9 flex flex-col items-center gap-4">

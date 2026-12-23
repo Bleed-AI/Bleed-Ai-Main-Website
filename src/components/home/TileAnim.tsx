@@ -27,14 +27,14 @@ function Articles() {
   return (
     <div ref={ref} className="ta ta-art">
       <div className="bw-bar"><i /><i /><i /></div>
-      <div className="text-[13px] font-semibold leading-[1.2] text-[#0E0E10]">How Long Should a Cold Email Be?</div>
-      <div className="mt-1 text-[10px] uppercase tracking-[0.08em] text-[#5B5B66]">Microsoft inbox rate</div>
+      <div className="text-[13px] font-semibold leading-[1.2] text-[color:var(--p-ink)]">How Long Should a Cold Email Be?</div>
+      <div className="mt-1 text-[10px] uppercase tracking-[0.08em] text-[color:var(--p-sub)]">Microsoft inbox rate</div>
       <div className="mt-3 flex h-[96px] items-end justify-around gap-4">
         {BARS.map((b, k) => (
           <div key={b} className="flex h-full flex-1 flex-col items-center justify-end">
-            <span className="a-val mb-1 text-[12px] font-semibold text-[#0E0E10]">{b}%</span>
-            <div className="a-bar w-full max-w-[44px] rounded-t-[3px]" style={{ height: `${b}%`, background: k === 2 ? "#0E0E10" : "#C4161C" }} />
-            <span className="mt-1 text-[10px] leading-none text-[#5B5B66]">{WORDS[k]}</span>
+            <span className="a-val mb-1 text-[12px] font-semibold text-[color:var(--p-ink)]">{b}%</span>
+            <div className="a-bar w-full max-w-[44px] rounded-t-[3px]" style={{ height: `${b}%`, background: k === 2 ? "var(--p-fill)" : "var(--p-red)" }} />
+            <span className="mt-1 text-[10px] leading-none text-[color:var(--p-sub)]">{WORDS[k]}</span>
           </div>
         ))}
       </div>
@@ -57,7 +57,7 @@ function Video() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/home/tile-video.webp" alt="A video we made, Claude Code plus Clay used as an API" loading="lazy" width={900} height={675} />
       <span className="v-play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" fill="#fff" /></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l11-6.5z" style={{ fill: "var(--p-on-red)" }} /></svg>
       </span>
       <span className="v-track" aria-hidden="true"><span className="v-bar" /></span>
     </div>

@@ -10,10 +10,10 @@ const BADGES = [
 
 export default function TrustStrip() {
   return (
-    <section className="relative bg-white pb-12 pt-2 lg:pb-16">
+    <section className="relative p-sec bg-[var(--p-table)] pb-12 pt-2 lg:pb-16">
       <div className="rv mx-auto flex max-w-5xl flex-col items-center gap-4 px-5">
         <div className="flex flex-col items-center">
-          <span className="text-[13px] font-medium text-[#5B5B66]">Trusted by teams</span>
+          <span className="text-[13px] font-medium text-[color:var(--p-sub)]">Trusted by teams</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 whitespace-nowrap">
           {BADGES.map((p, k) => {
@@ -21,7 +21,7 @@ export default function TrustStrip() {
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.icon} alt="" width={20} height={20} className="ink-mark h-5 w-5 shrink-0" />
-                <span className="text-[15px] font-medium text-[#0E0E10]">{p.name}</span>
+                <span className="text-[15px] font-medium text-[color:var(--p-ink)]">{p.name}</span>
                 <PenStars delay={k * 200} />
               </>
             );

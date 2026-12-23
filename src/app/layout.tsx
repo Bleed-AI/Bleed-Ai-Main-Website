@@ -35,6 +35,7 @@ const themeScript = `
   (function() {
     const theme = localStorage.getItem('bleedai-theme') || 'dark';
     document.documentElement.classList.add(theme);
+    try { if (localStorage.getItem('bleedai-paper-theme') === 'dark') document.documentElement.setAttribute('data-paper-theme', 'dark'); } catch (e) {}
   })();
 `;
 

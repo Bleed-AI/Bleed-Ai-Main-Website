@@ -69,11 +69,11 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
 
 export default function ServiceTiles() {
   return (
-    <section id="services" className="bg-white py-[72px] lg:py-[120px]">
+    <section id="services" className="bg-[var(--p-table)] py-[72px] lg:py-[120px]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="rv mx-auto max-w-[680px] text-center">
-          <h2 className="text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[#0E0E10] lg:text-[40px] lg:leading-[48px]">One team for all your needs.</h2>
-          <p className="mt-4 text-[17px] text-[#5B5B66]">Stop hiring a different team for every channel. We run all of it, and you only deal with us.</p>
+          <h2 className="text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[color:var(--p-ink)] lg:text-[40px] lg:leading-[48px]">One team for all your needs.</h2>
+          <p className="mt-4 text-[17px] text-[color:var(--p-sub)]">Stop hiring a different team for every channel. We run all of it, and you only deal with us.</p>
         </div>
         <div className="mt-14 tiles-grid grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((t, k) => (
@@ -87,9 +87,9 @@ export default function ServiceTiles() {
             </a>
           ))}
         </div>
-        <p className="rv mt-10 text-center text-[16px] text-[#5B5B66]">
+        <p className="rv mt-10 text-center text-[16px] text-[color:var(--p-sub)]">
           {SLOTS.length} services. Pick 4, pay for 3. Swap any month.{" "}
-          <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
+          <a href="/services/" className="hl-link font-semibold text-[color:var(--p-ink)]">
             See every service
           </a>
         </p>

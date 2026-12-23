@@ -13,14 +13,17 @@ import { useLoop } from "./useLoop";
 const EASE = "power3.out";
 const TITLE = "ChatGPT's agency shortlist is wide open"; // real LinkedIn post title already used in the tile
 
+// Theme colours for GSAP tweens (it cannot tween var()): read the live token value each time a loop builds.
+const tok = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
 const Heart = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#C4161C" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.3 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7C12 6.1 13.6 5 15.6 5 19 5 20.8 8.3 21.5 11.7 19.5 16.4 12 21 12 21z" /></svg>
+  <svg viewBox="0 0 24 24" className="h-4 w-4" style={{ fill: "var(--p-red)" }} aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.3 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7C12 6.1 13.6 5 15.6 5 19 5 20.8 8.3 21.5 11.7 19.5 16.4 12 21 12 21z" /></svg>
 );
 const Thumb = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#0A66C2" aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c1.6 0 2.5 1.2 2.2 2.7L13.6 9H20c1.2 0 2.1 1.1 1.9 2.3l-1.3 7.5c-.2 1.2-1.2 2.2-2.4 2.2H8z" /></svg>
+  <svg viewBox="0 0 24 24" className="h-4 w-4" style={{ fill: "var(--p-linkedin)" }} aria-hidden="true"><path d="M2 10h4v11H2zM8 10l4-7c1.6 0 2.5 1.2 2.2 2.7L13.6 9H20c1.2 0 2.1 1.1 1.9 2.3l-1.3 7.5c-.2 1.2-1.2 2.2-2.4 2.2H8z" /></svg>
 );
 const Chat = () => (
-  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="#0E0E10" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /></svg>
+  <svg viewBox="0 0 24 24" className="h-4 w-4" style={{ fill: "var(--p-ink)" }} aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /></svg>
 );
 const BURST = [Heart, Thumb, Chat, Heart, Chat, Thumb];
 
@@ -163,9 +166,9 @@ export function CardsReplies() {
   const ref = useRef<HTMLDivElement>(null);
   useLoop(ref, (tl, q) => {
     tl.set(q(".rc"), { opacity: 0, x: 50 })
-      .set(q(".rc-day.is-booked"), { backgroundColor: "#ffffff", color: "#0E0E10" })
+      .set(q(".rc-day.is-booked"), { backgroundColor: tok("--p-card"), color: tok("--p-ink") })
       .to(q(".rc"), { opacity: 1, x: 0, duration: 0.5, ease: EASE, stagger: 0.9 })
-      .to(q(".rc-day.is-booked"), { backgroundColor: "#C4161C", color: "#ffffff", duration: 0.25 }, ">-0.2")
+      .to(q(".rc-day.is-booked"), { backgroundColor: tok("--p-red"), color: tok("--p-on-red"), duration: 0.25 }, ">-0.2")
       .fromTo(q(".rc-booked"), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)", immediateRender: false }, "<")
       .to({}, { duration: 2 });
   });

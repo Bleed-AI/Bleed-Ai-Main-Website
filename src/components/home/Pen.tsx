@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 /**
  * "Ink and red pen" (Sophiya, 22 Dec 2026): every visual on the homepage looks drawn with a fine black pen and a red
  * marker on white paper. These are the only drawing parts: custom single-stroke paths (about 1.5px, slightly uneven),
- * black ink #0E0E10, red #C4161C only as the marker. No icon set, no emoji, no coloured logos.
+ * black ink (var --p-ink), red (var --p-red) only as the marker. No icon set, no emoji, no coloured logos.
  * Draw-in uses a long dash (stroke-dasharray 600) so the same trick reveals any path once when seen (.pen-draw in home-light.css).
  * Static by default; the hidden-until-seen state only exists when scripting is on and motion is allowed.
  */
