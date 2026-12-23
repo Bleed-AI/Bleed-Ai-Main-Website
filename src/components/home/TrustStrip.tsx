@@ -7,9 +7,10 @@ const CLIENTS = [
   { name: "More Conversions", src: "/images/home/clients/more-conversions.webp", w: 187, h: 120, show: 44 },
   { name: "Rebus AI", src: "/images/home/clients/rebus-ai.webp", w: 296, h: 96, show: 32 },
 ];
-const RATINGS = [
-  { icon: "/images/upwork-icon.svg", name: "Upwork", score: "4.9", from: "70 reviews", href: "https://www.upwork.com/freelancers/~01205b53aeda887582", stars: 5 },
-  { icon: "/images/clutch-icon.svg", name: "Clutch", score: "5.0", from: "5 reviews", href: "https://clutch.co/profile/bleed-ai", stars: 5 },
+const RATINGS: { icon: string; name: string; href: string; score?: string; from?: string; says?: string }[] = [
+  { icon: "/images/upwork-icon.svg", name: "Upwork", score: "4.9", from: "70 reviews", href: "https://www.upwork.com/freelancers/~01205b53aeda887582" },
+  { icon: "/images/clutch-icon.svg", name: "Clutch", score: "5.0", from: "5 reviews", href: "https://clutch.co/profile/bleed-ai" },
+  { icon: "/images/techreviewer-logo.avif", name: "TechReviewer", says: "Top agency 2026", href: "https://techreviewer.co/companies/bleed-ai" },
 ];
 
 export default function TrustStrip() {
@@ -31,9 +32,7 @@ export default function TrustStrip() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={r.icon} alt="" width={20} height={20} className="ink-mark" />
               <span>{r.name}</span>
-              <PenStars />
-              <b>{r.score}</b>
-              <span className="hm-from">from {r.from}</span>
+              {r.score ? <><PenStars /><b>{r.score}</b><span className="hm-from">from {r.from}</span></> : <span className="hm-from">{r.says}</span>}
             </a>
           ))}
         </div>
