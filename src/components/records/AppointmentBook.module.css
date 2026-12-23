@@ -3,7 +3,7 @@
 .left { border-radius: 3px 3px 0 0; padding: 22px 0 10px; }
 .right { padding: 22px 20px 30px; border-radius: 0 0 3px 3px; background: linear-gradient(#E9E4D8, #fff 26px); }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; color: #6A6558; }
-.head b { font-size: 21px; font-weight: 600; letter-spacing: -.015em; color: var(--p-ink); }
+.head b { margin-right: 6px; font-size: 21px; font-weight: 600; letter-spacing: -.015em; color: var(--p-ink); }
 .left .head { padding: 0 20px 14px; }
 .row { position: relative; display: grid; grid-template-columns: 50px 1fr; align-items: center; min-height: 66px; padding: 10px 18px 10px 20px; border-top: 1px solid var(--p-hair); cursor: pointer; }
 .row input { position: absolute; opacity: 0; width: 1px; height: 1px; }

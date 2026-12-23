@@ -19,7 +19,7 @@
   .print { padding: 7px 7px 9px; margin: 0 -4px; }
   .print svg { left: 7px; right: 7px; top: 7px; width: calc(100% - 14px); }
   .rim { stroke-width: 14; } .pen { stroke-width: 8; }
-  .num { scale: 1.75; transform-box: fill-box; transform-origin: 50% 50%; }
+  .num { scale: 1.4; transform-box: fill-box; transform-origin: 50% 50%; }
 }
 /* point at a note and its loops stay while the others step back */
 @media (hover: hover) and (pointer: fine) {

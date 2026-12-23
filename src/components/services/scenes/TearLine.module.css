@@ -1,4 +1,4 @@
-.fig { margin: 0 auto; max-width: 1040px; }
+.fig { --t: 41; margin: 0 auto; max-width: 1040px; }
 .table { position: relative; }
 /* the rest of the pad under the two pages */
 .table::before { content: ""; position: absolute; inset: 0; background: var(--p-paper) var(--p-grain); border-radius: 4px 6px 5px 7px; translate: 9px 11px; rotate: .5deg; box-shadow: var(--p-sh2); }
@@ -11,8 +11,8 @@
 .shade { background: rgba(40, 32, 20, .2); margin-left: 9px; margin-right: -9px; }
 /* the tab you pull */
 .rail { pointer-events: none; z-index: 2; }
-.grip { position: absolute; right: 0; top: 50%; width: 62px; height: 104px; margin: -52px -24px 0 0; display: grid; place-items: center; background: var(--p-paper) var(--p-grain); border-radius: 4px 9px 7px 5px; box-shadow: 0 2px 2px rgba(40,32,20,.16), 0 10px 20px rgba(40,32,20,.28); rotate: -2.5deg; }
-.grip svg { width: 32px; fill: none; stroke: var(--p-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.grip { position: absolute; right: 0; top: 68%; width: 64px; height: 92px; margin: -46px -24px 0 0; display: grid; place-items: center; background: var(--p-paper) var(--p-grain); border-radius: 4px 9px 7px 5px; box-shadow: 0 2px 2px rgba(40,32,20,.16), 0 10px 20px rgba(40,32,20,.28); rotate: -2.5deg; }
+.grip svg { width: 36px; fill: none; stroke: var(--p-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 34px; margin-top: 34px; text-align: left; }
 .foot button { background: none; border: 0; padding: 6px 0; min-height: 48px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
@@ -27,9 +27,10 @@
 @media (scripting: none) { .range { visibility: hidden; } .grip { display: none; } .stage, .foot button { cursor: default; } }
 
 @media (max-width: 700px) {
+  .fig { --t: 35; }
   .stage { aspect-ratio: 1; }
-  .grip { width: 50px; height: 84px; margin: -30px -18px 0 0; top: 66%; }
-  .grip svg { width: 27px; }
+  .grip { width: 52px; height: 76px; margin: -38px -18px 0 0; top: 80%; }
+  .grip svg { width: 30px; }
   .foot { grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 26px; }
   .range { grid-column: 1 / -1; order: -1; }
 }

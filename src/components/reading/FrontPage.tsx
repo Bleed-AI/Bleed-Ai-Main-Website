@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { bannerInfo, PostSummary } from '@/lib/blog';
-import { longDate } from './topics';
+import { longDate, shortDate } from './topics';
 import c from './list.module.css';
 
 /** The top of the article list: a newspaper lying on a small pile of older ones, with one story on its front. */
@@ -16,7 +16,7 @@ export default function FrontPage({ title, count, newest, lead, banner }: {
           <h1 className={c.mast}>{title}</h1>
           <div className={c.dateline}>
             <p>What we measured in our own campaigns, and what we&apos;d do about it</p>
-            <p>{count} articles{newest && <>, the last one from <time dateTime={newest}>{longDate(newest)}</time></>}</p>
+            <p>{count} articles{newest && <>, newest <time dateTime={newest}>{shortDate(newest)}</time></>}</p>
             <p><a href="/blog/rss.xml">RSS feed</a></p>
           </div>
           {lead && (

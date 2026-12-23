@@ -6,7 +6,7 @@
 .rows > .cols { padding: 0 0 8px; border: 0; font-size: 14px; color: #6A6558; }
 .rows dt { font-size: 17px; line-height: 1.5; font-weight: 500; }
 .rows dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--p-grey); }
-.cut { text-decoration: none; color: #6A6558; background: linear-gradient(177.6deg, transparent 47%, var(--p-red) 47% 54%, transparent 54%) no-repeat 0 0 / 100% 1.5em repeat-y; box-decoration-break: slice; }
+.cut { color: #6A6558; text-decoration: line-through 3px var(--p-red); text-decoration-skip-ink: none; }
 .pen { display: block; height: auto; overflow: visible; fill: var(--p-red); }
 .big { width: min(100%, 330px); margin-top: 6px; rotate: -1.6deg; }
 .small { width: 128px; margin: 6px 0 -6px; rotate: -4deg; }

@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <ServiceShell id={ID}>
       <ServiceHero id={ID} on="without making one" stack art={<FilmScreen src="/images/services/video/email-length-25s.mp4" poster="/images/services/video/email-length-25s-poster.webp" />}
-        sub="We find the idea, write the script, record the screen and do the edit. You read the script. Here is one of ours with its script: press any line and the film jumps there." />
+        sub="The idea, the script, the screen recording and the edit are on us. You read the script. Here's one of ours: press a line and the film jumps to it." />
 
       <Section id="ten-minutes">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
@@ -23,13 +23,13 @@ export default function Page() {
       <Section id="ours">
         <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
           <div className="order-last lg:order-first"><TapeStack /></div>
-          <SectionHead title="We make them for ourselves too." sub="Four that went out on Taha's LinkedIn between the end of November and 10 December. Each one starts from something we counted or built that month, so there was something to show." />
+          <SectionHead title="We make them for ourselves too." sub="Four that went out on Taha's LinkedIn between the end of November and 10 December. Each one shows something we had just counted or built." />
         </div>
       </Section>
 
-      <Straight title="Your part is small. It still matters."
+      <Straight title="Who does which part."
         need={["A yes or a no on the topic, then your red pen on the script", "A shared screen, if the video shows your product or your work", "One real thing from your business: a number, a job that went wrong, a customer who said yes to being named"]}
-        wont={["Views by a date. A new channel starts quiet", "A film crew. You get your screen, clear writing and a careful edit", "That one video sells for you. It gives a buyer who is already looking ten minutes with how you think"]}
+        wont={["Views by a date. A new channel starts quiet", "A film crew. You get your screen, clear writing and a careful edit", "That one video sells for you. It gives a buyer who is already looking a good ten minutes of how you think"]}
       />
       <GoesWith id={ID} title="Cut it up, then post it." line="Video everywhere turns the same recording into cuts for other channels, and LinkedIn posts put it in front of your buyers." />
       <Questions items={[

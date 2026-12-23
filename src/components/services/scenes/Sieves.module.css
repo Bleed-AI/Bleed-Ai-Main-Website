@@ -1,0 +1,30 @@
+.fig { margin: 0 auto; max-width: 520px; }
+.tower { position: relative; list-style: none; margin: 0; padding: 0 0 20px; display: grid; gap: 16px; }
+/* the two posts the sieves hang on, and the foot */
+.tower::before { content: ""; position: absolute; z-index: -1; left: 12px; right: 12px; top: 96px; bottom: 9px; border: solid #17171A; border-width: 0 9px; }
+.tower::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 0; height: 13px; background: #17171A var(--p-grain); border-radius: 3px 5px 4px 6px; box-shadow: var(--p-sh2); }
+.tray { position: relative; }
+.pile { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: -1px; }
+.pile path { fill: none; stroke-width: 4.2; }
+.b1 { stroke: #D3CAB7; } .b2 { stroke: #BFB49E; } .b3 { stroke: #E0D8C8; } .ink { stroke: #17171A; } .red { stroke: var(--p-red); }
+.rim { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-height: 46px; padding: 8px 18px 9px; background: var(--p-paper) var(--p-grain); border-radius: 2px 4px 5px 6px; box-shadow: 0 1px 1px rgba(40,32,20,.16), 0 5px 9px rgba(40,32,20,.15); font-size: 15px; line-height: 1.35; }
+.rim b { font-size: 23px; line-height: 1.25; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+/* the mesh hangs under the rim; the last one is a closed box */
+.rim::after { content: ""; position: absolute; left: 24px; right: 24px; top: 100%; height: 7px; background: repeating-linear-gradient(90deg, #A79E8A 0 2px, transparent 2px 8px); border-bottom: 2px solid #A79E8A; }
+.tray:nth-child(2) .rim::after { background: repeating-linear-gradient(90deg, #A79E8A 0 2px, transparent 2px 6px); }
+.tray:nth-child(3) .rim::after { background: repeating-linear-gradient(90deg, #A79E8A 0 1.5px, transparent 1.5px 4px); }
+.tray:last-child .rim { background: var(--p-red) var(--p-grain); color: #fff; }
+.tray:last-child .rim::after { display: none; }
+.fig figcaption { display: flex; align-items: center; gap: 16px 20px; margin-top: 26px; font-size: 15px; line-height: 1.5; color: var(--p-grey); }
+.fig figcaption button { flex: none; }
+@media (max-width: 480px) { .fig figcaption { flex-direction: column-reverse; align-items: flex-start; } .rim { padding: 7px 14px 8px; } }
+@media (scripting: none) { .fig figcaption button { display: none; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .tower { cursor: pointer; }
+  .fig:not(:global(.in)) .tray + .tray .pile g { opacity: 0; }
+  .fig:global(.in) .tray:first-child .pile { animation: rattle .12s ease-in-out 9 alternate; }
+  .fig:global(.in) .tray + .tray .pile g { animation: fall .42s cubic-bezier(.4,.1,.7,1) both; animation-delay: calc(var(--i) * 620ms - 300ms + var(--k) * 70ms); }
+}
+@media (prefers-reduced-motion: reduce) { .fig figcaption button { display: none; } }
+@keyframes rattle { from { transform: translateX(-5px) rotate(-.2deg); } to { transform: translateX(5px) rotate(.2deg); } }
+@keyframes fall { from { transform: translateY(-58px); opacity: 0; } 35% { opacity: 1; } to { transform: none; opacity: 1; } }

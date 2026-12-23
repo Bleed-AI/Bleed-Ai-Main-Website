@@ -23,7 +23,6 @@ function PaperMonth() {
           return <span key={i} className={real ? (now && day === now.getDate() ? c.today : "") : c.none}>{now && real ? day : ""}</span>;
         })}
       </div>
-      <p className={c.wait}>Opening Taha&apos;s calendar</p>
     </div>
   );
 }
@@ -32,6 +31,7 @@ function PaperMonth() {
 export default function DeskCalendar() {
   const [height, setHeight] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
+  const [slow, setSlow] = useState(false);
   const frame = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -49,16 +49,19 @@ export default function DeskCalendar() {
       settle = window.setTimeout(() => { setHeight(h); setReady(true); }, 220);
     };
     window.addEventListener("message", onMessage);
-    // The calendar can be quicker than this script, so it is shown after a few seconds whatever it reported.
-    const t = window.setTimeout(() => setReady(true), 7000);
-    return () => { window.removeEventListener("message", onMessage); window.clearTimeout(t); window.clearTimeout(settle); };
+    // On a slow line the paper month stays and points to the new tab. The frame is shown in the end whatever it reported.
+    const s = window.setTimeout(() => setSlow(true), 8000), t = window.setTimeout(() => setReady(true), 20000);
+    return () => { window.removeEventListener("message", onMessage); window.clearTimeout(s); window.clearTimeout(t); window.clearTimeout(settle); };
   }, []);
 
   return (
     <div className={c.desk} id="calendar">
       <div className={c.bind} aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</div>
       <div className={`${c.sheet} ${ready ? c.ready : ""}`} style={height ? { height } : undefined}>
-        <PaperMonth />
+        <div className={c.under}>
+          <PaperMonth />
+          <p className={c.wait}>{slow ? <>This is taking long. <a href={OPEN} target="_blank" rel="noopener noreferrer" className="pp-link">Open the calendar in a new tab</a></> : "Opening Taha's calendar"}</p>
+        </div>
         <iframe ref={frame} src={SRC} width="100%" height="700" title="Schedule a call" className={c.frame} />
       </div>
       <p className={c.out}>Calendar not showing? <a href={OPEN} target="_blank" rel="noopener noreferrer" className="pp-link">Open it in a new tab</a></p>

@@ -1,0 +1,32 @@
+.stage { position: relative; margin: 0 auto; max-width: 1120px; text-align: left; }
+.long, .short { position: absolute; z-index: 0; overflow: visible; fill: none; stroke: #8A806B; stroke-width: 2.4; pointer-events: none; }
+.long path, .short path { vector-effect: non-scaling-stroke; }
+.long { left: 50%; width: 100vw; margin-left: -50vw; top: 0; height: 72px; }
+.short { display: none; }
+.notes { position: relative; z-index: 1; list-style: none; margin: 0; padding: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 26px; align-items: start; }
+.note { --a: 0deg; position: relative; margin-top: 6px; padding: 38px 22px 20px; background: #fff; border-radius: 3px 5px 3px 6px; box-shadow: 0 0 0 1px rgba(40,32,20,.05), var(--p-sh2); transform-origin: 50% -8px; rotate: calc(var(--tilt) + var(--a)); }
+.note:nth-child(2), .note:nth-child(3) { margin-top: 21px; }
+.note:nth-child(even) { background: var(--p-paper) var(--p-grain); }
+.plain { padding-bottom: 20px; }
+.peg { position: absolute; z-index: 2; left: 50%; top: -22px; width: 15px; height: 50px; margin-left: -8px; background: linear-gradient(90deg, #C5B48F 0 46%, #8F8162 46% 54%, #D3C4A2 54%); border-radius: 4px 4px 2px 2px; box-shadow: 0 2px 3px rgba(40,32,20,.3); }
+.peg::after { content: ""; position: absolute; left: -2px; right: -2px; top: 19px; height: 4px; background: #6E685B; border-radius: 2px; }
+.text { font-size: 20px; line-height: 1.38; font-weight: 500; letter-spacing: -.012em; text-wrap: pretty; }
+.text i { font-style: normal; color: #8b8576; font-weight: 400; }
+.to { margin-top: 18px; padding-top: 12px; border-top: 1px solid #DCD6C8; font-size: 14.5px; line-height: 1.42; color: #6A6558; }
+.stage > :global(.sv-src) { margin-top: 34px; max-width: 640px; }
+@media (max-width: 899px) {
+  .long { display: none; }
+  .notes { grid-template-columns: 1fr 1fr; gap: 58px 12px; padding-top: 30px; margin: 0 -6px; grid-template-rows: 1fr 1fr; }
+  .note, .note:nth-child(2), .note:nth-child(3) { margin-top: 8px; padding: 34px 14px 16px; }
+  .note:nth-child(3) { background: var(--p-paper) var(--p-grain); } .note:nth-child(4) { background: #fff; }
+  .text { font-size: 17px; } .to { font-size: 14px; margin-top: 14px; }
+  .short { display: block; left: 50%; width: 100vw; margin-left: -50vw; height: 40px; }
+  .one { top: 0; } .two { display: none; }
+  .note:nth-child(3)::before, .note:nth-child(4)::before { content: ""; position: absolute; top: -9px; height: 2px; background: #8A806B; width: calc(100% + 60px); z-index: 1; }
+  .note:nth-child(3)::before { right: -30px; rotate: 1.6deg; } .note:nth-child(4)::before { left: -30px; rotate: -2.6deg; }
+}
+/* hung up one after the other, then they settle */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .stage:global(.in) .note { animation: settle 1.5s cubic-bezier(.3,.2,.4,1) backwards; animation-delay: calc(var(--k) * 130ms); }
+  @keyframes settle { 0% { opacity: 0; transform: translateY(-14px) rotate(9deg); } 18% { opacity: 1; transform: translateY(0) rotate(-6deg); } 40% { transform: rotate(3.6deg); } 62% { transform: rotate(-1.9deg); } 82% { transform: rotate(.8deg); } 100% { transform: none; } }
+}

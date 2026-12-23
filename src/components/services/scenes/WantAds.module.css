@@ -1,0 +1,48 @@
+.fig { margin: 0 auto; max-width: 560px; }
+.ask { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
+.ask legend { padding: 0; font-size: 16px; font-weight: 600; }
+.ask div { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 11px; }
+.ask label { position: relative; cursor: pointer; }
+.ask input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.ask span { display: flex; align-items: center; min-height: 44px; padding: 6px 15px; font-size: 15.5px; font-weight: 500; line-height: 1.25; background: #fff; border-radius: 6px 8px 5px 7px; box-shadow: inset 0 0 0 1.5px #D5CDBC; transition: background-color .15s, color .15s; }
+.ask input:checked + span { background: var(--p-ink); color: #fff; box-shadow: none; }
+.ask input:focus-visible + span { outline: 2px solid var(--p-ink); outline-offset: 3px; }
+/* the page: newsprint, a black rule, two columns with a hairline between them */
+.paper { position: relative; padding: 22px 22px 34px; background: #F0ECE2 var(--p-grain); rotate: .7deg; box-shadow: 7px 8px 0 -1px #E3DDCF, var(--p-sh3); clip-path: polygon(-5% -5%, 105% -5%, 105% 105%, -5% 105%); }
+.mast { border-top: 5px solid var(--p-ink); border-bottom: 1.5px solid var(--p-ink); padding: 9px 0 11px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; }
+.mast b { font-size: clamp(40px, 4.4vw, 60px); line-height: 1; font-weight: 800; letter-spacing: -.055em; }
+.mast span { font-size: 14px; line-height: 1.4; color: #55503F; max-width: 190px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; }
+.cols ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.cols ul:first-child { padding-right: 18px; border-right: 1px solid #B9B09C; }
+.cols ul:last-child { padding-left: 18px; }
+.ad { position: relative; padding: 9px 11px; }
+.ad b { display: block; font-size: 17px; line-height: 1.18; font-weight: 700; letter-spacing: -.018em; }
+.ad span { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.35; }
+.ad i { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: #5F5A4C; }
+.box { border: 1.5px solid var(--p-ink); }
+.double { border-top: 4px double var(--p-ink); border-bottom: 4px double var(--p-ink); text-align: center; }
+.wide b { font-size: 20px; line-height: 1.1; letter-spacing: -.03em; }
+.ink { background: #1B1B1E; color: #F4F1EA; } .ink i { color: #BDB8AD; }
+.ring { position: absolute; z-index: 2; inset: -13px -11px; width: calc(100% + 22px); height: calc(100% + 26px); overflow: visible; fill: none; stroke: var(--p-red); stroke-width: 3; stroke-linecap: round; mix-blend-mode: multiply; pointer-events: none; opacity: 0; }
+.ring path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.note { position: relative; z-index: 3; width: fit-content; max-width: 92%; margin: -18px 0 0 auto; background: #fff; padding: 14px 20px 15px; border-radius: 3px 6px 4px 5px; box-shadow: var(--p-sh2); rotate: -.8deg; }
+.note p { display: none; align-items: baseline; gap: 14px; font-size: 16px; line-height: 1.45; }
+.note b { flex: none; color: var(--p-red); font-size: 30px; line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+.fig:has([value="outreach"]:checked) [data-for="outreach"] .ring, .fig:has([value="marketing"]:checked) [data-for="marketing"] .ring, .fig:has([value="coaching"]:checked) [data-for="coaching"] .ring, .fig:has([value="bids"]:checked) [data-for="bids"] .ring { opacity: .92; }
+.fig:has([value="outreach"]:checked) .note [data-for="outreach"], .fig:has([value="marketing"]:checked) .note [data-for="marketing"], .fig:has([value="coaching"]:checked) .note [data-for="coaching"], .fig:has([value="bids"]:checked) .note [data-for="bids"] { display: flex; }
+@supports not selector(:has(*)) { .ad[data-for="outreach"] .ring { opacity: .92; } .note [data-for="outreach"] { display: flex; } .ask { display: none; } }
+@media (max-width: 480px) {
+  .paper { padding: 16px 13px 32px; margin: 0 -4px; }
+  .cols ul:first-child { padding-right: 9px; } .cols ul:last-child { padding-left: 9px; }
+  .ad { padding: 8px; } .ad b { font-size: 15.5px; } .wide b { font-size: 17.5px; } .ad span { font-size: 14px; }
+  .ring { inset: -10px -7px; width: calc(100% + 14px); height: calc(100% + 20px); }
+  .note { max-width: 96%; padding: 13px 16px; }
+}
+/* the pen draws the ring, first when the page is in view and again after each choice */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .ring path { stroke-dashoffset: 1; }
+  .fig:global(.in):has([value="outreach"]:checked) [data-for="outreach"] .ring path, .fig:global(.in):has([value="marketing"]:checked) [data-for="marketing"] .ring path, .fig:global(.in):has([value="coaching"]:checked) [data-for="coaching"] .ring path, .fig:global(.in):has([value="bids"]:checked) [data-for="bids"] .ring path { stroke-dashoffset: 0; transition: stroke-dashoffset .75s cubic-bezier(.5,.1,.3,1) .12s; }
+  .cols ul:last-child .ring path { transition-delay: .6s !important; }
+  .fig:not(:global(.in)) .note { opacity: 0; } .note { transition: opacity .3s .9s; }
+}
