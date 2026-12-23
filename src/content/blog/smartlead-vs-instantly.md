@@ -32,9 +32,7 @@ faqs:
     answer: "Instantly. Some clients have their own Instantly workspace and others run inside ours. We chose it because we handle the replies ourselves, so most clients never need a login."
 ---
 
-*Rewritten 23 December 2026.*
-
-We send our own cold email and our clients' through Instantly, so I can tell you what it's like to live with, including the bills I didn't expect. I can't do that for Smartlead. We don't send with it, and what I say about it below comes from its price page, its help centre and people who do.
+We send our own cold email and our clients' through Instantly, so I can tell you what it's like to live with, including the bills I didn't expect. I can't do that for Smartlead. We don't send with it, so that half rests on its price page, its help centre and other people's experience.
 
 Neither company paid for this page and none of its links are affiliate links. You should know that we're in Instantly's partner programme, though: when one of our own clients opens an account through us, we can earn a commission. Read what I say about them with that in mind.
 
@@ -88,7 +86,7 @@ We still use it. The sending works and the API is on every paid plan, which matt
 
 Smartlead's $384 shares one pool between all ten clients, 90,000 emails and 30,000 stored people. Instantly's $1,070 buys 125,000 emails and 25,000 people for each of them. Once ten clients have more than 30,000 active people between them, the Smartlead bill is $464 on its Unlimited Smart plan, unless you [archive the ones you've finished with](https://helpcenter.smartlead.ai/en/articles/425), which it doesn't count. If all ten send a lot, the gap closes further.
 
-You'll see other pages, [one of them Instantly's own](https://instantly.ai/blog/instantly-smartlead-user-feedback/), saying extra client workspaces cost nothing there. What's free is a client login. [Instantly's help centre](https://help.instantly.ai/en/articles/8678006-agency-white-labeling) says a client with access to campaigns "will be able to see all campaigns in the workspace", and that if this is a problem you should make separate workspaces, where "each workspace requires its own subscription". It does offer white label, your logo on your own domain, from the $107 plan. A lot of comparison articles still say it doesn't, and so did this one until I checked.
+You'll see other pages, [one of them Instantly's own](https://instantly.ai/blog/instantly-smartlead-user-feedback/), saying extra client workspaces cost nothing there. What's free is a client login. [Instantly's help centre](https://help.instantly.ai/en/articles/8678006-agency-white-labeling) says a client with access to campaigns "will be able to see all campaigns in the workspace", and that if this is a problem you should make separate workspaces, where "each workspace requires its own subscription". It does offer white label, your logo on your own domain, from the $107 plan. A lot of comparison articles still say it doesn't, and so did this one until we checked.
 
 Put in your own numbers:
 
@@ -120,7 +118,7 @@ Then the rest of the bill:
 | Inbox placement tests | $47 a month | Unlimited one-off tests (the first two are free). Tests that repeat by themselves are $97 |
 | Google mailboxes, set up for you | $5 each a month | Plus $15 a year for each domain |
 
-A founder on Growth who also buys leads and tests is paying $141 a month before a single mailbox. If you'd rather get the list somewhere else, I compared [Apollo and Clay](/blog/apollo-vs-clay/).
+A founder on Growth who also buys leads and tests is paying $141 a month before a single mailbox. If you'd rather get the list somewhere else, we compared [Apollo and Clay](/blog/apollo-vs-clay/), and what happened when we dropped Clay is in there.
 
 If you're on Salesforce, [the built-in connection ended on 10 December 2026](https://help.instantly.ai/en/articles/18320827-how-to-move-from-instantly-s-salesforce-integration-to-outboundsync-or-zapier). Instantly now points people to OutboundSync or Zapier.
 
@@ -145,7 +143,7 @@ Smartlead's lead search is a $59 a month add-on on Base and Pro and included on 
 
 ## Which has better deliverability
 
-I looked for an independent test of Smartlead against Instantly and didn't find one. Every page that names a winner sells something, and we've never run the same campaign through both, so I won't guess.
+We looked for an independent test of Smartlead against Instantly and didn't find one. Every page that names a winner sells something, and we've never run the same campaign through both, so I won't guess.
 
 Warm-up is included and unlimited on both, both can match Google senders to Google inboxes, and both charge for placement tests. Instantly pauses a campaign by default when bounces pass 5%, and on Smartlead you switch that on for each campaign. Smartlead rents you a private sending server for $39 a month on top of your plan, and on Instantly that starts with the $358 plan.
 
@@ -153,7 +151,7 @@ The biggest change we ever measured came from [cutting the length of the email](
 
 ## What the angry reviews say
 
-I read [Smartlead's Trustpilot page](https://www.trustpilot.com/review/smartlead.ai) and [Instantly's](https://www.trustpilot.com/review/instantly.ai) the same morning. Smartlead has 2.7 out of 5 from 154 reviews, half of them one star. Instantly has 1,201 reviews, 27% of them one star, and no score, because Trustpilot has withheld it over "a breach of our guidelines".
+We read [Smartlead's Trustpilot page](https://www.trustpilot.com/review/smartlead.ai) and [Instantly's](https://www.trustpilot.com/review/instantly.ai) the same morning. Smartlead has 2.7 out of 5 from 154 reviews, half of them one star. Instantly has 1,201 reviews, 27% of them one star, and no score, because Trustpilot has withheld it over "a breach of our guidelines".
 
 Slow support comes up under both, mostly from people who want their money back. [Instantly's terms](https://instantly.ai/terms) say fees are non-refundable and Smartlead says they generally are, so send a real campaign in the free trial before you pay.
 
