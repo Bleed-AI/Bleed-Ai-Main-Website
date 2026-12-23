@@ -13,12 +13,12 @@
     },
     {
       "source": "/services/consultation",
-      "destination": "/book-call",
+      "destination": "/book-call/",
       "permanent": true
     },
     {
       "source": "/services/consultation/",
-      "destination": "/book-call",
+      "destination": "/book-call/",
       "permanent": true
     },
     {
