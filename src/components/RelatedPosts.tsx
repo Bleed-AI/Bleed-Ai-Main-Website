@@ -1,4 +1,4 @@
-import type { PostSummary } from '@/lib/blog';
+import { lastChanged, type PostSummary } from '@/lib/blog';
 
 interface Props {
   posts: PostSummary[];
@@ -54,7 +54,10 @@ export default function RelatedPosts({ posts }: Props) {
 
               <div className="flex-1 flex flex-col p-5">
                 <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)] uppercase tracking-wider mb-2">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <time dateTime={lastChanged(post)}>
+                    {lastChanged(post) !== post.date ? 'Updated ' : ''}
+                    {formatDate(lastChanged(post))}
+                  </time>
                   <span className="w-1 h-1 rounded-full bg-[var(--text-muted)]" />
                   <span>{post.author}</span>
                 </div>

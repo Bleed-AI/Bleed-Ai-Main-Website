@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { generateMetadata as buildMeta } from '@/lib/seo';
-import { getAllPostSlugs, getPost, getRelatedPosts } from '@/lib/blog';
+import { getAllPostSlugs, getPost, getRelatedPosts, lastChanged } from '@/lib/blog';
 import { DEFINING_SENTENCE } from '@/lib/brand';
 import Navigation from '@/components/Navigation';
 import BackgroundOrbs from '@/components/BackgroundOrbs';
@@ -95,7 +95,7 @@ export default async function BlogPostPage({
     description: post.metaDescription || post.excerpt,
     image: absoluteBanner,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: lastChanged(post),
     author: {
       '@type': 'Person',
       name: post.author,
@@ -159,7 +159,14 @@ export default async function BlogPostPage({
             </a>
 
             <div className="flex items-center justify-center gap-3 text-xs text-[var(--text-muted)] uppercase tracking-wider mb-5">
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {lastChanged(post) !== post.date ? (
+                <span>
+                  Updated <time dateTime={lastChanged(post)}>{formatDate(lastChanged(post))}</time> (first published{' '}
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>)
+                </span>
+              ) : (
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+              )}
               <span className="w-1 h-1 rounded-full bg-[var(--text-muted)]" />
               <span>{post.author}</span>
             </div>

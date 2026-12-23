@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getAllPosts } from '@/lib/blog';
+import { getAllPosts, lastChanged } from '@/lib/blog';
 import { SLOTS } from '@/lib/slots';
 
 export const dynamic = 'force-static';
@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((post) => !post.noindex)
     .map((post) => ({
       url: `${baseUrl}/blog/${post.slug}/`,
-      lastModified: new Date(post.date),
+      lastModified: new Date(lastChanged(post)),
       changeFrequency: 'monthly',
       priority: 0.7,
     }));
