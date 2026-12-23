@@ -1,11 +1,12 @@
 .top { padding-top: clamp(36px, 4.4vw, 60px); }
 @media (min-width: 1000px) { .top { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 0 64px; grid-template-areas: "head cal" "who cal"; grid-template-rows: auto 1fr; } .head { grid-area: head; } .cal { grid-area: cal; } .who { grid-area: who; } }
 .head h1 { font-size: clamp(38px, 3.5vw, 49px); line-height: 1.16; }
+.head h1 :global(.pp-strip) { padding-bottom: .11em; }
 .cal { margin-top: 30px; } .who { margin-top: 48px; }
 @media (min-width: 1000px) { .cal { margin-top: 4px; } .who { margin-top: 44px; } }
 @media (max-width: 480px) { .cal { margin-left: -12px; margin-right: -12px; } }
 
-.photo { position: relative; margin: 0; width: min(100%, 300px); background: #fff; padding: 11px 11px 16px; border-radius: 3px 5px 4px 3px; box-shadow: var(--p-sh2); rotate: -1.3deg; }
+.photo { position: relative; margin: 0; width: min(100%, 340px); background: #fff; padding: 11px 11px 16px; border-radius: 3px 5px 4px 3px; box-shadow: var(--p-sh2); rotate: -1.3deg; }
 .photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; border-radius: 2px; }
 .photo figcaption { padding: 13px 4px 0; font-size: 17px; line-height: 1.35; }
 .photo figcaption span { display: block; font-size: 15px; color: var(--p-grey); }
@@ -18,9 +19,9 @@
 .mins { list-style: none; margin: 34px 0 0; padding: 0; }
 .mins li { display: grid; grid-template-columns: 104px 1fr; gap: 22px; padding: 20px 0; border-top: 1px solid #D9D3C5; }
 .mins li:last-child { border-bottom: 1px solid #D9D3C5; }
-.mins b { font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; color: var(--p-red); font-variant-numeric: tabular-nums; }
+.mins b { font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -.03em; color: var(--p-red); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mins p { font-size: 17.5px; line-height: 1.5; text-wrap: pretty; }
-@media (max-width: 480px) { .mins li { grid-template-columns: 78px 1fr; gap: 14px; } .mins b { font-size: 22px; } }
+@media (max-width: 480px) { .mins li { grid-template-columns: 82px 1fr; gap: 14px; } .mins b { font-size: 20px; line-height: 1.35; } }
 
 .fit { display: grid; gap: 52px 72px; }
 @media (min-width: 900px) { .fit { grid-template-columns: 1.05fr 1fr; align-items: start; } }

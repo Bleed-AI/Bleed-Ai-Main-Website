@@ -1,0 +1,10 @@
+.top { padding-top: clamp(36px, 4.4vw, 60px); text-align: center; }
+.top p { max-width: 560px; margin-left: auto; margin-right: auto; }
+.calc { margin-top: 18px; }
+.left { display: grid; gap: 36px 72px; }
+@media (min-width: 900px) { .left { grid-template-columns: 1fr 1.5fr; } }
+.list { margin: 0; }
+.list > div { padding: 22px 0; border-top: 1px solid var(--p-hair); }
+.list > div:first-child { border-top: 0; padding-top: 6px; }
+.list dt { font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+.list dd { margin: 6px 0 0; font-size: 17px; line-height: 1.6; color: var(--p-grey); text-wrap: pretty; }

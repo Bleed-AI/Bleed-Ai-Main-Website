@@ -7,9 +7,10 @@
 .under1 { rotate: -1.1deg; }
 .under2 { rotate: .75deg; background: #FBF9F5 var(--p-grain); }
 .front { position: relative; container-type: inline-size; background: var(--p-paper) var(--p-grain); border-radius: 3px 5px 4px 3px; box-shadow: var(--p-sh2); padding: 26px 20px 28px; }
-.mast { font-weight: 700; letter-spacing: -.045em; line-height: 1.04; font-size: 14.6cqi; }
+.mast { font-weight: 700; letter-spacing: -.045em; line-height: 1.04; font-size: 16.3cqi; }
 .mast :global(.pp-strip) { rotate: -1deg; border-radius: .05em .1em .06em .09em; }
-.dateline { margin-top: 20px; padding: 10px 0; border-top: 3px solid var(--p-ink); border-bottom: 1px solid var(--p-ink); display: grid; gap: 4px; font-size: 15px; line-height: 1.45; color: #45423B; }
+.dateline { margin-top: 20px; padding: 10px 0; border-top: 3px solid var(--p-ink); border-bottom: 1px solid var(--p-ink); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; font-size: 15px; line-height: 1.45; color: #45423B; }
+.dateline p:first-child { grid-column: 1 / -1; }
 .dateline a { display: inline-flex; align-items: center; font-weight: 600; color: var(--p-ink); text-decoration: underline; text-decoration-color: rgba(196,22,28,.55); text-underline-offset: 3px; min-height: 32px; }
 .lead { position: relative; margin-top: 26px; display: grid; gap: 24px; }
 .lead h2 { font-size: 30px; line-height: 1.13; font-weight: 650; letter-spacing: -.028em; text-wrap: balance; }
@@ -21,8 +22,9 @@
 .leadPicture img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(40,32,20,.10); }
 @media (min-width: 720px) {
   .front { padding: 36px 44px 44px; }
-  .mast { font-size: 8.35cqi; white-space: nowrap; }
+  .mast { font-size: 9cqi; white-space: nowrap; }
   .dateline { grid-template-columns: 1fr auto auto; gap: 28px; align-items: center; }
+  .dateline p:first-child { grid-column: auto; }
 }
 @media (min-width: 960px) {
   .lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 48px; align-items: center; margin-top: 36px; }

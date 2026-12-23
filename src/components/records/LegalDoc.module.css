@@ -7,8 +7,8 @@
 .sheet { background: #fff; border-radius: 3px 6px 4px 5px; box-shadow: 0 1px 1px rgba(40,32,20,.12), 0 4px 10px rgba(40,32,20,.10), 4px 5px 0 -1px #FBF9F5, 4px 5px 0 0 rgba(40,32,20,.12); padding: 30px 20px 44px; }
 .prose { font-size: 17px; line-height: 1.7; max-width: 660px; overflow-wrap: break-word; }
 .prose p a { overflow-wrap: anywhere; }
-.prose .h { display: flex; align-items: baseline; gap: 12px; font-size: 24px; scroll-margin-top: 138px; }
-.prose h3 { font-size: 19px; scroll-margin-top: 138px; }
+.prose .h { display: flex; align-items: baseline; gap: 12px; font-size: 24px; scroll-margin-top: 60px; }
+.prose h3 { font-size: 19px; scroll-margin-top: 60px; }
 .n { flex: none; color: var(--p-red); font-variant-numeric: tabular-nums; }
 
 /* contents */
@@ -44,8 +44,8 @@
   .fold { display: none; }
   .side { display: block; position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 104px); overflow-y: auto; margin-left: -4px; padding: 4px 4px 12px; }
   .sheet { padding: 58px 64px 72px 92px; }
-  .prose .h { position: relative; display: block; font-size: 26px; scroll-margin-top: 96px; }
-  .prose h3 { scroll-margin-top: 96px; }
+  .prose .h { position: relative; display: block; font-size: 26px; scroll-margin-top: 28px; }
+  .prose h3 { scroll-margin-top: 28px; }
   .n { position: absolute; right: calc(100% + 12px); }
 }
 @media print { .side, .fold { display: none; } .folder, .sheet { box-shadow: none; background: none; padding: 0; display: block; } }

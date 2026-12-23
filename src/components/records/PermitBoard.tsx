@@ -24,6 +24,7 @@ export default function PermitBoard({ items }: { items: Moment[] }) {
       <div className={c.panes}>
         {items.map((m, i) => <div key={m.form} className={c.pane} data-p={i}><Letter m={m} className={c.note} /></div>)}
       </div>
+      <p className={c.hint}>Pick another paper to read its letter.</p>
     </fieldset>
   );
 }

@@ -162,6 +162,7 @@
 .body :global(.rd-table) [align="right"], .body :global(.rd-table .rd-num) { text-align: right; font-variant-numeric: tabular-nums; }
 .body :global(.rd-table) td:global(.rd-num) { white-space: nowrap; }
 .body :global(.rd-table) td strong { font-weight: 650; }
+.body :global(.rd-table) td:global(.rd-marked) { padding-left: 40px; text-indent: -24px; }
 .body [style*="overflow-x:auto"] { overflow: visible !important; }
 @media (min-width: 1152px) {
   .body :global(.is-wide) { margin-right: -120px !important; }
@@ -184,11 +185,17 @@
   .body :global(.is-stack) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .body :global(.is-stack) tr { padding: 17px 18px 18px; border-top: 1px solid #D9D3C5; }
   .body :global(.is-stack) tr:first-child { border-top: 0; }
-  .body :global(.is-stack) td, .body :global(.is-stack) td:first-child, .body :global(.is-stack) td:last-child { padding: 0; border: 0; text-align: left; white-space: normal; }
+  .body :global(.is-stack) td, .body :global(.is-stack) td:first-child, .body :global(.is-stack) td:last-child { padding: 0; border: 0; white-space: normal; }
+  .body :global(.rd-table.is-stack) td { text-align: left; }
   .body :global(.is-stack) td:first-child { font-size: 17px; line-height: 1.35; font-weight: 650; }
-  .body :global(.is-stack) td[data-th] { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; margin-top: 9px; }
-  .body :global(.is-stack) td[data-th]::before { content: attr(data-th); font-size: 14px; line-height: 1.6; color: #6A6558; }
+  .body :global(.is-stack) td[data-unit]::after { content: " " attr(data-unit); }
+  .body :global(.rd-table.is-stack) td[data-th] { display: flow-root; margin-top: 9px; padding-left: 118px; }
+  .body :global(.rd-table.is-stack) td:global(.rd-marked) { padding-left: 142px; }
+  .body :global(.rd-table.is-stack) td:global(.rd-marked)::before { margin-left: -142px; }
+  .body :global(.is-stack) td[data-th]::before { content: attr(data-th); text-indent: 0; float: left; width: 106px; margin-left: -118px; font-size: 14px; line-height: 1.4; padding-top: 1px; color: #6A6558; }
   .body :global(.is-stack) td:empty { display: none; }
+  .body :global(.rd-table.is-stack.is-pair) td[data-th] { margin-top: 6px; padding-left: 0; }
+  .body :global(.rd-table.is-pair) td[data-th]::before { display: none; }
 }
 
 /* ---- boxes written for a black page: every tint becomes a cream note with plain words ---- */

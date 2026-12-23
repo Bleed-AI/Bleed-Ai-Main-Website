@@ -6,10 +6,10 @@
   "scene": "book",
   "moments": [
     { "when": "Mon", "who": "Dental group, 6 locations", "what": "adds 3 chairs", "to": "Owner dentist", "by": "Email", "line": "Three more chairs is a lot more phone calls. Is the front desk ready for that, or is it next month's problem?" },
-    { "when": "Tue", "who": "Family clinic, 2 locations", "what": "signs the lease on a third", "to": "Practice owner", "by": "Post", "line": "Saw the third location opens in March. Who picks up the phone there until you've hired?" },
+    { "when": "Tue", "who": "Family clinic, 2 locations", "what": "signs the lease on a third", "to": "Practice owner", "by": "Email", "line": "Saw the third location opens in March. Who picks up the phone there until you've hired?" },
     { "when": "Wed", "who": "Children's practice, 9 doctors", "what": "still looking for front desk staff", "to": "Operations lead", "by": "Email", "line": "The front desk job has been up for five weeks. What happens to the calls in the meantime?" },
     { "when": "Thu", "who": "Heart monitor maker, 45 people", "what": "files a device with the FDA", "to": "Head of regulatory", "by": "LinkedIn", "line": "Congrats on the filing. When the FDA comes back with questions, who pulls the documents together on your side?" },
-    { "when": "Fri", "who": "Orthodontist, 3 locations", "what": "switches booking software", "to": "Office manager", "by": "Phone", "line": "Three locations moving to new booking software at once is brave. Which one goes first?" }
+    { "when": "Fri", "who": "Orthodontist, 3 locations", "what": "switches booking software", "to": "Office manager", "by": "LinkedIn", "line": "Three locations moving to new booking software at once is brave. Which one goes first?" }
   ],
   "cards": "Who buys in healthcare, and when to write.",
   "segments": [
@@ -32,7 +32,7 @@
       "rows": [
         { "who": "Dental group, 6 locations", "what": "Adding 3 chairs", "to": "Owner dentist" },
         { "who": "Family dentist, 1 location", "what": "New office manager", "to": "Office manager" },
-        { "who": "Orthodontist, 3 locations", "what": "Switching booking software", "to": "Owner dentist" }
+        { "who": "Orthodontist, 3 locations", "what": "Switching booking software", "to": "Office manager" }
       ]
     },
     {

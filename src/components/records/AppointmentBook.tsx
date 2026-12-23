@@ -9,7 +9,7 @@ export default function AppointmentBook({ items }: { items: Moment[] }) {
     <fieldset className={`${c.book} rv`}>
       <legend className="sr-only">One week of news, pick a day to read the letter</legend>
       <div className={c.left}>
-        <p className={c.head}><b>This week</b><Example /></p>
+        <p className={c.head}><span><b>This week</b> pick a day</span><Example /></p>
         {items.map((m, i) => (
           <label key={m.when} className={c.row}>
             <input type="radio" name="book-day" data-i={i} defaultChecked={i === 0} />

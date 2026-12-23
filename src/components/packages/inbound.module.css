@@ -1,0 +1,23 @@
+.part { display: grid; gap: 32px 72px; align-items: center; }
+.part + .part { margin-top: clamp(72px, 9vw, 120px); }
+@media (min-width: 900px) { .part { grid-template-columns: 1fr 1.05fr; } .part:nth-child(even) .show { order: -1; } }
+.part h2 { font-size: clamp(27px, 3.3vw, 38px); line-height: 1.18; font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }
+.part p { margin-top: 14px; font-size: 17.5px; line-height: 1.6; color: var(--p-grey); }
+.part p.go { margin-top: 18px; font-size: 16.5px; }
+/* two prints of our own homepage, the new one on top */
+.prints { position: relative; padding: 0 0 13% 0; }
+.prints img { display: block; width: 78%; height: auto; border: 8px solid #fff; border-radius: 3px; box-shadow: var(--p-sh2); }
+.prints .old { rotate: -2.4deg; filter: saturate(.55); }
+.prints .new { position: absolute; right: 0; bottom: 0; rotate: 1.4deg; box-shadow: var(--p-sh3); }
+/* the calculator's answer on a till roll */
+.roll { width: min(100%, 400px); margin: 0 auto; background: #fff; padding: 26px 30px 34px; box-shadow: var(--p-sh2); rotate: -1.2deg; border-radius: 3px 5px 0 0; clip-path: polygon(-20px -20px, calc(100% + 20px) -20px, calc(100% + 20px) calc(100% - 9px), 96% 100%, 90% calc(100% - 8px), 83% 100%, 76% calc(100% - 7px), 69% 100%, 61% calc(100% - 9px), 54% 100%, 46% calc(100% - 7px), 38% 100%, 30% calc(100% - 8px), 22% 100%, 14% calc(100% - 9px), 7% 100%, -20px calc(100% - 8px)); }
+.roll dl { display: grid; }
+.roll dl div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; font-size: 16.5px; border-bottom: 1px dashed #D9D3C5; font-variant-numeric: tabular-nums; }
+.roll dd { font-weight: 600; }
+.roll .sum { display: block; border: 0; padding-top: 20px; }
+.roll .sum dt { font-size: 15.5px; color: var(--p-grey); }
+.roll .sum dd { font-size: 58px; line-height: 1; font-weight: 700; letter-spacing: -.045em; margin-top: 6px; }
+/* the article's own finding */
+.find { background: var(--p-red) var(--p-grain); color: #fff; padding: 34px 34px 30px; border-radius: 3px 7px 4px 6px; rotate: .9deg; box-shadow: var(--p-sh3); }
+.find b { display: block; font-size: clamp(76px, 10vw, 132px); line-height: .9; font-weight: 700; letter-spacing: -.055em; }
+.part .find p { color: #fff; font-size: 19px; line-height: 1.45; max-width: 380px; }

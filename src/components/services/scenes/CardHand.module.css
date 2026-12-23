@@ -34,6 +34,7 @@
 .turn svg { width: 24px; height: 14px; fill: none; stroke: var(--p-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .turn span { margin-left: 6px; font-size: 16px; color: var(--p-ink); font-variant-numeric: tabular-nums; }
 
+@media (scripting: none) { .fig { contain: inline-size; } }
 @media (scripting: enabled) {
   .deck { position: relative; display: block; height: calc(var(--ch) + 46px); padding: 0; overflow: visible; }
   .card { --at: translate(calc(var(--p) * var(--sx, 17px)), calc(var(--p) * var(--p) * .9px)) rotate(calc(-2.5deg + var(--p) * var(--sr, 2.8deg))); position: absolute; left: 8px; top: 16px; z-index: var(--z); transform-origin: 38% 118%; transform: var(--at); user-select: none; }

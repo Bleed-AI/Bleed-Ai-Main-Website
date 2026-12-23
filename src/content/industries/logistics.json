@@ -6,8 +6,8 @@
   "scene": "board",
   "moments": [
     { "when": "Today", "who": "Freight broker, 30 people", "what": "Opens a Dallas to Atlanta lane", "to": "VP of sales", "by": "Email", "line": "Saw you're running Dallas to Atlanta now. Do the trucks come back full?" },
-    { "when": "Today", "who": "Trucking company, 60 trucks", "what": "Hires 3 sales reps", "to": "Owner", "by": "Phone", "line": "" },
-    { "when": "1 day", "who": "Warehouse for online shops, 2 sites", "what": "Adds 12 dock doors", "to": "Operations director", "by": "Post", "line": "" },
+    { "when": "Today", "who": "Trucking company, 60 trucks", "what": "Hires 3 sales reps", "to": "Owner", "by": "LinkedIn", "line": "" },
+    { "when": "1 day", "who": "Warehouse for online shops, 2 sites", "what": "Adds 12 dock doors", "to": "Operations director", "by": "Email", "line": "" },
     { "when": "2 days", "who": "Furniture maker, 1 plant", "what": "New head of purchasing", "to": "Head of purchasing", "by": "LinkedIn", "line": "" },
     { "when": "3 days", "who": "Car parts maker, 3 plants", "what": "Expands the second plant", "to": "VP of supply chain", "by": "Email", "line": "" }
   ],

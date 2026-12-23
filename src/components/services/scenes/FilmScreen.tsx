@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import c from "./FilmScreen.module.css";
 
 /**
@@ -23,6 +23,8 @@ export default function FilmScreen({ src, poster }: { src: string; poster: strin
   const film = useRef<HTMLVideoElement>(null);
   const [t, setT] = useState(0);
   const [begun, setBegun] = useState(false);
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(true), []);
   const now = begun ? SCENES.reduce((k, s, i) => (t >= s.at ? i : k), 0) : -1;
 
   const playFrom = (at: number) => {
@@ -61,12 +63,12 @@ export default function FilmScreen({ src, poster }: { src: string; poster: strin
         <div className={c.drop}>
           <div className={c.screen}>
             <div className={c.film}>
-              <video ref={film} src={src} poster={poster} width={1080} height={1080} controls muted playsInline preload="none" aria-label="A 25 second film with no sound: how many of our test emails reached a Microsoft inbox, by length" aria-describedby="film-script"
+              <video ref={film} src={src} poster={poster} width={1080} height={1080} controls={begun || !live} muted playsInline preload="none" aria-label="A 25 second film with no sound: how many of our test emails reached a Microsoft inbox, by length" aria-describedby="film-script"
                 onPlay={() => setBegun(true)} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} />
-              {!begun && (
+              {live && !begun && (
                 <button type="button" className={c.play} onClick={() => playFrom(0)}>
                   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12.4 7.8C19 11.6 26 15.6 32.6 20.3 26 24.4 19.2 28.6 12 32.4 12.6 24 12.1 16 12.4 7.8Z" /></svg>
-                  <span>Play the film</span>
+                  <span>Play</span>
                 </button>
               )}
             </div>

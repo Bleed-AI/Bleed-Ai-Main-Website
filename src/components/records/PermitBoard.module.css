@@ -21,6 +21,7 @@
 .pane { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity .25s, transform .4s var(--ease-out, ease), visibility 0s .25s; }
 .set:has([data-i="0"]:checked) [data-p="0"], .set:has([data-i="1"]:checked) [data-p="1"], .set:has([data-i="2"]:checked) [data-p="2"] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
 .note { background: var(--p-paper) var(--p-grain); padding: 20px 22px 24px; border-radius: var(--p-cut); box-shadow: var(--p-sh2); rotate: .7deg; }
+.hint { margin-top: 20px; text-align: center; font-size: 15px; color: #6A6558; }
 /* the first stamp comes down on the permit */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .stamp { transition: transform .28s cubic-bezier(.5,0,.9,.6) .55s, opacity .12s .55s; }

@@ -1,0 +1,7 @@
+/* the two rates, their type sized to their value */
+.two { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 44px; margin: 0; }
+.two dt { margin-top: 12px; font-size: 16.5px; line-height: 1.45; max-width: 270px; }
+.two dd { margin: 0; line-height: .82; font-weight: 700; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.two div { display: flex; flex-direction: column-reverse; }
+.two div:first-child dd { font-size: clamp(104px, 14.4vw, 190px); color: var(--p-red); margin-left: -.03em; }
+.two div:last-child dd { font-size: clamp(48px, 6.6vw, 87px); }

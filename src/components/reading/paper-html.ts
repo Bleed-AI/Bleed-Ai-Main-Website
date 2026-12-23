@@ -12,7 +12,7 @@ import type { Element, ElementContent, Root, RootContent } from 'hast';
  * - the first paragraph is marked as the lead, a lone italic first line as a note
  */
 
-const PUBLIC = path.join(process.cwd(), 'public');
+const PUBLIC = path.join('C:/Users/taha0/AppData/Local/Temp/rr/mix', 'public');
 const isEl = (n: unknown): n is Element => !!n && (n as Element).type === 'element';
 const el = (tagName: string, properties: Element['properties'], children: ElementContent[] = []): Element => ({ type: 'element', tagName, properties, children });
 
@@ -89,7 +89,8 @@ function paperTable(table: Element, label: string): Element {
   // Phone layout: "fit" squeezes, "stack" turns each row into a short list, "slide" keeps the first column in view.
   const colMax = names.map((_, i) => Math.max(0, ...col(i).map((t) => t.length)));
   const oneLong = n === 3 && colMax[0] <= 18 && colMax.slice(1).filter((m) => m > 14).length <= 1;
-  const layout = n <= 2 || (n === 3 && longest <= 18) || oneLong ? 'fit' : longest > 24 || mean > 13 ? 'stack' : n <= 4 && longest <= 9 ? 'fit' : 'slide';
+  const pair = n === 2 && mean > 48 && colMax[0] > 14;
+  const layout = pair ? 'stack' : n <= 2 || (n === 3 && longest <= 18) || oneLong ? 'fit' : longest > 24 || mean > 13 ? 'stack' : n <= 4 && longest <= 9 ? 'fit' : 'slide';
   const numeric = names.map((_, i) => { const v = col(i).filter(Boolean); return i > 0 && v.length > 0 && v.filter((t) => NUMBER.test(t)).length / v.length > 0.7; });
 
   cells(head).forEach((c, i) => {
@@ -102,8 +103,11 @@ function paperTable(table: Element, label: string): Element {
       const cls: string[] = [];
       if (numeric[i]) cls.push('rd-num');
       if (i === 0) cls.push('rd-first');
+      const start = c.children[0];
+      if (i > 0 && isEl(start) && start.properties?.role === 'img' && textOf(c).trim()) cls.push('rd-marked');
       if (cls.length) c.properties.className = cls;
       if (i > 0 && names[i]) c.properties['data-th'] = names[i];
+      if (i === 0 && names[0] && NUMBER.test(textOf(c).trim())) c.properties['data-unit'] = names[0].toLowerCase();
     });
   }
   if (layout === 'stack') {
@@ -114,7 +118,7 @@ function paperTable(table: Element, label: string): Element {
     for (const r of body) for (const c of cells(r)) c.properties.role = 'cell';
   }
   const wide = n >= 4 || (n === 3 && mean > 34);
-  return el('div', { className: ['rd-table', `is-${layout}`, ...(wide ? ['is-wide'] : [])], role: 'region', ariaLabel: label ? `Table: ${label}` : 'Table', tabIndex: layout === 'slide' ? 0 : undefined }, [table]);
+  return el('div', { className: ['rd-table', `is-${layout}`, ...(pair ? ['is-pair'] : []), ...(wide ? ['is-wide'] : [])], role: 'region', ariaLabel: label ? `Table: ${label}` : 'Table', tabIndex: layout === 'slide' ? 0 : undefined }, [table]);
 }
 
 /* ---- pictures ---- */
