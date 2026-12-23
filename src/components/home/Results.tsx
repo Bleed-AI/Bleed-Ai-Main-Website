@@ -7,10 +7,10 @@ import hills from "./hills.json";
  * opens under it. Numbers are the ones on those dashboards, nothing else.
  */
 const CAMPAIGNS = [
-  { k: "saas", big: "529", what: "interested replies", who: "A software company offering a free trial", from: "952 of 11,436 people wrote back (8.32%), and 55.57% of those replies were positive.", when: "Middle of March to late April", img: "/images/saas-signup-trial-offer.png", w: 1507, h: 667, alt: "SaaS Signup Trial Offer campaign dashboard" },
-  { k: "events", big: "102", what: "interested replies", who: "Tickets for a paid conference", from: "65.8% of the replies were positive, from 17,181 people written to.", when: "Two weeks in December", img: "/images/onezerotwo-oppurtunity-snaps.png", w: 1558, h: 874, alt: "Paid Events Tickets Offer campaign dashboard" },
-  { k: "video", big: "43", what: "replies from 423 people", who: "A video production studio selling to software companies", from: "A small, careful list. One in ten people wrote back (10.17%).", when: "The second half of April", img: "/images/video-production-camp.png", w: 1511, h: 505, alt: "SaaS / Tech: Video Production campaign dashboard" },
-  { k: "agency", big: "16", what: "interested replies", who: "An offer for marketing agencies", from: "43.2% of the replies were positive, from 1,572 people in one month.", when: "September", img: "/images/sixteen-oppurtunity-snapshot.png", w: 1558, h: 874, alt: "Marketing Agency campaign dashboard" },
+  { k: "saas", big: "529", what: "interested replies", who: "A software company offering a free trial", from: "952 of 11,436 people wrote back (8.32%), and 55.57% of those replies were positive.", when: "Middle of March to late April", img: "/images/home/dash-saas.webp", w: 1507, h: 667, alt: "SaaS Signup Trial Offer campaign dashboard" },
+  { k: "events", big: "102", what: "interested replies", who: "Tickets for a paid conference", from: "65.8% of the replies were positive, from 17,181 people written to.", when: "Two weeks in December", img: "/images/home/dash-events.webp", w: 1558, h: 874, alt: "Paid Events Tickets Offer campaign dashboard" },
+  { k: "video", big: "43", what: "replies from 423 people", who: "A video production studio selling to software companies", from: "A small, careful list. One in ten people wrote back (10.17%).", when: "The second half of April", img: "/images/home/dash-video.webp", w: 1511, h: 505, alt: "SaaS / Tech: Video Production campaign dashboard" },
+  { k: "agency", big: "16", what: "interested replies", who: "An offer for marketing agencies", from: "43.2% of the replies were positive, from 1,572 people in one month.", when: "September", img: "/images/home/dash-agency.webp", w: 1558, h: 874, alt: "Marketing Agency campaign dashboard" },
 ];
 type Note = { pre?: string; hl: string; post?: string; name: string; co: string; img?: string };
 const NOTES: Note[] = [
@@ -70,6 +70,7 @@ export default function Results() {
                   <summary>See the dashboard</summary>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <a href={c.img} target="_blank" rel="noopener" aria-label={`Open the ${c.alt} full size`}><img src={c.img} alt={c.alt} width={c.w} height={c.h} loading="lazy" /></a>
+                  <p className="hm-out">We took out one number: the tool's own guess of what the deals are worth.</p>
                 </details>
               </article>
             ))}
