@@ -1,3 +1,4 @@
+import ButtonNote from "@/components/free-build/ButtonNote";
 import type { CSSProperties, ReactNode } from "react";
 import { Btn, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, Tag, TextLink, Ticks, type QA } from "@/components/paper";
 import { FREE_BUILD, PRICING_LINK } from "@/lib/offer";
@@ -42,7 +43,7 @@ export function ServiceHero({ id, on, sub, art, stack }: { id: string; on: strin
   const s = slotById(id), door = doorFor(id);
   return (
     <PageHero stack={stack} above={<Crumbs id={id} />} title={<StripTitle title={s.title} on={on} />} sub={sub} art={art}
-      actions={<><Btn href={door.href}>{door.label}</Btn><TextLink href="/book-call/">or book a call</TextLink></>} />
+      actions={<><Btn href={door.href}>{door.label}</Btn><TextLink href="/book-call/">or book a call</TextLink><ButtonNote list={door.label === OUTBOUND_LIST} /></>} />
   );
 }
 

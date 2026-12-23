@@ -1,3 +1,4 @@
+import ButtonNote from "@/components/free-build/ButtonNote";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Btn, Example, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
@@ -37,7 +38,7 @@ export default function LinkedinAuthorityPage() {
       <PageHero stack
         title={<>Become the <Strip>known name</Strip> on LinkedIn.</>}
         sub="Buyers in your market know your name before you ever pitch them. We do the writing, the inviting and the following up. This is what a week looks like."
-        actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=linkedin-authority">or book a call</TextLink></>}
+        actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=linkedin-authority">or book a call</TextLink><ButtonNote /></>}
         art={<WeekPlanner />}
       />
 

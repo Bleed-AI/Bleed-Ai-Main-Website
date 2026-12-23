@@ -22,7 +22,7 @@ export default function LengthRuler() {
         <p className={c.url}>bleedai.com/blog/cold-email-length-microsoft-spam</p>
         <p className={c.title}>How Long Should a Cold Email Be? We Found a Cliff at Microsoft</p>
         <p className={c.by}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/taha-headshot.jpg" alt="" width={34} height={34} />Taha Anwar, 31 October 2026, 12 min read</p>
-        <p className={c.lead}>We sent emails of six lengths to a panel of 84 test inboxes. Gmail let nearly all of them in. Drag the ruler and see what Microsoft did.</p>
+        <p className={c.lead}>We sent emails of six lengths to a panel of 84 test inboxes. Gmail let most of them in at every length. Drag the ruler and see what Microsoft did.</p>
       </header>
       <div className={c.fig}>
       <div className={c.letter}>
@@ -34,7 +34,7 @@ export default function LengthRuler() {
           <b>{inbox}</b>
           <span>of our {words} word emails reached a Microsoft inbox</span>
         </output>
-        <label htmlFor="len" className={c.ask}>Now make the letter longer</label>
+        <label htmlFor="len" className={c.ask}>Now make the email longer</label>
         <input id="len" type="range" min={0} max={TESTED.length - 1} step={1} value={i} onChange={(e) => setI(+e.target.value)} aria-valuetext={`${words} words, ${inbox} reached the inbox`} className={c.range} />
         <div className={c.ticks} aria-hidden="true">{TESTED.map(([w], k) => <button type="button" tabIndex={-1} key={w} data-on={k === i} onClick={() => setI(k)}>{w}</button>)}</div>
         <noscript><p className="sv-src">{TESTED.map(([w, r]) => `${w} words: ${r}`).join(", ")}.</p></noscript>

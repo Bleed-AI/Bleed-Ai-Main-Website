@@ -1,3 +1,4 @@
+import ButtonNote from "@/components/free-build/ButtonNote";
 import type { ReactNode } from "react";
 import { Btn, Example, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
 import { FREE_BUILD } from "@/lib/offer";
@@ -90,7 +91,7 @@ export default function IndustryPage({ data }: { data: Industry }) {
   const { wide, scene, rest } = pageOf(data);
   const [before, after] = data.title.split(data.on);
   const title = <>{before}<Strip>{data.on}</Strip>{after}</>;
-  const actions = <><Btn href={`${FREE_BUILD.href}?outcome=outbound`}>Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink></>;
+  const actions = <><Btn href={`${FREE_BUILD.href}?outcome=outbound`}>Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink><ButtonNote list /></>;
   const example = (
     <>
       <div className={`${c.say} ${wide ? c.label : ""}`}>

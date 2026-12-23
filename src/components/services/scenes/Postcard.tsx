@@ -69,6 +69,7 @@ export default function Postcard() {
       </div>
       <div className={c.under}>
         <button type="button" className={`pp-btn is-plain ${c.turn}`} onClick={turn}>{back ? "See the front" : "Turn it over"}</button>
+        <span role="status" className="sr-only">{back ? "The back of the card is up." : ""}</span>
         <label className={c.site}><span>Put your website on it</span><input className="pp-input" type="text" inputMode="url" autoComplete="off" spellCheck={false} maxLength={60} placeholder="yourcompany.com" value={site} onChange={(e) => { setSite(e.target.value); setBack(false); }} /></label>
       </div>
       <figcaption className="sv-src">One of 22 cards we mailed on 3 October 2026, 6 by 9 inches. The front showed that company&apos;s own homepage, so here it is drawn. The back was written by a machine that holds a pen. Names are out, and the code is a sketch.</figcaption>

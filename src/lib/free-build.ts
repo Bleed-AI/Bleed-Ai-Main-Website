@@ -10,7 +10,7 @@ export const FREE_BUILD_PAGE = {
     name: "Your name",
     email: "Work email",
     website: "Your website",
-    want: "What should we build first?",
+    want: "What should we build first? Pick one.",
     note: "Anything we should know? (optional)",
   },
   wants: [
@@ -25,13 +25,13 @@ export const FREE_BUILD_PAGE = {
   sending: "Sending",
   doneTitle: "Got it. The team is on it.",
   doneBody:
-    "Taha or someone on the team writes back within one working day with what we will build for you and when. No reply by then? Check the email you typed, or send the form again.",
-  replyLine: "A person on the team writes back within one working day to say what we will build and when it lands.",
-  doneCall: "Want to talk first? Book 15 minutes with Taha",
-  privacy: "We use your details only to make your build and talk to you about it.",
+    "Within one working day Taha or someone on the team writes back, confirms your piece and tells you the day it lands.",
+  replyLine: "Within one working day a person writes back, confirms your piece and tells you the day it lands.",
+  doneCall: "Want to talk too? Book 15 minutes with Taha",
+  privacy: "We use your details only to make your build and talk to you about it. Nothing is posted or sent in your name.",
   afterTitle: "What happens after you send it",
   after: [
-    { name: "We build it", body: "One finished thing, made for your company. We aim to send it the next working day." },
+    { name: "We build it", body: "One finished thing, made for your company, on the day we told you in that first email." },
     { name: "Changes if you want them", body: "Reply with what you'd change and we change it. No call needed." },
     { name: "Then one ask", body: "If you liked it, we ask you for a short review." },
     { name: "Then you decide", body: "Want another? Tell us what to build next. Want it every month, we talk about a plan. Either way the build is yours." },
@@ -88,7 +88,7 @@ export function readLink(search: string): LinkPick {
     const want = BY_SERVICE[service.id];
     return { company, want: want ?? W[5], note: want ? "" : `I was looking at: ${service.name}.`, outbound };
   }
-  return { company, want: BY_OUTCOME[outcome] ?? "", note: "", outbound };
+  return { company, want: (Object.hasOwn(BY_OUTCOME, outcome) && BY_OUTCOME[outcome]) || "", note: "", outbound };
 }
 
 /** "https://www.acme.com/about" becomes "acme.com". */

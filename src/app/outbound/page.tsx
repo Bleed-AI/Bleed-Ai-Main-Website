@@ -1,3 +1,4 @@
+import ButtonNote from "@/components/free-build/ButtonNote";
 import type { Metadata } from "next";
 import { Btn, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink, Ticks } from "@/components/paper";
 import ToScale from "@/components/packages/ToScale";
@@ -51,7 +52,7 @@ export default function OutboundPage() {
       <PageHero
         title={<>Book meetings with <span className="whitespace-nowrap"><Strip>buyers you picked</Strip>.</span></>}
         sub="We find the companies where something just changed, reach the person who decides by email and LinkedIn, and handle every reply until a call is on your calendar."
-        actions={<><Btn href={LIST}>Join the outbound list</Btn><TextLink href="/book-call/?outcome=outbound">or book a call</TextLink></>}
+        actions={<><Btn href={LIST}>Join the outbound list</Btn><TextLink href="/book-call/?outcome=outbound">or book a call</TextLink><ButtonNote list /></>}
         art={<ToScale />}
       />
 
@@ -92,7 +93,7 @@ export default function OutboundPage() {
       </Section>
 
       <Section id="packages">
-        <SectionHead title="Start with one market." sub={<>What it costs is on one page. <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></>} />
+        <SectionHead title="Start with one market." sub={<>One market is priced on our pricing page. The three bigger sizes are priced with you on a call. <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></>} />
         <div className={o.ways}>
           <div>
             <h3>Test one market</h3>
@@ -106,7 +107,7 @@ export default function OutboundPage() {
             <ul className={o.levels}>
               {levels.map((x) => <li key={x.name}><h4>{x.name}</h4><dl><div><dt>Emails a month</dt><dd>{x.mail}</dd></div><div><dt>Markets</dt><dd>{x.markets}</dd></div><div><dt>Tests</dt><dd>{x.tests}</dd></div></dl></li>)}
             </ul>
-            <p className="!mb-0 mt-6">All three include LinkedIn to the same buyers, every reply handled, and a report every week. The full engine adds direct mail to your top accounts. We price these on a call.</p>
+            <p className="!mb-0 mt-6">All three include LinkedIn to the same buyers, every reply handled, and a report every week. The full engine adds direct mail to your top accounts.</p>
           </div>
         </div>
       </Section>

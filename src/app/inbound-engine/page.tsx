@@ -1,3 +1,4 @@
+import ButtonNote from "@/components/free-build/ButtonNote";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Btn, Example, Faq, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink, Ticks } from "@/components/paper";
@@ -40,7 +41,7 @@ export default function InboundEnginePage() {
       <PageHero
         title={<>Turn your website into a <span className="whitespace-nowrap"><Strip>lead source</Strip>.</span></>}
         sub="People visit, read a little and leave without a word. We rebuild the page that matters, put a tool on it that collects emails, publish articles that get found, and post on LinkedIn to send buyers over. Every month."
-        actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=inbound-engine">or book a call</TextLink></>}
+        actions={<><Btn href={DOOR}>{FREE_BUILD.label}</Btn><TextLink href="/book-call/?outcome=inbound-engine">or book a call</TextLink><ButtonNote /></>}
         art={<SiteCheck />}
       />
 

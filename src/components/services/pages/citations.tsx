@@ -25,9 +25,8 @@ export default function Page() {
             <dl className="mt-10 grid gap-6">
               {[["18", "editors written to"], ["4", "wrote back"], ["2", "pages list us today"]].map(([n, t], i) => (
                 <div key={t} className="rv flex items-center gap-5">
-                  <dt className="order-2 text-[17px]">{t}</dt>
+                  <dt className="order-2 flex items-center gap-5 text-[17px]">{t}{i === 2 && <Stamp>Listed</Stamp>}</dt>
                   <dd className="min-w-[64px] text-[44px] font-bold leading-none tracking-[-.03em]">{n}</dd>
-                  {i === 2 && <span className="order-3 ml-2"><Stamp>Listed</Stamp></span>}
                 </div>
               ))}
             </dl>
