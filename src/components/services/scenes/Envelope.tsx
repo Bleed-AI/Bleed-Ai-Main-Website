@@ -4,7 +4,7 @@ import c from "./Envelope.module.css";
 
 /** Four letters of one email conversation coming out of an open envelope. Date and days between them sit at the top of each sheet. */
 const LETTERS: { from: "them" | "us"; date: string; gap: string; text: React.ReactNode }[] = [
-  { from: "them", date: "13 Oct", gap: "their first reply", text: <>I am curious about your warm leads model and would love to hear more about how that works.</> },
+  { from: "them", date: "13 Oct", gap: "first reply", text: <>I am curious about your warm leads model and would love to hear more about how that works.</> },
   { from: "us", date: "14 Oct", gap: "one day later", text: <>343 security and GRC leaders sit at companies with a live risk or GRC role posted right now, and an open req is the one moment someone has already admitted the work is piling up.</> },
   { from: "them", date: "19 Oct", gap: "five days later", text: <>I read your strategy this weekend [...] <Mark>What is your pricing model</Mark> for the marketing/sales of our GRC services? Also, what is your scope, do you just get us qualified leads, do you handle all the way through closing, or somewhere in between?</> },
   { from: "us", date: "22 Oct", gap: "three days later", text: <>we handle everything up to a real conversation. we find the security and GRC leaders, write the messages, send them [...] you take the calls and close.</> },
@@ -29,7 +29,7 @@ export default function Envelope() {
         <span className={c.front} aria-hidden="true" />
         <figcaption className={c.cap}>
           <strong>Six days from a first reply to a pricing question.</strong>
-          <span>Excerpts from one of our own cold email threads, with a US cybersecurity company, October 2026. One short note from us and three automatic follow-ups are not shown. In November they told us they would hold off for now.</span>
+          <span>Excerpts from one of our own cold email threads, with a US cybersecurity company, October 2026. One short note from us and three automatic follow-ups are not shown. In November they decided to hold off for now.</span>
         </figcaption>
       </div>
     </figure>

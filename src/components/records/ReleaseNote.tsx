@@ -9,7 +9,7 @@ export default function ReleaseNote({ items }: { items: Moment[] }) {
   return (
     <div className={`${c.page} rv`}>
       <span className={c.sheet} aria-hidden="true" />
-      <p className={c.head}><b>Release notes, version 4.0</b><Example /></p>
+      <p className={c.head}><b>Release notes 4.0</b><Example /></p>
       <p className={c.side}>What we read in it</p>
       {items.map((m, i) => (
         <div key={m.who} className={`${c.item} ${m.line ? "" : c.quiet}`} style={{ "--d": `${350 + i * 260}ms` } as CSSProperties}>

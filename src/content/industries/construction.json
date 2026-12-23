@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "Developers and GCs",
+      "name": "Developers",
       "when": "They announce a project, raise a fund or get zoning approved.",
       "signs": "Development director or principal",
       "doors": ["Email", "LinkedIn", "Post"],

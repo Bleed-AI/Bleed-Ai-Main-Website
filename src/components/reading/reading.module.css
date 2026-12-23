@@ -35,7 +35,7 @@
   .openingIn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 420px); gap: 0 88px; padding-top: 40px; padding-bottom: 48px; }
   .openingTitle { grid-column: 1 / -1; }
   .excerpt { margin-top: 30px; }
-  .print { align-self: start; margin: 34px 0 -110px; }
+  .print { align-self: start; margin: 62px 0 -120px; }
 }
 
 /* ---- the desk: contents on the left, the text in the middle, room on the right for wide tables ---- */
@@ -224,9 +224,15 @@
 .doorLine p { font-size: 16.5px; line-height: 1.5; color: #45454D; text-wrap: pretty; }
 .doorLink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 16.5px; font-weight: 650; color: var(--p-red); white-space: nowrap; }
 .doorLink:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+.slip .doorLink { color: var(--p-ink); }
+.slip .doorLink svg { color: var(--p-red); }
+@media (max-width: 699px) { .slip .doorLink { margin-top: 16px; padding-top: 12px; border-top: 2px dashed #CFC8B8; display: flex; justify-content: space-between; } }
 @media (min-width: 700px) {
   .slip, .doorLine { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 34px; }
   .doorLink { margin-top: 0; }
+  .slip { padding: 0 0 0 28px; gap: 28px; }
+  .slip p { padding: 24px 0; }
+  .slip .doorLink { align-self: stretch; padding: 0 28px; border-left: 2px dashed #CFC8B8; }
 }
 
 /* ---- after the last line ---- */

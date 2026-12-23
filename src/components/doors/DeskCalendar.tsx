@@ -35,20 +35,23 @@ export default function DeskCalendar() {
   const frame = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
+    let settle = 0;
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== "https://calendly.com" || e.source !== frame.current?.contentWindow) return;
       const d = e.data as { event?: string; payload?: { height?: string } };
       if (typeof d?.event !== "string" || !d.event.startsWith("calendly.")) return;
-      if (d.event === "calendly.page_height") {
-        const h = parseInt(d.payload?.height ?? "", 10);
-        if (h > 300 && h < 4000) setHeight(h);
-      }
-      setReady(true);
+      if (d.event === "calendly.event_type_viewed") setReady(true);
+      if (d.event !== "calendly.page_height") return;
+      const h = parseInt(d.payload?.height ?? "", 10);
+      if (!(h > 300 && h < 4000)) return;
+      // It reports a few heights in a row while it redraws: take the last one.
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => { setHeight(h); setReady(true); }, 220);
     };
     window.addEventListener("message", onMessage);
     // The calendar can be quicker than this script, so it is shown after a few seconds whatever it reported.
     const t = window.setTimeout(() => setReady(true), 7000);
-    return () => { window.removeEventListener("message", onMessage); window.clearTimeout(t); };
+    return () => { window.removeEventListener("message", onMessage); window.clearTimeout(t); window.clearTimeout(settle); };
   }, []);
 
   return (

@@ -3,7 +3,7 @@ import { generateMetadata } from "@/lib/seo";
 import { FinalCta, PaperShell, Section, SectionHead, Strip, TextLink, Ticks } from "@/components/paper";
 import DeskCalendar from "@/components/doors/DeskCalendar";
 import PaperClock from "@/components/doors/PaperClock";
-import { Scores, VideoPrints } from "@/components/doors/Proof";
+import { JabbirReview, MartijnVideo, Scores, SpeightsMessage } from "@/components/doors/Proof";
 import s from "./book-call.module.css";
 
 export const metadata: Metadata = generateMetadata({
@@ -33,7 +33,7 @@ export default function BookCall() {
     <PaperShell>
       <div className={`pp-in ${s.top}`}>
         <header className={s.head}>
-          <h1 className="pp-h1">Book Your <Strip>Free</Strip> Strategy Call</h1>
+          <h1 className="pp-h1">Book Your Free <Strip>Strategy Call</Strip></h1>
           <p className="pp-sub mt-5">15 minutes on video with Taha, who runs Bleed AI. Pick a day and a time.</p>
         </header>
         <div className={s.cal}><DeskCalendar /></div>
@@ -48,6 +48,7 @@ export default function BookCall() {
             <p>Before Bleed AI he built AI systems and taught them to more than a million students. Today he runs strategy for every client.</p>
             <p><a href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer" className="pp-link">Taha on LinkedIn</a></p>
           </div>
+          <div className={s.scores}><Scores /></div>
         </div>
       </div>
 
@@ -82,11 +83,14 @@ export default function BookCall() {
       </Section>
 
       <Section id="clients">
+        <SectionHead title="Three clients, in their own words." />
         <div className={s.heard}>
-          <SectionHead title="Three people who took the call." />
-          <Scores />
+          <MartijnVideo />
+          <div>
+            <JabbirReview />
+            <SpeightsMessage />
+          </div>
         </div>
-        <VideoPrints />
       </Section>
 
       <FinalCta link={null} />

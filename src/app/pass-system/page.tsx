@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import { Btn, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, Tag, TextLink } from "@/components/paper";
+import { Btn, FinalCta, PageHero, PaperShell, Section, SectionHead, Strip, TextLink } from "@/components/paper";
 import PaperDoors, { type Pass } from "@/components/records/PaperDoors";
 import ReplyFork, { type Way } from "@/components/records/ReplyFork";
 
@@ -30,8 +30,8 @@ export default function PassSystemPage() {
     <PaperShell>
       <PageHero
         stack
-        above={<Tag>This is how we used to run it. <TextLink href="/outbound/">See how outbound works today</TextLink></Tag>}
-        title={<>One email is easy to ignore. <Strip>Four doors in 30 days</Strip> is not.</>}
+        above={<a href="/outbound/" className="pp-tag !block w-fit mx-auto !py-3">This is how we used to run it. <span className="pp-link">See how outbound works today</span></a>}
+        title={<>One email is easy to ignore. <Strip>Four doors</Strip> in 30 days is not.</>}
         sub="The same company, four times in a month. Each time through a different door and with a better reason to answer."
         actions={<><Btn href="/free-build/?outcome=outbound">Join the outbound list</Btn><TextLink href="/book-call/">or book a call</TextLink></>}
         art={<PaperDoors items={PASSES} />}

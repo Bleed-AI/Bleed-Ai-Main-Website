@@ -2,14 +2,14 @@
 .cal { display: none; }
 .doors { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
 .doors > li { display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: center; }
-.door { position: relative; width: 112px; margin-left: 18px; aspect-ratio: 160 / 236; perspective: 700px; }
+.door { position: relative; width: 108px; margin-left: 24px; aspect-ratio: 160 / 236; perspective: 700px; }
 .way { position: absolute; inset: 0; border-radius: 80px 80px 2px 2px; background: #2A2723; overflow: hidden; box-shadow: inset 0 6px 14px rgba(0,0,0,.55); }
 .way svg { display: block; width: 100%; height: 100%; }
 .way path, .way circle { stroke: none; }
 .sheet { fill: #fff; } .red { fill: var(--p-red); } .dark { fill: #CFC8B8; }
 .way .txt { stroke: #D9D3C5; stroke-width: 4; fill: none; stroke-linecap: round; }
 .phone { fill: var(--p-red); }
-.leaf { position: absolute; inset: 0; border-radius: 80px 80px 2px 2px; background: var(--p-paper) var(--p-grain); transform-origin: 0 50%; transform: rotateY(-104deg); box-shadow: inset 0 0 0 7px var(--p-paper2), 0 2px 8px rgba(40,32,20,.3); backface-visibility: visible; }
+.leaf { position: absolute; inset: 0; border-radius: 80px 80px 2px 2px; background: var(--p-paper) var(--p-grain); transform-origin: 0 50%; transform-style: preserve-3d; transform: rotateY(-99deg); box-shadow: inset 0 0 0 7px var(--p-paper2), 0 2px 8px rgba(40,32,20,.3); backface-visibility: visible; }
 .leaf b { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-size: 44px; font-weight: 700; line-height: 1; backface-visibility: hidden; }
 .leaf i { position: absolute; right: 17px; top: 56%; width: 10px; height: 10px; border-radius: 50%; background: var(--p-red); }
 .words { font-size: 16.5px; line-height: 1.5; color: #3A3A42; }
@@ -29,6 +29,7 @@
   .doors { grid-template-columns: repeat(4, 1fr); gap: 0; }
   .doors > li { display: block; padding: 0 14px; }
   .door { width: 164px; margin: 0 auto; }
+  .leaf { transform: rotateY(-104deg); }
   .leaf b { font-size: 60px; } .leaf i { right: 24px; width: 13px; height: 13px; }
   .words { margin: 0 auto; max-width: 216px; padding-top: 24px; border-top: 2px solid #17171A; margin-top: 0; }
   .doors > li { position: relative; }
