@@ -2,10 +2,11 @@ import model from "./model.json";
 
 /** Prices and amounts come from model.json only (a copy of campaign-master knowledge-base/company/pricing-model.json).
  *  Effort points are internal: never print them, never print a price beside one part. */
-export type Level = { pts: number; n: number; picked?: number; own?: number };
-export type Kind = { id: string; name: string; unit: string; say: string };
-export type Area = { id: string; name: string; unit?: string; say?: string; one?: string; kinds?: Kind[]; levels: Level[]; depth: string[]; href: string };
-export type Goal = { id: string; name: string; short: string; line: string; show: string[]; plan: Plan };
+export type Level = { pts: number; n: number };
+/** Something we do inside a bar. on = ticked from the start. Ticking never changes the price. */
+export type Part = { id: string; name: string; short: string; line: string; svc?: string; on?: boolean; note?: string };
+export type Area = { id: string; name: string; unit: string; one_unit?: string; say: string; one?: string; kinds?: Part[]; parts: Part[]; levels: Level[]; depth: string[]; href: string };
+export type Goal = { id: string; name: string; tag: string; short: string; line: string; show: string[]; plan: Plan };
 export type Plan = Record<string, number>;
 
 export const AREAS = model.areas as unknown as Area[];
@@ -28,43 +29,64 @@ export const points = (plan: Plan) => Object.entries(clean(plan)).reduce((s, [id
 export const total = (plan: Plan) => Math.max(model.base, points(plan) * model.pointPrice);
 export const room = (plan: Plan) => Math.max(0, model.basePoints - points(plan));
 
-export function inboxes(plan: Plan, kind: string): number {
+export function inboxes(plan: Plan): number {
   const l = clean(plan).email;
   if (!l) return 0;
-  const c = model.onTop.inboxes, lv = areaOf("email").levels[l];
-  const n = kind === "picked" ? (lv.picked ?? 0) * c.emailsPerPerson : kind === "own" ? (lv.own ?? 0) * c.emailsPerPerson : lv.n;
+  const c = model.onTop.inboxes, n = areaOf("email").levels[l].n;
   if (n <= c.freeUpTo) return 0;
   const even = (k: number) => k + (k % 2);
   const sending = Math.max(2, even(Math.ceil(n / c.sendDays / c.perDay)));
   return sending + Math.max(2, even(Math.ceil(sending * 0.15)));
 }
-export function onTop(plan: Plan, kind: string): { name: string; monthly: number }[] {
-  const out: { name: string; monthly: number }[] = [], c = model.onTop.inboxes, k = inboxes(plan, kind);
+/** Two inboxes on a domain (sending-infra-package.md), 20 domains at most, so the setup never falls as the emails rise. */
+const domains = (k: number) => Math.min(20, Math.ceil(k / 2));
+export type Tools = { items: { name: string; monthly?: number; once?: number }[]; monthly: number; once: number; coverMonthly: number; coverOnce: number };
+/** Outside tools a plan needs, the part our price covers at this total, and what is left to pay. */
+export function tools(plan: Plan): Tools {
+  const items: Tools["items"] = [], c = model.onTop.inboxes, k = inboxes(plan), t = total(plan);
   if (k) {
-    const hit = c.tiers.find((t) => k <= t.upTo), top = c.tiers[c.tiers.length - 1];
-    out.push({ name: `${k} sending inboxes of your own`, monthly: hit ? hit.monthly : top.monthly + (k - top.upTo) * c.extraEach });
+    const hit = c.tiers.find((x) => k <= x.upTo), top = c.tiers[c.tiers.length - 1], d = domains(k);
+    items.push({ name: `${k} sending inboxes of your own`, monthly: hit ? hit.monthly : top.monthly + (k - top.upTo) * c.extraEach }, { name: `${d} sending domains, set up`, once: d * model.onTop.domainOnce });
   }
-  if (clean(plan).linkedin) out.push({ name: model.onTop.linkedinSeat.name, monthly: model.onTop.linkedinSeat.monthly });
-  return out;
+  if (clean(plan).linkedin) items.push({ name: "The LinkedIn tool, at cost", monthly: model.onTop.linkedinSeat.monthly });
+  const cover = [...model.onTop.covered].reverse().find((x) => t >= x.from) ?? { monthly: 0, once: 0 };
+  const m = items.reduce((s, x) => s + (x.monthly ?? 0), 0), o = items.reduce((s, x) => s + (x.once ?? 0), 0), cm = Math.min(m, cover.monthly), co = Math.min(o, cover.once);
+  return { items, monthly: m - cm, once: o - co, coverMonthly: cm, coverOnce: co };
 }
-export function amount(a: Area, level: number, kind: string): { n: number; text: string } {
-  const l = a.levels[level], k = a.kinds?.find((x) => x.id === kind) ?? a.kinds?.[0];
-  const n = (k?.id === "picked" ? l.picked : k?.id === "own" ? l.own : l.n) ?? l.n;
-  if (n === 1 && a.id === "articles") return { n, text: "One in-depth article that answers what your buyers ask" };
-  return { n, text: n === 1 && a.one ? a.one : (k?.say ?? a.say ?? "").replace("{n}", n.toLocaleString("en-US")) };
+/** The tools line, in the same words everywhere it stands. */
+export function toolLine(t: Tools): string {
+  if (!t.items.length) return "No outside tools to pay for.";
+  const own = [t.monthly ? `${money(t.monthly)} a month` : "", t.once ? `${money(t.once)} once` : ""].filter(Boolean).join(" and ");
+  return own ? `plus ${own} for outside tools. We pay the rest.` : "Outside tools included.";
 }
+export const partsOf = (a: Area): Part[] => [...(a.kinds ?? []), ...a.parts];
+const ALL: Record<string, Part> = Object.fromEntries(AREAS.flatMap(partsOf).map((p) => [p.id, p]));
+const FIRST = new Set(AREAS.flatMap((a) => [...(a.kinds ?? []).slice(0, 1), ...a.parts.filter((p) => p.on)]).map((p) => p.id));
+/** What is ticked = the usual parts, minus or plus what somebody changed (`flips`). */
+export const ticked = (id: string, flips: string[]) => FIRST.has(id) !== flips.includes(id);
+export const readFlips = (s: string | null) => (s || "").split(".").filter((x, i, l) => ALL[x] && l.indexOf(x) === i);
+
+const small = (s: string) => (/^(LinkedIn|AI|Google)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+/** The same in words, one phrase each: "to accounts you pick", "hiring companies", "without charts". */
+export function wishes(plan: Plan, flips: string[], only?: string): string[] {
+  return AREAS.filter((a) => plan[a.id] && (!only || a.id === only)).flatMap((a) => {
+    const to = (a.kinds ?? []).filter((k) => ticked(k.id, flips)), moved = (a.kinds ?? []).some((k) => flips.includes(k.id));
+    return [...(moved && to.length ? [`to ${to.map((k) => small(k.name)).join(" and ")}`] : []), ...a.parts.filter((p) => flips.includes(p.id)).map((p) => (FIRST.has(p.id) ? `without ${small(p.short)}` : small(p.short)))];
+  });
+}
+export const amount = (a: Area, level: number) => { const n = a.levels[level].n, few = n.toLocaleString("en-US"); return { n: few, upTo: a.say.startsWith("Up to"), unit: n === 1 && a.one_unit ? a.one_unit : a.unit, text: n === 1 && a.one ? a.one : a.say.replace("{n}", few) }; };
 /** Up to two ways to use effort that is still free in the plan. */
-export function fits(plan: Plan, show: string[], kind: string): { id: string; level: number; label: string }[] {
+export function fits(plan: Plan, show: string[]): { id: string; level: number; label: string }[] {
   const free = room(plan);
   if (!free) return [];
   return show
-    .map((id) => { const a = areaOf(id), now = plan[id] || 0, next = a.levels[now + 1]; return next && next.pts - a.levels[now].pts <= free ? { id, level: now + 1, cost: next.pts - a.levels[now].pts, label: `${amount(a, now + 1, kind).n.toLocaleString("en-US")} ${a.kinds?.find((k) => k.id === kind)?.unit ?? a.unit}` } : null; })
+    .map((id) => { const a = areaOf(id), now = plan[id] || 0, next = a.levels[now + 1]; return next && next.pts - a.levels[now].pts <= free ? { id, level: now + 1, cost: next.pts - a.levels[now].pts, label: `${amount(a, now + 1).n} ${amount(a, now + 1).unit}` } : null; })
     .filter((x): x is NonNullable<typeof x> => !!x)
     .sort((a, b) => b.cost - a.cost)
     .slice(0, 2);
 }
 
-/** The plan in a link: ?goal=meetings&plan=email3.linkedin2.posts2&email=picked */
+/** The plan in a link: ?goal=meetings&plan=email3.linkedin2.posts2&do=hiring.rivals (do = ticks that differ from the usual) */
 export const encode = (plan: Plan) => Object.entries(clean(plan)).map(([k, v]) => `${k}${v}`).join(".");
 export function decode(s: string | null): Plan | null {
   if (!s) return null;
@@ -91,14 +113,8 @@ export function marks(plan: Plan, ready: Plan, moved: string): Plan {
   return out;
 }
 /** One receipt row: a short name and a figure. */
-export function row(id: string, level: number, kind: string): { name: string; n: string } {
-  const a = areaOf(id), { n } = amount(a, level, kind);
-  const names: Record<string, string> = { email: kind === "picked" ? "People at accounts you pick" : kind === "own" ? "Contacts from your list" : "Emails to new buyers", linkedin: "LinkedIn requests", posts: "LinkedIn posts", articles: n === 1 ? "Article" : "Articles", mentions: "Outlets asked to name you", pages: n === 1 ? "Page or tool" : "Pages or tools", video: n === 1 ? "Explainer video" : "Explainer videos" };
-  return { name: names[id] ?? a.name, n: n.toLocaleString("en-US") };
-}
-const DOMAIN_FEE = 13;
-/** Inboxes sit 2 to 4 on a domain, 20 domains at most (the client app's inboxSplit rule). */
-export function domains(k: number): { n: number; once: number } {
-  const per = [2, 3, 4].find((p) => k % p === 0 && k / p <= 20) ?? 4, n = Math.ceil(k / per);
-  return { n, once: n * DOMAIN_FEE };
+export function row(id: string, level: number): { name: string; n: string } {
+  const a = areaOf(id), m = amount(a, level), one = m.n === "1";
+  const names: Record<string, string> = { email: "Emails to buyers", linkedin: "LinkedIn requests", posts: "LinkedIn posts", articles: one ? "Article" : "Articles", mentions: "Sites asked to mention you", tools: "Calculator, quiz or guide", pages: one ? "Website page" : "Website pages", video: one ? "Explainer video" : "Explainer videos" };
+  return { name: names[id] ?? a.name, n: m.upTo ? `up to ${m.n}` : m.n };
 }
