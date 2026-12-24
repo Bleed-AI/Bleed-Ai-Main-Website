@@ -8,6 +8,36 @@ import { OUTCOMES, TRIAL } from "@/lib/slots";
 // Nav (2026-10-30): packages menu, pricing, results, free first build CTA. The ROI calculator lives on /outbound only (Taha).
 // The Sprint link is retired; its successor (Outbound Specialist) lives on /outbound.
 
+// Packages menu (Sophiya 2026-12-25): three outcomes only (website one paused), plain titles, real brand logos after each title.
+const NAV_ICONS: Record<string, { src: string; alt: string }[]> = {
+  shortlisted: [
+    { src: "/images/brand/chatgpt.png", alt: "ChatGPT" },
+    { src: "/images/brand/claude.png", alt: "Claude" },
+    { src: "/images/shortlisted/live/gemini.svg", alt: "Gemini" },
+  ],
+  "linkedin-authority": [{ src: "/images/brand/linkedin.png", alt: "LinkedIn" }],
+  outbound: [
+    { src: "/images/brand/gmail.png", alt: "Email" },
+    { src: "/images/brand/linkedin.png", alt: "LinkedIn" },
+  ],
+};
+const NAV_OUTCOMES = OUTCOMES.filter((o) => o.id !== "inbound-engine").map((o) =>
+  o.id === "shortlisted"
+    ? { ...o, title: "Get recommended by AI", summary: "When your buyers ask ChatGPT, Claude or Perplexity who to hire, your name comes up." }
+    : o,
+);
+function NavIcons({ id }: { id: string }) {
+  const icons = NAV_ICONS[id] || [];
+  return (
+    <span className="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+      {icons.map((i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={i.src + i.alt} src={i.src} alt="" width={16} height={16} className="w-4 h-4 rounded-[4px] object-contain" />
+      ))}
+    </span>
+  );
+}
+
 function trialHrefFor(pathname: string | null): string {
   // Carry the outcome page the visitor came from so /trial can preselect it.
   const hit = OUTCOMES.find((o) => pathname?.startsWith(o.href.replace(/\/$/, "")));
@@ -73,10 +103,10 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
                   {servicesOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[440px]">
                       <div className={light ? "rounded-2xl border border-[#ECECEF] bg-white p-2 shadow-[0_18px_40px_rgba(14,14,16,0.12)]" : "rounded-2xl border border-[#2a2a3e] bg-[#0d0d16]/95 backdrop-blur-xl p-2 shadow-[0_24px_60px_rgba(0,0,0,0.55)]"}>
-                        {OUTCOMES.map((o) => (
+                        {NAV_OUTCOMES.map((o) => (
                           <a key={o.id} href={o.href} className={`flex flex-col gap-0.5 rounded-xl px-4 py-3 transition-colors ${light ? "hover:bg-[#F6F6F8]" : "hover:bg-white/[0.04]"}`}>
-                            <span className={`text-[14px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}</span>
-                            <span className={`text-[12.5px] leading-snug ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.name}: {o.summary}</span>
+                            <span className={`inline-flex items-center gap-2 text-[14px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}<NavIcons id={o.id} /></span>
+                            <span className={`text-[12.5px] leading-snug ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.summary}</span>
                           </a>
                         ))}
                         <a href="/pricing/#builder" className={`mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t ${light ? "border-[#ECECEF] hover:bg-[#F6F6F8]" : "border-white/5 hover:bg-white/[0.04]"}`}>
@@ -148,10 +178,10 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
               </button>
               <nav className="mt-14 flex flex-col gap-1">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#505570] mb-2">Packages</p>
-                {OUTCOMES.map((o) => (
+                {NAV_OUTCOMES.map((o) => (
                   <a key={o.id} href={o.href} onClick={() => setMobileMenuOpen(false)} className={`rounded-xl px-3 py-3 ${light ? "hover:bg-[#F6F6F8]" : "hover:bg-white/[0.04]"}`}>
-                    <span className={`block text-[16px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}</span>
-                    <span className={`block text-[13px] ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.name}</span>
+                    <span className={`flex items-center gap-2 text-[16px] font-semibold ${light ? "text-[#0E0E10]" : "text-white"}`}>{o.title}<NavIcons id={o.id} /></span>
+                    <span className={`block text-[13px] ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.summary}</span>
                   </a>
                 ))}
                 <div className={`my-4 h-px ${light ? "bg-[#ECECEF]" : "bg-white/5"}`} />
