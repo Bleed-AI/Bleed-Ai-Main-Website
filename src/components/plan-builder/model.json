@@ -1,0 +1,70 @@
+{
+  "_about": "THE price list for new clients (Taha 2026-12-24, clients/bleedai/strategy/pricing-2026-12/DECISIONS.md). Change a number HERE, run `node scripts/pricing/model.cjs --self-test`, then `node scripts/pricing/model.cjs --sync`. The website, the call page, the client app and Penn all read a copy of this file. 'pts' are internal effort points and are never shown to a buyer.",
+  "updated": "2026-12-24",
+  "base": 2500,
+  "pointPrice": 250,
+  "basePoints": 10,
+  "always": [
+    { "id": "replies", "name": "Every reply answered and followed up", "note": "Penn, our agent, answers people who write back and follows up. You get the ones who want to talk." },
+    { "id": "check", "name": "A check of who AI names for 20 questions your buyers ask", "note": "20 questions your buyers ask, put to ChatGPT, Claude, Perplexity and Google AI every month. You see who gets named." },
+    { "id": "call", "name": "A call and a report each month", "note": "What ran, what it brought in, and where the effort goes next." }
+  ],
+  "areas": [
+    { "id": "email", "name": "Email outreach", "kinds": [
+        { "id": "broad", "name": "A whole market", "unit": "emails", "say": "Up to {n} emails to the kind of buyer you name, found by us" },
+        { "id": "picked", "name": "Accounts you pick", "unit": "people", "say": "About {n} people at accounts you pick, each researched before we write" },
+        { "id": "own", "name": "Your own list", "unit": "contacts", "say": "About {n} contacts from your list or CRM, cleaned, updated and written to" } ],
+      "levels": [
+        { "pts": 0, "n": 0 },
+        { "pts": 2, "n": 1500, "picked": 250, "own": 500 },
+        { "pts": 4, "n": 3000, "picked": 500, "own": 1000 },
+        { "pts": 6, "n": 6000, "picked": 1000, "own": 2000 },
+        { "pts": 8, "n": 9000, "picked": 1500, "own": 3000 },
+        { "pts": 10, "n": 12000, "picked": 2000, "own": 4000 },
+        { "pts": 13, "n": 18000, "picked": 3000, "own": 6000 },
+        { "pts": 16, "n": 25000, "picked": 4000, "own": 8000 } ],
+      "depth": ["We find the companies, then the one person in each who would buy", "Sent from separate domains, never your main one, at about 30 a day per inbox", "New inboxes warm up for about two weeks, so sending starts in week three", "You read the emails before the first one goes out"],
+      "href": "/services/email-campaign/" },
+    { "id": "linkedin", "name": "LinkedIn outreach", "unit": "requests", "say": "Up to {n} connection requests from your founder's profile, and the messages after",
+      "levels": [ { "pts": 0, "n": 0 }, { "pts": 1, "n": 300 }, { "pts": 2, "n": 600 } ],
+      "depth": ["Sent from your founder's own profile, inside LinkedIn's weekly limits", "Every request carries a note, and you read the wording first", "People who react to your posts are written to first"],
+      "href": "/services/linkedin-outreach/" },
+    { "id": "posts", "name": "LinkedIn posts", "unit": "posts", "say": "{n} posts in your founder's voice, each with a picture or carousel",
+      "levels": [ { "pts": 0, "n": 0 }, { "pts": 1, "n": 4 }, { "pts": 2, "n": 8 }, { "pts": 3, "n": 12 }, { "pts": 4, "n": 16 }, { "pts": 5, "n": 20 } ],
+      "depth": ["Ideas come from what your buyers are already talking about", "Written, designed and ready to post", "You approve each one, or change it by just saying what is off"],
+      "href": "/services/linkedin-posts/" },
+    { "id": "articles", "name": "Articles on your site", "unit": "articles", "say": "{n} in-depth articles that answer what your buyers ask",
+      "levels": [ { "pts": 0, "n": 0 }, { "pts": 1, "n": 1 }, { "pts": 2, "n": 2 }, { "pts": 3, "n": 3 }, { "pts": 4, "n": 4 }, { "pts": 5, "n": 5 }, { "pts": 6, "n": 6 } ],
+      "depth": ["Each one starts from a question where AI names someone else", "Researched, with sources, charts and working calculators", "Built as a finished page in your site's own design"],
+      "href": "/services/articles/" },
+    { "id": "mentions", "name": "Mentions on other sites", "unit": "outlets", "say": "Up to {n} outlets AI tools quote, asked to include you",
+      "levels": [ { "pts": 0, "n": 0 }, { "pts": 1, "n": 20 }, { "pts": 2, "n": 40 } ],
+      "depth": ["We find the lists and reviews AI reads in your category", "We write to the person who runs each page", "You see every page we asked and what they said"],
+      "href": "/services/citations/" },
+    { "id": "pages", "name": "Pages and tools", "unit": "pages", "say": "{n} built: a landing page, a calculator or a marketplace listing", "one": "One built: a landing page, a calculator or a marketplace listing",
+      "levels": [ { "pts": 0, "n": 0 }, { "pts": 2, "n": 1 }, { "pts": 4, "n": 2 } ],
+      "depth": ["A page rebuilt so visitors know what you do in seconds", "Or a small tool your buyers use, that collects their email", "The technical fixes Google and AI crawlers need"],
+      "href": "/services/page-revamp/" },
+    { "id": "video", "name": "Explainer video", "unit": "videos", "say": "{n} finished videos, about 10 minutes of your time each", "one": "One finished video, about 10 minutes of your time",
+      "levels": [ { "pts": 0, "n": 0 }, { "pts": 2, "n": 1 }, { "pts": 4, "n": 2 } ],
+      "depth": ["We pick the topic and write the script", "You read it once and share your screen", "Editing, captions and the post that goes with it are ours"],
+      "href": "/services/video/" }
+  ],
+  "goals": [
+    { "id": "meetings", "name": "Book meetings with your buyers", "short": "Meetings", "line": "You know who should buy. They have not heard from you yet.", "show": ["email", "linkedin", "posts"], "plan": { "email": 3, "linkedin": 2, "posts": 2 } },
+    { "id": "found", "name": "Get named by ChatGPT and Google", "short": "Named by AI", "line": "Buyers ask AI who to hire, and it names someone else.", "show": ["articles", "mentions", "posts", "pages"], "plan": { "articles": 4, "mentions": 2, "posts": 2, "pages": 1 } },
+    { "id": "known", "name": "Become the known name on LinkedIn", "short": "Known on LinkedIn", "line": "You are good at what you do, and too few people know it.", "show": ["posts", "linkedin", "video", "articles"], "plan": { "posts": 4, "linkedin": 2, "video": 1, "articles": 2 } },
+    { "id": "mix", "name": "A mix of all three", "short": "A mix", "line": "Get found by the ones looking, and reach the ones who are not.", "show": ["email", "linkedin", "posts", "articles", "mentions"], "plan": { "email": 1, "linkedin": 2, "posts": 2, "articles": 2, "mentions": 2 } }
+  ],
+  "onTop": {
+    "linkedinSeat": { "name": "The LinkedIn tool we send through, at cost", "monthly": 50, "when": "linkedin" },
+    "inboxes": { "name": "Your own sending inboxes", "when": "email above 1,500", "freeUpTo": 1500, "emailsPerPerson": 2, "perDay": 30, "sendDays": 22, "tiers": [ { "upTo": 10, "monthly": 99 }, { "upTo": 20, "monthly": 149 } ], "extraEach": 6 }
+  },
+  "examples": [
+    { "name": "meetings preset", "plan": { "email": 3, "linkedin": 2, "posts": 2 }, "points": 10, "total": 2500, "inboxes": 12, "onTop": 199 },
+    { "name": "12,000 emails with LinkedIn and posts", "plan": { "email": 5, "linkedin": 2, "posts": 2 }, "points": 14, "total": 3500, "inboxes": 24, "onTop": 223 },
+    { "name": "25,000 emails with LinkedIn and posts", "plan": { "email": 7, "linkedin": 2, "posts": 2 }, "points": 20, "total": 5000, "inboxes": 44, "onTop": 343 },
+    { "name": "Steer Health's six services", "plan": { "email": 1, "linkedin": 2, "posts": 2, "articles": 2, "mentions": 2 }, "points": 10, "total": 2500, "inboxes": 0, "onTop": 50 },
+    { "name": "one small thing still costs the base", "plan": { "posts": 1 }, "points": 1, "total": 2500, "inboxes": 0, "onTop": 0 }
+  ]
+}
