@@ -5,6 +5,7 @@ import TileStage, { type FloatLogo } from "./tiles/TileStage";
 import LinkedInTile from "./tiles/LinkedInTile";
 import AiSearchTile from "./tiles/AiSearchTile";
 import RepliesTile from "./tiles/RepliesTile";
+import VideoTile from "./tiles/VideoTile";
 
 /** Real full-colour brand marks that float next to each tile (no internal tools). */
 const B = "/images/brand/", L = "/images/home-tiles/logos/";
@@ -21,6 +22,7 @@ function Body({ kind }: { kind: (typeof TILES)[number]["kind"] }) {
     case "linkedin": return <LinkedInTile />;
     case "aisearch": return <AiSearchTile />;
     case "replies": return <RepliesTile />;
+    case "video": return <VideoTile />;
     default: return <TileAnim kind={kind} />;
   }
 }
