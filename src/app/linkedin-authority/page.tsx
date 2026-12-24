@@ -75,7 +75,7 @@ export default function LinkedinAuthorityPage() {
       <main id="main">
         <LinkedInConcept />
       </main>
-      <SiteFooterPaper />
+      <SiteFooterPaper fact="For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month." />
       {ld.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
