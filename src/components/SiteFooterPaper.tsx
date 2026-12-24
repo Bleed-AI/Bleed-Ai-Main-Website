@@ -42,7 +42,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
 ];
 
 // `dark` is accepted so older pages keep compiling; there is only the paper footer now.
-export default function SiteFooter(_props: { dark?: boolean } = {}) {
+export default function SiteFooter({ fact = FACT_SENTENCE }: { dark?: boolean; fact?: string } = {}) {
   return (
     <footer className="pp-foot">
       <TornEdge tone="paper" seed={9} />
@@ -53,7 +53,7 @@ export default function SiteFooter(_props: { dark?: boolean } = {}) {
               <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={140} height={48} className="h-10 w-auto" />
             </a>
             <p className="mt-5 text-[15px] leading-[1.6] text-[#45423B]">{DEFINING_SENTENCE}</p>
-            <p className="mt-2 text-[15px] leading-[1.6] text-[#6A6558]">{FACT_SENTENCE}</p>
+            <p className="mt-2 text-[15px] leading-[1.6] text-[#6A6558]">{fact}</p>
             <a href="https://aiagencyradar.com/agency/bleedai/" target="_blank" rel="noopener" className="mt-7 inline-block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/ai-agency-radar-badge-light.svg" alt="Ranked AI Sales Agencies on AI Agency Radar 2026" width={340} height={102} className="h-auto w-[250px]" loading="lazy" />
