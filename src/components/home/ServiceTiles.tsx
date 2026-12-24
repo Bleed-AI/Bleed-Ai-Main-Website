@@ -6,6 +6,8 @@ import LinkedInTile from "./tiles/LinkedInTile";
 import AiSearchTile from "./tiles/AiSearchTile";
 import RepliesTile from "./tiles/RepliesTile";
 import VideoTile from "./tiles/VideoTile";
+import ArticlesTile from "./tiles/ArticlesTile";
+import EmailTile from "./tiles/EmailTile";
 
 /** Real full-colour brand marks that float next to each tile (no internal tools). */
 const B = "/images/brand/", L = "/images/home-tiles/logos/";
@@ -14,8 +16,8 @@ const LOGOS: Record<string, FloatLogo[]> = {
   linkedin: [{ src: B + "linkedin.png", t: -14, r: -12 }, { src: L + "gcal.svg", l: -14, t: "46%", size: 30 }, { src: L + "svgl-youtube.svg", b: -10, r: 22, size: 30 }],
   articles: [{ src: B + "google.png", t: -14, r: -12 }, { src: B + "chatgpt.png", l: -14, t: "44%" }, { src: B + "perplexity.png", b: -10, r: 20, size: 30 }],
   aisearch: [{ src: B + "chatgpt.png", t: -14, l: -12 }, { src: B + "claude.png", t: -16, r: 18, size: 30 }, { src: B + "perplexity.png", r: -14, t: "48%" }, { src: B + "gemini.svg", l: -14, b: 18, size: 30 }, { src: B + "google.png", b: -10, r: 30, size: 28 }],
-  video: [{ src: L + "svgl-youtube.svg", t: -14, r: -12 }, { src: B + "linkedin.png", l: -14, t: "42%", size: 30 }, { src: L + "zoom.svg", b: -10, r: 20, size: 30 }],
-  replies: [{ src: L + "gmail.png", t: -14, r: -12 }, { src: L + "outlook.svg", l: -14, t: "38%" }, { src: L + "meet.svg", b: -10, r: 24, size: 30 }, { src: L + "zoom.svg", b: 26, l: -12, size: 28 }],
+  video: [{ src: L + "svgl-youtube.svg", t: -14, r: -12 }, { src: B + "linkedin.png", l: -14, t: "42%", size: 30 }, { src: L + "meet.svg", b: -10, r: 20, size: 30 }],
+  replies: [{ src: L + "gmail.png", t: -14, r: -12 }, { src: L + "outlook.svg", l: -14, t: "38%" }, { src: L + "meet.svg", b: -10, r: 24, size: 30 }, { src: L + "gcal.svg", b: 26, l: -12, size: 28 }],
 };
 function Body({ kind }: { kind: (typeof TILES)[number]["kind"] }) {
   switch (kind) {
@@ -23,6 +25,8 @@ function Body({ kind }: { kind: (typeof TILES)[number]["kind"] }) {
     case "aisearch": return <AiSearchTile />;
     case "replies": return <RepliesTile />;
     case "video": return <VideoTile />;
+    case "articles": return <ArticlesTile />;
+    case "outbound": return <EmailTile />;
     default: return <TileAnim kind={kind} />;
   }
 }

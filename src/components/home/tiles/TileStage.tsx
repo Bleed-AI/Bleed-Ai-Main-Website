@@ -38,7 +38,7 @@ export default function TileStage({ logos = [], ratio = "4 / 3", children }: { l
   }, []);
   return (
     <div ref={wrap} className="ot-wrap">
-      <div ref={shot} className="shot ot-shot" style={{ aspectRatio: ratio }}>
+      <div ref={shot} className="ot-shot" style={{ aspectRatio: ratio }}>
         {children}
       </div>
       {logos.map((g, i) => (

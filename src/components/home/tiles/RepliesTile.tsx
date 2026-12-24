@@ -53,7 +53,7 @@ export default function RepliesTile() {
               <b>Bleed AI</b>
               <span className="rp-lab"><i className="rp-lab-d">Draft ready</i><i className="rp-lab-s">Sent</i></span>
             </div>
-            <span className="rp-d1">Hi Alex, glad it helps. For a team your size we set it up and run it.</span>
+            <span className="rp-d1">Hi Alex, glad it helps. We set it up and run it for you.</span>
             <span className="rp-d2">Would Thursday at 2:30 or Friday at 10:00 suit you for a call?</span>
           </div>
           <div className="rp-m2">
