@@ -97,10 +97,10 @@
 .gl.gl .pad li:last-child{border:0}
 .gl.gl .pad li:not(.me){font-size:13.5px;min-height:40px;padding:10px 0 8px}.gl.gl .pad li:not(.me):before{font-size:12.5px}
 .gl.gl .pad li:before{content:counter(n) ".";font-size:15px;color:#9a9486;width:16px}
-.gl.gl .pad li.me{font-family:Caveat,cursive;font-weight:700;color:var(--red);font-size:clamp(112px,14vw,176px);line-height:.9;min-height:170px;padding-top:6px;padding-bottom:6px;align-items:center}
-.gl.gl .pad li.me span{display:inline-block;clip-path:inset(0 100% 0 0);animation:gl-write 1.1s .3s var(--ease) forwards}
+.gl.gl .pad li.me{font-family:Caveat,cursive;font-weight:700;color:var(--red);font-size:clamp(80px,10vw,128px);line-height:1;min-height:128px;padding-top:6px;padding-bottom:6px;align-items:center}
+.gl.gl .pad li.me span{display:inline-block;padding:0 .22em 0 .06em;clip-path:inset(-25% 100% -25% -10%);animation:gl-write 1.1s .3s var(--ease) forwards}
 .gl.gl .pad li.me.re span{animation:gl-write .9s var(--ease) forwards}
-@keyframes gl-write{to{clip-path:inset(0 0 0 0)}}
+@keyframes gl-write{to{clip-path:inset(-25% -10% -25% -10%)}}
 .gl.gl.static .pad li.me span{clip-path:none;animation:none}
 .gl.gl .padform{margin-top:26px}
 .gl.gl .padform label{font-weight:600;font-size:15px}
