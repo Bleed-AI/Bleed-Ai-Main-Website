@@ -185,7 +185,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
         <aside className="pb-side" aria-label="Your plan">
           <div ref={rec} className="pb-rec">
             <div className="pb-total"><strong>{money(sum)}</strong><span>a month</span></div>
-            <p className="pb-plus">{toolLine(tool)}{tool.items.length > 0 && <Tip about="the tools"><b>What outreach runs on, at cost</b>
+            <p className="pb-plus">{toolLine(tool)}{tool.items.length > 0 && <Tip about="the tools"><b>What outreach runs on</b>
               {tool.items.map((x) => <span key={x.name} className="pb-sum"><span>{x.name}</span><span>{money(x.monthly ?? x.once ?? 0)}{x.monthly ? " a month" : " once"}</span></span>)}
               <span className="pb-sum is-ours"><span>We pay, more on bigger plans</span><span>{money(tool.coverMonthly)} a month{tool.coverOnce > 0 && `, ${money(tool.coverOnce)} once`}</span></span>
               <span className="pb-sum is-yours"><span>You pay</span><span>{money(topSum)} a month{tool.once > 0 && `, ${money(tool.once)} once`}</span></span></Tip>}</p>
