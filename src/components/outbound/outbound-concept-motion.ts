@@ -128,9 +128,9 @@ reg('mE',function(el){
 
 /* domains */
 var DOMS=[['tidewater-routing.co',100],['tidewaterroutes.com',100],['gotidewater.co',72]];
-function buildDom(){var d=$('#dom');d.innerHTML=DOMS.map(function(x,i){return '<div class="drow"><span class="nm">'+x[0]+'</span><div class="pb"><i data-v="'+x[1]+'"></i></div><span class="dst">Warming</span></div>'}).join('')}
+function buildDom(){var d=$('#dom');if(!d)return;d.innerHTML=DOMS.map(function(x,i){return '<div class="drow"><span class="nm">'+x[0]+'</span><div class="pb"><i data-v="'+x[1]+'"></i></div><span class="dst">Warming</span></div>'}).join('')}
 buildDom();
-function runDom(){buildDom();var rows=$$('.drow',$('#dom'));var go=function(){rows.forEach(function(r,i){var b=$('i',r);b.style.width=b.dataset.v+'%';setTimeout(function(){if(b.dataset.v==='100'){var s=$('.dst',r);s.textContent='Ready';s.className='dst rd'}},reduced?0:1500+i*150)})};
+function runDom(){if(!$('#dom'))return;buildDom();var rows=$$('.drow',$('#dom'));var go=function(){rows.forEach(function(r,i){var b=$('i',r);b.style.width=b.dataset.v+'%';setTimeout(function(){if(b.dataset.v==='100'){var s=$('.dst',r);s.textContent='Ready';s.className='dst rd'}},reduced?0:1500+i*150)})};
  if(reduced){rows.forEach(function(r){$('i',r).style.transition='none'});go()}else requestAnimationFrame(function(){requestAnimationFrame(go)})}
 
 /* before / after */
@@ -172,7 +172,7 @@ $$('.replay').forEach(function(b){b.addEventListener('click',function(){play(b.d
 /* phone / tablet: play each mock when it scrolls into view */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||mq.matches)return;var id=e.target.id;if(!M[id].played)play(id)})},{threshold:.45});
 ids.forEach(function(id){io.observe(M[id].el)});
-['dom','ba'].forEach(function(id){var el=document.getElementById(id);var fired=false;new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!fired){fired=true;id==='dom'?runDom():runBA()}},{threshold:.4}).observe(el)});
+['dom','ba'].forEach(function(id){var el=document.getElementById(id);if(!el)return;var fired=false;new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!fired){fired=true;id==='dom'?runDom():runBA()}},{threshold:.4}).observe(el)});
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){countProof();o.disconnect()}},{threshold:.2}).observe($('#pgrid'));
 
 /* big quote reveal (homepage .ob-rv motion) */
