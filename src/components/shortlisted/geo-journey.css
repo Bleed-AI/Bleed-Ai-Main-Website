@@ -96,7 +96,7 @@
 .gj-node small { display: block; font-size: 12px; font-weight: 500; color: var(--gj-sub); }
 .gj-node.is-core { background: var(--gj-red); color: #fff; width: 160px; }
 .gj-node.is-core small { color: #fff; }
-.gj-hub .gj-it { transform: translate(-50%, calc(-50% + (1 - var(--r)) * 10px)); }
+.gj-hub .gj-node.gj-it { transform: translate(-50%, calc(-50% + (1 - var(--r)) * 10px)); }
 
 /* crawler scene */
 .gj-cr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; background: var(--gj-paper); border-radius: var(--gj-cut); font-size: 15px; font-weight: 600; }
@@ -161,3 +161,4 @@
 @media (min-width: 900px) { .af[data-mode="stack"] .af-stick, .af[data-mode="static"] .af-stick { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; } }
 @media (max-width: 899px) { .af-more > div { padding-left: 0; } .af-row h3 .af-arrow { display: none; } }
 @media (max-width: 520px) { .gj-wn { display: none; } .gj-grid { grid-template-columns: 30px repeat(4, minmax(0, 1fr)); } }
+.gj-hub path.gj-it { transform: none; }
