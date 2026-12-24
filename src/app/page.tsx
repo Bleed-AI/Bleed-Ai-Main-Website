@@ -5,12 +5,16 @@ import TrustStrip from "@/components/home/TrustStrip";
 import ServiceTiles from "@/components/home/ServiceTiles";
 import ProofBlock from "@/components/home/ProofBlock";
 import HowPrice from "@/components/home/HowPrice";
-import HomeFounder from "@/components/home/HomeFounder";
+import TahaGift from "@/components/home/TahaGift";
+import TahaNotes from "@/components/home/TahaNotes";
+import TahaFounder from "@/components/home/TahaFounder";
 import FaqLight from "@/components/home/FaqLight";
 import FinalAsk from "@/components/home/FinalAsk";
 import HomeMotion from "@/components/home/HomeMotion";
 import FooterCompact from "@/components/FooterCompact";
 import "./home-light.css";
+import "./paper.css";
+import "@/components/home/home-taha.css";
 
 // Homepage redesign PREVIEW (branch site-redesign-2026-12-22, campaign-master direction-2026-12/website-22dec-slop-audit
 // DESIGN-PLAN.md): white page, ink and red pen, 7 sections, one face (Plus Jakarta Sans, self-hosted by next/font so the
@@ -31,9 +35,9 @@ export default function Home() {
         </div>
         <div data-penn="outcomes" className="snap"><ServiceTiles /></div>
         <div className="snap"><ProofBlock part="video" /></div>
-        <div data-penn="how" className="snap"><HowPrice /></div>
-        <div className="snap"><ProofBlock part="results" /></div>
-        <div data-penn="founder" className="snap"><HomeFounder creds={false} short /></div>
+        <div data-penn="how" className="snap"><HowPrice /><TahaGift /></div>
+        <div className="snap"><ProofBlock part="results" /><TahaNotes /></div>
+        <div data-penn="founder" className="snap"><TahaFounder /></div>
         <div data-penn="faq" className="snap"><FaqLight /></div>
         <div data-penn="close" className="snap"><FinalAsk /></div>
         <HomeMotion />

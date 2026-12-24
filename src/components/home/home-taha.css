@@ -1,0 +1,22 @@
+/* Three sections copied from Taha's homepage preview (site-paper-2026-12-23, src/components/home/home.css). Only the rules these three need; same names, same values.
+   The scissor rules (.hm-sc) are left out on purpose. The kit it sits on is app/paper.css. */
+.hm-gift { padding: 30px 30px 30px; }
+.hm-gift > img { display: block; width: 104px; height: auto; margin: 0 0 20px; filter: drop-shadow(0 4px 4px rgba(40,32,20,.2)); }
+.hm-gift-t { font-size: clamp(27px, 2.9vw, 35px); line-height: 1.08; font-weight: 700; letter-spacing: -.03em; color: var(--p-red); text-wrap: balance; }
+.hm-gift-s { margin-top: 8px; font-size: 18px; font-weight: 600; }
+.hm-gift { margin-top: 56px; display: grid; gap: 22px 44px; } .hm-gift > img { margin: 0; } .hm-gift .pp-ticks { margin-top: 18px; }
+@media (min-width: 900px) { .hm-gift { grid-template-columns: 150px minmax(0, 1fr) minmax(0, 330px); align-items: center; padding: 38px 48px 38px 44px; } .hm-gift > img { width: 150px; } .hm-gift-t { font-size: 40px; } }
+
+.hm-founder { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 860px) { .hm-founder { grid-template-columns: 372px 1fr; gap: 72px; } }
+.hm-founder .pp-frame { max-width: 420px; } .hm-founder .pp-frame img { aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 30%; }
+.hm-lead { margin-top: 18px; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.36; font-weight: 600; letter-spacing: -.016em; max-width: 24em; text-wrap: pretty; }
+.hm-founder .pp-sub { margin-top: 16px; max-width: 34em; }
+
+.hm-table { position: relative; margin-top: 54px; } .hm-strips { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; } .hm-strips li { display: grid; gap: 4px 28px; background: #fff; padding: 17px 22px; border-left: 6px solid #17171A; border-radius: 1px 3px 2px 4px; box-shadow: 0 1px 1px rgba(40,32,20,.10), 0 6px 12px rgba(40,32,20,.13); rotate: var(--rot); } .hm-strips li:nth-child(2) { border-left-color: var(--p-red); } .hm-strips li:nth-child(3) { border-left-color: #B9B09C; }
+.hm-strips blockquote { font-size: 18px; line-height: 1.45; font-weight: 500; } .hm-strips p { font-size: 15px; color: var(--p-grey); } .hm-strips p b { color: var(--p-ink); margin-right: 8px; }
+@media (min-width: 900px) { .hm-strips { justify-items: start; } .hm-strips li { grid-template-columns: auto auto; align-items: baseline; } .hm-strips li:nth-child(2) { margin-left: 74px; } .hm-strips li:nth-child(3) { margin-left: 24px; } }
+
+/* where they sit on our page (ours, not Taha's): white table, no extra gap above the gift band */
+.th-gift-sec { background: #fff; padding-top: 0; padding-bottom: 72px; } .th-gift-sec .hm-gift { margin-top: 0; }
+@media (min-width: 1024px) { .th-gift-sec { padding-bottom: 120px; } }
