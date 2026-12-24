@@ -1,0 +1,160 @@
+/* EmailTile. Every class and keyframe starts with ot-em-. 1em = 1/40 of the tile width (a 40em by 30em stage, centred).
+   The default (no data-play) is the FINISHED frame. Motion only starts once JS has seen the tile on screen and
+   reduced motion is off, and it pauses when the tile leaves the screen. */
+.ot-em { position: absolute; inset: 0; container-type: size; overflow: hidden; background: #F4F1EA; color: #0E0E10; font-family: inherit; --ot-em-state: paused; text-align: left; line-height: 1.25; }
+.ot-em[data-on="1"] { --ot-em-state: running; }
+.ot-em *, .ot-em *::before, .ot-em *::after { box-sizing: border-box; }
+.ot-em img { display: block; max-width: none; }
+.ot-em-stage { position: absolute; left: 50%; top: 50%; width: 40em; height: 30em; translate: -50% -50%; font-size: min(2.5cqw, 3.3333cqh); }
+
+.ot-em-card { position: absolute; background: #fff; border-radius: .7em .9em .7em .8em; box-shadow: .4em .5em 0 -.1em #FBF9F5, .4em .5em 0 0 rgba(40,32,20,.10), 0 .1em .3em rgba(14,14,16,.18); padding: 1em; overflow: hidden; }
+.ot-em-card > header { display: flex; align-items: center; gap: .6em; font-size: 1.25em; margin-bottom: .6em; }
+.ot-em-card > header b { font-weight: 600; }
+
+/* people */
+.ot-em-people { left: 1.4em; top: 1.5em; width: 15.4em; height: 27em; }
+.ot-em-people > header { justify-content: space-between; }
+.ot-em-count { display: inline-flex; align-items: center; gap: .3em; font-size: .92em; color: #55555F; }
+.ot-em-tickwin { display: inline-block; height: 1.4em; overflow: hidden; color: #C4161C; font-weight: 700; }
+.ot-em-tick { display: block; translate: 0 -8.4em; }
+.ot-em-tick i { display: block; height: 1.4em; line-height: 1.4em; font-style: normal; text-align: center; min-width: .7em; }
+.ot-em-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75em; justify-items: center; }
+.ot-em-p { position: relative; width: 2.9em; height: 2.9em; border-radius: 50%; background: #E8E4DA; color: #A39E91; display: block; padding: .3em .35em 0; overflow: visible; }
+.ot-em-p svg { width: 100%; height: 100%; display: block; }
+.ot-em-pick { background: #C4161C; color: #fff; }
+.ot-em-sent { position: absolute; right: -.25em; bottom: -.2em; width: 1.25em; height: 1.25em; border-radius: 50%; background: #0E0E10; color: #fff; font-size: .8em; font-style: normal; line-height: 1.25em; text-align: center; font-weight: 700; box-shadow: 0 0 0 .12em #fff; }
+.ot-em-people > footer { position: absolute; left: 1em; right: 1em; bottom: .9em; font-size: .95em; color: #55555F; padding-top: .6em; border-top: .08em solid #ECE8DE; }
+
+/* replies */
+.ot-em-replies { left: 18.2em; top: 1.5em; width: 20.4em; height: 15.5em; padding: .8em .9em; }
+.ot-em-logos { display: inline-flex; gap: .3em; } .ot-em-logos img { width: 1.55em; height: 1.55em; object-fit: contain; }
+.ot-em-bell { margin-left: auto; font-size: .78em; font-weight: 600; color: #fff; background: #0E0E10; padding: .2em .65em; border-radius: 1em; }
+.ot-em-toast { display: flex; align-items: center; gap: .7em; padding: .4em .55em; margin-bottom: .4em; border-radius: .5em; background: #FBF9F5; border: .08em solid #ECE8DE; }
+.ot-em-yes { background: #fff; border-color: #C4161C; box-shadow: 0 0 0 .1em rgba(196,22,28,.15), 0 .2em .6em rgba(196,22,28,.18); }
+.ot-em-av { position: relative; flex: none; width: 2.3em; height: 2.3em; border-radius: 50%; color: #fff; font-size: .9em; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.ot-em-av img { position: absolute; right: -.35em; bottom: -.25em; width: 1.2em; height: 1.2em; object-fit: contain; background: #fff; border-radius: 50%; padding: .08em; box-shadow: 0 0 0 .08em #fff; }
+.ot-em-tx { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: .15em; font-size: 1.02em; }
+.ot-em-tx b { font-weight: 600; font-size: .98em; display: flex; align-items: center; gap: .5em; }
+.ot-em-tx > span { color: #55555F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .95em; }
+.ot-em-toast time { flex: none; font-size: .82em; color: #8a8a94; align-self: flex-start; }
+.ot-em-pill { text-decoration: none; background: #C4161C; color: #fff; font-size: .78em; font-weight: 600; padding: .12em .55em; border-radius: 1em; }
+
+/* calendar */
+.ot-em-cal { left: 18.2em; top: 18em; width: 20.4em; height: 10.5em; padding: .9em; }
+.ot-em-cal > header { margin-bottom: .5em; }
+.ot-em-cal > header img { width: 1.55em; height: 1.55em; }
+.ot-em-booked { margin-left: auto; font-size: .78em; font-weight: 600; color: #1a7a3c; background: #E4F3E9; padding: .2em .65em; border-radius: 1em; white-space: nowrap; }
+.ot-em-days { display: grid; grid-template-columns: repeat(5, 1fr); height: 6.4em; border-top: .08em solid #ECE8DE; background: repeating-linear-gradient(to bottom, transparent 0 1.2em, #F1EEE6 1.2em 1.3em); }
+.ot-em-day { position: relative; border-left: .08em solid #ECE8DE; font-size: .95em; }
+.ot-em-day:first-child { border-left: 0; }
+.ot-em-day > span { display: block; text-align: center; color: #55555F; font-size: .85em; padding: .25em 0 .1em; background: #fff; position: relative; z-index: 1; }
+.ot-em-day > span b { color: #0E0E10; }
+.ot-em-thu > span b { color: #fff; background: #1A73E8; border-radius: 50%; display: inline-block; min-width: 1.5em; line-height: 1.5em; }
+.ot-em-busy { position: absolute; left: .25em; right: .25em; background: #E6E2D8; border-radius: .25em; }
+.ot-em-ev { position: absolute; left: .15em; right: .15em; top: 2.4em; height: 3em; background: #C4161C; color: #fff; border-radius: .3em; padding: .3em .35em; font-style: normal; font-size: .72em; font-weight: 600; line-height: 1.15; white-space: nowrap; box-shadow: 0 .15em .5em rgba(196,22,28,.35); }
+.ot-em-ev small { display: block; font-weight: 400; font-size: .9em; opacity: .9; }
+
+/* compose + flying envelopes: hidden in the finished frame */
+.ot-em-compose { position: absolute; left: 6.5em; top: 5.5em; width: 25em; height: 16.8em; background: #fff; border-radius: .7em; box-shadow: 0 .6em 2.2em rgba(14,14,16,.32), 0 0 0 .08em rgba(14,14,16,.12); overflow: hidden; opacity: 0; font-family: Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1em; }
+.ot-em-chrome { display: flex; align-items: center; gap: .6em; background: #404040; color: #fff; font-size: 1.1em; padding: .65em .9em; }
+.ot-em-chrome img { width: 1.3em; height: 1.3em; background: #fff; border-radius: .2em; padding: .1em; }
+.ot-em-row { display: flex; align-items: center; gap: .5em; padding: .55em .9em; border-bottom: .08em solid #EEE; font-size: 1.05em; color: #5f6368; }
+.ot-em-row u { text-decoration: none; background: #E8EAED; color: #202124; border-radius: 1em; padding: .1em .7em; font-size: .95em; }
+.ot-em-subj { color: #202124; font-weight: 500; }
+.ot-em-body { padding: .8em .9em; font-size: 1.1em; color: #202124; line-height: 1.7; }
+.ot-em-line { display: block; white-space: nowrap; }
+.ot-em-foot { position: absolute; left: .9em; bottom: .8em; }
+.ot-em-send { display: inline-block; background: #0b57d0; color: #fff; font-size: 1.1em; font-weight: 500; padding: .4em 1.4em; border-radius: 1.2em; }
+.ot-em-fly { position: absolute; left: 17.5em; top: 12em; width: 3em; opacity: 0; pointer-events: none; }
+.ot-em-fly svg { display: block; width: 100%; filter: drop-shadow(0 .15em .25em rgba(14,14,16,.3)); }
+.ot-em-veil { position: absolute; inset: -2em; background: #F4F1EA; opacity: 0; pointer-events: none; }
+
+/* ---------- motion (16s loop) ---------- */
+.ot-em[data-play] .ot-em-tick,
+.ot-em[data-play] .ot-em-pick,
+.ot-em[data-play] .ot-em-sent,
+.ot-em[data-play] .ot-em-toast,
+.ot-em[data-play] .ot-em-bell,
+.ot-em[data-play] .ot-em-ev,
+.ot-em[data-play] .ot-em-booked,
+.ot-em[data-play] .ot-em-compose,
+.ot-em[data-play] .ot-em-line,
+.ot-em[data-play] .ot-em-send,
+.ot-em[data-play] .ot-em-fly,
+.ot-em[data-play] .ot-em-fly > div,
+.ot-em[data-play] .ot-em-veil { animation-duration: 16s; animation-iteration-count: infinite; animation-fill-mode: both; animation-play-state: var(--ot-em-state); animation-timing-function: linear; }
+
+.ot-em[data-play] .ot-em-veil { animation-name: ot-em-veil; }
+.ot-em[data-play] .ot-em-tick { animation-name: ot-em-tick; }
+.ot-em[data-play] .ot-em-pick { animation-name: ot-em-pick; animation-delay: calc(var(--i) * .4s); }
+.ot-em[data-play] .ot-em-sent { animation-name: ot-em-sent; animation-delay: calc(var(--i) * .12s); }
+.ot-em[data-play] .ot-em-compose { animation-name: ot-em-compose; }
+.ot-em[data-play] .ot-em-l1 { animation-name: ot-em-t1; }
+.ot-em[data-play] .ot-em-l2 { animation-name: ot-em-t2; }
+.ot-em[data-play] .ot-em-l3 { animation-name: ot-em-t3; }
+.ot-em[data-play] .ot-em-l4 { animation-name: ot-em-t4; }
+.ot-em[data-play] .ot-em-send { animation-name: ot-em-press; }
+.ot-em[data-play] .ot-em-fly { animation-name: ot-em-flyx; }
+.ot-em[data-play] .ot-em-fly > div { animation-name: ot-em-flyy; }
+.ot-em[data-play] .ot-em-f2 { animation-delay: .18s; --ay: -6.5em; }
+.ot-em[data-play] .ot-em-f3 { animation-delay: .36s; --ay: 2.2em; }
+.ot-em[data-play] .ot-em-f1 { --ay: -3em; }
+.ot-em[data-play] .ot-em-f2 > div { animation-delay: .18s; }
+.ot-em[data-play] .ot-em-f3 > div { animation-delay: .36s; }
+.ot-em[data-play] .ot-em-toast { animation-name: ot-em-toast; }
+.ot-em[data-play] .ot-em-t1 { animation-delay: 0s; }
+.ot-em[data-play] .ot-em-t2 { animation-delay: 1.2s; }
+.ot-em[data-play] .ot-em-t3 { animation-delay: 2.3s; }
+.ot-em[data-play] .ot-em-bell { animation-name: ot-em-bell; }
+.ot-em[data-play] .ot-em-ev { animation-name: ot-em-ev; }
+.ot-em[data-play] .ot-em-booked { animation-name: ot-em-booked; }
+
+@keyframes ot-em-veil { 0% { opacity: 1; } 4% { opacity: 0; } 94% { opacity: 0; } 97.5% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes ot-em-tick {
+  0%, 5.9% { translate: 0 0; }
+  6% { translate: 0 -1.4em; } 8.4% { translate: 0 -1.4em; }
+  8.5% { translate: 0 -2.8em; } 10.9% { translate: 0 -2.8em; }
+  11% { translate: 0 -4.2em; } 13.4% { translate: 0 -4.2em; }
+  13.5% { translate: 0 -5.6em; } 15.9% { translate: 0 -5.6em; }
+  16% { translate: 0 -7em; } 18.4% { translate: 0 -7em; }
+  18.5%, 100% { translate: 0 -8.4em; }
+}
+@keyframes ot-em-pick {
+  0%, 5% { background: #E8E4DA; color: #A39E91; scale: 1; }
+  6.5% { background: #C4161C; color: #fff; scale: 1.22; }
+  8%, 100% { background: #C4161C; color: #fff; scale: 1; }
+}
+@keyframes ot-em-sent { 0%, 49% { opacity: 0; scale: .3; } 52%, 100% { opacity: 1; scale: 1; } }
+
+@keyframes ot-em-compose {
+  0%, 21% { opacity: 0; transform: translateY(1.2em) scale(.94); }
+  24% { opacity: 1; transform: none; }
+  50% { opacity: 1; transform: none; }
+  53% { opacity: 1; transform: scale(1, .1) ; }
+  54%, 100% { opacity: 0; transform: scale(.3, .06); }
+}
+@keyframes ot-em-t1 { 0%, 25% { clip-path: inset(0 100% 0 0); } 31%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes ot-em-t2 { 0%, 31% { clip-path: inset(0 100% 0 0); } 34%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes ot-em-t3 { 0%, 34% { clip-path: inset(0 100% 0 0); } 40%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes ot-em-t4 { 0%, 40% { clip-path: inset(0 100% 0 0); } 46%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes ot-em-press { 0%, 47% { transform: none; background: #0b57d0; } 49% { transform: scale(.9); background: #0842a0; } 51%, 100% { transform: none; background: #0b57d0; } }
+
+@keyframes ot-em-flyx { 0%, 52% { opacity: 0; translate: 0 0; } 53% { opacity: 1; translate: 0 0; animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 60% { opacity: 1; translate: -9.5em 0; } 61%, 100% { opacity: 0; translate: -9.5em 0; } }
+@keyframes ot-em-flyy { 0%, 53% { translate: 0 0; rotate: 0deg; scale: 1; animation-timing-function: ease-out; } 56.5% { translate: 0 var(--ay, -3em); rotate: -14deg; scale: .85; animation-timing-function: ease-in; } 60%, 100% { translate: 0 .8em; rotate: 6deg; scale: .5; } }
+
+@keyframes ot-em-toast {
+  0%, 62% { opacity: 0; translate: 0 -1em; scale: .96; }
+  65% { opacity: 1; translate: 0 .15em; scale: 1; }
+  66.5%, 100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes ot-em-bell { 0%, 69% { scale: 1; } 70.5% { scale: 1.35; } 72%, 100% { scale: 1; } }
+@keyframes ot-em-ev {
+  0%, 83% { opacity: 0; translate: 0 -3em; scale: .85; }
+  86% { opacity: 1; translate: 0 .35em; scale: 1.05; }
+  87.5%, 100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes ot-em-booked { 0%, 87% { opacity: 0; scale: .8; } 90%, 100% { opacity: 1; scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-em *, .ot-em *::before, .ot-em *::after { animation: none !important; }
+}
