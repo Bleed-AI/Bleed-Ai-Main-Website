@@ -21,6 +21,7 @@ const QUESTIONS: QA[] = [
   { q: "What does BleedAI cost?", text: `Every plan starts at ${FROM} a month. That holds a set amount of work, and you choose what it goes into. Ask for more work and the price goes up with it. You see the total as you move the bars.` },
   { q: "Can I change the mix after we start?", text: "Yes. Tell us what matters now and we move the effort there, at the same price. Work we have already started gets finished first. More work, or less, starts with your next month." },
   { q: "What if I only want one thing?", text: `Then we put as much into it as it can take, and you choose where the rest goes. The price still starts at ${FROM}, because a team stays on your account either way. If one thing alone is better bought from someone else, we'll say so.` },
+  { q: "What happens in month one?", text: "LinkedIn, posts and articles start in week one. If your emails need new inboxes, those warm up for about two weeks. We build the list and write the emails with you in that time, so sending starts in week three. Month one costs the same as any other." },
   { q: "What is paid on top?", text: `Two tools, and your plan shows them when they apply. The LinkedIn tool we send through is $${SEAT} a month, at cost. Above ${BOXES.freeUpTo.toLocaleString("en-US")} emails a month you get sending inboxes of your own, from $${BOXES.tiers[0].monthly} a month plus $13 once for each new domain. Ad money is always yours.` },
   { q: "Will you email people in our name?", text: "Only the kind of buyer you name, and you read the emails before the first one goes out. They are sent from separate domains, never your main one." },
   { q: "Is there a contract?", text: "No. Month to month, cancel any time. The articles, posts, lists and pages we make stay yours." },
@@ -71,7 +72,7 @@ export default function PricingPage() {
             <SectionHead title="See our work before you pay for any." sub="We make one piece for your company, free: an article, a LinkedIn post, a first list of buyers, or a check of who AI names. It's yours either way." />
             <p className="mt-7"><Btn href="/free-build/" plain>Get your first build free</Btn></p>
           </div>
-          <div><Quote by="Martijn Versteeg" role="Group Effort">Over 100 opportunities in December alone.</Quote><p className="mt-5 text-[16px]"><TextLink href="/#results-section">See the campaigns behind this</TextLink></p></div>
+          <Quote by="Martijn Versteeg" role="Group Effort">I don&apos;t need to worry about anything, and you actually challenge me.</Quote>
         </div>
       </Section>
 

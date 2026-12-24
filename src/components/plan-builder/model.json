@@ -25,7 +25,7 @@
         { "pts": 16, "n": 25000, "picked": 4000, "own": 8000 } ],
       "depth": ["We find the companies, then the one person in each who would buy", "Sent from separate domains, never your main one, at about 30 a day per inbox", "New inboxes warm up for about two weeks, so sending starts in week three", "You read the emails before the first one goes out"],
       "href": "/services/email-campaign/" },
-    { "id": "linkedin", "name": "LinkedIn outreach", "unit": "requests", "say": "Up to {n} connection requests from your founder's profile, and the messages after",
+    { "id": "linkedin", "name": "LinkedIn outreach", "unit": "requests", "say": "Up to {n} connection requests from your founder's profile, and the messages after. You approve the wording",
       "levels": [ { "pts": 0, "n": 0 }, { "pts": 1, "n": 300 }, { "pts": 2, "n": 600 } ],
       "depth": ["Sent from your founder's own profile, inside LinkedIn's weekly limits", "Every request carries a note, and you read the wording first", "People who react to your posts are written to first"],
       "href": "/services/linkedin-outreach/" },

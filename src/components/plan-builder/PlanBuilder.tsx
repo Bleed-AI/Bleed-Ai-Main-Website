@@ -56,7 +56,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
   const g = goalOf(goal);
   const show = AREAS.filter((a) => g.show.includes(a.id) || extra.includes(a.id) || plan[a.id]);
   const hidden = AREAS.filter((a) => !show.includes(a));
-  const sum = total(plan), left = room(plan), at = marks(plan, last), k = inboxes(plan, kind), dom = domains(k), tops = onTop(plan, kind), topSum = tops.reduce((s, x) => s + x.monthly, 0), ideas = fits(plan, show.map((a) => a.id), kind);
+  const sum = total(plan), left = room(plan), at = marks(plan, look && look.goal === goal ? look.plan : g.plan, last), k = inboxes(plan, kind), dom = domains(k), tops = onTop(plan, kind), topSum = tops.reduce((s, x) => s + x.monthly, 0), ideas = fits(plan, show.map((a) => a.id), kind);
   const empty = points(plan) === 0;
 
   // the bottom bar on a phone steps aside while the receipt itself is on screen
@@ -192,6 +192,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
               {k > 0 && <div><dt>{dom.n} new sending domains</dt><dd>{money(dom.once)} once</dd></div>}
             </dl></div>}
           </div>
+          {!call && plan.email > 0 && <figure className="pb-said"><blockquote>&ldquo;Over 100 opportunities in December alone.&rdquo;</blockquote><figcaption>Martijn Versteeg, Group Effort, on our email outreach. <a className="pp-link" href={`${site}/#results-section`}>See the campaigns</a></figcaption></figure>}
         </aside>
       </div>
 

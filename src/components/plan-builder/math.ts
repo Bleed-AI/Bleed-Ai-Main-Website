@@ -73,15 +73,20 @@ export function decode(s: string | null): Plan | null {
   const c = clean(out);
   return Object.keys(c).length ? c : null;
 }
-/** Where the base price ends on each bar. With room left: as far as that bar could go for free. Over the base: the bars the person
- *  did not touch keep their work, so only the one they moved last shows an added part. */
-export function marks(plan: Plan, moved: string): Plan {
-  const out: Plan = {}, free = room(plan), over = points(plan) > model.basePoints;
+/** Where the base price ends on each bar. With room left: as far as that bar could go for free. Over the base: what the goal's own
+ *  ready plan holds counts as included first, then whatever is left, the bar moved last coming last. So the marks stay still. */
+export function marks(plan: Plan, ready: Plan, moved: string): Plan {
+  const out: Plan = {}, free = room(plan);
+  if (points(plan) <= model.basePoints) {
+    for (const a of AREAS) { const cap = a.levels[plan[a.id] || 0].pts + free; out[a.id] = a.levels.reduce((at, l, i) => (l.pts <= cap ? i : at), 0); }
+    return out;
+  }
   let left = model.basePoints;
+  for (const a of AREAS) { out[a.id] = Math.min(plan[a.id] || 0, ready[a.id] || 0); left -= a.levels[out[a.id]].pts; }
   for (const a of [...AREAS.filter((x) => x.id !== moved), ...AREAS.filter((x) => x.id === moved)]) {
-    const v = plan[a.id] || 0, cap = over ? left : a.levels[v].pts + free;
-    out[a.id] = a.levels.reduce((at, l, i) => (l.pts <= cap && (!over || i <= v) ? i : at), 0);
-    left -= a.levels[out[a.id]].pts;
+    const from = a.levels[out[a.id]].pts;
+    for (let i = out[a.id] + 1; i <= (plan[a.id] || 0) && a.levels[i].pts - from <= left; i++) out[a.id] = i;
+    left -= a.levels[out[a.id]].pts - from;
   }
   return out;
 }
