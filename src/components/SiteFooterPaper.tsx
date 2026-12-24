@@ -15,7 +15,6 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
       { label: "AI search", href: "/shortlisted/" },
       { label: "LinkedIn Authority", href: "/linkedin-authority/" },
       { label: "Outbound", href: "/outbound/" },
-      { label: "Inbound Engine", href: "/inbound-engine/" },
       { label: "All services", href: "/services/" },
     ],
   },

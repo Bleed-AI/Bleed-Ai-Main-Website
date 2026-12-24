@@ -9,10 +9,9 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
   {
     title: "Services",
     links: [
-      { label: "Get recommended by ChatGPT", href: "/shortlisted/" },
+      { label: "Get recommended by AI", href: "/shortlisted/" },
       { label: "LinkedIn Authority", href: "/linkedin-authority/" },
       { label: "Outbound", href: "/outbound/" },
-      { label: "Inbound Engine", href: "/inbound-engine/" },
     ],
   },
   {
