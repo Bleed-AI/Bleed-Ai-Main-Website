@@ -1,6 +1,29 @@
 import { SLOTS, slotHref } from "@/lib/slots";
 import { Sketch } from "./Pen";
 import TileAnim from "./TileAnim";
+import TileStage, { type FloatLogo } from "./tiles/TileStage";
+import LinkedInTile from "./tiles/LinkedInTile";
+import AiSearchTile from "./tiles/AiSearchTile";
+import RepliesTile from "./tiles/RepliesTile";
+
+/** Real full-colour brand marks that float next to each tile (no internal tools). */
+const B = "/images/brand/", L = "/images/home-tiles/logos/";
+const LOGOS: Record<string, FloatLogo[]> = {
+  outbound: [{ src: L + "gmail.png", t: -14, r: -12 }, { src: L + "outlook.svg", l: -14, t: "40%" }, { src: L + "gcal.svg", b: 22, l: -12, size: 30 }],
+  linkedin: [{ src: B + "linkedin.png", t: -14, r: -12 }, { src: L + "gcal.svg", l: -14, t: "46%", size: 30 }, { src: L + "svgl-youtube.svg", b: -10, r: 22, size: 30 }],
+  articles: [{ src: B + "google.png", t: -14, r: -12 }, { src: B + "chatgpt.png", l: -14, t: "44%" }, { src: B + "perplexity.png", b: -10, r: 20, size: 30 }],
+  aisearch: [{ src: B + "chatgpt.png", t: -14, l: -12 }, { src: B + "claude.png", t: -16, r: 18, size: 30 }, { src: B + "perplexity.png", r: -14, t: "48%" }, { src: B + "gemini.svg", l: -14, b: 18, size: 30 }, { src: B + "google.png", b: -10, r: 30, size: 28 }],
+  video: [{ src: L + "svgl-youtube.svg", t: -14, r: -12 }, { src: B + "linkedin.png", l: -14, t: "42%", size: 30 }, { src: L + "zoom.svg", b: -10, r: 20, size: 30 }],
+  replies: [{ src: L + "gmail.png", t: -14, r: -12 }, { src: L + "outlook.svg", l: -14, t: "38%" }, { src: L + "meet.svg", b: -10, r: 24, size: 30 }, { src: L + "zoom.svg", b: 26, l: -12, size: 28 }],
+};
+function Body({ kind }: { kind: (typeof TILES)[number]["kind"] }) {
+  switch (kind) {
+    case "linkedin": return <LinkedInTile />;
+    case "aisearch": return <AiSearchTile />;
+    case "replies": return <RepliesTile />;
+    default: return <TileAnim kind={kind} />;
+  }
+}
 
 /**
  * "One team for all your needs": six paper cards, each holding ONE real piece of our own work (cropped from real
@@ -30,7 +53,7 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     rot: 0.7,
   },
   {
-    kind: "articles", name: "Articles and website",
+    kind: "articles", name: "Articles",
     img: "/images/home/tile-articles.webp",
     alt: "An article page we wrote and built",
     line: "2 in-depth, interactive articles a month, with keyword research.",
@@ -80,9 +103,9 @@ export default function ServiceTiles() {
             <a key={t.name} href={t.href} className="tile rv" style={{ "--d": `${(k % 3) * 80}ms`, "--rot": `${t.rot}deg` } as React.CSSProperties}>
               <Sketch v={k} className="sk-fill" />
               <h3>{t.name}</h3>
-              <div className="shot">
-                <TileAnim kind={t.kind} />
-              </div>
+              <TileStage logos={LOGOS[t.kind]}>
+                <Body kind={t.kind} />
+              </TileStage>
               <p>{t.line}</p>
             </a>
           ))}
