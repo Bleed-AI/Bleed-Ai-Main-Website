@@ -1,0 +1,6 @@
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chips button { font: inherit; font-size: 13.5px; font-weight: 600; background: #fff; color: #3F3F48; border: 0; border-radius: 3px 6px 4px 5px; padding: 6px 11px; min-height: 36px; cursor: pointer; box-shadow: 0 1px 1px rgba(14,14,16,.1), 0 2px 5px rgba(14,14,16,.1); transition: translate .15s, background .2s; }
+.chips button[aria-pressed="true"] { background: #0E0E10; color: #fff; }
+@media (hover: hover) { .chips button:hover { translate: 0 -2px; } }
+.guess { margin-top: 10px; font-size: 14.5px; color: #55555F; }
+.rank1 { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; font-size: 12px; font-weight: 700; color: #C4161C; border: 2px solid #C4161C; border-radius: 99px; padding: 1px 9px; rotate: -4deg; white-space: nowrap; }
