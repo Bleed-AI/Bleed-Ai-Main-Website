@@ -2,26 +2,18 @@ import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Navigation from "@/components/Navigation";
-import FooterCompact from "@/components/FooterCompact";
+import SiteFooterPaper from "@/components/SiteFooterPaper";
 import "../home-light.css";
-import "@/components/outbound/paper-sub.css";
-import TrustStrip from "@/components/home/TrustStrip";
-import HomeMotion from "@/components/home/HomeMotion";
-import PackageSpotlight from "@/components/slots/PackageSpotlight";
-import LinkedInShowcase from "@/components/linkedin/LinkedInShowcase";
-import NetworkInvites from "@/components/linkedin/NetworkInvites";
-import EngageBurst from "@/components/linkedin/EngageBurst";
-import { OutcomeHero, PageCta, PageFaq, SectionHead } from "@/components/outbound/OutcomeKit";
-import { MIN_SLOTS, outcomeById, PRICE_LINE, unitLabel } from "@/lib/slots";
+import "../paper.css";
+import LinkedInConcept from "@/components/linkedin/LinkedInConcept";
+import { outcomeById } from "@/lib/slots";
 
-// Round 2 (2026-10-30): visitor words are package, plan and service, never slot. The examples are a real
-// looking LinkedIn feed post, a LinkedIn message thread and the invitations page, not diagrams.
-
-// Paper cut-out theme + homepage upgrade (2026-12-24, branch paper-sub-outbound): shorter page, moving flow, one package card. SEO surface, prices and facts unchanged.
+// 2026-12-24: the page is the approved landing concept (campaign-master landing-concepts/linkedin), ported section by section.
+// Markup, styles and motion are generated into src/components/linkedin/gen; the FAQ below is the visible FAQ's twin for schema
+// and must stay word for word the same as the concept's FAQ.
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
 
-const OUTCOME = "linkedin-authority" as const;
-const outcome = outcomeById(OUTCOME);
+const outcome = outcomeById("linkedin-authority");
 
 export const metadata: Metadata = buildMeta({
   title: `${outcome.name}: ${outcome.title}`,
@@ -58,78 +50,35 @@ const faqs = [
   },
 ];
 
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "LinkedIn Authority",
+    description: "Posts in your voice, a network made of buyers, and every person who engages followed up.",
+    url: "https://bleedai.com/linkedin-authority/",
+    provider: { "@type": "Organization", name: "BleedAI", url: "https://bleedai.com" },
+  },
+];
+
 export default function LinkedinAuthorityPage() {
   return (
-    <div className={`${jakarta.variable} bai-jakarta`}>
-      <main className="bai bai-light relative overflow-x-clip">
+    <div className={`${jakarta.variable} bai-jakarta pp`}>
+      <div className="bai bai-light">
         <Navigation light />
-
-        <OutcomeHero
-          outcome={OUTCOME}
-          title={
-            <>
-              Become the known name <span className="hd-em">on LinkedIn.</span>
-            </>
-          }
-          sub="Buyers in your market know your name before you ever pitch them. We write the posts, grow a network made of buyers, and follow up everyone who engages."
-        />
-        <TrustStrip />
-
-        {/* The actual work: the draft, the post, the likes and comments, the follow-up */}
-        <section className="ps-sec">
-          <SectionHead
-            title={
-              <>
-                Posts your buyers read. <span className="hd-em">Replies you can take.</span>
-              </>
-            }
-            sub="We write the post in your voice and design the carousel. When a buyer comments, they get a follow-up, and the conversation lands with you."
-          />
-          <LinkedInShowcase />
-          <div className="ps-wrap" style={{ maxWidth: 560, marginTop: 40 }}>
-            <EngageBurst />
-          </div>
-        </section>
-
-        <section className="ps-sec">
-          <div className="ps-wrap">
-            <NetworkInvites />
-          </div>
-        </section>
-
-        <section id="packages" className="ps-sec scroll-mt-24">
-          <div className="ps-wrap">
-            <SectionHead
-              title={
-                <>
-                  Pick a plan. <span className="hd-em">Swap any service.</span>
-                </>
-              }
-              sub={`Start with ${unitLabel(MIN_SLOTS)}, and the fourth is free. ${PRICE_LINE}.`}
-            />
-            <PackageSpotlight outcome={OUTCOME} />
-            <p className="pc-sub">
-              Want cold messages sent to buyers who have never seen you? That is LinkedIn outreach, and it lives in <a href="/outbound/">Outbound</a>.
-            </p>
-          </div>
-        </section>
-
-        <PageFaq items={faqs} />
-
-        <PageCta
-          outcome={OUTCOME}
-          title={
-            <>
-              Be the name they <span className="hd-em">already know.</span>
-            </>
-          }
-          sub="Your first build is free: a post in your voice, written for you to judge. You approve everything."
-        />
-        <HomeMotion />
-      </main>
-      <div className="bai">
-        <FooterCompact />
       </div>
+      <main id="main">
+        <LinkedInConcept />
+      </main>
+      <SiteFooterPaper />
+      {ld.map((o, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
+      ))}
     </div>
   );
 }
