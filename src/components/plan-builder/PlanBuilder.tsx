@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { AREAS, BASE, GOALS, amount, clean, decode, encode, fits, goalOf, marks, money, partsOf, points, readFlips, room, row, ticked, toolLine, tools, total, wishes, type Part, type Plan } from "./math";
+import { ALL_IN, AREAS, BASE, GOALS, amount, clean, decode, encode, fits, goalOf, marks, money, partsOf, points, readFlips, room, row, ticked, toolLine, tools, total, wishes, type Part, type Plan } from "./math";
 import Always, { AlwaysStrip } from "./Always";
 import Ic from "./icons";
 import Tip from "./Tip";
@@ -186,9 +186,11 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
           <div ref={rec} className="pb-rec">
             <div className="pb-total"><strong>{money(sum)}</strong><span>a month</span></div>
             <p className="pb-plus">{toolLine(tool)}{tool.items.length > 0 && <Tip about="the tools"><b>What outreach runs on</b>
-              {tool.items.map((x) => <span key={x.name} className="pb-sum"><span>{x.name}</span><span>{money(x.monthly ?? x.once ?? 0)}{x.monthly ? " a month" : " once"}</span></span>)}
-              <span className="pb-sum is-ours"><span>We pay, more on bigger plans</span><span>{money(tool.coverMonthly)} a month{tool.coverOnce > 0 && `, ${money(tool.coverOnce)} once`}</span></span>
-              <span className="pb-sum is-yours"><span>You pay</span><span>{money(topSum)} a month{tool.once > 0 && `, ${money(tool.once)} once`}</span></span></Tip>}</p>
+              {tool.items.map((x) => <span key={x.name} className="pb-sum"><span>{x.name}</span>{!tool.all && <span>{money(x.monthly ?? x.once ?? 0)}{x.monthly ? " a month" : " once"}</span>}</span>)}
+              {tool.all ? <span className="pb-sum is-yours"><span>All included in this plan</span></span> : <>
+              <span className="pb-sum is-ours"><span>We pay</span><span>{money(tool.coverMonthly)} a month{tool.coverOnce > 0 && `, ${money(tool.coverOnce)} once`}</span></span>
+              <span className="pb-sum is-yours"><span>You pay</span><span>{money(topSum)} a month{tool.once > 0 && `, ${money(tool.once)} once`}</span></span>
+              <span>From {money(ALL_IN)} a month, all of it is included.</span></>}</Tip>}</p>
             <div className="pb-state">
               {empty ? <p>Every plan starts at {money(BASE)}. Move a bar to fill it.</p>
                 : left > 0 ? <><p>Still {money(BASE)}, the starting price. {ideas.length ? "You have work left to place:" : "Move another bar up to use what is left."}</p>

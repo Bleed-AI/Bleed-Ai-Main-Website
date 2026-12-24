@@ -16,7 +16,7 @@
         { "id": "picked", "name": "Accounts you pick", "short": "Accounts you pick", "line": "Your named accounts, each researched before we write" },
         { "id": "own", "name": "Your own list", "short": "Your own list", "line": "Old leads and past customers, cleaned and written to again", "svc": "reactivation" } ],
       "levels": [
-        { "pts": 0, "n": 0 }, { "pts": 2, "n": 2000 }, { "pts": 4, "n": 4000 }, { "pts": 6, "n": 6000 }, { "pts": 8, "n": 9000 }, { "pts": 10, "n": 12000 }, { "pts": 13, "n": 18000 }, { "pts": 16, "n": 25000 } ],
+        { "pts": 0, "n": 0 }, { "pts": 1, "n": 2000 }, { "pts": 2, "n": 4000 }, { "pts": 4, "n": 8000 }, { "pts": 6, "n": 12000 }, { "pts": 8, "n": 20000 }, { "pts": 10, "n": 30000 }, { "pts": 12, "n": 45000 }, { "pts": 14, "n": 60000 } ],
       "parts": [
         { "id": "list", "name": "Your buyer list, built", "short": "Buyer list", "line": "The right companies, then the one person who would buy", "svc": "buyer-list", "on": true },
         { "id": "campaign", "name": "Emails and follow-ups", "short": "Emails", "line": "You read them before the first one goes out", "svc": "email-campaign", "on": true },
@@ -88,23 +88,24 @@
       "href": "/services/video/" }
   ],
   "goals": [
-    { "id": "meetings", "name": "Book meetings with your buyers", "tag": "Outbound", "short": "Meetings", "line": "We write to people who'd buy but don't know you.", "show": ["email", "linkedin", "posts"], "plan": { "email": 3, "linkedin": 2, "posts": 2 } },
+    { "id": "meetings", "name": "Book meetings with your buyers", "tag": "Outbound", "short": "Meetings", "line": "We write to people who'd buy but don't know you.", "show": ["email", "linkedin", "posts"], "plan": { "email": 4, "linkedin": 2, "posts": 2 } },
     { "id": "inbound", "name": "Turn your website into leads", "tag": "Inbound", "short": "Inbound", "line": "Articles, a calculator and pages that collect leads.", "show": ["articles", "tools", "pages", "posts"], "plan": { "articles": 4, "tools": 1, "pages": 1, "posts": 2 } },
     { "id": "found", "name": "Get named by ChatGPT and Google", "tag": "AI search", "short": "Named by AI", "line": "Articles, plus other sites that mention you.", "show": ["articles", "mentions", "pages", "posts"], "plan": { "articles": 4, "mentions": 2, "pages": 1, "posts": 2 } },
     { "id": "known", "name": "Become the known name on LinkedIn", "tag": "Authority", "short": "Known on LinkedIn", "line": "Posts and video in your own words, every week.", "show": ["posts", "linkedin", "video", "articles"], "plan": { "posts": 4, "linkedin": 2, "video": 1, "articles": 2 } },
-    { "id": "mix", "name": "Inbound and outbound together", "tag": "Both", "short": "Inbound and outbound", "line": "Same price, split across the two.", "show": ["email", "linkedin", "articles", "tools"], "plan": { "email": 2, "linkedin": 1, "articles": 3, "tools": 1 } }
+    { "id": "mix", "name": "Inbound and outbound together", "tag": "Both", "short": "Inbound and outbound", "line": "Same price, split across the two.", "show": ["email", "linkedin", "articles", "tools"], "plan": { "email": 3, "linkedin": 1, "articles": 3, "tools": 1 } }
   ],
   "onTop": {
     "linkedinSeat": { "name": "The LinkedIn tool we send through, at cost", "monthly": 50, "when": "linkedin" },
     "inboxes": { "name": "Your own sending inboxes", "when": "email above 2,000", "freeUpTo": 2000, "perDay": 30, "sendDays": 22, "tiers": [ { "upTo": 10, "monthly": 99 }, { "upTo": 20, "monthly": 149 } ], "extraEach": 6 },
     "domainOnce": 13,
-    "covered": [ { "from": 2500, "monthly": 100, "once": 50 }, { "from": 3250, "monthly": 150, "once": 100 }, { "from": 4500, "monthly": 200, "once": 150 } ]
+    "covered": [ { "from": 2500, "monthly": 100, "once": 50 }, { "from": 3000, "all": true } ]
   },
   "examples": [
-    { "name": "meetings preset", "plan": { "email": 3, "linkedin": 2, "posts": 2 }, "points": 10, "total": 2500, "inboxes": 12, "onTop": 99, "once": 28 },
-    { "name": "12,000 emails with LinkedIn and posts", "plan": { "email": 5, "linkedin": 2, "posts": 2 }, "points": 14, "total": 3500, "inboxes": 24, "onTop": 73, "once": 56 },
-    { "name": "25,000 emails with LinkedIn and posts", "plan": { "email": 7, "linkedin": 2, "posts": 2 }, "points": 20, "total": 5000, "inboxes": 44, "onTop": 143, "once": 110 },
-    { "name": "2,000 emails and LinkedIn: tools fully covered", "plan": { "email": 1, "linkedin": 2, "posts": 2, "articles": 2, "mentions": 2 }, "points": 10, "total": 2500, "inboxes": 0, "onTop": 0, "once": 0 },
+    { "name": "meetings preset, 12,000 emails", "plan": { "email": 4, "linkedin": 2, "posts": 2 }, "points": 10, "total": 2500, "inboxes": 24, "onTop": 123, "once": 106 },
+    { "name": "20,000 emails with LinkedIn and posts", "plan": { "email": 5, "linkedin": 2, "posts": 2 }, "points": 12, "total": 3000, "inboxes": 38, "onTop": 0, "once": 0 },
+    { "name": "30,000 emails with LinkedIn and posts", "plan": { "email": 6, "linkedin": 2, "posts": 2 }, "points": 14, "total": 3500, "inboxes": 54, "onTop": 0, "once": 0 },
+    { "name": "60,000 emails with LinkedIn and posts", "plan": { "email": 8, "linkedin": 2, "posts": 2 }, "points": 18, "total": 4500, "inboxes": 106, "onTop": 0, "once": 0 },
+    { "name": "2,000 emails and LinkedIn: tools fully covered", "plan": { "email": 1, "linkedin": 2, "posts": 2, "articles": 3, "mentions": 2 }, "points": 10, "total": 2500, "inboxes": 0, "onTop": 0, "once": 0 },
     { "name": "one small thing still costs the base", "plan": { "posts": 1 }, "points": 1, "total": 2500, "inboxes": 0, "onTop": 0, "once": 0 }
   ]
 }

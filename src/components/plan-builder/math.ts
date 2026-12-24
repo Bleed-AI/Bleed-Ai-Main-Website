@@ -13,6 +13,8 @@ export const AREAS = model.areas as unknown as Area[];
 export const GOALS = model.goals as unknown as Goal[];
 export const ALWAYS = model.always;
 export const BASE = model.base;
+/** From this total on, all outside tools are included. */
+export const ALL_IN = (model.onTop.covered as { from: number; all?: boolean }[]).find((x) => x.all)?.from ?? Infinity;
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const areaOf = (id: string) => AREAS.find((a) => a.id === id) as Area;
 export const goalOf = (id: string) => GOALS.find((g) => g.id === id) || GOALS[0];
@@ -40,7 +42,7 @@ export function inboxes(plan: Plan): number {
 }
 /** Two inboxes on a domain (sending-infra-package.md), 20 domains at most, so the setup never falls as the emails rise. */
 const domains = (k: number) => Math.min(20, Math.ceil(k / 2));
-export type Tools = { items: { name: string; monthly?: number; once?: number }[]; monthly: number; once: number; coverMonthly: number; coverOnce: number };
+export type Tools = { items: { name: string; monthly?: number; once?: number }[]; monthly: number; once: number; coverMonthly: number; coverOnce: number; all: boolean };
 /** Outside tools a plan needs, the part our price covers at this total, and what is left to pay. */
 export function tools(plan: Plan): Tools {
   const items: Tools["items"] = [], c = model.onTop.inboxes, k = inboxes(plan), t = total(plan);
@@ -49,15 +51,16 @@ export function tools(plan: Plan): Tools {
     items.push({ name: `${k} sending inboxes of your own`, monthly: hit ? hit.monthly : top.monthly + (k - top.upTo) * c.extraEach }, { name: `${d} sending domains, set up`, once: d * model.onTop.domainOnce });
   }
   if (clean(plan).linkedin) items.push({ name: "The LinkedIn tool, at cost", monthly: model.onTop.linkedinSeat.monthly });
-  const cover = [...model.onTop.covered].reverse().find((x) => t >= x.from) ?? { monthly: 0, once: 0 };
+  const tier = [...(model.onTop.covered as { from: number; monthly?: number; once?: number; all?: boolean }[])].reverse().find((x) => t >= x.from);
+  const cover = { monthly: tier?.all ? Infinity : tier?.monthly ?? 0, once: tier?.all ? Infinity : tier?.once ?? 0 };
   const m = items.reduce((s, x) => s + (x.monthly ?? 0), 0), o = items.reduce((s, x) => s + (x.once ?? 0), 0), cm = Math.min(m, cover.monthly), co = Math.min(o, cover.once);
-  return { items, monthly: m - cm, once: o - co, coverMonthly: cm, coverOnce: co };
+  return { items, monthly: m - cm, once: o - co, coverMonthly: cm, coverOnce: co, all: !!tier?.all };
 }
 /** The tools line, in the same words everywhere it stands. */
 export function toolLine(t: Tools): string {
   if (!t.items.length) return "No outside tools to pay for.";
   const own = [t.monthly ? `${money(t.monthly)} a month` : "", t.once ? `${money(t.once)} once` : ""].filter(Boolean).join(" and ");
-  return own ? `plus ${own} for outside tools. We pay the rest.` : "Outside tools included.";
+  return own ? `plus ${own} for outside tools. We pay the rest.` : "All outside tools included.";
 }
 export const partsOf = (a: Area): Part[] => [...(a.kinds ?? []), ...a.parts];
 const ALL: Record<string, Part> = Object.fromEntries(AREAS.flatMap(partsOf).map((p) => [p.id, p]));

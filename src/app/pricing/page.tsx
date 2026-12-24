@@ -8,7 +8,7 @@ import PlanBuilder from "@/components/plan-builder/PlanBuilder";
 import Compare from "@/components/plan-builder/Compare";
 
 const FROM = `$${PLAN_FROM.toLocaleString("en-US")}`;
-const SEAT = model.onTop.linkedinSeat.monthly, BOXES = model.onTop.inboxes, PAID = model.onTop.covered;
+const SEAT = model.onTop.linkedinSeat.monthly, BOXES = model.onTop.inboxes, PAID = model.onTop.covered as { from: number; monthly?: number }[];
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export const metadata: Metadata = buildMeta({
@@ -24,7 +24,7 @@ const QUESTIONS: QA[] = [
   { q: "Does ticking more things cost more?", text: "No. The bar sets how much work we do, and the ticks say what it goes into. Ask for hiring companies or a customer story and the price stays where it is. The only extras are real outside costs, like postage, and they are marked." },
   { q: "What if I only want one thing?", text: `Then we put as much into it as it can take, and you choose where the rest goes. The price still starts at ${FROM}, because a team stays on your account either way. If one thing alone is better bought from someone else, we'll say so.` },
   { q: "What happens in month one?", text: "LinkedIn, posts and articles start in week one. If your emails need new inboxes, those warm up for about two weeks. We build the list and write the emails with you in that time, so sending starts in week three. Month one costs the same as any other." },
-  { q: "What is paid on top?", text: `Only for outreach, which runs on two outside tools: the LinkedIn tool at $${SEAT} a month, and above ${BOXES.freeUpTo.toLocaleString("en-US")} emails a month, sending inboxes of your own from $${BOXES.tiers[0].monthly} a month plus $${model.onTop.domainOnce} once per domain. We pay the first ${usd(PAID[0].monthly)} of that every month, more on bigger plans, and part of the setup. The page shows what is left for you before you book. Postage for cards is yours.` },
+  { q: "What is paid on top?", text: `Only for outreach, which runs on two outside tools: the LinkedIn tool at $${SEAT} a month, and above ${BOXES.freeUpTo.toLocaleString("en-US")} emails a month, sending inboxes of your own from $${BOXES.tiers[0].monthly} a month plus $${model.onTop.domainOnce} once per domain. At ${FROM} we pay the first ${usd(PAID[0].monthly ?? 0)} of that every month and part of the setup, and the page shows what is left for you. From ${usd(PAID[1].from)} a month, all of it is included. Postage for cards is yours.` },
   { q: "What should I expect, and when?", text: "Work you can see from week one. Replies from email start once sending does, in week three. Being named by AI takes months, and nobody can honestly promise a date. You see the numbers every month either way." },
   { q: "How much of my time does it take?", text: "About two hours a month: a 30 minute interview twice a month if you have posts, a look at what goes out before it does, and one call." },
   { q: "Whose name is on the emails?", text: "A person on your team, and only to the kind of buyer you name. You read the emails before the first one goes out, and you choose whether Penn answers replies by itself or waits for your yes. They go from separate domains, never your main one." },
