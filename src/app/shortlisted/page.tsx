@@ -13,6 +13,8 @@ import WordsCompare from "@/components/geo/WordsCompare";
 import HowPicks from "@/components/geo/HowPicks";
 import { GeoBigQuote, GeoProofBand, GeoTrustStrip } from "@/components/geo/GeoProof";
 import KimeBlocks from "@/components/shortlisted/KimeBlocks";
+import GeoJourney from "@/components/shortlisted/GeoJourney";
+import AuditFirst from "@/components/shortlisted/AuditFirst";
 import HonestLine from "@/components/geo/HonestLine";
 import EmailSignup from "@/components/geo/EmailSignup";
 import { getAllPosts } from "@/lib/blog";
@@ -119,8 +121,8 @@ export default function ShortlistedPage() {
 
       {/* 6 to 9: parts built in parallel, merged here when they land */}
       <Section id="measure"><KimeBlocks /></Section>
-      <Section id="journey" width="mid"><div className="gl-slot">Slot 7: start to finish journey (GeoJourney)</div></Section>
-      <Section id="audit" width="mid"><div className="gl-slot">Slot 8: What we do, audit first (AuditFirst)</div></Section>
+      <Section id="journey"><GeoJourney /></Section>
+      <Section id="audit"><AuditFirst /></Section>
       <Section id="work" width="mid"><div className="gl-slot">Slot 9: Judge the work yourself (JudgeWorkV2)</div></Section>
 
       <GeoBigQuote />
