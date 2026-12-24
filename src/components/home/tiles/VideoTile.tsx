@@ -58,7 +58,6 @@ export default function VideoTile() {
 .ot-vd-track{position:relative;flex:1 1 auto;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
 .ot-vd-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#E53935;border-radius:2px}
 .ot-vd-time{flex:0 0 auto;font-variant-numeric:tabular-nums;opacity:.85}
-.ot-vd-mute{width:12px;height:12px;flex:0 0 12px;fill:none;stroke:#EDEDF0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .ot-vd-badge{position:absolute;left:8px;top:8px;padding:3px 7px;border-radius:999px;background:rgba(14,14,16,.7);color:#fff;font:600 9px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
       `}</style>
       <div className="ot-vd-stage">
@@ -93,10 +92,6 @@ export default function VideoTile() {
           <span ref={bar} className="ot-vd-fill" />
         </span>
         <span ref={clock} className="ot-vd-time">0:00</span>
-        <svg className="ot-vd-mute" viewBox="0 0 12 12">
-          <path d="M1.5 4.5h2l3-2.5v8l-3-2.5h-2z" />
-          <path d="M8.5 4.5l2.5 3M11 4.5l-2.5 3" />
-        </svg>
       </div>
     </div>
   );
