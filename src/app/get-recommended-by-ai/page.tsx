@@ -4,9 +4,9 @@ import GeoLive from "@/components/geo/live/GeoLive";
 import { LIVE_FAQ } from "@/components/geo/live/liveData";
 import { generateMetadata as buildMeta } from "@/lib/seo";
 
-// SEO is unchanged from the live page: same title, description, path and H1 words (the H1 is in the ported markup).
+// Title renamed with the address (Sophiya 2026-12-25); description and H1 words unchanged from the live page.
 export const metadata: Metadata = buildMeta({
-  title: "Shortlisted by BleedAI",
+  title: "Get recommended by AI",
   description: "Get recommended by ChatGPT, Claude, Perplexity and Google's AI, and get in front of the same buyers on LinkedIn. Done for you, month to month.",
   path: "/get-recommended-by-ai",
   noindex: false,
