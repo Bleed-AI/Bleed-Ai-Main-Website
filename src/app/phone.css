@@ -148,4 +148,5 @@
   /* demo screens on Shortlisted, Outbound and LinkedIn Authority: second pass */
   .ac .chk, .pad ol li, .st b, table.tbl th, .sentnote, .lbody span, .lbody div, .lmsg div, .samebuyer, .toast, .msg b, .msg span, .msg div,
   .ev, .sts span, .sp-pill, .nums small, .pf-posts span, .big small, .rat small, .sp-card .sp-pill { font-size: 14px !important; }
+  .ot-vd-badge { font-size: 14px !important; }
 }
