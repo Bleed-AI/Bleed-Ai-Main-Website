@@ -8,7 +8,6 @@ import PhoneTrim, { type TrimRule } from "@/components/PhoneTrim";
 
 const RULES: TrimRule[] = [
   { sel: ".lx-hero .wrap p.lead", max: 15 },
-  { sel: ".lx-hero .wrap p.hint", max: 12 },
   { sel: ".lx-sec .head > p", max: 12 },
   { sel: ".ways .intro > p", max: 12 },
   { sel: ".svc-t > p", max: 10 },

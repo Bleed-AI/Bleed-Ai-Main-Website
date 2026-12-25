@@ -15,7 +15,6 @@
   .lcx #services .ways ol { display: none; }                           /* the index repeats the seven blocks below */
   .lcx #services .ways .intro > p.label { display: none; }
   .lcx #services .svc .frame { display: none; }                        /* rule 6/14: example windows collapse... */
-  .lcx #services #s1 .frame { display: block; }                        /* ...one example stays */
   .lcx #services .svc-t ul { display: none; }
   .lcx #services.lx-sec { padding: 40px 0; }
   .lcx #services .svc { padding: 14px 0; gap: 12px; }

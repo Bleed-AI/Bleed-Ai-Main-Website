@@ -8,7 +8,6 @@ import PhoneTrim, { type TrimRule } from "@/components/PhoneTrim";
 
 const RULES: TrimRule[] = [
   { sel: ".ob-hero p.lead", max: 15 },
-  { sel: ".ob-hero p.hint", max: 12 },
   { sel: ".ob .head p", max: 12 },
   { sel: ".ob-step .txt > p:not(.ob-out)", max: 10 },
 ];
