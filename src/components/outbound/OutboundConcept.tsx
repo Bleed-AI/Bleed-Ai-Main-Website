@@ -7,7 +7,7 @@ import { initOutbound } from "./outbound-concept-motion";
 import PhoneTrim, { type TrimRule } from "@/components/PhoneTrim";
 
 const RULES: TrimRule[] = [
-  { sel: ".ob-hero p.lead", max: 15 },
+  { sel: ".ob-hero p.lead", max: 15, clause: true },
   { sel: ".ob .head p", max: 12 },
   { sel: ".ob-step .txt > p:not(.ob-out)", max: 10 },
 ];
