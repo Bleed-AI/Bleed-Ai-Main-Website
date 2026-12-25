@@ -1,36 +1,51 @@
 # BleedAI
 
-> A done-for-you marketing team for B2B companies with 2 to 60 people: outbound email, LinkedIn, articles, AI search, video and reply handling, run by one team. 20 services at $495 a service a month, every 4th service free, minimum 4 services (from $1,485 a month), month to month. Your first build is free: one finished piece of work made for your company, no card.
+> BleedAI is the last marketing team you'll ever hire: it measures what is actually growing your business and moves its effort there every month, without changing what you pay. For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month.
 
-BleedAI runs marketing for B2B companies that already sell and have no time or team to run every channel. The key differentiators: (1) one team runs outbound, LinkedIn, content and AI search together, (2) any service can be swapped for another in any month at the same price, and (3) public pricing: $495 a service, every 4th free, shown on the site.
+BleedAI is a done-for-you marketing company for B2B companies that already sell, usually with 2 to 60 people and no time to run every channel. One team runs articles, LinkedIn, AI search visibility, listings and outreach together, with one goal: that the company is the name its buyers and AI assistants bring up. The mix can change every month at the same price, month to month. The first build is free: one finished piece of work made for the company, no card.
 
 ## Main pages
 
-- [Homepage](https://bleedai.com/): What BleedAI does, real campaign results ($942K+ pipeline on one campaign), client testimonials, FAQs
+- [Homepage](https://bleedai.com/): What BleedAI does, how a name gets into an AI answer, client videos, four real campaigns with their dashboards, questions
 - [Services](https://bleedai.com/services/): All 20 services and what arrives each month
-- [Pricing](https://bleedai.com/pricing/): $495 a service, every 4th free, minimum 4 services, build your own plan
+- [Pricing](https://bleedai.com/pricing/): One plan from $2,500 a month, what is in it and what is not
 - [Get your first build free](https://bleedai.com/free-build/): One finished piece of work made for your company, free, no card
-- [Book a Strategy Call](https://bleedai.com/book-call/): No-pitch consultation via Calendly
-- [Our Infrastructure](https://infra.bleedai.com/): Walkthrough of the 6-step cold email infrastructure process (Setup, 14-day Warmup, List Building, AI Copy, Live Sending, Monitoring)
+- [Book a call](https://bleedai.com/book-call/): 15 minutes with the founder
+- [About](https://bleedai.com/about/): Who runs BleedAI and where the team is
+- [How we build sending infrastructure](https://infra.bleedai.com/): Walkthrough of the cold email setup, step by step
 
-## Blog
+## What we do
 
-- [Blog index](https://bleedai.com/blog/): All articles on cold email, B2B outbound, and lead-gen strategy
-- [Best Cold Email Agencies in 2026](https://bleedai.com/blog/best-cold-email-agencies-2026/): Honest comparison of 7 top cold email agencies — Belkins, BleedAI, CIENCE, Cleverly, Martal Group, OneAway, SalesRoads. Covers pricing, infrastructure ownership, and red flags to walk away from
-- [Apollo vs Clay in 2026](https://bleedai.com/blog/apollo-vs-clay/): Apollo.io vs Clay.com head-to-head — data quality, pricing tiers, AI features, learning curve, and the hybrid stack most serious outbound teams actually run
-- [SDR Agency vs In-House SDR in 2026](https://bleedai.com/blog/sdr-agency-vs-in-house-sdr/): Honest 2026 comparison of hiring an SDR agency vs building an in-house SDR team — fully-loaded costs (Bridge Group 2024 + RepVue data), ramp time, churn rates, and the hybrid model most $10M+ B2B teams actually run
-- [Smartlead vs Instantly in 2026](https://bleedai.com/blog/smartlead-vs-instantly/): Head-to-head comparison of the two dominant cold email sending platforms — inbox rotation, warm-up, deliverability, AI features, and 2026 pricing verified against both companies' live pricing pages
+- [Get recommended by ChatGPT](https://bleedai.com/get-recommended-by-ai/): Articles, citations and LinkedIn so assistants have evidence to name you, checked every month
+- [LinkedIn Authority](https://bleedai.com/linkedin-authority/): Founder posts, a network made of buyers, follow-up with everyone who engages
+- [Outbound](https://bleedai.com/outbound/): Email and LinkedIn outreach to chosen buyers, every reply handled
+- [Inbound Engine](https://bleedai.com/inbound-engine/): A homepage that converts, articles that rank, a tool that collects leads
+
+## Results you can check
+
+- 529 interested replies from 11,436 people emailed for a software company offering a free trial (8.32% replied)
+- 102 interested replies from 17,181 people emailed for a paid conference
+- 43 replies from 423 people for a video production studio (10.17%)
+- Dashboards are on the [homepage](https://bleedai.com/#results-section)
+- Clutch: 5.0 from 5 reviews. Upwork (founder profile): 4.9 from 70 reviews
+
+## Articles
+
+- [All articles](https://bleedai.com/blog/): AI search, cold email and B2B marketing, with our own data
+- [Who AI assistants name: the 2026 citation study](https://bleedai.com/blog/ai-search-citation-study-2026/): 20 buyer questions asked to four assistants
+- [Best Cold Email Agencies in 2026](https://bleedai.com/blog/best-cold-email-agencies-2026/): Comparison with pricing and warning signs
+- [Apollo vs Clay in 2026](https://bleedai.com/blog/apollo-vs-clay/): Data, pricing and when to use both
+- [SDR agency vs in-house SDR](https://bleedai.com/blog/sdr-agency-vs-in-house-sdr/): Full costs, ramp time and the mixed model
+- [Smartlead vs Instantly](https://bleedai.com/blog/smartlead-vs-instantly/): The two main sending platforms compared
 
 ## Free tools
 
-- [Cold Email ROI Calculator](https://bleedai.com/free-tools/cold-email-roi-calculator/): Calculate exact campaign returns in 60 seconds
+- [Cold Email ROI Calculator](https://bleedai.com/free-tools/cold-email-roi-calculator/): What a campaign can return, in a minute
 
 ## About
 
-BleedAI is founded and operated by Taha Anwar. Every client starts with a free first build, then picks a plan of 4 or more services and can swap any service in any month. Public reviews available on Clutch (5.0/5.0), TechReviewer, and LinkedIn. The brand voice is confident, data-driven, and willing to disqualify itself (i.e., explicitly says when BleedAI is NOT the right fit for a prospect).
+Founded in 2021 by Taha Anwar, an engineer who taught AI to more than a million students. A Wyoming registered LLC with a remote team.
 
-## Optional
-
-- [LinkedIn](https://pk.linkedin.com/company/bleedai): Company updates and team posts
-- [Clutch reviews](https://clutch.co/profile/bleed-ai): Third-party client reviews
-- [TechReviewer profile](https://techreviewer.co/companies/bleed-ai): Verified reviews
+- [LinkedIn](https://www.linkedin.com/company/bleedai)
+- [Clutch reviews](https://clutch.co/profile/bleed-ai)
+- [Upwork reviews](https://www.upwork.com/freelancers/~01205b53aeda887582)
