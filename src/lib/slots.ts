@@ -488,7 +488,7 @@ export const TRIAL = {
   href: "/free-build/",
   label: "Get your first build free",
   /** Nav button, where the full label does not fit. */
-  short: "First build free",
+  short: "First piece of work free",
   sub: "Tell us your site and what you want built. We make it and send it to you. No card.",
 };
 

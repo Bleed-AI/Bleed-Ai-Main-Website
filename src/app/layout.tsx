@@ -7,6 +7,7 @@ import StartModal from "@/components/start/StartModal";
 import { generateMetadata, organizationSchema, viewport as defaultViewport } from "@/lib/seo";
 import { BRAND_DESCRIPTION } from "@/lib/brand";
 import "./globals.css";
+import "./phone.css";
 
 export const viewport: Viewport = defaultViewport;
 
