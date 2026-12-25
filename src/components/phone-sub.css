@@ -32,11 +32,13 @@
   .ob .logos-row .app { flex: 0 0 44px; }
   .ob #how .ob-step:not(#s1) .mockcol { display: none; }              /* rule 6/14: one demo window stays */
   .ob #how .ob-step .ob-out { display: none; }
+  .ob #how .ob-step:not(#s1) button.replay { display: none; }          /* no replay button for a hidden demo */
   .ob #how .ob-win { height: auto; min-height: 0; }
 
   /* ---- /get-recommended-by-ai (.gl) ---- */
   .gl .hero .fl { display: none !important; }
-  .gl #words .wcard:nth-child(n+3) { display: none; }                  /* rule 14: two of four assistants stay */
+  .gl #demoBox .stage { height: 440px; }                               /* window shrinks to its content */
+  .gl #words .wcard:nth-child(n+3) { display: none; }                 /* rule 14: two of four assistants stay */
   .gl #blocks .blk.wide { display: none; }                             /* same words as the demo above */
   .gl #cards3 .art:nth-child(n+3) { display: none; }                   /* two of three article cards stay */
   .gl #feed { max-height: 560px; overflow: hidden; }                   /* crop the post mock to its top */  .gl h1 { font-size: 36px !important; line-height: 1.1 !important; }
