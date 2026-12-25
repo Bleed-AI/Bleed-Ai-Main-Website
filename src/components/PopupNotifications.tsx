@@ -64,7 +64,7 @@ export default function PopupNotifications() {
   // Main popup sequence
   useEffect(() => {
     // /shortlisted is a separate service page: never run the outbound popup there.
-    if (window.location.pathname.startsWith("/shortlisted")) return;
+    if (window.location.pathname.startsWith("/get-recommended-by-ai")) return;
     // Already shown or dismissed earlier this session? Never run again.
     try {
       if (sessionStorage.getItem("pnSeen")) return;
@@ -154,7 +154,7 @@ export default function PopupNotifications() {
   // Homepage uses the mockup-styled SidePopup instead of this global popup.
   // /home-test is an internal clone of the homepage and should behave identically.
   // /shortlisted is a separate service page (AI search), so the outbound Sprint popup stays off it.
-  if (pathname === "/" || pathname?.startsWith("/home-test") || pathname?.startsWith("/shortlisted")) return null;
+  if (pathname === "/" || pathname?.startsWith("/home-test") || pathname?.startsWith("/get-recommended-by-ai")) return null;
 
   return (
     <>

@@ -350,7 +350,7 @@ export const OUTCOMES: Outcome[] = [
     id: "shortlisted",
     title: "Get recommended by ChatGPT",
     name: "Shortlisted",
-    href: "/shortlisted/",
+    href: "/get-recommended-by-ai/",
     summary: "When your buyers ask ChatGPT, Claude or Perplexity who to hire, your name comes up. Articles, citations and LinkedIn, tracked every month.",
   },
   {

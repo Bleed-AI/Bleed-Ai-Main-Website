@@ -9,7 +9,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
   {
     title: "Services",
     links: [
-      { label: "Get recommended by AI", href: "/shortlisted/" },
+      { label: "Get recommended by AI", href: "/get-recommended-by-ai/" },
       { label: "LinkedIn Authority", href: "/linkedin-authority/" },
       { label: "Outbound", href: "/outbound/" },
     ],

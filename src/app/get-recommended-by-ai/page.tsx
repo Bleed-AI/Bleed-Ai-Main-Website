@@ -8,7 +8,7 @@ import { generateMetadata as buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
   title: "Shortlisted by BleedAI",
   description: "Get recommended by ChatGPT, Claude, Perplexity and Google's AI, and get in front of the same buyers on LinkedIn. Done for you, month to month.",
-  path: "/shortlisted",
+  path: "/get-recommended-by-ai",
   noindex: false,
 });
 

@@ -119,4 +119,4 @@ If you sell to fifty companies and could write down their names, call them. If y
 
 For anyone selling something people look up before they buy, I'd do the check this week.
 
-If you'd rather not, [we'll run it for you, free](/shortlisted/): your buyers' questions on all four assistants, who they name, and which pages they got it from. If you're missing we'll say so, and you can fix it without us.
+If you'd rather not, [we'll run it for you, free](/get-recommended-by-ai/): your buyers' questions on all four assistants, who they name, and which pages they got it from. If you're missing we'll say so, and you can fix it without us.
