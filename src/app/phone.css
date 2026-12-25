@@ -145,4 +145,7 @@
   a:not([aria-hidden="true"] *):not(.ot-cv *):not(.phone-s *), button:not([aria-hidden="true"] *):not(.ot-cv *):not(.phone-s *) { min-height: 44px; }
   button:not([aria-hidden="true"] *):not(.ot-cv *) { min-width: 44px; }
   a.pp-tag, .pp-tag { min-height: 44px; display: inline-flex; align-items: center; }
+  /* demo screens on Shortlisted, Outbound and LinkedIn Authority: second pass */
+  .ac .chk, .pad ol li, .st b, table.tbl th, .sentnote, .lbody span, .lbody div, .lmsg div, .samebuyer, .toast, .msg b, .msg span, .msg div,
+  .ev, .sts span, .sp-pill, .nums small, .pf-posts span, .big small, .rat small, .sp-card .sp-pill { font-size: 14px !important; }
 }
