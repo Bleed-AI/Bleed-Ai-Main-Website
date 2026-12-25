@@ -1,4 +1,3 @@
-import { FREE_EVERY, MIN_SLOTS } from "@/lib/slots";
 import { Sketch } from "./Pen";
 import PhoneJourney from "./PhoneJourney";
 import Ph from "./Ph";
@@ -6,7 +5,7 @@ import Ph from "./Ph";
 const STEPS = [
   { n: "1", title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list.", short: "An article, a LinkedIn post, an AI search check or a first buyer list." },
   { n: "2", title: "We build it free, you decide", body: "We make it and send it to you. No card. If it is useful, you pick a plan.", short: "We make it and send it to you. No card." },
-  { n: "3", title: `Pick ${MIN_SLOTS} or more services. Every ${FREE_EVERY}th one is free.`, body: "Swap any service, any month. Same team, same price.", short: "Swap any service, any month. Same team, same price." },
+  { n: "3", title: "Pick what you want most.", body: "One monthly plan. Move the work to what is working, any month, at the same price.", short: "One monthly plan. Move the work any month, same price." },
 ];
 
 export default function HowPrice() {

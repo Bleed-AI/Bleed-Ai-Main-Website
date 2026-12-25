@@ -10,7 +10,7 @@ export default function PaperShell({ children, className = "" }: { children: Rea
   return (
     <div className="bai-jakarta pp">
       <a href="#main" className="pp-skip">Skip to content</a>
-      <Navigation />
+      <Navigation light />
       <main id="main" className={`bai bai-light relative overflow-x-clip ${className}`}>{children}</main>
       <SiteFooter />
       <HomeMotion />

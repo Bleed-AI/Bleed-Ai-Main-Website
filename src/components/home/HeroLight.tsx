@@ -243,7 +243,7 @@ export default function HeroLight() {
             <PenArrow className="btn-arrow" />
           </a>
           <a href="/services/" className="hl-link ph-hide">
-            or see all {SLOTS.length} services and prices
+            or see all {SLOTS.length} services
           </a>
         </div>
       </div>

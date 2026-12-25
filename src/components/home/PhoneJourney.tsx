@@ -2,17 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { FREE_EVERY } from "@/lib/slots";
 
 /**
  * A plain phone frame (our own paper and ink look, no brand marks) that plays the three "How it works" steps as one
- * flow, screen by screen: 1 pick what to build first, 2 the finished free build lands, 3 pick services with the 4th
- * free. Loops every 3.2s only while on screen; the steps beside it light up in sync (data-step on #how-it-works).
+ * flow, screen by screen: 1 pick what to build first, 2 the finished free build lands, 3 pick what you
+ * want most. Loops every 3.2s only while on screen; the steps beside it light up in sync (data-step on #how-it-works).
  * GSAP crossfades the screens (new one in while the old one leaves, 280ms overlap, never blank). Static HTML shows screen 1; reduced motion keeps it.
- * Content is only what the page already says: our own post title, the four service names from the tiles.
+ * Content is only what the page already says: our own post title, four goals from the pricing page.
  */
 const PICKS = ["Article", "LinkedIn post", "AI search check", "Buyer list"];
-const SERVICES = ["Outbound email", "LinkedIn", "Articles and website", "AI search"];
+const GOALS = ["Booked meetings", "Named by AI search", "Known on LinkedIn", "Leads from your site"];
 
 export default function PhoneJourney() {
   const root = useRef<HTMLDivElement>(null);
@@ -55,7 +54,7 @@ export default function PhoneJourney() {
   }, []);
 
   return (
-    <div ref={root} className="phone" role="img" aria-label="A phone showing the three steps: pick what to build, your free build arrives, pick services with every 4th free">
+    <div ref={root} className="phone" role="img" aria-label="A phone showing the three steps: pick what to build, your free build arrives, pick what you want most">
       <div className="phone-screen">
         <div ref={track} className="phone-track">
           <div className="phone-s" data-screen="0">
@@ -79,14 +78,13 @@ export default function PhoneJourney() {
             <div className="pj-in pj-note">Made for your company. No card.</div>
           </div>
           <div className="phone-s" data-screen="2">
-            <div className="pj-in pj-h">Pick your services</div>
-            {SERVICES.map((s, k) => (
-              <div key={s} className={`pj-in pj-svc ${k === FREE_EVERY - 1 ? "is-free" : ""}`}>
-                <span>{s}</span>
-                {k === FREE_EVERY - 1 && <b>FREE</b>}
+            <div className="pj-in pj-h">What do you want most?</div>
+            {GOALS.map((s, k) => (
+              <div key={s} className={`pj-in pj-pick ${k === 0 ? "is-picked" : ""}`}>
+                {s}
               </div>
             ))}
-            <div className="pj-in pj-note">Every {FREE_EVERY}th service free</div>
+            <div className="pj-in pj-note">One plan. Move the work any month.</div>
           </div>
         </div>
       </div>

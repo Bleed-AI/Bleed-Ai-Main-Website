@@ -560,8 +560,8 @@ export function outcomeById(id: OutcomeId): Outcome {
 }
 
 /** Deep link into the builder with a package preloaded. */
-export function customiseHref(packageId: string): string {
-  return `/pricing/?package=${packageId}#builder`;
+export function customiseHref(_packageId?: string): string {
+  return "/pricing/";
 }
 
 export function slotHref(slotId: string): string {

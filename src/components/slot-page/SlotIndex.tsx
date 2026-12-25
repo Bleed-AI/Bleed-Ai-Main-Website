@@ -1,13 +1,9 @@
 import Reveal from "@/components/Reveal";
 import {
-  FREE_EVERY,
-  PRICE_LINE,
-  SLOT_PRICE,
   SLOTS,
   SWAP_LINE,
   THEMES,
   TRIAL,
-  money,
   slotById,
   slotHref,
   unitLabel,
@@ -43,10 +39,10 @@ export default function SlotIndex() {
             Each service is a full service on its own, with a fixed amount of work every month. Swap any of them next month if it isn't pulling its weight.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <span className="sp-tag">{money(SLOT_PRICE)} a service</span>
-            <span className="sp-tag sp-tag-red">Every {FREE_EVERY}th service free</span>
+            <span className="sp-tag">One monthly plan</span>
+            <span className="sp-tag sp-tag-red">Moving the work is free</span>
           </div>
-          <p className="sp-small mt-4">{PRICE_LINE}. {unitLabel(live)} live today.</p>
+          <p className="sp-small mt-4">{unitLabel(live)} live today. <a href="/pricing/" className="sp-link">See pricing</a></p>
           <a href={TRIAL.href} className="hl-btn mt-8">{TRIAL.label}</a>
           <nav className="sp-nav mt-8" aria-label="Themes">
             {THEMES.map((t) => (
@@ -78,7 +74,6 @@ export default function SlotIndex() {
                       <div className="mb-3 flex flex-wrap items-center gap-2">
                         <span className="text-[14px] font-semibold text-[color:var(--ink)]">{s.name}</span>
                         {s.status === "soon" && <span className="sp-tag sp-tag-soon">Soon</span>}
-                        <span className="sp-small ml-auto">{money(SLOT_PRICE * s.weight)}/mo</span>
                       </div>
                       <h3 className="sp-h3">{s.title}</h3>
                       <p className="sp-small mt-2">{s.monthly}</p>
@@ -114,7 +109,7 @@ export default function SlotIndex() {
             <a href={TRIAL.href} className="hl-btn">
               {TRIAL.label}
             </a>
-            <a href="/pricing/#builder" className="sp-btn2">
+            <a href="/pricing/" className="sp-btn2">
               Build your own
             </a>
           </div>

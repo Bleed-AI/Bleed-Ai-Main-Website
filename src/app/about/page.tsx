@@ -28,7 +28,7 @@ const orgJsonLd = {
   founder: { "@type": "Person", name: "Taha Anwar", jobTitle: "Founder", sameAs: ["https://www.linkedin.com/in/taha-outbound"] },
   address: { "@type": "PostalAddress", addressRegion: "WY", addressCountry: "US" },
   description:
-    "A done-for-you marketing team for small B2B companies. Cold email, LinkedIn content, articles and AI search visibility as monthly services you can swap, from $495 a month per service, month to month.",
+    "A done-for-you marketing team for small B2B companies. Cold email, LinkedIn content, articles and AI search visibility in one monthly plan you can re-point any month, month to month.",
   sameAs: ["https://www.linkedin.com/company/bleedai", "https://clutch.co/profile/bleed-ai"],
 };
 
@@ -36,7 +36,7 @@ const orgJsonLd = {
 const facts: [string, string][] = [
   ["What we are", "A done-for-you marketing team for small B2B companies, 2 to 60 people."],
   ["What we run", "Cold email with replies handled, LinkedIn outreach and founder posts, articles, and AI search visibility (getting named by ChatGPT, Claude, Perplexity and Google AI)."],
-  ["How we price it", "$495 a service a month, every 4th service free, month to month, minimum 4 services. Your first build is free."],
+  ["How we price it", "One monthly plan. You choose what the work goes into, and moving it around is free. Month to month. Your first build is free."],
   ["Where we are", "We're a Wyoming-registered LLC and the team works remotely."],
 ];
 
