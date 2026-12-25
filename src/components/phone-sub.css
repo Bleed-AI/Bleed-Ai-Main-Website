@@ -5,8 +5,9 @@
 
   /* ---- /linkedin-authority (.lcx) ---- */
   .lcx .fl, .lcx .ctl { display: none !important; }                    /* rule 1 + 10: floats off the H1, no fixed pill */
-  .lcx h1 { font-size: 36px; line-height: 1.1; }
-  .lcx h2 { font-size: 28px; line-height: 1.12; }
+  .lcx h1 { font-size: 36px !important; line-height: 1.1 !important; }
+  .lcx h2 { font-size: 28px !important; line-height: 1.12 !important; }
+  .lcx #services .svc-t h3 { font-size: 22px; line-height: 1.2; }
   .lcx #services .ways ol { display: none; }                           /* the index repeats the seven blocks below */
   .lcx #services .ways .intro > p.label { display: none; }
   .lcx #services .svc .frame { display: none; }                        /* rule 6/14: example windows collapse... */
@@ -15,8 +16,10 @@
 
   /* ---- /outbound (.ob) ---- */
   .ob .bi { filter: none !important; opacity: 1 !important; }          /* rule 12: readable at rest */
-  .ob h1 { font-size: 36px; line-height: 1.1; }
-  .ob h2.h2 { font-size: 28px; line-height: 1.12; }
+  .ob h1, .ob .ob-hero h1 { font-size: 36px !important; line-height: 1.1 !important; }
+  .ob h2.h2 { font-size: 28px !important; line-height: 1.12 !important; }
+  .ob #how .ob-step h3 { font-size: 22px; line-height: 1.2; }
+  .ob #how #s1 .mockcol { max-height: 250px; overflow: hidden; }       /* crop the demo to its top rows */
   .ob .logos-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-top: 20px; padding-bottom: 6px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
   .ob .logos-row .app { flex: 0 0 44px; }
   .ob #how .ob-step:not(#s1) .mockcol { display: none; }              /* rule 6/14: one demo window stays */
@@ -25,8 +28,11 @@
 
   /* ---- /get-recommended-by-ai (.gl) ---- */
   .gl .hero .fl { display: none !important; }
-  .gl h1 { font-size: 36px; line-height: 1.1; }
-  .gl h2.h2 { font-size: 28px; line-height: 1.12; }
+  .gl #words .wcard:nth-child(n+3) { display: none; }                  /* rule 14: two of four assistants stay */
+  .gl #blocks .blk.wide { display: none; }                             /* same words as the demo above */
+  .gl #cards3 .art:nth-child(n+3) { display: none; }                   /* two of three article cards stay */
+  .gl #feed { max-height: 560px; overflow: hidden; }                   /* crop the post mock to its top */  .gl h1 { font-size: 36px !important; line-height: 1.1 !important; }
+  .gl h2.h2 { font-size: 28px !important; line-height: 1.12 !important; }
 
   /* ---- /about ---- */
   main.ps .ps-h1 { font-size: 36px; line-height: 1.1; }
@@ -35,7 +41,8 @@
   main.ps #founder .founder-bio, main.ps .ps-lead, main.ps .ps-facts dd { font-size: 16px; line-height: 1.55; }
 
   /* ---- /services (also the service template pages that share these classes) ---- */
-  .bai.bai-light .sp-h1 { font-size: 36px; line-height: 1.1; }
-  .bai.bai-light .sp-h2, .bai.bai-light .sp-h2s { font-size: 28px; line-height: 1.15; }
-  .bai.bai-light .sp-sub { font-size: 16px; line-height: 1.5; }
+  .bai.bai-light .sp-h1, .bai.bai-light .sp-h1.sp-h1-s { font-size: 36px !important; line-height: 1.1 !important; }
+  .bai.bai-light .sp-h2, .bai.bai-light .sp-h2s { font-size: 28px !important; line-height: 1.15 !important; }
+  .bai.bai-light .sp-sub { font-size: 16px !important; line-height: 1.5; }
+  .bai.bai-light .sp-tile .sp-small { font-size: 15px; }
 }
