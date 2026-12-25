@@ -1,4 +1,5 @@
 import { FREE_BUILD } from "@/lib/offer";
+import Ph from "@/components/home/Ph";
 import { Btn, TextLink, Ticks } from "@/components/paper/Pieces";
 
 /** "Your first build is free", the gift band. Copied from Taha's homepage preview (site-paper-2026-12-23), HowPrice.tsx. */
@@ -16,7 +17,7 @@ export default function TahaGift() {
           </div>
           <div className="hm-gift-go">
             <Btn href={FREE_BUILD.href}>{FREE_BUILD.label}</Btn>
-            <p className="pp-small mt-4">Two minutes: your website and what you want built. We write back within one working day.</p>
+            <p className="pp-small mt-4"><Ph full="Two minutes: your website and what you want built. We write back within one working day." short="Two minutes. We write back within one working day." /></p>
             <p className="mt-3 text-[15px]"><TextLink href="/blog/ai-search-citation-study-2026/">See a finished article of ours</TextLink></p>
           </div>
         </div>

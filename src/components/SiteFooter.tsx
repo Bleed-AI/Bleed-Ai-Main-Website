@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DEFINING_SENTENCE } from "@/lib/brand";
 
 /**
  * Medium footer, shared by the homepage (light paper) and every other page (dark). Left: ink or white logo lockup and the
@@ -84,7 +85,9 @@ export default function SiteFooter({ dark = false }: { dark?: boolean }) {
           </nav>
         </div>
 
-        <div className={`mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-0 border-t pt-4 text-[13px] ${grey} ${dark ? "border-white/15" : "border-[#0E0E10]/15"}`}>
+        {/* What BleedAI is, one small line (lib/brand.ts, word for word, alone in its element). Sophiya approved 2026-12-25 for SEO. */}
+        <p className={`mt-10 max-w-3xl text-[13px] leading-[1.6] ${grey}`}>{DEFINING_SENTENCE}</p>
+        <div className={`mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-0 border-t pt-4 text-[13px] ${grey} ${dark ? "border-white/15" : "border-[#0E0E10]/15"}`}>
           <div className="flex flex-wrap items-center gap-x-6">
             <span className="py-3">&copy; Bleed AI 2021-2026.</span>
             <a href="/privacy-policy/" className={`inline-flex min-h-[44px] items-center lg:min-h-0 ${hover}`}>Privacy Policy</a>

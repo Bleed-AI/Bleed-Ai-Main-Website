@@ -15,7 +15,7 @@ export default function TrustStrip() {
         <div className="flex flex-col items-center">
           <span className="text-[13px] font-medium text-[#5B5B66]">Trusted by teams</span>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-3 whitespace-nowrap">
+        <div className="trust-row flex flex-wrap items-center justify-center gap-3 whitespace-nowrap">
           {BADGES.map((p, k) => {
             const inner = (
               <>
