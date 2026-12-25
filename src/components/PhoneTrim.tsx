@@ -26,7 +26,7 @@ function shorten(text: string, max: number): string | null {
   const first = sentences[0].trim();
   if (wc(first) <= max) return wc(first) >= 4 ? first : null; // a fragment under 4 words says nothing: hide instead
   const clause = first.split(/[,;:]\s|\s[-–—]\s/)[0].replace(/[,;:]$/, "");
-  if (wc(clause) >= 4 && wc(clause) <= max && clause !== first) return clause.replace(/[.!?]*$/, "") + ".";
+  if (wc(clause) >= 7 && wc(clause) <= max && clause !== first && !/^(when|if|after|before|once|as|while)\b/i.test(clause)) return clause.replace(/[.!?]*$/, "") + ".";
   return null;
 }
 
