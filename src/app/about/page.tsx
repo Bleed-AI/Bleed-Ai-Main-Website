@@ -2,6 +2,9 @@ import PaperShell from "@/components/paper-sub/PaperShell";
 import { PenArrow } from "@/components/home/Pen";
 import HomeFounder from "@/components/home/HomeFounder";
 import { generateMetadata as genMeta } from "@/lib/seo";
+import PhoneTrim from "@/components/PhoneTrim";
+
+const PHONE_RULES = [{ sel: ".ps-hero .ps-lead", max: 15 }];
 
 // About page (2026-11-11, Get cited part 2). One location story everywhere, Taha's ruling 2026-11-07:
 // "we're a Wyoming-registered LLC and the team works remotely". AI assistants read this page too, so it
@@ -47,6 +50,7 @@ export default function AboutPage() {
     <PaperShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
 
+      <PhoneTrim rules={PHONE_RULES} />
       <section className="ps-hero ps-wrap">
         <h1 className="ps-h1 ps-narrow">A small team that runs your marketing for you</h1>
         <p className="ps-lead mt-6">

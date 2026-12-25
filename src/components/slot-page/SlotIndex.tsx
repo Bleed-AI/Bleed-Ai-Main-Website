@@ -16,6 +16,13 @@ import ServiceSample from "./ServiceSample";
 import HomeMotion from "@/components/home/HomeMotion";
 import { GiftCard } from "./PaperGift";
 import "./slot-paper.css";
+import PhoneTrim from "@/components/PhoneTrim";
+
+const PHONE_RULES = [
+  { sel: ".sp-hero .sp-sub", max: 15 },
+  { sel: ".sp-sec .sp-sub", max: 12 },
+  { sel: ".sp-tile p.sp-small", max: 10 },
+];
 
 const ROT = ["sp-r1", "sp-r2", "sp-r3"];
 
@@ -25,6 +32,7 @@ export default function SlotIndex() {
   const live = SLOTS.filter((s) => s.status === "live").length;
   return (
     <>
+      <PhoneTrim rules={PHONE_RULES} />
       <section className="sp-hero">
         <div className="sp-in mx-auto max-w-4xl text-center">
           <div className="sp-label">Every service</div>
