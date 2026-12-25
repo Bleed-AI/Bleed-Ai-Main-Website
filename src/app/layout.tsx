@@ -8,6 +8,7 @@ import { generateMetadata, organizationSchema, viewport as defaultViewport } fro
 import { BRAND_DESCRIPTION } from "@/lib/brand";
 import "./globals.css";
 import "./phone.css";
+import "./phone-global.css";
 
 export const viewport: Viewport = defaultViewport;
 

@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { DEFINING_SENTENCE } from "@/lib/brand";
 
 // Ten questions: five always visible, five behind a small "More questions" toggle (K-FAQ.md, 2026-12-22). All ten are in the
 // HTML so crawlers read them. "2 to 60 people" per the coordinator. Facts: pricing-structure and the live site.
 const FAQS: { q: string; a: string; more?: boolean }[] = [
+  // First question: the defining sentence (lib/brand.ts), alone in its element, word for word.
+  { q: "What is BleedAI?", a: DEFINING_SENTENCE },
   { q: "What counts as one service?", a: "One full marketing service with a fixed amount of work every month. Say 8 LinkedIn posts, 2 articles or a 1,500 email campaign." },
   { q: "Can I really swap a service?", a: "Yep. Any service, any month, starting the next month. Your monthly report shows what each one did. Same price." },
   { q: "Is there a contract?", a: "Nope. Month to month, cancel whenever." },
   { q: "What is the free first build?", a: "One finished piece made for your company, on us. An article, a LinkedIn post, an AI search check or a first buyer list. No card. Then you decide." },
-  { q: "Who is this for?", a: "B2B companies that already sell, from 2 to 60 people, with no time to run every channel well." },
+  { q: "Who is this for?", a: "B2B companies that already sell, from 2 to 60 people, with no time to run every channel well.", more: true },
   { q: "What does it cost?", a: "$495 a service a month, and every 4th one is free. Minimum is 4 services, so $1,485. We recommend 6 ($2,475) or 8 ($2,970). Bank transfer adds 5%.", more: true },
-  { q: "What is BleedAI?", a: "A done-for-you marketing team for B2B companies. LinkedIn, AI search, outbound and more. We check what is working each month and move the effort there.", more: true },
   { q: "Who does the work?", a: "AI agents do most of the production. You approve every piece of content before it goes live.", more: true },
   { q: "Some services say \u201cSoon\u201d. What does that mean?", a: "We are still finishing them, so you cannot run them yet. Tell us which one you want and we will let you know when it opens.", more: true },
   { q: "Do you still do cold email?", a: "Yep, it is where we started. It is one package now, next to LinkedIn, articles and AI search.", more: true },

@@ -1,0 +1,46 @@
+/* Phone rules, 2026-12-25 (Sophiya 2026-12-25 "the phone site is terrible"; rules 1 to 15 in campaign-master
+   clients/bleedai/strategy/direction-2026-12/website-22dec-slop-audit/PHONE-25DEC/MOBILE-PRINCIPLES.md).
+   Everything that changes the look is inside the phone media query, so desktop is untouched.
+   Short phone text: <Ph full short /> renders both, this file picks one. */
+.ph-short { display: none; }
+@media (max-width: 640px) {
+  .ph-full { display: none !important; }
+  .ph-short { display: inline; }
+  .ph-hide { display: none !important; }
+
+  /* rule 2: type scale on a phone */
+  body { font-size: 16px; }
+  main h1 { font-size: 36px !important; line-height: 1.12 !important; }
+  .bai-light h2, .pp-h2 { font-size: 28px !important; line-height: 1.18 !important; }
+  .bai-light .text-\[17px\], .bai-light .text-\[18px\], .pp-sub, .hm-lead { font-size: 16px !important; }
+
+  /* rule 3: section padding about 48px top and bottom (was 72 to 80), same gutter 20px */
+  .bai-light section[class*="py-[72px]"], .bai-light section[class*="py-[64px]"] { padding-top: 48px !important; padding-bottom: 48px !important; }
+  .bai-light section[class*="pt-[72px]"] { padding-top: 48px !important; }
+  .bai-light section[class*="pb-[72px]"] { padding-bottom: 48px !important; }
+  .bai-light [class*="pt-[56px]"] { padding-top: 40px !important; }
+  main .pp-sec { --g: 56px; }
+  .bai-light #services .tiles-grid { margin-top: 28px; gap: 20px; }
+  .bai-light #how-it-works ol { margin-top: 24px; }
+
+  /* rule 4: hero = headline, one line, one button (the bubbles, corner logos and the second link are hidden above) */
+  main .hero-light { min-height: 0; padding: 40px 20px 28px; }
+  .hero-light .mt-6 { margin-top: 16px; }
+  .hero-light .mt-9 { margin-top: 24px; }
+
+  /* rule 1 and 7: the small colour logos hang off the corners of the tile pictures and cover words, so they are hidden
+     on a phone. The tile pictures keep their size (the mock screens are drawn at 320 px and scaled to the card). */
+  .ot-fl { display: none !important; }
+  .bai-light .tile { padding: 16px 12px 16px; }
+  .tile h3 { font-size: 17px; }
+  .tile p { font-size: 15px; }
+  .ot-wrap .ot-shot { margin: 10px 0 10px; }
+
+  /* rule 8: the logo badges are one swipe row, not three stacked rows
+  .trust-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: 100%; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
+  .trust-row > * { flex: none; scroll-snap-align: start; min-height: 44px; }
+
+  /* rule 12: scroll reveals show the content at rest on a phone (no blank holes, no blur) */
+  .rv, h2.rv, .rv > h2, .rv > * { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+}

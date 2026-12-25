@@ -16,6 +16,7 @@ export default function FinalAsk() {
           {TRIAL.label}
           <PenArrow className="btn-arrow" />
         </a>
+        <a href="/book-call/" className="hl-link mt-4">or book a call</a>
       </div>
     </section>
   );

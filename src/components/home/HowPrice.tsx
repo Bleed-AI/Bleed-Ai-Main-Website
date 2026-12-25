@@ -1,11 +1,12 @@
 import { FREE_EVERY, MIN_SLOTS } from "@/lib/slots";
 import { Sketch } from "./Pen";
 import PhoneJourney from "./PhoneJourney";
+import Ph from "./Ph";
 
 const STEPS = [
-  { n: "1", title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list." },
-  { n: "2", title: "We build it free, you decide", body: "We make it and send it to you. No card. If it is useful, you pick a plan." },
-  { n: "3", title: `Pick ${MIN_SLOTS} or more services. Every ${FREE_EVERY}th one is free.`, body: "Swap any service, any month. Same team, same price." },
+  { n: "1", title: "Tell us what to build first", body: "An article, a LinkedIn post, an AI search check or a first buyer list.", short: "An article, a LinkedIn post, an AI search check or a first buyer list." },
+  { n: "2", title: "We build it free, you decide", body: "We make it and send it to you. No card. If it is useful, you pick a plan.", short: "We make it and send it to you. No card." },
+  { n: "3", title: `Pick ${MIN_SLOTS} or more services. Every ${FREE_EVERY}th one is free.`, body: "Swap any service, any month. Same team, same price.", short: "Swap any service, any month. Same team, same price." },
 ];
 
 export default function HowPrice() {
@@ -22,7 +23,7 @@ export default function HowPrice() {
                 </Sketch>
                 <div>
                   <h3 className="text-[19px] font-semibold text-[#0E0E10]">{s.title}</h3>
-                  <p className="mt-1 text-[16px] text-[#5B5B66]">{s.body}</p>
+                  <p className="mt-1 text-[16px] text-[#5B5B66]"><Ph full={s.body} short={s.short} /></p>
                 </div>
               </li>
             ))}

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { FREE_EVERY, SLOTS, TRIAL } from "@/lib/slots";
 import { PenArrow, PenCircle, Sketch } from "./Pen";
 import { Logo, LOGO_PATHS } from "./Logos";
+import Ph from "./Ph";
 
 /**
  * White hero, paper cut-outs style (redesign preview 2026-12-22, round 2). One line, the word "marketing" swaps through
@@ -188,7 +189,7 @@ export default function HeroLight() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 lg:hidden">
+      <div aria-hidden="true" className="ph-hide pointer-events-none absolute inset-0 lg:hidden">
         {(
           [
             ["chatgpt", "left-[6%] top-[3%]"],
@@ -204,7 +205,7 @@ export default function HeroLight() {
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
-        <div aria-hidden="true" className="mb-8 flex flex-col items-center gap-3 lg:hidden">
+        <div aria-hidden="true" className="ph-hide mb-8 flex flex-col items-center gap-3 lg:hidden">
           <div className="flex min-h-[88px] items-end">
             <Sketch v={0} tail="bl" className="bubble">
               {active.q}
@@ -219,6 +220,9 @@ export default function HeroLight() {
           </div>
         </div>
         <h1>
+          {/* One clean sentence for crawlers and screen readers; the rotating words below are the visual only. */}
+          <span className="sr-only">The last marketing team you&apos;ll ever hire.</span>
+          <span aria-hidden="true">
           The last{" "}
           <span className="swap">
             {ENTRIES.map((e, k) => (
@@ -228,16 +232,17 @@ export default function HeroLight() {
             ))}
           </span>{" "}
           team you&apos;ll ever hire.
+          </span>
         </h1>
         <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-[#5B5B66]">
-          One team that runs your outbound, LinkedIn, content, AI search and video. {SLOTS.length} services, done for you every month.
+          <Ph full={<>One team that runs your outbound, LinkedIn, content, AI search and video. {SLOTS.length} services, done for you every month.</>} short="One team that runs your outbound, LinkedIn, content, AI search and video." />
         </p>
         <div className="mt-9 flex flex-col items-center gap-4">
           <a href={TRIAL.href} data-penn-cta="" className="hl-btn">
             {TRIAL.label}
             <PenArrow className="btn-arrow" />
           </a>
-          <a href="/services/" className="hl-link">
+          <a href="/services/" className="hl-link ph-hide">
             or see all {SLOTS.length} services and prices
           </a>
         </div>

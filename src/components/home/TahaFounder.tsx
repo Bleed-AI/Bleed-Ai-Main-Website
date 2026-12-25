@@ -1,3 +1,5 @@
+import Ph from "@/components/home/Ph";
+
 /** "Hi, I'm Taha." Copied as is from Taha's homepage preview (site-paper-2026-12-23), HomeFounder.tsx. */
 export default function TahaFounder() {
   return (
@@ -11,7 +13,7 @@ export default function TahaFounder() {
         <div className="rv" style={{ "--d": "90ms" } as React.CSSProperties}>
           <h2 className="pp-h2">Hi, I&apos;m Taha.</h2>
           <p className="hm-lead">I&apos;m an engineer. Before BleedAI I built AI systems and taught them to more than a million students.</p>
-          <p className="pp-sub">I run marketing the same way I built those: make one thing properly, then measure what it does. When you book a call, you talk to me.</p>
+          <p className="pp-sub"><Ph full="I run marketing the same way I built those: make one thing properly, then measure what it does. When you book a call, you talk to me." short="When you book a call, you talk to me." /></p>
           {/* The LinkedIn button is our original preview's (class and icon from the old HomeFounder), not Taha's text link. */}
           <a className="founder-linkedin founder-li-inline" href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
