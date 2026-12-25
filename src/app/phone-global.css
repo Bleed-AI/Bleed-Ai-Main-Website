@@ -36,9 +36,9 @@
   .tile p { font-size: 15px; }
   .ot-wrap .ot-shot { margin: 10px 0 10px; }
 
-  /* rule 8: the logo badges are one swipe row, not three stacked rows
-  .trust-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: 100%; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
-  .trust-row > * { flex: none; scroll-snap-align: start; min-height: 44px; }
+  /* rule 8: the logo badges are one swipe row, not three stacked rows */
+  .bai-light .trust-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: 100%; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
+  .bai-light .trust-row > * { flex: none; scroll-snap-align: start; min-height: 44px; }
 
   /* rule 12: scroll reveals show the content at rest on a phone (no blank holes, no blur) */
   .rv, h2.rv, .rv > h2, .rv > * { opacity: 1 !important; transform: none !important; filter: none !important; }
