@@ -122,7 +122,7 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
                 <a
                   href={trialHref}
                   data-penn-cta=""
-                  className={`group relative px-5 py-2.5 text-white rounded-full text-sm font-semibold overflow-hidden transition-all duration-300 ${light ? "bg-[#C4161C] hover:bg-[#a31217]" : "bg-[#B1130F] btn-glow"}`}
+                  className={`group relative px-5 py-2.5 text-white rounded-[8px_12px_9px_11px] shadow-[0_3px_0_#8f0f14,0_8px_12px_rgba(14,14,16,0.16)] active:translate-y-[2px] active:shadow-[0_1px_0_#8f0f14,0_3px_6px_rgba(14,14,16,0.16)] text-sm font-semibold overflow-hidden transition-[background-color,transform,box-shadow] duration-150 ${light ? "bg-[#C4161C] hover:bg-[#a31217]" : "bg-[#B1130F] hover:bg-[#a31217]"}`}
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     <span>{TRIAL.short}</span>
@@ -138,13 +138,13 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
                 <a
                   href={trialHref}
                   data-penn-cta=""
-                  className={`px-3 sm:px-4 py-1.5 sm:py-2 text-white rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap ${light ? "bg-[#C4161C]" : "bg-[#B1130F] btn-glow"}`}
+                  className={`inline-flex min-h-[44px] items-center px-3 sm:px-4 text-white rounded-[8px_12px_9px_11px] shadow-[0_3px_0_#8f0f14,0_8px_12px_rgba(14,14,16,0.16)] active:translate-y-[2px] active:shadow-[0_1px_0_#8f0f14,0_3px_6px_rgba(14,14,16,0.16)] text-xs sm:text-sm font-semibold whitespace-nowrap ${light ? "bg-[#C4161C]" : "bg-[#B1130F]"}`}
                 >
                   {TRIAL.short}
                 </a>
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="text-[var(--text-primary)] p-1.5 sm:p-2 -mr-1"
+                  className="text-[var(--text-primary)] inline-flex h-11 w-11 items-center justify-center -mr-2"
                   aria-label="Toggle menu"
                 >
                   <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -198,7 +198,7 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
                   href={trialHref}
                   data-penn-cta=""
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`mt-6 flex items-center justify-center gap-2 w-full px-6 py-4 text-white rounded-full font-bold text-base ${light ? "bg-[#C4161C]" : "bg-[#B1130F] btn-glow"}`}
+                  className={`mt-6 flex items-center justify-center gap-2 w-full min-h-[48px] px-6 py-4 text-white rounded-[8px_12px_9px_11px] shadow-[0_3px_0_#8f0f14,0_8px_12px_rgba(14,14,16,0.16)] active:translate-y-[2px] font-bold text-base ${light ? "bg-[#C4161C]" : "bg-[#B1130F]"}`}
                 >
                   {TRIAL.label} &rarr;
                 </a>

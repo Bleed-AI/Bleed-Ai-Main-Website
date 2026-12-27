@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { DEFINING_SENTENCE, FACT_SENTENCE } from "@/lib/brand";
 import { TornEdge } from "@/components/paper/Pieces";
+import "@/app/paper.css";
 
 /**
  * The one footer, a torn sheet of paper, for every page.
