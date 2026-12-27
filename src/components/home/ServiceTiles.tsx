@@ -63,7 +63,7 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     kind: "articles", name: "Articles",
     img: "/images/home/tile-articles.webp",
     alt: "An article page we wrote and built",
-    line: "2 in-depth, interactive articles a month, with keyword research.", short: "", phoneHide: true,
+    line: "2 in-depth, interactive articles a month, with keyword research.", short: "2 in-depth articles a month.",
     href: slotHref("articles"),
     mark: { kind: "underline", l: 12, t: 27, w: 76, h: 6 },
     rot: -0.5,
@@ -81,7 +81,7 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     kind: "video", name: "Video",
     img: "/images/home/tile-video.webp",
     alt: "A video we produced",
-    line: "One 10 to 12 minute video a month, about 10 minutes of your time.", short: "", phoneHide: true,
+    line: "One 10 to 12 minute video a month, about 10 minutes of your time.", short: "One 10 to 12 minute video a month.",
     href: slotHref("video"),
     mark: { kind: "circle", l: 18, t: 32, w: 66, h: 24 },
     rot: -1.2,
@@ -90,7 +90,7 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     kind: "replies", name: "Reply handling",
     img: "/images/home/tile-replies.webp",
     alt: "A real reply thread with a prospect, names removed",
-    line: "Every reply handled, so a warm buyer gets an answer.", short: "", phoneHide: true,
+    line: "Every reply handled, so a warm buyer gets an answer.", short: "Every reply handled.",
     href: "/outbound/",
     mark: { kind: "arrow", l: 56, t: 58, w: 38, h: 20 },
     rot: 0.6,
@@ -105,7 +105,7 @@ export default function ServiceTiles() {
           <h2 className="text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[#0E0E10] lg:text-[40px] lg:leading-[48px]">One team for all your needs.</h2>
           <p className="mt-4 text-[17px] text-[#5B5B66]"><Ph full={<>Stop hiring a different team for every channel.<br />We run all of it, and you only deal with us.</>} short="We run all of it, and you only deal with us." /></p>
         </div>
-        <div className="mt-14 tiles-grid grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-tiles="a" className="mt-14 tiles-grid grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((t, k) => (
             <a key={t.name} href={t.href} className={"tile rv" + (t.phoneHide ? " ph-hide" : "")} style={{ "--d": `${(k % 3) * 80}ms`, "--rot": `${t.rot}deg` } as React.CSSProperties}>
               <Sketch v={k} className="sk-fill" />
