@@ -2,6 +2,7 @@ import { SLOTS, slotHref } from "@/lib/slots";
 import { Sketch } from "./Pen";
 import Ph from "./Ph";
 import TileAnim from "./TileAnim";
+import TileDots from "./TileDots";
 import TileStage, { type FloatLogo } from "./tiles/TileStage";
 import LinkedInTile from "./tiles/LinkedInTile";
 import AiSearchTile from "./tiles/AiSearchTile";
@@ -105,7 +106,7 @@ export default function ServiceTiles() {
           <h2 className="text-[30px] font-semibold leading-[36px] tracking-[-0.02em] text-[#0E0E10] lg:text-[40px] lg:leading-[48px]">One team for all your needs.</h2>
           <p className="mt-4 text-[17px] text-[#5B5B66]"><Ph full={<>Stop hiring a different team for every channel.<br />We run all of it, and you only deal with us.</>} short="We run all of it, and you only deal with us." /></p>
         </div>
-        <div data-tiles="a" className="mt-14 tiles-grid grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div id="home-tiles" data-tiles="a" className="mt-14 tiles-grid grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {TILES.map((t, k) => (
             <a key={t.name} href={t.href} className={"tile rv" + (t.phoneHide ? " ph-hide" : "")} style={{ "--d": `${(k % 3) * 80}ms`, "--rot": `${t.rot}deg` } as React.CSSProperties}>
               <Sketch v={k} className="sk-fill" />
@@ -117,6 +118,7 @@ export default function ServiceTiles() {
             </a>
           ))}
         </div>
+        <TileDots count={TILES.length} target="home-tiles" />
         <p className="rv mt-10 text-center text-[16px] text-[#5B5B66]">
           {SLOTS.length} services. Pick 4, pay for 3.<span className="ph-full"> Swap any month.</span>{" "}
           <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
