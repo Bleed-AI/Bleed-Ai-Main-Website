@@ -49,6 +49,22 @@
   .tile p { font-size: 15px; }
   .ot-wrap .ot-shot { margin: 10px 0 10px; }
 
+  /* tiles prototype 2026-12-27: all six shown. a = swipe row, b = compact 2 columns, c = list without pictures. Attribute on the grid in ServiceTiles.tsx. */
+  .bai-light #services .tiles-grid[data-tiles="a"] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; gap: 14px; margin-left: -20px; margin-right: -20px; padding: 16px 20px 18px; scrollbar-width: none; }
+  .bai-light #services .tiles-grid[data-tiles="a"]::-webkit-scrollbar { display: none; }
+  .bai-light #services .tiles-grid[data-tiles="a"] .tile { flex: 0 0 80%; scroll-snap-align: start; }
+  .bai-light #services .tiles-grid[data-tiles="b"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; }
+  .bai-light #services .tiles-grid[data-tiles="b"] .tile { padding: 12px 8px 12px; }
+  .bai-light #services .tiles-grid[data-tiles="b"] .tile h3 { font-size: 14px; }
+  .bai-light #services .tiles-grid[data-tiles="b"] .tile p { font-size: 12.5px; line-height: 1.4; }
+  .bai-light #services .tiles-grid[data-tiles="b"] .tile::before { display: none; }
+  .bai-light #services .tiles-grid[data-tiles="c"] { gap: 12px; }
+  .bai-light #services .tiles-grid[data-tiles="c"] .ot-wrap { display: none; }
+  .bai-light #services .tiles-grid[data-tiles="c"] .tile { padding: 14px 16px; }
+  .bai-light #services .tiles-grid[data-tiles="c"] .tile h3 { text-align: left; }
+  .bai-light #services .tiles-grid[data-tiles="c"] .tile p { text-align: left; margin-top: 4px; }
+  .bai-light #services .tiles-grid[data-tiles="c"] .tile::before { display: none; }
+
   /* rule 8: the logo badges are one swipe row, not three stacked rows */
   .bai-light .trust-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: 100%; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
   .bai-light .trust-row > * { flex: none; scroll-snap-align: start; min-height: 44px; }
