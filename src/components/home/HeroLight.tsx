@@ -219,6 +219,13 @@ export default function HeroLight() {
             <PenCircle className="pen-ring" delay={900} />
           </div>
         </div>
+        {/* Phone only (Sophiya 2026-12-27 "add some logos back in the hero"): the six marks sit in their own row above the
+            headline, never floating over text (phone rule 1). */}
+        <div aria-hidden="true" className="ph-only hero-logo-row">
+          {ENTRIES.map((e) => (
+            <Logo key={e.k} k={e.k} eager className="h-[34px] w-[34px]" />
+          ))}
+        </div>
         <h1>
           {/* One clean sentence for crawlers and screen readers; the rotating words below are the visual only. */}
           <span className="sr-only">The last marketing team you&apos;ll ever hire.</span>

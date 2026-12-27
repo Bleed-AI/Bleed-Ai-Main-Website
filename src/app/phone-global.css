@@ -3,7 +3,10 @@
    Everything that changes the look is inside the phone media query, so desktop is untouched.
    Short phone text: <Ph full short /> renders both, this file picks one. */
 .ph-short { display: none; }
+.ph-only { display: none; }
 @media (max-width: 640px) {
+  .ph-only { display: flex; }
+  .hero-logo-row { justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
   .ph-full { display: none !important; }
   .ph-short { display: inline; }
   .ph-hide { display: none !important; }
