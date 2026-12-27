@@ -6,7 +6,17 @@
 .ph-only { display: none; }
 @media (max-width: 640px) {
   .ph-only { display: flex; }
-  .hero-logo-row { justify-content: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+  /* Sophiya 2026-12-27: scattered up/down, each bobbing slowly on its own beat; reduced motion = still */
+  .hero-logo-row { justify-content: center; align-items: center; gap: 16px; padding: 10px 0 14px; margin-bottom: 14px; }
+  .hero-logo-row > * { --y: 0px; transform: translateY(var(--y)); animation: hl-bob 3.2s ease-in-out infinite alternate; }
+  .hero-logo-row > :nth-child(1) { --y: 6px;  animation-delay: -0.4s; }
+  .hero-logo-row > :nth-child(2) { --y: -8px; animation-delay: -1.6s; animation-duration: 3.6s; }
+  .hero-logo-row > :nth-child(3) { --y: 4px;  animation-delay: -2.4s; }
+  .hero-logo-row > :nth-child(4) { --y: -6px; animation-delay: -0.9s; animation-duration: 3.8s; }
+  .hero-logo-row > :nth-child(5) { --y: 8px;  animation-delay: -2.0s; animation-duration: 3.4s; }
+  .hero-logo-row > :nth-child(6) { --y: -4px; animation-delay: -1.2s; }
+  @keyframes hl-bob { from { transform: translateY(var(--y)); } to { transform: translateY(calc(var(--y) - 7px)); } }
+  @media (prefers-reduced-motion: reduce) { .hero-logo-row > * { animation: none; } }
   .ph-full { display: none !important; }
   .ph-short { display: inline; }
   .ph-hide { display: none !important; }
