@@ -6,7 +6,6 @@
 // Prices, plans and service copy come from src/lib/slots.ts. Every sample uses an invented company and is labelled Example.
 
 import SlotChip from "@/components/slots/SlotChip";
-import OutcomePackages from "@/components/slots/OutcomePackages";
 import SiteTransform from "./SiteTransform";
 import CalcApp from "./CalcApp";
 import ArticleSample from "@/components/shortlisted/ArticleSample";
@@ -14,12 +13,11 @@ import { PaperFaq, WorkTabs, type PaperQA } from "@/components/shortlisted/Paper
 import { ExampleTag } from "@/components/shortlisted/ui";
 import FinalAsk from "@/components/home/FinalAsk";
 import HomeMotion from "@/components/home/HomeMotion";
-import { freeSlots, itemsSlotCount, outcomeById, packageById, PRICE_LINE, slotById, SWAP_LINE, unitLabel } from "@/lib/slots";
+import { outcomeById, packageById, slotById, SWAP_LINE } from "@/lib/slots";
 import { CallLink, FreeWeeksButton } from "@/components/print/Print";
 
 const OUTCOME = "inbound-engine";
 const pkg = packageById("inbound")!;
-const SLOT_COUNT = itemsSlotCount(pkg.items);
 const RELATED = ["ai-search", "citations", "website-visitors"];
 
 const faqs: PaperQA[] = [
@@ -41,7 +39,7 @@ const faqs: PaperQA[] = [
   },
   {
     q: "What if one part isn't working?",
-    a: `${SWAP_LINE} If the articles pull and the posts don't, swap the posts for more articles, or for AI search tracking, next month.`,
+    a: "Tell us, and we move the work there at the same price. If the articles pull and the posts don't, that means more articles, or AI search tracking, next month.",
   },
   {
     q: "How much of my time does it take?",
@@ -143,21 +141,29 @@ export default function InboundEngine() {
         </div>
       </section>
 
-      {/* 4. PLANS (price lives here once) */}
+      {/* 4. PLANS (prices live on /pricing/ only) */}
       <section id="packages" className="pp-sec snap">
         <div className="pp-in">
           <h2 className="pp-h2 rv text-center pp-w">
-            {unitLabel(SLOT_COUNT)}. <span className="pp-red">{freeSlots(SLOT_COUNT) > 0 ? "The 4th one is free." : "Swap any of them."}</span>
+            What goes into it. <span className="pp-red">You choose the mix.</span>
           </h2>
-          <p className="usp-big rv text-center pp-usp">Every 4th service free.</p>
-          <p className="pp-lead rv pp-w text-center">{SWAP_LINE} Month to month. {PRICE_LINE}.</p>
+          <p className="pp-lead rv pp-w text-center">Moving the work between these is free. Month to month. <a href="/pricing/" className="hl-link">See pricing</a></p>
           <div className="pp-split-plan rv mt-10">
-            <div className="min-w-0 lg:[&>div]:grid-cols-2 xl:[&>div]:grid-cols-2">
-              <OutcomePackages outcome="inbound-engine" />
+            <div className="pp-card min-w-0">
+              <h3 className="pp-h3">What the plan starts with</h3>
+              <ul className="pp-swaplist">
+                {pkg.items.map((it) => (
+                  <li key={it.slot}>
+                    <SlotChip id={it.slot} size="sm" />
+                    <p>{slotById(it.slot).title}.</p>
+                  </li>
+                ))}
+              </ul>
+              <a href="/pricing/" className="hl-link">See the plan and price</a>
             </div>
             <div className="pp-card min-w-0">
-              <h3 className="pp-h3">Services you could swap in</h3>
-              <p className="pp-body">Add them, or swap one in when it makes more sense for you.</p>
+              <h3 className="pp-h3">Services you could add</h3>
+              <p className="pp-body">Move work onto them when it makes more sense for you.</p>
               <ul className="pp-swaplist">
                 {RELATED.map((id) => (
                   <li key={id}>
@@ -166,7 +172,7 @@ export default function InboundEngine() {
                   </li>
                 ))}
               </ul>
-              <a href="/pricing/#builder" className="hl-link">Build your own from services</a>
+              <a href="/pricing/" className="hl-link">Build your own plan</a>
             </div>
           </div>
         </div>

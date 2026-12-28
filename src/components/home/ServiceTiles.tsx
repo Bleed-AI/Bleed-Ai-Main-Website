@@ -120,7 +120,7 @@ export default function ServiceTiles() {
         </div>
         <TileDots count={TILES.length} target="home-tiles" />
         <p className="rv mt-10 text-center text-[16px] text-[#5B5B66]">
-          {SLOTS.length} services. Pick 4, pay for 3.<span className="ph-full"> Swap any month.</span>{" "}
+          {SLOTS.length} services. One monthly plan.<span className="ph-full"> Move the work any month.</span>{" "}
           <a href="/services/" className="hl-link font-semibold text-[#0E0E10]">
             See every service
           </a>

@@ -1,8 +1,10 @@
+import model from "@/components/plan-builder/model.json";
+
 /** What we offer, in one place. A price is printed on /pricing/ and nowhere else on the site. */
 export const OBJECTIVE = "Be the name buyers and AI assistants bring up.";
 
 /** /pricing/ only. */
-export const PLAN_FROM = 2500;
+export const PLAN_FROM: number = model.base;
 
 /** The free door: one finished piece of work, no card. */
 export const FREE_BUILD = {

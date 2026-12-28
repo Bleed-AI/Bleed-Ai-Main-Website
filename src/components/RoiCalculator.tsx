@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { OUTBOUND_SPECIALIST, priceFor } from "@/lib/slots";
+import { areaOf, tools, total } from "@/components/plan-builder/math";
 
-// Cost follows volume via the live prices in slots.ts (never a slider the prospect can drag down).
-// One email campaign service reaches about 750 buyers a month (2 emails each). Up to 8 services we price
-// them as services; above that the Outbound Specialist level that covers the volume (Taha 2026-10-30).
-function planFor(leads: number): { key: string; price: number } {
-  const services = Math.max(2, Math.ceil(leads / 750));
-  if (services <= 8) return { key: "services", price: priceFor(services) };
-  const level = leads * 2 <= 12000 ? OUTBOUND_SPECIALIST.monthly[1] : OUTBOUND_SPECIALIST.monthly[2];
-  return { key: level.id, price: level.price };
+// Cost follows volume through the same price model the pricing page uses (plan-builder/model.json):
+// each lead gets about two emails, so take the first email level that covers leads x 2, plus outside tools.
+function planFor(leads: number): { price: number } {
+  const levels = areaOf("email").levels;
+  const hit = levels.findIndex((l) => l.n >= leads * 2);
+  const plan = { email: hit > 0 ? hit : levels.length - 1 };
+  return { price: total(plan) + tools(plan).monthly };
 }
 
 const money = (n: number): string =>
@@ -143,7 +142,7 @@ export default function RoiCalculator() {
 
       <div className="cta-row">
         <a className="hl-btn" href="/free-build/">Get your first build free →</a>
-        <a className="hl-link" href="/outbound/">See the outbound plans</a>
+        <a className="hl-link" href="/pricing/">See pricing</a>
       </div>
 
       <div className="disc">

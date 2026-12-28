@@ -109,8 +109,8 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
                             <span className={`text-[12.5px] leading-snug ${light ? "text-[#5B5B66]" : "text-[#9099b8]"}`}>{o.summary}</span>
                           </a>
                         ))}
-                        <a href="/pricing/#builder" className={`mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t ${light ? "border-[#ECECEF] hover:bg-[#F6F6F8]" : "border-white/5 hover:bg-white/[0.04]"}`}>
-                          <span className={`text-[13px] font-semibold ${light ? "text-[#C4161C]" : "text-[#ff6b67]"}`}>Build your own from services</span>
+                        <a href="/pricing/" className={`mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t ${light ? "border-[#ECECEF] hover:bg-[#F6F6F8]" : "border-white/5 hover:bg-white/[0.04]"}`}>
+                          <span className={`text-[13px] font-semibold ${light ? "text-[#C4161C]" : "text-[#ff6b67]"}`}>Build your own plan</span>
                           <span className={light ? "text-[#C4161C]" : "text-[#ff6b67]"}>&rarr;</span>
                         </a>
                       </div>
@@ -187,7 +187,7 @@ export default function Navigation({ light = false }: { light?: boolean } = {}) 
                 <div className={`my-4 h-px ${light ? "bg-[#ECECEF]" : "bg-white/5"}`} />
                 {[
                   ["/pricing/", "Pricing"],
-                  ["/pricing/#builder", "Build your own from services"],
+                  ["/pricing/", "Build your own plan"],
                   ["/#results-section", "Results"],
                 ].map(([href, label]) => (
                   <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className={`px-3 py-3 text-[16px] font-semibold ${light ? "text-[#0E0E10] hover:text-[#C4161C]" : "text-white hover:text-[#ff6b67]"}`}>

@@ -5,17 +5,12 @@ import {
   HYBRID_PACKAGE,
   OUTCOMES,
   PACKAGES,
-  SLOT_PRICE,
   SLOTS,
   THEMES,
   TRIAL,
   customiseHref,
-  itemsSlotCount,
-  money,
-  priceFor,
   slotById,
   type PackageItem,
-  unitLabel,
   type Slot,
 } from "@/lib/slots";
 import ServiceSample from "./ServiceSample";
@@ -26,20 +21,11 @@ import "./slot-paper.css";
 // The outbound pages button while outbound is waitlist only (rulings #32 and #38), as on /outbound.
 const OUTBOUND_LIST = "Join the outbound list";
 
-function passThroughText(s: Slot): string | null {
-  const p = s.passThrough;
-  if (!p) return null;
-  return p.unit === "month" ? `${money(p.amount)} a month` : `${money(p.amount)} a target`;
-}
-
-/** "LinkedIn posts from BleedAI: $495 a month, month to month." No verb, so plural names read right.
- *  Sticker price only (no trial, no free service). */
+/** "LinkedIn posts from BleedAI: part of one monthly plan, month to month." No verb, so plural names read right.
+ *  No price: a price is printed on /pricing/ and nowhere else. */
 export function servicePriceSentence(s: Slot): string {
-  const price = money(SLOT_PRICE * s.weight);
-  const pass = passThroughText(s);
-  const extra = pass ? `, plus ${pass} passed through at cost` : "";
   const soon = s.status === "soon" ? " (coming soon)" : "";
-  return `${s.name} from BleedAI${soon}: ${price} a month${extra}, month to month.`;
+  return `${s.name} from BleedAI${soon}: part of one monthly plan, month to month.`;
 }
 
 function stripPro(t: string): string {
@@ -78,7 +64,6 @@ function Arrow() {
 }
 
 function PlanCard({ p, sid }: { p: PkgRef; sid: string }) {
-  const n = itemsSlotCount(p.items);
   return (
     <div className="sp-card flex flex-col">
       {p.outcomeName && p.outcomeHref ? (
@@ -99,11 +84,7 @@ function PlanCard({ p, sid }: { p: PkgRef; sid: string }) {
           );
         })}
       </div>
-      <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-        <span className="text-[14px] text-[color:var(--ink)]">
-          <span className="text-[20px] font-semibold">{money(priceFor(n))}</span>
-          <span className="text-[color:var(--sub)]"> a month, {unitLabel(n)}</span>
-        </span>
+      <div className="mt-auto flex items-center justify-end gap-3 pt-5">
         <a href={customiseHref(p.id)} className="sp-link" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", whiteSpace: "nowrap" }}>Customise &rarr;</a>
       </div>
     </div>
@@ -118,8 +99,7 @@ export default function SlotPage({ id }: { id: string }) {
   const siblings = SLOTS.filter((x) => x.theme === s.theme && x.id !== s.id && x.id !== parent?.id && !children.some((c) => c.id === x.id));
   const pkgs = packagesWith(s.id);
   const soon = s.status === "soon";
-  const pass = passThroughText(s);
-  const addHref = `/pricing/?slots=${s.id}:1#builder`;
+  const addHref = "/pricing/";
   // Outbound is waitlist only until its live switch is on (rulings #32 and #38): no free weeks promised on its pages.
   const waitlist = s.theme === "outbound";
   const trialHref = waitlist ? `${TRIAL.href}?outcome=outbound` : soon ? TRIAL.href : `${TRIAL.href}?services=${s.id}:1`;
@@ -131,13 +111,13 @@ export default function SlotPage({ id }: { id: string }) {
   const faqs: Faq[] = [
     { q: "What do I get every month?", a: s.monthly },
     { q: "Do I approve the work?", a: "Yep. Our AI agents do most of the production, and you approve every piece before it goes out." },
-    { q: "Can I swap it later?", a: "Yep. Swap it for any other service next month. Same team, same bill." },
+    { q: "Can I swap it later?", a: "Yep. Tell us what matters now and we move the work there next month, at the same price." },
     { q: "Is there a contract?", a: "Nope. Month to month, cancel whenever." },
     waitlist
       ? { q: "When does outbound open?", a: "In small groups. Join the list and we tell you when your inboxes are ready." }
       : soon
         ? { q: "Why does it say Soon?", a: "We are still finishing it, so you cannot run it yet. Start with a live service today, and ask about this one on your call." }
-        : { q: "What is the free first build?", a: "One finished piece of work, free, for B2B companies that already sell. If the service works for you, keep it at the founding price. If it doesn't, swap it for another." },
+        : { q: "What is the free first build?", a: "One finished piece of work, free, for B2B companies that already sell. If it is useful, you pick a plan." },
   ];
 
   return (
@@ -161,7 +141,7 @@ export default function SlotPage({ id }: { id: string }) {
                 <Arrow />
               </a>
               {!soon && <a href={addHref} className="sp-link inline-flex min-h-[44px] items-center">Add it to your plan</a>}
-              {soon && <a href="/pricing/#builder" className="sp-link inline-flex min-h-[44px] items-center">See the live services</a>}
+              {soon && <a href="/services/" className="sp-link inline-flex min-h-[44px] items-center">See the live services</a>}
             </div>
             <p className="sp-small mt-4">{priceSentence}</p>
           </div>
@@ -185,7 +165,7 @@ export default function SlotPage({ id }: { id: string }) {
                 "Run end to end by our team",
                 "You approve the work before it goes out",
                 "A short report every month on what it produced",
-                "Swap it for any other service next month",
+                "Move the work elsewhere next month if you want",
               ].map((x) => (
                 <li key={x}>
                   <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden>
@@ -197,11 +177,11 @@ export default function SlotPage({ id }: { id: string }) {
             </ul>
           </Reveal>
           <Reveal delay={100} className="min-w-0">
-            {(s.pro || s.volume || pass) && (
+            {(s.pro || s.volume) && (
               <div className="grid gap-4">
                 {s.pro && (
                   <div className="sp-paper">
-                    <div className="mb-1 text-[15px] font-semibold text-[color:var(--ink)]">Pro <span className="sp-red">+1 service</span></div>
+                    <div className="mb-1 text-[15px] font-semibold text-[color:var(--ink)]">Pro <span className="sp-red">more work</span></div>
                     <p className="text-[15px] leading-snug text-[color:var(--ink)]">{stripPro(s.pro)}</p>
                   </div>
                 )}
@@ -211,17 +191,9 @@ export default function SlotPage({ id }: { id: string }) {
                     <p className="text-[15px] leading-snug text-[color:var(--ink)]">{s.volume}</p>
                   </div>
                 )}
-                {pass && s.passThrough && (
-                  <div className="sp-paper">
-                    <div className="mb-1 text-[15px] font-semibold text-[color:var(--ink)]">Passed through at cost</div>
-                    <p className="text-[15px] leading-snug text-[color:var(--ink)]">
-                      {s.passThrough.label.replace(/, at cost$/i, "")}: {pass}
-                    </p>
-                  </div>
-                )}
               </div>
             )}
-            <div className={(s.pro || s.volume || pass) ? "mt-6" : ""}>
+            <div className={(s.pro || s.volume) ? "mt-6" : ""}>
               <div className="sp-small mb-2">{parent || children.length > 0 ? "Works with" : `More in ${theme.name}`}</div>
               <div className="flex flex-wrap gap-2">
                 {parent && <PaperChip id={parent.id} />}
@@ -234,7 +206,7 @@ export default function SlotPage({ id }: { id: string }) {
         </div>
       </section>
 
-      {/* All-in-one line + the every 4th service free gift, big */}
+      {/* All-in-one line + moving the work, big */}
       <section className="sp-sec">
         <GiftCard />
       </section>
@@ -280,7 +252,7 @@ export default function SlotPage({ id }: { id: string }) {
           <p className="sp-sub mx-auto mt-4 max-w-xl">
             {waitlist
               ? "Join the list and we tell you when your inboxes are ready."
-              : `Your first build is free. If the service works for you, keep it at the founding price. If it doesn't, swap it for another.`}
+              : "Your first build is free. If it is useful, you pick a plan."}
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4">
             <a href={trialHref} className="hl-btn group">
