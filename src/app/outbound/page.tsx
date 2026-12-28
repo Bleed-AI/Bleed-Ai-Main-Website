@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: "Who handles the replies?",
-    a: "We do. Every reply is answered in minutes, in your voice, and a person checks what goes out until you trust it. When a buyer is interested, you get the conversation and the meeting.",
+    a: "We do. Every reply is answered in minutes, in your voice, and you choose whether replies wait for your yes or go out on their own. When a buyer is interested, you get the conversation and the meeting.",
   },
   {
     q: "How fast is the first send?",
@@ -38,11 +38,11 @@ const faqs = [
   },
   {
     q: "What if a market does not bite?",
-    a: "We swap the service. A new market, a new angle, or a different service altogether, like LinkedIn posts or articles, from the start of the next month. No new contract, no starting over.",
+    a: "We move the work. A new market, a new angle, or a different service altogether, like LinkedIn posts or articles, from the start of the next month. No new contract, no starting over.",
   },
   {
     q: "Is there a contract?",
-    a: "No. It is month to month on a card subscription. Add, drop or swap services at the start of any month.",
+    a: "No. It is month to month on a card subscription. Move the work at the start of any month, at the same price.",
   },
 ];
 

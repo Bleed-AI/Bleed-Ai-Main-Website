@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 
 export const metadata: Metadata = buildMeta({
   title: "Every service",
-  description: "Every marketing service BleedAI runs, grouped by LinkedIn, website and AI search, and outbound. Each one is a full service on its own. Pick your services. Swap any service, any month, to what's working.",
+  description: "Every marketing service BleedAI runs, grouped by LinkedIn, website and AI search, and outbound. Each one is a full service on its own. Pick what you want most. Move the work to what's working, any month, at the same price.",
   path: "/services",
   noindex: false,
 });

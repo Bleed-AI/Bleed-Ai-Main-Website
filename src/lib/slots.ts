@@ -21,7 +21,7 @@ export const FREE_EVERY = 4;
 export const PROCESSING_FEE_PCT = 5;
 
 export const PRICE_LINE = "Founding price, locked while you stay";
-export const SWAP_LINE = "Pick your services. Swap any service, any month, to what's working.";
+export const SWAP_LINE = "Pick what you want most. Move the work to what's working, any month, at the same price.";
 
 /** Public word for one unit. */
 export const UNIT = "service";
@@ -202,12 +202,12 @@ export const SLOTS: Slot[] = [
     theme: "website",
     name: "Get cited",
     title: "Get named on the sites AI reads",
-    monthly: "Outreach to the lists, roundups and publications AI assistants quote, up to about 40 outlets a month",
+    monthly: "Outreach to the lists, roundups and publications AI assistants quote, up to 40 sites a month",
     tooltip: "AI recommends the companies other sites mention. We get you onto the pages it reads.",
     weight: 1,
     status: "live",
-    months: {1: "The pages AI cites for your category and who writes them; pitches approved by you and sent to about 40 outlets.",2: "Follow-ups and new outlets; replies handled; any listing that asks for money is put to you first.",3: "Placements won so far, what each one cost, and the next list. No number of placements is promised."},
-    pro: "Pro: about 80 outlets a month",
+    months: {1: "The pages AI cites for your category and who writes them; pitches approved by you and sent to up to 40 sites.",2: "Follow-ups and new outlets; replies handled; any listing that asks for money is put to you first.",3: "Placements won so far, what each one cost, and the next list. No number of placements is promised."},
+    pro: "Pro: up to 60 sites a month",
   },
   {
     id: "lead-magnet-app",
@@ -240,12 +240,12 @@ export const SLOTS: Slot[] = [
     theme: "outbound",
     name: "Email campaign",
     title: "Put your offer in front of a new market",
-    monthly: "One targeted campaign: 1,500 emails a month to about 750 buyers you pick, 2 emails each, every reply handled and followed up",
+    monthly: "One targeted campaign: 2,000 emails a month to about 1,000 buyers you pick, 2 emails each, every reply handled and followed up",
     tooltip: "We pick the buyers, write the emails with you, send them and handle every reply. You get the conversations.",
     weight: 1,
     status: "live",
-    months: {1: "Your buyer and offer agreed; the list built and approved by you; the emails approved by you; sending set up (new inboxes warm up about 2 weeks first); the first emails out and every reply handled.",2: "1,500 emails; the angle that got replies kept, the weak one replaced; replies and follow-ups handled.",3: "1,500 emails; a new segment or angle tested beside the winner; calls booked counted against what was sent."},
-    volume: "Each 1,500 more emails is one more service",
+    months: {1: "Your buyer and offer agreed; the list built and approved by you; the emails approved by you; sending set up (new inboxes warm up about 2 weeks first); the first emails out and every reply handled.",2: "2,000 emails; the angle that got replies kept, the weak one replaced; replies and follow-ups handled.",3: "2,000 emails; a new segment or angle tested beside the winner; calls booked counted against what was sent."},
+    volume: "You can raise it any month, up to 60,000 emails",
   },
   {
     id: "buyer-list",
@@ -264,7 +264,7 @@ export const SLOTS: Slot[] = [
     theme: "outbound",
     name: "LinkedIn outreach",
     title: "Start conversations on LinkedIn",
-    monthly: "Outreach to 500 to 800 target contacts a month from your LinkedIn",
+    monthly: "Up to 600 connection requests a month to the buyers you pick, from your LinkedIn",
     tooltip: "Connection requests and messages to the buyers you pick, written for each one, with replies handed to you.",
     weight: 1,
     status: "live",

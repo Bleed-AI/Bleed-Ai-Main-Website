@@ -191,3 +191,6 @@ a.pp-sheet { display: block; color: inherit; text-decoration: none; transition: 
 
 /* questions on their own sheet */
 .hm-faq { padding: 6px clamp(18px, 3vw, 36px) 10px; } .hm-faq .pp-faq { border: 0; } .hm-faq .pp-faq > details:first-child { border-top: 0; } .hm-faq .pp-faq > details:last-child { border-bottom: 0; }
+
+/* phone: the menu brings its own spacer, so the frame must not add its height again (28 Dec: 136px gap above the pricing headline) */
+@media (max-width: 768px) { .bai-jakarta.pp > .bai { padding-top: 0; } }

@@ -42,7 +42,7 @@ export default function PassSystemPage() {
         {/* This page describes the retired pass model; outbound now lives at /outbound/ (2026-10-30). */}
         <div className="px-5 pt-20 sm:px-8 sm:pt-[88px]">
           <a href="/outbound/" className="ps-banner mx-auto flex max-w-3xl flex-col items-start gap-1 px-5 py-3.5 text-[15px] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <span>Our outbound service has a new home, with packages you can pick and swap.</span>
+            <span>Our outbound service has a new home, with a plan you can change any month.</span>
             <span className="flex-shrink-0 font-semibold ps-banner-go">See Outbound &rarr;</span>
           </a>
         </div>

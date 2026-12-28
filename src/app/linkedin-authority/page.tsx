@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: "What if LinkedIn is not working for us?",
-    a: "Then we swap it. Each service is a full service on its own, and any of them can change at the start of a month, to articles, AI search or outbound, without a new contract.",
+    a: "Then we move the work. At the start of any month it can go to articles, AI search or outbound instead, at the same price and without a new contract.",
   },
 ];
 

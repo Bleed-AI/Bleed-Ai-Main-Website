@@ -99,7 +99,7 @@ reg('mD',function(el){
    var tick=function(t){if(!run)return;var p=clamp((t-t0)/3400,0,1);$('#dClk',el).textContent=clk(7*p);if(p<1)requestAnimationFrame(tick)};
    if(!fast)requestAnimationFrame(tick);
    return ty($('#dTxt',el),txt,26).then(function(){run=false;$('#dClk',el).textContent='7:00'})})
- .then(function(){$('#dDraft',el).innerHTML='Reply checked by a person, then sent';$('#dChk',el).textContent='minutes to answer · checked by a person'});
+ .then(function(){$('#dDraft',el).innerHTML='Reply written in your voice, then sent';$('#dChk',el).textContent='minutes to answer · in your voice'});
 });
 
 /* E: calendar */

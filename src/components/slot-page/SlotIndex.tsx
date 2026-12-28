@@ -33,10 +33,10 @@ export default function SlotIndex() {
         <div className="sp-in mx-auto max-w-4xl text-center">
           <div className="sp-label">Every service</div>
           <h1 className="sp-h1">
-            Pick your services. <span className="sp-em">Swap any of them,</span> any month.
+            Pick your services. <span className="sp-em">Move the work</span> any month.
           </h1>
           <p className="sp-sub mx-auto mt-5 max-w-2xl">
-            Each service is a full service on its own, with a fixed amount of work every month. Swap any of them next month if it isn't pulling its weight.
+            Each service is a full service on its own, with a fixed amount of work every month. If one isn't pulling its weight, we move that work to another next month, at the same price.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <span className="sp-tag">One monthly plan</span>

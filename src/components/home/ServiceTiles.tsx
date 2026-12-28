@@ -46,7 +46,7 @@ const TILES: { kind: "outbound" | "linkedin" | "articles" | "aisearch" | "video"
     kind: "outbound", name: "Outbound email",
     img: "/images/home/tile-outbound.webp",
     alt: "A real campaign dashboard from a client campaign",
-    line: "1,500 emails to about 750 buyers a month, every reply handled.", short: "1,500 emails to about 750 buyers a month.",
+    line: "2,000 emails to about 1,000 buyers a month, every reply handled.", short: "2,000 emails to about 1,000 buyers a month.",
     href: slotHref("email-campaign"),
     mark: { kind: "circle", l: 42, t: 30, w: 30, h: 22 },
     rot: -0.8,
