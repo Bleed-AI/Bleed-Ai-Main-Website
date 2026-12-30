@@ -47,8 +47,9 @@ export default function AskAgain({ head, you }: { head: ReactNode; you: ReactNod
   useEffect(() => {
     const el = root.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setRest(false); setI(0); // motion allowed: open on the first answer, not on the count
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) { started.current = true; window.setTimeout(() => { if (taken.current) return; setPlaying(true); setRest(false); setI(0); }, 2300); }
+      if (e.isIntersecting && !started.current) { started.current = true; window.setTimeout(() => { if (!taken.current) setPlaying(true); }, 1500); }
       setSeenNow(e.isIntersecting);
     }, { threshold: 0.3 });
     io.observe(el);
@@ -68,6 +69,8 @@ export default function AskAgain({ head, you }: { head: ReactNode; you: ReactNod
     setSaid(`Answer ${k + 1} of ${ALL}, ${WHO[a.e][0]}, ${day(a.day)}. Named: ${a.names.map((x) => data.questions[a.q].names[x].n).join(", ")}.`);
   };
   const take = (k: number, quick?: boolean) => { started.current = taken.current = true; setPlaying(false); go(k, quick); speak(k); };
+  // On a phone the choices sit under the names: bring the new question back into view.
+  const toTop = () => { const t = root.current?.querySelector(".av-top"); if (t && t.getBoundingClientRect().top < 60) t.scrollIntoView({ block: "start" }); };
   const again = () => {
     started.current = taken.current = true;
     if (!rest && n === PER) { setPlaying(false); setRest(true); setSaid(`${VERDICT[q]} ${Q.names.length} names in 12 answers, ${Q.once} of them once.`); return; }
@@ -85,7 +88,7 @@ export default function AskAgain({ head, you }: { head: ReactNode; you: ReactNod
   const soFar = new Set(seen.flatMap((a) => a.names)).size;
   const lists = new Set(seen.map((a) => a.names.join())).size;
   const onceNow = ask.names.filter((x) => Q.names[x].c === 1).length;
-  const label = rest ? (q === 3 ? "Start again" : "Ask another question") : n === PER ? "Count them up" : "Ask again";
+  const label = rest ? (q === 3 ? "Start again" : "Next question") : n === PER ? "Count them up" : "Ask again";
 
   return (
     <div ref={root} className="av-board" data-rest={rest} data-gap={gap}>
@@ -109,7 +112,6 @@ export default function AskAgain({ head, you }: { head: ReactNode; you: ReactNod
             </>
           )}
         </p>
-        {q > 1 && <p className="av-msp">An MSP is an outside IT company.</p>}
       </div>
 
       <div className="av-stagein">
@@ -154,7 +156,7 @@ export default function AskAgain({ head, you }: { head: ReactNode; you: ReactNod
         <input type="range" min={1} max={ALL} value={i + 1} aria-label="Go to an answer" aria-valuetext={`Answer ${i + 1} of ${ALL}, ${WHO[ask.e][0]}`} onChange={(e) => take(Number(e.target.value) - 1, true)} />
         <div className="av-groups">
           {SHORT.map((s, k) => (
-            <button key={s} type="button" aria-pressed={k === q} onClick={() => take(k * PER)}>{s}</button>
+            <button key={s} type="button" aria-pressed={k === q} onClick={() => { take(k * PER); toTop(); }}>{s}</button>
           ))}
         </div>
       </div>
