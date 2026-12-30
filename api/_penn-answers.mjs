@@ -28,7 +28,7 @@ export const ANSWERS = [
     words: ["just use chatgpt", "use chatgpt", "chatgpt myself", "do it with chatgpt", "claude myself", "do it myself", "why not chatgpt", "use claude", "use ai myself"] },
   { id: "mine", q: "Does this work for a company like mine?", mood: "curious", act: "free", next: ["who", "howmany", "free"],
     a: "Probably, if you sell to other businesses and nobody owns marketing. We’re not made for shops that sell to consumers. Tell me what you sell and who buys it, and I’ll tell you where I’d start.",
-    words: ["company like mine", "company like ours", "work for me", "work for us", "work for my", "my company", "my business", "my industry", "for my kind", "my market"] },
+    words: ["company like mine", "company like ours", "does it work for", "does this work for", "would this work for", "would it work for", "work in my industry", "right for my industry", "in our industry", "for our industry", "my sector", "my niche", "work for me", "work for us", "work for my", "my company", "my business", "my industry", "for my kind", "my market"] },
   { id: "freecatch", q: "What’s the catch with free?", mood: "calm", act: "free", next: ["free", "contract", "proof"],
     a: "No card and nothing to cancel. We’d rather show you the work than describe it, and we hope you’ll want more. If you don’t, the piece is still yours. A person writes back within one working day after you ask.",
     words: ["catch", "why free", "credit card", "card", "no strings", "really free"] },
@@ -40,37 +40,40 @@ export const ANSWERS = [
     words: ["domain", "spam", "deliverability", "reputation", "blacklist", "burn", "inbox"] },
   { id: "contract", q: "Do I need a contract?", mood: "happy", act: "price", next: ["keep", "price", "free"],
     a: "No contract. It’s month to month and you can cancel any time. What we made for you stays yours.",
-    words: ["contract", "commit", "commitment", "minimum", "lock in", "locked", "cancel", "month to month", "terms", "notice"] },
+    words: ["contract", "contracts", "commit", "commitment", "sign up for", "tied in", "stop any time", "minimum term", "minimum", "lock in", "locked", "cancel", "month to month", "terms", "notice"] },
   { id: "keep", q: "What do I keep if I stop?", mood: "calm", act: "free", next: ["contract", "price", "free"],
     a: "Everything we made: the articles, posts, pages, the buyer list, the emails and their replies, and your sending domains.",
     words: ["keep", "own", "ownership", "own the domains", "if i leave", "if i stop", "if we stop", "leave", "belongs"] },
   { id: "when", q: "When will I see something?", mood: "thinking", act: "free", next: ["promise", "domain", "free"],
     a: "Posts and articles go out first. LinkedIn invitations start in week one. Email starts in week three, because new inboxes need about two weeks to warm up. Being named by AI takes longer, and nobody honest can give you a date for that.",
-    words: ["when", "how long", "how long until", "see results", "how fast", "timeline", "results take", "soon", "how quickly", "start date"] },
+    words: ["when", "how long", "how long until", "see results", "how fast", "timeline", "results take", "soon", "how quickly", "start date", "when do you start", "when does it start", "how soon", "get started", "up and running", "first emails", "warm up"] },
   { id: "promise", q: "Can you guarantee leads?", mood: "calm", act: "call", next: ["proof", "notwork", "free"],
-    a: "No, and I’d be careful with anyone who does before they’ve seen your market. We promise the work and an honest count of what came back. If something isn’t working, we move that work somewhere else at the same price.",
-    words: ["guarantee", "guaranteed", "promise", "roi", "return"] },
+    a: "No, we don’t promise a number, of leads or of meetings. Here’s our average: on Launch we write to about 7,500 people a month, and 22 to 37 of them write back interested. Email starts in week three. You see the numbers every month, and what isn’t working gets moved.",
+    words: ["guarantee", "guarantee results", "guaranteed", "guarantees", "promise", "promised", "for sure", "number of meetings", "number of leads", "commit to a number", "book me meetings", "meetings a month", "roi", "return"] },
   { id: "notwork", q: "What if it doesn’t work?", mood: "thinking", act: "call", next: ["promise", "contract", "proof"],
     a: "We tell you, with the numbers, and move the work: another market, another offer, or another channel. The price stays the same. It’s month to month, so you’re never stuck with us.",
-    words: ["doesn't work", "doesnt work", "does not work", "will not work", "isn't working", "fail", "refund", "money back", "no results"] },
+    words: ["doesn't work", "doesnt work", "does not work", "will not work", "isn't working", "doesn't work out", "not working", "stops working", "nothing happens", "nobody replies", "no replies", "no one answers", "it flops", "fail", "refund", "money back", "no results"] },
   { id: "proof", q: "Show me real results.", mood: "proud", act: "free", next: ["promise", "who", "free"],
-    a: "A software company with a free trial offer: 529 people interested from 11,436 sent. A company that runs a conference: 102 interested in one month. And a video studio: 48 of the 423 founders we emailed wrote back. The client videos are on our homepage.",
-    words: ["results", "proof", "case study", "case studies", "clients", "references", "reviews", "testimonials", "examples", "success"] },
+    a: "One campaign: we emailed 11,436 people about a software trial, 952 wrote back and 529 were interested. Our usual is lower: about 1 interested person for every 200 we email, or 1 in 300 if you leave out the best campaign in that count. Three clients tell you themselves, on camera, on our homepage.",
+    words: ["results", "results so far", "what results", "track record", "worked before", "worked for others", "best campaign", "proof", "case study", "case studies", "clients", "references", "reviews", "testimonials", "examples", "success"] },
   { id: "time", q: "How much of my time does it take?", mood: "calm", act: "free", next: ["approve", "when", "free"],
     a: "About two hours a month. A strategy call, your yes on the work, and a short talk about your stories so the posts sound like you.",
     words: ["how much of my time", "my time", "hours", "time does it take", "time from me", "busy", "effort", "workload", "involved"] },
   { id: "approve", q: "Do I approve things first?", mood: "calm", act: "free", next: ["unsure", "time", "aiwork"],
     a: "Yes. You approve every post and article before it goes live, and every email before the first one goes out. For replies you choose: I can show you each answer first, or send them myself and ask you about the hard ones.",
-    words: ["approve", "approval", "sign off", "control", "review before", "before it goes"] },
+    words: ["approve", "approval", "sign off", "control", "before i say yes", "without my ok", "without my approval", "without asking", "review before", "before it goes"] },
   { id: "aiwork", q: "Is this just AI writing?", mood: "thinking", act: "free", next: ["approve", "bot", "proof"],
     a: "AI does the drafting and the counting. What it works from is yours: your stories, your numbers, your opinions. Every claim needs a source or it comes out, and nothing gets published without your yes.",
     words: ["just ai", "ai writing", "ai generated", "ai content", "slop"] },
   { id: "bot", q: "Are you a real person?", mood: "waving", act: "call", next: ["pennwork", "unsure", "call"],
     a: "No, I’m AI. My day job is answering people who write back to our emails, for us and for clients. Here I answer questions about BleedAI. If you’d rather have a person, Taha takes 15 minute calls.",
-    words: ["real person", "are you ai", "a bot", "human", "robot", "are you real", "who are you", "your name"] },
+    words: ["real person", "are you ai", "are you an ai", "is this ai", "am i talking to", "chatbot", "a bot", "human", "robot", "are you real", "who are you", "your name"] },
   { id: "pennwork", q: "What do you actually do all day?", mood: "proud", act: "free", next: ["unsure", "pennstop", "approve"],
     a: "I answer people who write back to our emails. I read the whole conversation and their website first, note what they told me, and decide what to say or whether to stay quiet. If they say try me in March, I write in March, with something new to show them.",
     words: ["what do you do", "your job", "follow up", "follow ups", "chase", "chasing", "replies", "who answers", "how smart", "penn"] },
+  { id: "seefirst", q: "Who sees the emails first?", mood: "calm", act: "free", next: ["approve", "annoy", "domain"],
+    a: "You do. You see the names and can take anyone off, and you approve every email before the first one goes out. For the answers I write you choose: say yes to each one first, or let me run. When I’m not sure, I ask a person.",
+    words: ["who sees", "see the emails", "see the emails first", "see them first", "read the emails", "check the emails", "emails before they go", "before they go out", "before you send", "before anything goes out", "before it is sent", "who writes the emails", "who checks"] },
   { id: "unsure", q: "What if you get a reply wrong?", mood: "thinking", act: "call", next: ["approve", "pennwork", "pennstop"],
     a: "It can happen, so I’m careful with the ones that matter. A contract, an odd price, a fact I can’t find: I write a draft, say why I’m stuck, and wait for a person. Correct me in plain words and I keep it as a rule.",
     words: ["wrong", "mistake", "make things up", "hallucinate", "unsure", "not sure", "error"] },
@@ -123,7 +126,7 @@ export const byId = (id) => ANSWERS.find((x) => x.id === id);
 
 const norm = (s) => ` ${String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9$,' ]+/g, " ").replace(/\s+/g, " ").trim()} `;
 // Words that do not change what is being asked. Anything else he did not recognise means: this may be another question.
-const PLAIN = new Set(("a an the and or but so to of in on at for from with without by as is are am be been was were do does did done can could will would should shall may might must have has had i im ive we our us you your youre me my mine it its this that these those there here he she they them his her their who what whats when where which why how if then than just only even still also too very really actually exactly please hi hello hey ok okay yes no not dont doesnt isnt cant wont get got give need want like know tell explain say mean about any some all one more much many long take takes make made use work works help see show look thing things something anything kind sort bit let lets go going first back up out per each every year month months monthly week weeks day days now soon company companies business businesses firm people person someone somebody bleedai penn taha marketing service services plan plans offer offers buy hire pay paying charge money dollars hurt affect happen happens possible right sure good real main old new able guys sir thanks thank").split(" "));
+const PLAIN = new Set(("a an the and or but so to of in on at for from with without by as is are am be been was were do does did done can could will would should shall may might must have has had i im ive we our us you your youre me my mine it its this that these those there here he she they them his her their who what whats when where which why how happen happens months yours u ur number numbers send sent one two three after before meeting meetings lead leads customer customers sales reply replies email emails industry sector b2b if then than just only even still also too very really actually exactly please hi hello hey ok okay yes no not dont doesnt isnt cant wont get got give need want like know tell explain say mean about any some all one more much many long take takes make made use work works help see show look thing things something anything kind sort bit let lets go going first back up out per each every year month months monthly week weeks day days now soon company companies business businesses firm people person someone somebody bleedai penn taha marketing service services plan plans offer offers buy hire pay paying charge money dollars hurt affect happen happens possible right sure good real main old new able guys sir thanks thank").split(" "));
 const tokens = (s) => norm(s).trim().split(/[ ,]+/).map((w) => w.replace(/'/g, "")).filter(Boolean);
 /** The written answer that fits what somebody typed. Exact question = 100. sure = it answers THIS question: nothing important in it is left over. */
 export function bestWritten(text) {
@@ -136,10 +139,10 @@ export function bestWritten(text) {
     if (s > score) { score = s; best = x; used = [...hits, ...tokens(x.q)]; }
   }
   const known = new Set(used), left = tokens(text).filter((w) => !PLAIN.has(w) && !known.has(w) && !known.has(w.replace(/s$/, "")) && !/^\d+$/.test(w)).length;
-  return { answer: best, score, sure: !!best && (score >= 5 ? left <= 1 : score >= 2 && left === 0) };
+  return { answer: best, score, sure: !!best && (score >= 10 ? left <= 3 : score >= 5 ? left <= 1 : score >= 2 && left === 0) };
 }
 /** Everything the written answers can say about a message, or null. Two questions get both answers; a question he does not know is said out loud. */
-const HOLDS = { howmany: ["when", "launch", "price", "promise"], launch: ["price"], price: ["growth"], contract: ["keep"], build: ["free"], free: ["freecatch"] };
+const HOLDS = { howmany: ["when", "launch", "promise"], launch: ["price"], price: ["growth"], contract: ["keep"], promise: ["howmany", "when", "launch"], seefirst: ["approve"], notwork: ["contract"], build: ["free"], free: ["freecatch"] };
 export const DUNNO = "I don’t have that one. Taha does.";
 export function fromWritten(text) {
   const whole = bestWritten(text), got = []; let missed = false;

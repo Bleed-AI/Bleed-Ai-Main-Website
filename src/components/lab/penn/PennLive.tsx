@@ -26,7 +26,7 @@ const HIDE = "penn-away", NAMED = "penn-named";
 export default function PennLive() {
   const [here, setHere] = useState(false), [open, setOpen] = useState(false), [first, setFirst] = useState<string | null>(null), [mood, setMoodS] = useState<Mood>("calm"), [talking, setTalking] = useState(false), [bubble, setBubble] = useState<Bubble | null>(null), [shown, setShown] = useState(false), [greet, setGreet] = useState("");
   const root = useRef<HTMLDivElement>(null), mover = useRef<HTMLDivElement>(null), lift = useRef<HTMLDivElement>(null), shade = useRef<HTMLSpanElement>(null), wrap = useRef<HTMLDivElement>(null), penn = useRef<PennHandle>(null), probe = useRef<HTMLParagraphElement>(null);
-  const s = useRef({ x: 0, y: 0, w: 124, up: false, busyMove: false, home: false, refocus: false, named: false, open: false, mood: "calm" as Mood, key: "", said: new Set<string>(), calm: false, phone: false, px: -1, py: -1, pt: 0, near: false, hot: 0, idle: 0, clicks: [] as number[], away: false, dead: false, dock: false }).current;
+  const s = useRef({ x: 0, y: 0, w: 124, up: false, busyMove: false, home: false, refocus: false, drawn: false, wake: null as null | (() => void), named: false, open: false, mood: "calm" as Mood, key: "", said: new Set<string>(), calm: false, phone: false, px: -1, py: -1, pt: 0, near: false, hot: 0, idle: 0, clicks: [] as number[], away: false, dead: false, dock: false }).current;
 
   const rig = () => penn.current?.rig() ?? null;
   const setMood = useCallback((m: Mood) => { s.mood = m; setMoodS(m); }, [s]);
@@ -87,7 +87,7 @@ export default function PennLive() {
 
   /** The page has come to rest: is there an empty place for him here, or does he stay home? */
   const settle = useCallback(async () => {
-    if (s.busyMove || s.open || s.away || s.dead || !root.current || document.hidden) return;
+    if (!s.drawn || s.busyMove || s.open || s.away || s.dead || !root.current || document.hidden) return; // nothing shows before he is really there
     if (staged()) { if (s.up) { s.busyMove = true; await duck(); s.home = false; s.busyMove = false; } return; }
     const el = partNow(), p = partOf(el), key = p?.key ?? "", part: Part = p?.part ?? { mood: "calm" }, fresh = key !== s.key, all = look(), solid = [...all.busy, ...all.cards], i = inner(), b = bodyBox(); s.key = key;
     if (s.up && !s.dock && !fresh && b.y > 84 && b.y + b.h < innerHeight - 8 && free(b, solid, 1) && !(narrow() && workShowing())) return;
@@ -139,8 +139,9 @@ export default function PennLive() {
     const onName = () => { later(500); clearTimeout(hello); hello = window.setTimeout(() => { if (s.open || s.phone || !s.up || s.busyMove) return; const n = readCompany(); if (!n || s.named) return; if (sayIt(`Hello, ${n}.`, 4200)) { nameOnce(); setMood("happy"); rig()?.push(-3.5); setTimeout(() => { if (s.mood === "happy" && !s.open) setMood("calm"); }, 2600); } }, 1400); };
     s.idle = performance.now(); const doze = window.setInterval(() => { if (s.open || !s.up || s.calm) return; const q = performance.now() - s.idle; if (q > 46000) { if (s.mood !== "sleeping") { setBubble(null); setMood("sleeping"); rig()?.lookAt(null); } } else if (q > 34000) { if (s.mood === "calm") setMood("sleepy"); } }, 1500);
     const ro = new ResizeObserver(() => { if (!s.open) later(500); }); ro.observe(document.body);
-    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onSize); addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerover", onOver, { passive: true }); document.addEventListener("click", onClick); addEventListener("lab-name", onName); later(700);
-    return () => { s.dead = true; document.documentElement.style.overflow = ""; removeEventListener("lab-name", onName); clearTimeout(hello); clearTimeout(rest); clearTimeout(gap); clearInterval(doze); ro.disconnect(); removeEventListener("scroll", onScroll); removeEventListener("resize", onSize); removeEventListener("pointermove", onMove); document.removeEventListener("pointerover", onOver); document.removeEventListener("click", onClick); };
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onSize); addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerover", onOver, { passive: true }); document.addEventListener("click", onClick); addEventListener("lab-name", onName); s.wake = () => later(150); if (s.drawn) later(700);
+    const slow = window.setTimeout(() => { s.drawn = true; later(0); }, 9000); // no 3D here: his picture stands in for him
+    return () => { s.dead = true; s.drawn = false; s.wake = null; clearTimeout(slow); document.documentElement.style.overflow = ""; removeEventListener("lab-name", onName); clearTimeout(hello); clearTimeout(rest); clearTimeout(gap); clearInterval(doze); ro.disconnect(); removeEventListener("scroll", onScroll); removeEventListener("resize", onSize); removeEventListener("pointermove", onMove); document.removeEventListener("pointerover", onOver); document.removeEventListener("click", onClick); };
   }, [here]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (open) { const id = setTimeout(() => void dock(), 40); return () => clearTimeout(id); } }, [open, dock]);
@@ -161,7 +162,7 @@ export default function PennLive() {
         <div ref={wrap} className="plive-w">
         <span className="plive-r" aria-hidden="true" />
         <span ref={shade} className="plive-g" aria-hidden="true" />
-        <div className="plive-c"><div ref={lift} className="plive-u"><PennBody ref={penn} mood={mood} talking={talking} follow={false} alt="" eager /></div></div>
+        <div className="plive-c"><div ref={lift} className="plive-u"><PennBody ref={penn} mood={mood} talking={talking} follow={false} alt="" eager onReady={() => { s.drawn = true; s.wake?.(); }} /></div></div>
         <button type="button" className="plive-b" aria-label={open ? "Penn" : "Ask Penn, BleedAI's AI agent"} tabIndex={shown ? 0 : -1} onClick={press} />
         {!open && <button type="button" className="plive-x" aria-label="Send Penn away" tabIndex={shown ? 0 : -1} onClick={leave}><svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg></button>}
         </div>
