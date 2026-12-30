@@ -18,7 +18,7 @@ let live = true; // false once the function says it is switched off, so nobody w
 async function fetchLive(text: string, past: Msg[]): Promise<{ answer: string; act: Act; mood: Mood } | null> {
   if (!live) return null;
   try {
-    const r = await fetch("/api/penn-chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, history: past.slice(-6).map(({ who, text: t }) => ({ who, text: t })) }), signal: AbortSignal.timeout(15000) });
+    const r = await fetch("/api/penn-chat/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, history: past.slice(-6).map(({ who, text: t }) => ({ who, text: t })) }), signal: AbortSignal.timeout(15000) });
     if (r.status === 404) { live = false; return null; }
     const j = await r.json(); if (!j.ok) { if (j.reason === "off") live = false; return null; }
     return j;

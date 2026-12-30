@@ -14,7 +14,7 @@ let day = '', used = 0;
 export function ours(origin, env = process.env) {
   let host; try { host = new URL(origin).host; } catch { return false; }
   if (host === 'bleedai.com' || host === 'www.bleedai.com') return true;
-  if ([env.VERCEL_URL, env.VERCEL_BRANCH_URL].filter(Boolean).includes(host)) return true;
+  if ([env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL].filter(Boolean).includes(host)) return true;
   return !env.VERCEL && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
 }
 export function allow(ip, now = Date.now(), daily = Number(process.env.PENN_CHAT_DAILY) || 200) {
