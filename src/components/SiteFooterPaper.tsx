@@ -2,6 +2,7 @@ import Image from "next/image";
 import { DEFINING_SENTENCE, FACT_SENTENCE } from "@/lib/brand";
 import { FREE_BUILD, SERVICES } from "@/lib/offer";
 import { TornEdge } from "@/components/paper/Pieces";
+import Logo2 from "@/components/lab/look/Logo2";
 import "@/app/paper.css";
 
 /**
@@ -41,22 +42,22 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
 ];
 
 // `dark` is accepted so older pages keep compiling; there is only the paper footer now.
-export default function SiteFooter({ fact = FACT_SENTENCE }: { dark?: boolean; fact?: string } = {}) {
+export default function SiteFooter({ fact = FACT_SENTENCE, plain = false }: { dark?: boolean; fact?: string; /** the homepage: straight edge, no badge */ plain?: boolean } = {}) {
   return (
     <footer className="pp-foot">
-      <TornEdge tone="paper" seed={9} />
+      {!plain && <TornEdge tone="paper" seed={9} />}
       <div className="pp-in pb-8 pt-14 lg:pb-10 lg:pt-[76px]">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
           <div>
             <a href="/" aria-label="BleedAI, home" className="inline-block">
-              <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={140} height={48} className="h-10 w-auto" />
+              <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={140} height={48} className="look1-only h-10 w-auto" /><Logo2 h={32} />
             </a>
             <p className="mt-5 text-[15px] leading-[1.6] text-[#45423B]">{DEFINING_SENTENCE}</p>
             <p className="mt-2 text-[15px] leading-[1.6] text-[#6A6558]">{fact}</p>
-            <a href="https://aiagencyradar.com/agency/bleedai/" target="_blank" rel="noopener" className="mt-7 inline-block">
+            {!plain && <a href="https://aiagencyradar.com/agency/bleedai/" target="_blank" rel="noopener" className="mt-7 inline-block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/ai-agency-radar-badge-light.svg" alt="Ranked AI Sales Agencies on AI Agency Radar 2026" width={340} height={102} className="h-auto w-[250px]" loading="lazy" />
-            </a>
+            </a>}
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
             {COLS.map((c) => (
