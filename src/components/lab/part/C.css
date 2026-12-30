@@ -1,0 +1,18 @@
+/* A wall calendar at real size. Ours in ink, yours on red. */
+.partC-top { display:flex; justify-content:space-between; align-items:flex-end; gap:24px 48px; margin-bottom:56px; }
+.partC-switch { display:flex; background:#F1EDE4; border-radius:10px; padding:4px; flex:none; } .partC-switch button { min-height:46px; padding:0 20px; border-radius:7px; font-size:16px; font-weight:600; color:#5B5B66; transition:background .2s var(--k-swap),color .2s var(--k-swap); white-space:nowrap; } .partC-switch button[aria-pressed=true] { background:#fff; color:#17171A; box-shadow:0 1px 2px rgba(20,16,10,.16); }
+.partC-cal { background:var(--k-paper); padding:36px 40px 40px; }
+.partC-month { display:flex; justify-content:space-between; align-items:baseline; gap:20px; } .partC-month b { font-weight:500; font-size:44px; line-height:1; letter-spacing:-.04em; } .partC-month span { font-size:14px; line-height:20px; color:#5B5B66; }
+.partC-week, .partC-days { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); } .partC-week { margin-top:28px; } .partC-week li { font-size:15px; font-weight:600; padding:0 16px 10px; }
+.partC-days { gap:1px; background:#D8D1C1; border:1px solid #D8D1C1; }
+.partC-days li { background:#fff; min-height:172px; padding:14px 16px 16px; display:flex; flex-direction:column; font-size:16px; line-height:22px; letter-spacing:-.008em; }
+.partC-days li b { font-weight:500; font-size:15px; line-height:20px; color:#5B5B66; font-variant-numeric:tabular-nums; } .partC-days li p { margin-top:8px; transition:opacity .28s var(--k-swap); text-wrap:pretty; }
+.partC-days li { position:relative; padding-bottom:0; }
+.partC-days li > span { margin:auto -17px 0; background:var(--k-red); color:#fff; padding:0 16px; height:44px; display:flex; align-items:center; justify-content:space-between; font-size:15px; line-height:20px; } .partC-days li > span.is-30 { height:88px; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; } .partC-days li > span b { color:#fff; font-weight:600; font-size:16px; letter-spacing:-.012em; }
+.is-mine .partC-days li p { opacity:0; }
+.partC-cap { margin-top:28px; }
+@media (max-width:1100px) { .partC-cal { padding:28px 24px; } .partC-days li { padding:12px; font-size:15px; line-height:20px; } .partC-days li { padding-bottom:0; } .partC-days li > span { margin-inline:-12px; padding:0 12px; flex-wrap:wrap; align-content:center; height:52px; } }
+@media (max-width:760px) {
+  .partC-top { flex-direction:column; align-items:stretch; margin-bottom:28px; } .partC-switch button { flex:1; padding:0 8px; } .partC-cal { padding:22px 14px 16px; margin-inline:-8px; } .partC-month { flex-direction:column; gap:8px; margin-bottom:18px; } .partC-month b { font-size:36px; } .partC-week { display:none; }
+  .partC-days { grid-template-columns:1fr; } .partC-days li { min-height:0; display:grid; grid-template-columns:30px 1fr; padding:11px 12px; font-size:16px; line-height:22px; } .partC-days li p { margin:0; } .partC-days li > span { grid-column:1/-1; margin:11px -12px -11px; padding:0 12px 0 42px; height:44px; flex-wrap:nowrap; } .partC-days li > span.is-30 { height:64px; flex-direction:row; align-items:center; justify-content:space-between; } .is-mine .partC-days li:not(:has(> span)) { display:none; }
+}
