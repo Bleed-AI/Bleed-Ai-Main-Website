@@ -1,0 +1,13 @@
+/* The four calm moves of the homepage lab (components/lab/kit/README.md), for the paper pages. They replace the drawing hand (Taha, 30 Dec 2026).
+   Put `on` on a parent when it comes on screen. Everything is visible without it. LAY a sheet, SLIDE the red sheet, LINE one line at a time, SWAP (with a new key). */
+.mv-red { position:absolute; background:var(--p-red); border-radius:2px; pointer-events:none; }
+.mv-same { background:rgba(196,22,28,.13) !important; color:inherit; padding:1px 5px 2px; margin:0 -5px; border-radius:2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+@media (prefers-reduced-motion:no-preference) {
+  .on .mv-lay { animation:mv-lay .8s cubic-bezier(.19,1,.22,1) calc(var(--i,0)*90ms) both; }
+  .on .mv-slide { animation:mv-slide .9s cubic-bezier(.77,0,.18,1) both; }
+  .on .mv-line { animation:mv-line .4s cubic-bezier(.23,1,.32,1) calc(250ms + var(--i,0)*260ms) both; }
+  .mv-swap { animation:mv-line .28s cubic-bezier(.23,1,.32,1) both; }
+}
+@keyframes mv-lay { from { transform:translateY(32px) scale(1.015); } }
+@keyframes mv-slide { from { transform:translateX(var(--from,-60px)) scaleX(.86); } }
+@keyframes mv-line { from { opacity:0; transform:translateY(8px); } }

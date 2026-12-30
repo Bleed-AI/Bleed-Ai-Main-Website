@@ -1,12 +1,11 @@
 "use client";
 
-// The thread of the page: between the first slip and the last, a corner of it stays in the margin and keeps count.
+// The thread of the page: between the first card and the last, a small one stays in the margin and keeps count.
 // Only where there is a margin (wide screens). Never over the text.
 
 import { useEffect, useState } from "react";
 import { EXAMPLE, useLead } from "./lead";
-import { Loop, SlipEdge } from "./ui";
-import { Written } from "./Pen";
+import { Value } from "./Value";
 import { timeWords, useSeenSoFar } from "./watch";
 
 export default function Tag() {
@@ -26,10 +25,9 @@ export default function Tag() {
   const t = s.secs < 60 ? s.secs - (s.secs % 5) : s.secs - (s.secs % 10); // a calm clock
   return (
     <div className={`ib-tagslip ${on ? "is-on" : ""}`} aria-hidden="true">
-      <SlipEdge />
       <small>{name ? "Still here" : "Who is that?"}</small>
-      <span className="t"><Written text={timeWords(t)} /></span>
-      <span className="n">{name ? <Written text={name} /> : <Loop />}</span>
+      <span className="t"><Value text={timeWords(t)} /></span>
+      <span className="n">{name || "not known"}</span>
     </div>
   );
 }

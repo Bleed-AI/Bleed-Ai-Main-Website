@@ -29,7 +29,7 @@ export default function FollowOne() {
             <span>{x.what}</span>
             <span>{x.place}</span>
             <strong>{x.bait}</strong>
-            {x.out ? <i className="pp-stamp">Thrown out</i> : <em>{x.id === id ? "You're reading this one" : "Read this one's email"}</em>}
+            {x.out ? <i className="ox-outtag">Thrown out</i> : <em>{x.id === id ? "You're reading this one" : "Read this one's email"}</em>}
           </button>
         ))}
       </div>
@@ -66,8 +66,8 @@ export default function FollowOne() {
                   <span className="ox-snip">{isCut(i) ? "Tie" : "Cut"}</span>
                 </button>
                 <svg className="ox-thread" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
-                  <path className="t" d={["M0 30C30 30 60 50 100 30", "M0 30C34 48 64 42 100 30", "M0 30C40 56 60 30 100 30", "M0 30C26 44 70 52 100 30", "M0 30C40 40 56 54 100 30"][i % 5]} />
-                  <path className="a" d="M0 30C10 36 16 48 18 60" /><path className="b" d="M100 30C92 38 88 48 86 60" />
+                  <path className="t" d="M0 30H100" />
+                  <path className="a" d="M0 30H26" /><path className="b" d="M74 30H100" />
                 </svg>
                 <p className="ox-line" key={isCut(i) ? "dull" : "real"}>{isCut(i) ? f.dull : f.line}</p>
               </div>

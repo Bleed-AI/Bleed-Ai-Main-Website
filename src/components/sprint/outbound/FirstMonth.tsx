@@ -13,8 +13,7 @@ const WEEKS: { you?: Note; bars: Bar[]; more?: Note }[] = [
 export default function FirstMonth() {
   const { ref, seen } = useSeen<HTMLDivElement>(0.3);
   const note = (n: Note) => (
-    <p className={`you ${n.end ? "is-end" : ""}`} style={{ gridColumn: `${n.at} / span ${n.span}` }}>{n.t}
-      <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength={1} vectorEffect="none" d="M28 12C90 0 196 4 195 30 194 56 8 60 5 32 3 8 100 1 172 11" /></svg></p>
+    <p className={`you ${n.end ? "is-end" : ""}`} style={{ gridColumn: `${n.at} / span ${n.span}` }}>{n.t}</p>
   );
   return (
     <div ref={ref} className={`ox-cal ${seen ? "on" : ""}`}>

@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { Section, SectionHead, TextLink } from "@/components/paper";
 import { PLAN_FROM, PRICING_LINK, TERMS_LINE } from "@/lib/offer";
 import { calm, useSeen } from "./ui";
-import { Written } from "./Pen";
 
 const P = `$${PLAN_FROM.toLocaleString("en-US")}`;
 type Block = [name: string, note: string, tone: "once" | "next" | "on"];
@@ -48,7 +47,7 @@ export default function Plan() {
         </div>
         <div className="ib-tag">
           <i aria-hidden="true" />
-          <span className="ib-tag-s">{m > 0 && <Written key={m} text="Still" />}</span>
+          <span className="ib-tag-s">{m > 0 && <b key={m} className="mv-swap">Still</b>}</span>
           <b>{P}</b>
           <span>a month</span>
         </div>

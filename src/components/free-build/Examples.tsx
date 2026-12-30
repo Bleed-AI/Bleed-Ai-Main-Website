@@ -147,7 +147,7 @@ function Deck({ onPick, hold }: { onPick: (id: BuildId) => void; hold: boolean }
     <div className="fb-deck">
       <div className="fb-pile">
         {DECK.slice(0, at + 1).map((x, i) => (
-          <div key={x.id} className="fb-card" aria-hidden={i !== at} style={{ "--r": `${[-1.2, 0.9, -0.6, 1.1, -0.4][i]}deg` } as CSSProperties}>
+          <div key={x.id} className="fb-card" aria-hidden={i !== at}>
             {x.img ? <img src={x.img} alt="" /> : (
               <span className="fb-mini"><b>25 companies, and why now</b>{BUYERS.slice(0, 5).map(([co, why], k) => <span key={co}><em>{k + 1}</em>{co.split(",")[0]}<u>{why}</u></span>)}</span>
             )}

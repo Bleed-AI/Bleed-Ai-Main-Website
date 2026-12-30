@@ -9,6 +9,7 @@ import AskYours from "./AskYours";
 import OpenArticle from "./OpenArticle";
 import You from "./You";
 import data from "./askAgain.json";
+import "@/components/paper/moves.css";
 import "./ai.css";
 
 const LOGO = { ChatGPT: "/images/brand/chatgpt.png", Claude: "/images/brand/claude.png", Perplexity: "/images/brand/perplexity.png", Google: "/images/brand/google.png" };
@@ -110,7 +111,7 @@ export default function AiPage() {
       <section className="av-stage is-open">
         <div className="pp-in">
           <AskAgain
-            you={<You id="you-open" hand />}
+            you={<You />}
             head={
               <>
                 <h1 className="pp-h1">Somebody gets named.{" "}<br />We work on making it you.</h1>
@@ -264,7 +265,7 @@ export default function AiPage() {
         <div className="pp-in">
           <h2 className="pp-h1">Now ask yours.</h2>
           <p className="av-why">We ask it for real, show you who gets named, and write the article aimed at the biggest gap. Free.</p>
-          <AskYours you={<You id="you-end" />} />
+          <AskYours you={<You />} />
         </div>
       </section>
     </>

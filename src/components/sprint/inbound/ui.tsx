@@ -1,21 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 
-/** The torn top of a slip, as if pulled off a pad. */
-export const SlipEdge = () => (
-  <svg className="ib-slip-edge" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 10V4l9 2 11-4 13 3 12-2 15 3 9-3 14 2 13-3 11 4 14-3 12 2 15-3 10 3 13-2 12 3 14-4 11 3 13-2 14 3 10-3 13 2 15-3 11 4 13-3 12 2 14-3 12 3 13-2 11 3 14-3 9 2 13-3 12 4 11-3 6 1V10Z" fill="#fff" />
-  </svg>
-);
-
-/** The one paper slip of this page: nearly blank at the top, filled in at the bottom. */
-export function Slip({ title, rows, className = "", style, ref }: {
-  title: ReactNode; rows: { k: string; v: ReactNode }[]; className?: string; style?: CSSProperties; ref?: Ref<HTMLDivElement>;
+/** The one card of this page: nearly blank at the top, filled in at the bottom. It looks like what it is, a visitor record. */
+export function Slip({ title, rows, live, className = "", ref }: {
+  title: ReactNode; rows: { k: string; v: ReactNode }[]; /** still counting */ live?: boolean; className?: string; ref?: Ref<HTMLDivElement>;
 }) {
   return (
-    <div ref={ref} className={`ib-slip ${className}`} style={style}>
-      <SlipEdge />
+    <div ref={ref} className={`ib-slip ${className}`}>
+      <p className="ib-slip-bar"><span>Visitor</span><span className={live ? "is-live" : ""}>{live ? "On the page now" : "This visit"}</span></p>
       <div className="ib-slip-t">{title}</div>
       <dl>
         {rows.map((r) => <div key={r.k}><dt>{r.k}</dt><dd>{r.v}</dd></div>)}
@@ -24,11 +17,9 @@ export function Slip({ title, rows, className = "", style, ref }: {
   );
 }
 
-/** The loop the pen draws round a blank. */
-export const Loop = ({ className = "" }: { className?: string }) => (
-  <svg className={`ib-loop ${className}`} viewBox="0 0 300 92" aria-hidden="true" focusable="false">
-    <path d="M262 22C214 4 92 0 38 20C-4 36 0 70 52 82C122 98 246 90 282 62C306 40 270 16 196 10" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" pathLength={1} strokeDasharray="1 2" />
-  </svg>
+/** Where the name should be. Empty and red until somebody gives it. */
+export const Blank = ({ name }: { name?: string }) => (
+  <span className="ib-blank"><i className="mv-red mv-slide" aria-hidden="true" />{name ? <b key={name} className="mv-swap">{name}</b> : <b>not known</b>}</span>
 );
 
 /** True once the thing has been on screen. */

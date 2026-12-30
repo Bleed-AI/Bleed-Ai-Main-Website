@@ -124,7 +124,7 @@ export default function AskAgain({ head, you }: { head: ReactNode; you: ReactNod
                   const met = k === q && !rest ? seen.filter((a) => a.names.includes(m)).length : x.c;
                   return (
                     <span key={x.n} className="av-name" data-lit={on || undefined} data-once={x.c === 1 || undefined} data-stays={(rest && x.c >= STAYS) || undefined}
-                      style={{ "--heat": Math.min(met, 10) / 10, "--t": `${(m % 7) * 22}ms`, "--r": `${((m * 37) % 5) - 2}deg` } as CSSProperties}>
+                      style={{ "--heat": Math.min(met, 10) / 10, "--t": `${(m % 7) * 22}ms` } as CSSProperties}>
                       {x.n}
                       {rest && x.c > 2 && <b>{x.c}</b>}
                     </span>
