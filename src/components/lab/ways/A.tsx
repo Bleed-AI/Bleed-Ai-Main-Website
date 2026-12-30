@@ -16,7 +16,7 @@ export default function WaysSheets() {
   const go = (e: MouseEvent, i: number) => {
     const b = box.current; if (!b || innerWidth <= 900) return; e.preventDefault();
     const s = [...b.children] as HTMLElement[], y = b.getBoundingClientRect().top + scrollY + s.slice(0, i).reduce((a, x) => a + x.offsetHeight, 0);
-    scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   return (
     <div className="waysA">

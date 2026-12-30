@@ -18,7 +18,7 @@ const WEEK: { day: string; way: string; say: string; w: number; show: ReactNode 
 ];
 export default function WaysWeek() {
   const rail = useRef<HTMLDivElement | null>(null), [at, setAt] = useState(0);
-  const go = (i: number) => { const r = rail.current, c = r?.children[i] as HTMLElement | undefined; if (r && c) r.scrollTo({ left: c.offsetLeft - parseFloat(getComputedStyle(r).paddingLeft), behavior: reduced() ? "auto" : "smooth" }); };
+  const go = (i: number) => { const r = rail.current, c = r?.children[i] as HTMLElement | undefined; if (r && c) r.scrollTo({ left: c.offsetLeft - parseFloat(getComputedStyle(r).paddingLeft), behavior: reduced() ? "instant" : "smooth" }); setAt(i); };
   useEffect(() => {
     const r = rail.current; if (!r) return;
     const on = () => { const pad = parseFloat(getComputedStyle(r).paddingLeft), end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 8, kids = [...r.children] as HTMLElement[]; let k = 0; kids.forEach((c, i) => { if (c.offsetLeft - pad <= r.scrollLeft + 160) k = i; }); setAt(end ? kids.length - 1 : k); };
