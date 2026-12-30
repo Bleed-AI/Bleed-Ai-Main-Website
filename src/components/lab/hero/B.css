@@ -5,6 +5,8 @@
 .heroB-table > .k-red { left:var(--l); right:0; top:0; bottom:0; border-radius:2px 0 0 0; }
 .heroB-win { position:absolute; left:calc(var(--l) + clamp(20px,2.6vw,40px)); top:clamp(22px,4svh,40px); width:min(1040px,76vw); }
 .heroB-note { position:absolute; left:calc(var(--l) + clamp(20px,2.6vw,40px) + min(1040px,76vw) + 28px); right:28px; top:clamp(22px,4svh,40px); max-width:200px; color:#fff; display:flex; flex-direction:column; gap:16px; } .heroB-note b { font-weight:600; display:block; }
+/* one thread at reading distance */
+@media (min-width:761px) { .heroB .xe-subject { padding:26px 36px 16px 116px; } .heroB .xe-subject h3 { font-size:clamp(28px,2.6vw,38px); line-height:1.2; } .heroB .xe-msg { grid-template-columns:60px minmax(0,1fr) auto; column-gap:20px; padding:20px 36px 26px; } .heroB .x-face { width:60px !important; height:60px !important; font-size:26px !important; } .heroB .xe-head p b { font-size:19px; line-height:28px; } .heroB .xe-body { font-size:clamp(20px,1.75vw,25px); line-height:1.48; } .heroB .xe-cal { padding:14px 20px 14px 14px; margin-top:18px; } .heroB .xe-cal span b { font-size:19px; line-height:26px; } .heroB .xe-cal em { font-size:18px; } }
 @media (max-width:1180px) and (min-width:761px) { .heroB-top { grid-template-columns:auto minmax(220px,260px); gap:24px; } .heroB-top .hx-rate a { display:block; margin:0; } .heroB-win { width:calc(100vw - var(--l) - 64px); } .heroB-note { display:none; } }
 @media (max-width:760px) {
   .heroB-top { display:block; padding-top:32px; } .heroB-top br { display:none; } .heroB-top .hx-lead { margin-top:16px; color:var(--k-grey); } .heroB-top .k-btn { width:100%; margin:20px 0 14px; }

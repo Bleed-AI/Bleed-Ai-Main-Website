@@ -20,7 +20,7 @@ export default function HeroC() {
           <div className="k-lay" style={css({ "--i": 2 })}><AiAnswer big short play open={null} close="" /></div>
         </div>
       </div>
-      <p className="heroC-cap hx-cap"><b>One question, three names.</b> A real ChatGPT answer, 20&nbsp;December 2026, shortened. None of them is our client.</p>
+      <p className="heroC-cap hx-cap"><b>One question, three names.</b> A real ChatGPT answer through OpenAI&rsquo;s API, 20&nbsp;December 2026, shortened. None of them is our client.</p>
     </Scene>
   );
 }

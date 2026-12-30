@@ -2,6 +2,7 @@
    --u: headline size, held by width AND height, so 1366x768 fits too. */
 .hx { padding-block:0 !important; overflow:clip; --u:min(6.1vw,9.8svh,88px); }
 .hx .hx-h1 { font-size:var(--u); }
+.hx .k-btn { white-space:nowrap; }
 .hx-lead { font-size:clamp(17px,1.4vw,20px); line-height:1.5; color:var(--k-grey); text-wrap:balance; }
 .hx-rate { font-size:14px; line-height:20px; color:var(--k-grey); } .hx-rate a { color:inherit; white-space:nowrap; } .hx-rate a + a { margin-left:16px; } .hx-rate b { font-weight:600; color:var(--k-ink); } .k-ink .hx-rate b, .k-redroom .hx-rate b { color:#fff; }
 .hx-cap { font-size:16px; line-height:24px; text-wrap:pretty; }

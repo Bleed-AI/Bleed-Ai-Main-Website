@@ -1,0 +1,10 @@
+/* --b: largest size. --w: the width it may take. --fit: set by script, 1 or less. The line keeps its height, so nothing below it moves while typing. */
+.hn { --b:min(9.4vw,17svh,150px); --w:min(1240px,100vw - 64px); position:relative; display:flex; align-items:flex-end; width:fit-content; max-width:100%; min-height:calc(var(--b)*1.24); font-weight:500; cursor:text; }
+.hn-room, .hn-full { position:absolute; left:0; top:0; visibility:hidden; pointer-events:none; font-style:normal; } .hn-room { width:var(--w); max-width:none; height:0; } .hn-full { font-size:var(--b); letter-spacing:-.05em; line-height:1; white-space:pre; padding-right:.1em; contain:paint; max-width:none; clip-path:inset(0); }
+.hn-in { display:grid; max-width:100%; font-size:calc(var(--b)*var(--fit)); letter-spacing:-.05em; line-height:1.24; }
+.hn-in > * { grid-area:1/1; font:inherit; letter-spacing:inherit; line-height:inherit; white-space:pre-wrap; overflow-wrap:anywhere; }
+.hn-in > span { visibility:hidden; padding-right:.1em; }
+.hn-in > textarea { width:100%; height:100%; min-width:0; margin:0; padding:0; border:0; outline:0 !important; resize:none; overflow:hidden; background:none; color:inherit; caret-color:currentColor; border-radius:0; }
+.hn-in > textarea::placeholder { color:inherit; opacity:1; } .hn-in > textarea:focus::placeholder { opacity:.4; } .hn:focus-within { box-shadow:0 3px 0 currentColor !important; }
+@media (min-width:761px) { .hn-in > * { white-space:pre; overflow-wrap:normal; } }
+@media (max-width:760px) { .hn { --b:clamp(44px,15.4vw,62px); --w:calc(100vw - 40px); } .hn-in { font-size:max(36px,calc(var(--b)*var(--fit))); line-height:1.2; } }
