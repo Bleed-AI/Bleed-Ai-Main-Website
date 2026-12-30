@@ -7,12 +7,12 @@ import type { Mood } from "./rig";
 export type Part = { mood: Mood; spot?: string; line?: string; point?: string };
 const BUTTON = ".k-btn[data-penn-cta], .hl-btn, a[href*='free-build'], button[type=submit]";
 export const PARTS: Record<string, Part> = {
-  hero: { mood: "waving", spot: BUTTON, line: "I’m Penn, the AI here. Ask me anything." },
+  hero: { mood: "waving", spot: ".hn-in | " + BUTTON, line: "I’m Penn, the AI here. Ask me anything." },
   ways: { mood: "curious" }, proof: { mood: "proud" }, team: { mood: "proud" }, part: { mood: "calm" }, films: { mood: "happy" }, results: { mood: "reading" }, penn: { mood: "calm" },
   why: { mood: "thinking" },
   how: { mood: "happy", spot: ".howA-price .k-h3 | " + BUTTON, line: "Launch is the best place to start. Ask me what’s in it." },
   founder: { mood: "calm" }, faq: { mood: "curious" },
-  ending: { mood: "celebrating", spot: BUTTON, line: "The first one’s free.", point: BUTTON },
+  ending: { mood: "happy", spot: BUTTON, line: "The first one’s free.", point: BUTTON },
 };
 const ALSO: Record<string, string> = { outcomes: "ways", demos: "ways", testimonials: "proof", video: "proof", plan: "how", pricing: "how", price: "how", replies: "results", close: "ending", end: "ending", questions: "faq", taha: "founder" };
 const HEADS: [RegExp, string][] = [[/question|ask (us|before)|\bfaq\b/i, "faq"], [/\$\s?\d|\bprice|\bcost|\bplans?\b|\bfree\b/i, "how"], [/i.m taha|founder/i, "founder"], [/result|wrote back|numbers/i, "results"], [/client|what they say/i, "proof"]];

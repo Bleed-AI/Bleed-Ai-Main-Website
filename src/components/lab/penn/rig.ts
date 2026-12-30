@@ -186,6 +186,8 @@ export class PennRig {
   /** Push him: + squashes, - stretches. */
   push(k: number) { this.sq.v += k; this.tip.v += k * 0.9; }
   tilt(k: number) { this.lean.to = k; }
+  /** Eyes open: he never turns up in the middle of a blink. */
+  awake() { this.blink = 1.8; this.blinkT = -1; this.s.up.x = Math.min(this.s.up.x, FACES[this.mood].up); this.s.up.v = 0; }
   talk(on: boolean) { this.talking = on ? 1 : 0; }
 
   /** Jump straight to the end of every spring and draw one frame: for still pictures and for people who asked for less motion. */
