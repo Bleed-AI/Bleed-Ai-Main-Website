@@ -8,22 +8,18 @@ import "./sec.css";
 import "./A.css";
 
 /**
- * A. Twenty-seven days. One real thread of ours (3 to 29 December 2026, cases 08e7c753 to 50596e52 in Penn's records), retold with the person, the
- * trade and the details changed. Left: what Penn thought. Right: what went into the thread. His notes follow the ones he really wrote. The page's own
- * scroll carries the weeks. Nothing here says it ended in a sale: it did not, he got an answer. Taha's yes needed before it goes live (PENN-FACTS.md).
+ * A. The long thread. An example built from several real threads of ours (November and December 2026): the kind of notes Penn writes to himself and the
+ * moves he makes are real, the person, trade, words and days are not. Left: what he thought. Right: what went into the thread. The page's own scroll
+ * carries the weeks. Nothing here says it ended in a sale. Taha's yes needed before it goes live (PENN-FACTS.md).
  */
 type Step = { day: number; mood: Mood; thought: string; note: string; from: "penn" | "held"; text: string[]; back?: string };
 const STEPS: Step[] = [
-  { day: 1, mood: "reading", thought: "He's confused. That isn't a no.", note: "So: plain words, no price, one idea.", from: "penn", back: "Not sure I understand. Can you explain?",
-    text: ["Hi Oskar, in plain words. A café owner asks ChatGPT what to plan shifts with. It named two others and left you out.", "So I wrote a page for your site that answers that exact question. It's yours to publish."] },
-  { day: 6, mood: "concerned", thought: "He's offering Taha money on the side. Not mine to answer.", note: "I wrote a polite no and waited for Taha.", from: "held", back: "Would you sell for us on commission? You personally, I mean.",
-    text: ["Hi Oskar, thanks for asking. It's a no from me, even as a side project. The page is still yours whenever you like."] },
-  { day: 19, mood: "thinking", thought: "He let three invitations to a call go by. Stop inviting him.", note: "Ask something he'd enjoy answering.", from: "penn",
-    text: ["Hi Oskar, one thing I couldn't tell from your site. Are most of your new customers cafés, or bigger restaurants?"], back: "" },
-  { day: 19, mood: "curious", thought: "That's an answer, not a sign he wants to buy.", note: "No booking link. Use what he just told me.", from: "penn", back: "Small cafés, mostly. We don't really know yet.",
-    text: ["That helps. You have no page for a café owner who does the rota herself on a Sunday night. Would it help if I wrote that one next?"] },
-  { day: 26, mood: "reading", thought: "He has a good article about tips. It never mentions small cafés.", note: "Don't tell him. Hand him the missing paragraph.", from: "penn",
-    text: ["Hi Oskar, your piece on sharing tips is good. Here's a paragraph for the small places, ready to paste in near the end."] },
+  { day: 1, mood: "reading", thought: "He’s confused. That isn’t a no.", note: "Plain words, no price, one idea.", from: "penn", back: "Not sure I understand. Can you explain?",
+    text: ["Hi Oskar, in plain words. A café owner asks ChatGPT what to plan shifts with. It named two others and left you out.", "So I wrote a page for your site that answers that exact question. It’s yours to publish."] },
+  { day: 4, mood: "concerned", thought: "A signature is a promise. Not mine to give.", note: "I wrote a short answer and waited for Taha.", from: "held", back: "Could you sign our supplier form first?",
+    text: ["Hi Oskar, thanks for sending the form. I’ll come back to you on it. The page is yours either way."] },
+  { day: 23, mood: "thinking", thought: "Two invitations to a call, no answer. Stop inviting him.", note: "He has a good article about tips that forgets small cafés. Hand him the missing paragraph, ready to paste.", from: "penn",
+    text: ["Hi Oskar, your piece on sharing tips is good. Here’s a paragraph for the small places, ready to paste in near the end."] },
 ];
 
 export default function A() {
@@ -37,13 +33,13 @@ export default function A() {
   return (
     <Scene room="ink" className="pnA" label="Penn, our AI agent">
       <div className="k-in">
-        <h2 className="k-h2 pnA-h">He went quiet twice. <span className="k-soft">Read what Penn was thinking.</span></h2>
-        <p className="k-p pnA-p">Penn is our AI. When somebody writes back to your emails, he answers, remembers and follows up. In every plan.</p>
+        <h2 className="k-h2 pnA-h">He went quiet twice. Here is what Penn was thinking.</h2>
+        <p className="k-p pnA-p">Penn is our AI. He keeps a conversation alive for weeks without annoying anyone. In every plan.</p>
         <button type="button" className="ps-ask" data-ask-penn="pennwork">Ask him yourself</button>
         <div className="pnA-g">
           <div className="pnA-him" data-penn-stage="">
             <PennBody mood={end ? "celebrating" : s.mood} className="pnA-penn" />
-            <p className="pnA-day" aria-hidden="true">Day <b key={end ? 27 : s.day} className="k-swap">{end ? 27 : s.day}</b></p>
+            <p className="pnA-day" aria-hidden="true">Day <b key={end ? 24 : s.day} className="k-swap">{end ? 24 : s.day}</b></p>
           </div>
           <ol ref={list} className="pnA-l">
             {STEPS.map((x, i) => (
@@ -51,17 +47,17 @@ export default function A() {
                 <div className="pnA-t"><span className="k-cap">Day {x.day}, what Penn thought</span><p>{x.thought}</p><span className="pnA-n">{x.note}</span></div>
                 <div className="pnA-m">
                   <MailWin label={`Day ${x.day}, the emails`} lines={[...(x.back ? [{ from: "Oskar", tone: "#1F4E5F", to: "taha", when: `Day ${x.day}`, body: [x.back] }] : []), { to: "oskar", when: x.from === "held" ? "Draft" : `Day ${x.day}`, body: x.text }]}
-                    foot={x.from === "held" && <div className="ps-foot"><u className="is-main">Send</u><u>Adjust</u><u>Don&apos;t send</u><span>Waiting for Taha</span></div>} />
+                    foot={x.from === "held" && <div className="ps-foot"><u className="is-main">Send</u><u>Adjust</u><u>Don’t send</u><span>Waiting for Taha</span></div>} />
                 </div>
               </li>
             ))}
             <li className="pnA-end" data-on={end ? "" : undefined}>
-              <div className="pnA-t"><span className="k-cap">Day 27</span><p>Four weeks in, and he laughs.</p></div>
-              <div className="pnA-m"><p className="pnA-them is-big"><span>Oskar</span>Ha, good idea!</p></div>
+              <div className="pnA-t"><span className="k-cap">Day 24</span><p>Three weeks in, and he writes back.</p></div>
+              <div className="pnA-m"><p className="pnA-them is-big"><span>Oskar</span>Oh, that’s useful. Adding it today.</p></div>
             </li>
           </ol>
         </div>
-        <p className="k-cap pnA-f">Penn writes in the name of the person whose campaign it is: Taha&apos;s in ours, yours in yours. A real thread from December 2026, shortened, with names, trade and details changed.</p>
+        <p className="k-cap pnA-f">An example, built from real threads. People, trade, words and days are changed.</p>
       </div>
     </Scene>
   );

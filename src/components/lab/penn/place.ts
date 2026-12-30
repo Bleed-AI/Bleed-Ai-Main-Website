@@ -1,52 +1,52 @@
 /**
- * Where Penn may stand. He never covers words, a button or a picture: this reads what is on the screen and finds empty room, best of all
- * the top edge of a card he can stand on. All boxes are in screen pixels. Created 2026-12-30.
+ * Where Penn may be. Home is the bottom right corner, half behind the edge of the page. Now and then a part of the page has an empty place for him:
+ * an element marked data-penn-spot, or the room beside the part's main button or price. Never on words, a button, a picture, a card or a form.
+ * All boxes are in screen pixels. Created 2026-12-30, rebuilt the same day after the judges ("Clippy": he used to stand on the cards).
  */
 export type Box = { x: number; y: number; w: number; h: number };
-export type Spot = { x: number; y: number; perch: boolean; score: number };
 export const hit = (a: Box, b: Box, m = 0) => a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y;
 export const free = (a: Box, busy: Box[], m = 0) => !busy.some((b) => hit(a, b, m));
+export const boxOf = (e: Element): Box => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
 
-const THINGS = new Set(["A", "BUTTON", "INPUT", "TEXTAREA", "SELECT", "SUMMARY", "VIDEO", "IFRAME", "IMG", "svg", "CANVAS", "PICTURE", "LABEL"]);
-/** Everything on screen he must stay off, and the edges he may stand on. */
-export function look(vw = innerWidth, vh = innerHeight): { busy: Box[]; edges: Box[] } {
-  const busy: Box[] = [], edges: Box[] = [], range = document.createRange(), big = vw * vh * 0.4;
-  const seen = (r: DOMRect) => r.width > 1 && r.height > 1 && r.bottom > -40 && r.top < vh + 40 && r.right > 0 && r.left < vw;
-  const walk = (el: Element) => {
+const THINGS = new Set(["A", "BUTTON", "INPUT", "TEXTAREA", "SELECT", "SUMMARY", "VIDEO", "IFRAME", "IMG", "svg", "CANVAS", "PICTURE", "LABEL", "FORM"]);
+/** Everything on screen he must stay off: words and controls (busy), and the cards, windows and coloured sheets they lie on (cards). */
+export function look(vw = document.documentElement.clientWidth, vh = innerHeight): { busy: Box[]; cards: Box[] } {
+  const busy: Box[] = [], cards: Box[] = [], range = document.createRange(), big = vw * vh * 0.4;
+  const seen = (r: { width: number; height: number; bottom: number; top: number; right: number; left: number }) => r.width > 1 && r.height > 1 && r.bottom > -40 && r.top < vh + 40 && r.right > 0 && r.left < vw;
+  // a long page inside a short window: only the part that shows counts
+  const cut = (r: DOMRect, c: Box): Box | null => { const x = Math.max(r.left, c.x), y = Math.max(r.top, c.y), w = Math.min(r.right, c.x + c.w) - x, h = Math.min(r.bottom, c.y + c.h) - y; return w > 1 && h > 1 ? { x, y, w, h } : null; };
+  const walk = (el: Element, clip: Box) => {
     if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || (el as HTMLElement).dataset?.pennRoot !== undefined) return;
-    const r = el.getBoundingClientRect(), on = seen(r);
+    const r = el.getBoundingClientRect(), k = cut(r, clip), on = seen(r) && !!k;
     if (!on && (r.width > 1 || r.height > 1) && el.tagName !== "BODY" && (r.top >= vh + 40 || r.bottom <= -40) && getComputedStyle(el).overflow !== "visible") return;
     if (!on && r.top >= vh + 900) return; // far below: nothing inside it can reach the screen
-    if (on && THINGS.has(el.tagName)) { const cs = getComputedStyle(el); if (cs.visibility !== "hidden" && !(r.width * r.height > big && (cs.pointerEvents === "none" || el.closest("[aria-hidden=true]")))) busy.push({ x: r.left, y: r.top, w: r.width, h: r.height }); if (el.tagName === "svg" || el.tagName === "SELECT") return; }
-    if (on && r.width > 190 && r.height > 64 && r.width < vw * 0.96 && r.top > 110 && r.top < vh - 20) { const cs = getComputedStyle(el); if (cs.boxShadow !== "none" || (cs.borderTopWidth !== "0px" && cs.borderTopStyle !== "none")) edges.push({ x: r.left, y: r.top, w: r.width, h: r.height }); }
+    if (on && THINGS.has(el.tagName)) { const cs = getComputedStyle(el); if (cs.visibility !== "hidden" && !(r.width * r.height > big && (cs.pointerEvents === "none" || el.closest("[aria-hidden=true]")))) busy.push(k!); if (el.tagName === "svg" || el.tagName === "SELECT") return; }
+    if (on && r.width > 60 && r.height > 40 && r.width < vw * 0.97) { const cs = getComputedStyle(el); if (cs.boxShadow !== "none" || (cs.borderTopWidth !== "0px" && cs.borderLeftWidth !== "0px" && cs.borderTopStyle !== "none") || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor)) cards.push(k!); }
+    if (on && r.width > 60 && r.height > 40 && getComputedStyle(el).overflowY !== "visible") clip = k!;
     for (let n = el.firstChild; n; n = n.nextSibling) {
-      if (n.nodeType === 1) walk(n as Element);
-      else if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) { range.selectNodeContents(n); for (const q of range.getClientRects()) if (seen(q)) busy.push({ x: q.left, y: q.top, w: q.width, h: q.height }); }
+      if (n.nodeType === 1) walk(n as Element, clip);
+      else if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) { range.selectNodeContents(n); for (const q of range.getClientRects()) { const z = seen(q) && cut(q, clip); if (z) busy.push(z); } }
     }
   };
-  walk(document.body);
-  return { busy, edges };
+  walk(document.body, { x: -1e5, y: -1e5, w: 2e5, h: 2e5 });
+  return { busy, cards };
 }
 
-/** The best free place for a body of w by h. near = what he is there for. bubble = the size of what he wants to say, if anything. */
-export function find(o: { w: number; h: number; busy: Box[]; edges: Box[]; near?: Box | null; from?: { x: number; y: number }; bubble?: { w: number; h: number } | null; top?: number; phone?: boolean }): Spot | null {
-  const { w, h, busy, edges, near, from, bubble, phone } = o, vw = document.documentElement.clientWidth, vh = innerHeight, top = o.top ?? 86, m = phone ? 5 : 12; let best: Spot | null = null;
-  const tryAt = (x: number, y: number, perch: boolean) => {
-    if (x < 6 || x + w > vw - 6 || y < top || y + h > vh - 10) return; const me = { x, y, w, h: perch ? h - 4 : h }; if (!free(me, busy, m)) return;
-    let s = perch ? 170 : 0; const cx = x + w / 2, cy = y + h / 2;
-    if (near) s -= Math.hypot(cx - (near.x + near.w / 2), cy - (near.y + near.h / 2)) * 0.28;
-    s -= Math.abs(cy - vh * (phone ? 0.72 : 0.6)) * 0.12; s += Math.min(cx, vw - cx) < 130 ? 26 : 0; if (from) s -= Math.min(90, Math.hypot(x - from.x, y - from.y) * 0.06);
-    if (bubble) s += bubbleAt(me, bubble, busy) ? 210 : 0;
-    if (!best || s > best.score) best = { x, y, perch, score: s };
-  };
-  for (const e of edges) for (const k of [0.9, 0.08, 0.5, 0.72, 0.28]) tryAt(e.x + (e.w - w) * k, e.y - h + 3, true);
-  const step = phone ? 14 : 22; for (let y = top; y < vh - h; y += step) for (let x = 8; x < vw - w; x += step) tryAt(x, y, false);
-  return best;
+/** A heading is as wide as its column: take the box of its words instead. */
+const wordsOf = (e: Element): Box => { if (e.matches("a, button")) return boxOf(e); const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+/** Empty room beside something, feet on the same line as its lower edge: to the right first, then to the left. Null when there is none. */
+export function beside(anchor: Element, w: number, h: number, all: Box[]): { x: number; y: number } | null {
+  const sheet = anchor.closest("form, .k-sheet, .k-win"), r = sheet ? boxOf(sheet) : wordsOf(anchor), vw = document.documentElement.clientWidth;
+  if (r.w < 2) return null;
+  for (const gap of [30, 52, 84, 130, 190, 260, 340, 440]) for (const x of [r.x + r.w + gap, r.x - gap - w]) for (const dy of [4, 16, -10, 30]) {
+    const me = { x, y: r.y + r.h - h + dy, w, h }; if (me.x > 14 && me.x + w < vw - 14 && me.y > 88 && me.y + h < innerHeight - 12 && free(me, all, 12)) return { x: me.x, y: me.y };
+  }
+  return null;
 }
 /** Room for his words next to him: beside him first, then above. */
-export function bubbleAt(me: Box, b: { w: number; h: number }, busy: Box[]): (Box & { side: "l" | "r" | "t" }) | null {
+export function bubbleAt(me: Box, b: { w: number; h: number }, all: Box[]): (Box & { side: "l" | "r" | "t" }) | null {
   const vw = document.documentElement.clientWidth, y = me.y + me.h * 0.28 - b.h / 2;
-  const all = [{ side: "l" as const, x: me.x - b.w - 12, y }, { side: "r" as const, x: me.x + me.w + 12, y }, { side: "t" as const, x: Math.min(vw - b.w - 10, Math.max(10, me.x + me.w / 2 - b.w / 2)), y: me.y - b.h - 12 }];
-  for (const p of all) { const q = { ...p, w: b.w, h: b.h }; if (q.x > 8 && q.x + q.w < vw - 8 && q.y > 78 && q.y + q.h < innerHeight - 8 && free(q, busy, 8)) return q; }
+  const at = [{ side: "r" as const, x: me.x + me.w + 12, y }, { side: "l" as const, x: me.x - b.w - 12, y }, { side: "t" as const, x: Math.min(vw - b.w - 10, Math.max(10, me.x + me.w / 2 - b.w / 2)), y: me.y - b.h - 12 }];
+  for (const p of at) { const q = { ...p, w: b.w, h: b.h }; if (q.x > 8 && q.x + q.w < vw - 8 && q.y > 78 && q.y + q.h < innerHeight - 8 && free(q, all, 8)) return q; }
   return null;
 }
