@@ -19,16 +19,13 @@ export default function EndingA() {
   const company = useCompany(), field = useRef<HTMLInputElement | null>(null);
   const [typed, setTyped] = useState<string | null>(null), [what, setWhat] = useState<BuildId | null>(null), [say, setSay] = useState("");
   const site = typed ?? (isSite(tidy(company)) ? tidy(company) : ""); // a website typed in the first screen fills the field until they change it here
-  // The piece they looked at last in "See our work" (sessionStorage "lab-piece") is chosen here, until they press one themselves. It is on the
-  // same page, so it is read again each time the sheet comes near the screen.
-  const sheet = useRef<HTMLFormElement | null>(null), pressed = useRef(false);
+  // The piece they pressed last in "See our work" (how/A: sessionStorage and window event "lab-piece") is chosen here, until they press one themselves.
+  const pressed = useRef(false);
   useEffect(() => {
-    const el = sheet.current; if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting || pressed.current) return;
-      try { const id = sessionStorage.getItem("lab-piece"); if (PIECES.some((b) => b.id === id)) setWhat(id as BuildId); } catch {}
-    }, { rootMargin: "300px 0px" });
-    io.observe(el); return () => io.disconnect();
+    const take = (id: unknown) => { if (!pressed.current && PIECES.some((b) => b.id === id)) setWhat(id as BuildId); };
+    try { take(sessionStorage.getItem("lab-piece")); } catch {}
+    const on = (e: Event) => take((e as CustomEvent<string>).detail);
+    window.addEventListener("lab-piece", on); return () => window.removeEventListener("lab-piece", on);
   }, []);
   const go = (e: React.FormEvent) => {
     e.preventDefault(); const s = tidy(site);
@@ -40,7 +37,7 @@ export default function EndingA() {
       <div className="k-in">
         <h2 className="k-h1" data-long={company.length > 34 ? "very" : company.length > 9 ? "yes" : undefined}>{company ? <>{whose(company)} next customer is already looking.</> : ENDING.title}</h2>
         <p className="endA-sub">{ENDING.sub}</p>
-        <form ref={sheet} className="k-sheet endA-sheet k-lay" style={css({ "--i": 1 })} onSubmit={go} noValidate>
+        <form className="k-sheet endA-sheet k-lay" style={css({ "--i": 1 })} onSubmit={go} noValidate>
           <label htmlFor="endA-site">{company ? `${whose(company)} website` : "Your website"}</label>
           <input id="endA-site" ref={field} value={site} onChange={(e) => { setTyped(e.target.value); setSay(""); }} aria-invalid={!!say} aria-describedby="endA-say" placeholder="yourcompany.com" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} />
           <p id="endA-say" className="endA-say" role="status">{say}</p>
