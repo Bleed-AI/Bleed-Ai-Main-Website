@@ -2,17 +2,17 @@
 import { useEffect, useState, type TouchEvent } from "react";
 import { css, Film, FreeButton, reduced, Scene, useSeen } from "../kit/kit";
 import { ArticlePage, EmailThread, Icon, LinkedInPost } from "../exhibits";
-import { SHORT_THREAD } from "./thread";
+import { BOX_SUBJECT, BOX_THREAD } from "./thread";
 import Rate from "./Rate";
 import "./hero.css";
 import "./A.css";
 
 /** A. The stack: four finished pieces of our work at nearly real size on one red sheet. The front one changes every 5 seconds; hover, focus, a press or the pause button stop it. */
 const WORK = [
-  { id: "mail", name: "Email", w: 760 },
-  { id: "post", name: "Post", w: 560 },
   { id: "article", name: "Article", w: 860 },
+  { id: "mail", name: "Email", w: 760 },
   { id: "film", name: "Film", w: 540 },
+  { id: "post", name: "Post", w: 560 },
 ] as const;
 
 export default function HeroA() {
@@ -28,9 +28,9 @@ export default function HeroA() {
   const swipe = (e: TouchEvent) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; setX0(null); if (Math.abs(d) > 44) pick(at + (d < 0 ? 1 : -1)); };
   const piece = (i: number) => {
     const front = i === at;
-    if (i === 0) return <EmailThread messages={SHORT_THREAD} fold={1} play={front} tools={false} end={false} />;
-    if (i === 1) return <LinkedInPost />;
-    if (i === 2) return <ArticlePage />;
+    if (i === 1) return <EmailThread subject={BOX_SUBJECT} messages={BOX_THREAD} fold={1} play={front} tools={false} end={false} />;
+    if (i === 3) return <LinkedInPost />;
+    if (i === 0) return <ArticlePage />;
     return <div className="heroA-film k-win"><Film src="/images/lab-hero/ovens-tall" label="A frame of our film Just say ovens: he needs an oven fixed, she fixes ovens, and neither knows it" play={front} /></div>;
   };
   return (

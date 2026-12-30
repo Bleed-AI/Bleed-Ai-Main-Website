@@ -1,0 +1,14 @@
+.heroF { display:flex; flex-direction:column; --t:clamp(28px,3.1vw,46px); }
+.heroF-top { display:grid; grid-template-columns:auto minmax(320px,440px); justify-content:space-between; align-items:end; gap:40px; padding-top:clamp(28px,5.4svh,54px); } .heroF .hx-lead { color:var(--k-ink); text-wrap:pretty; }
+@media (min-width:761px) { .heroF .hx-h1 { white-space:nowrap; } }
+.heroF-do { display:flex; align-items:center; gap:20px; margin-top:18px; } .heroF-do .hx-rate a { display:block; margin:0; }
+.heroF-wall { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; padding-top:clamp(8px,1.6svh,18px); margin-top:clamp(20px,3.6svh,38px); border-top:1px solid var(--k-hair); }
+.heroF-grey p { display:flex; gap:.95em; white-space:nowrap; margin-left:var(--x); font-size:var(--t); line-height:1.44; font-weight:500; letter-spacing:-.03em; color:var(--k-ink); opacity:.27; }
+.heroF-one { padding:0 max(32px,calc(50vw - 620px)) clamp(12px,2.4svh,24px); color:var(--k-red); } .heroF-one .hn { --b:min(11.4vw,20svh,178px); box-shadow:0 2px 0 rgba(196,22,28,.28); } .heroF-one > p { margin-top:14px; font-size:17px; line-height:24px; font-weight:500; color:var(--k-ink); }
+@media (prefers-reduced-motion:no-preference) { .heroF.k-go .heroF-grey p { animation:heroF-back 1.1s .45s var(--k-land) both; } }
+@keyframes heroF-back { from { opacity:.86; } }
+@media (max-width:1180px) and (min-width:761px) { .heroF-top { grid-template-columns:auto minmax(260px,300px); gap:24px; } .heroF-do { flex-direction:column; align-items:flex-start; gap:10px; margin-top:14px; } .heroF .hx-lead { font-size:16px; } }
+@media (max-width:760px) {
+  .heroF { --t:27px; } .heroF-top { display:block; padding-top:32px; } .heroF-top br { display:none; } .heroF .hx-lead { margin-top:16px; } .heroF-do { display:block; margin-top:20px; } .heroF-do .k-btn { width:100%; } .heroF-do .hx-rate { margin-top:14px; } .heroF-do .hx-rate a { display:inline; } .heroF-do .hx-rate a + a { margin-left:12px; }
+  .heroF-wall { margin-top:28px; padding:16px 0 24px; } .heroF-one { padding:6px 20px 12px; } .heroF-one .hn { --b:clamp(44px,15.4vw,62px); } .heroF-one > p { margin-top:10px; font-size:16px; }
+}

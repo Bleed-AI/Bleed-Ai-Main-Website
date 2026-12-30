@@ -1,12 +1,12 @@
 "use client";
 import { css, FreeButton, Scene } from "../kit/kit";
-import { Inbox } from "../exhibits";
-import { SHORT_THREAD } from "./thread";
+import { EmailThread } from "../exhibits";
+import { BOX_SUBJECT, BOX_THREAD } from "./thread";
 import Rate from "./Rate";
 import "./hero.css";
 import "./B.css";
 
-/** B. The inbox: one very large screen. A founder's inbox on a morning when somebody else does the work; Penn's answer arrives, then the call is agreed. Example. */
+/** B. The reply: one email thread, larger than life. A buyer writes back, Penn answers, the call is agreed. Example. */
 export default function HeroB() {
   return (
     <Scene className="hx heroB" label="First screen" at={0}>
@@ -16,7 +16,7 @@ export default function HeroB() {
       </div>
       <div className="heroB-table">
         <i className="k-red k-slide" style={css({ "--from": "160px" })} />
-        <div className="heroB-win k-lay" style={css({ "--i": 2 })}><Inbox messages={SHORT_THREAD.slice(1)} side={false} play /></div>
+        <div className="heroB-win k-lay" style={css({ "--i": 2 })}><EmailThread subject={BOX_SUBJECT} messages={BOX_THREAD.slice(1)} tools={false} end={false} play /></div>
         <p className="heroB-note hx-cap">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/penn/face-happy.webp" alt="" width={72} height={72} />

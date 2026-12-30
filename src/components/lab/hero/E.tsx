@@ -1,23 +1,16 @@
 "use client";
-import { useRef, useState } from "react";
 import { css, FreeButton, Scene } from "../kit/kit";
+import NameLine from "./NameLine";
+import { NAMELESS, SHIFT } from "./nameless";
 import Rate from "./Rate";
 import "./hero.css";
 import "./E.css";
 
-/** E. The nameless. Everything anybody can build in a weekend now, in grey and without a name, and one company with a name: the visitor's.
+/** E. The nameless. A wall of companies of every kind, in grey and without a name, and one company with a name: the visitor's.
  *  Taha, 30 Dec 2026: "if you're nobody, you'll be somebody", anyone can build anything now, getting known is the hard part.
- *  The things are kinds of product, never a company, and none is a client's trade. */
-const NAMELESS = [
-  ["an AI note taker", "a CRM for roofers", "a scheduling app", "another AI note taker", "an invoice tool", "a chatbot builder"],
-  ["a route planner", "an AI email writer", "a stock counter for bakeries", "a habit tracker", "a quote calculator", "an app for landlords"],
-  ["a payroll helper", "one more AI note taker", "a tool that writes job ads", "a feedback form", "a price tracker", "an AI tutor"],
-  ["a website builder", "a contract reader", "an expense app", "a CRM for painters", "an AI note taker, but better", "a survey tool"],
-  ["a time tracker", "an AI logo maker", "a dashboard for dashboards", "a password manager", "a newsletter tool", "a parking app"],
-];
+ *  The wall is kinds of company, never a real one (nameless.ts). */
 export default function HeroE() {
-  const [name, setName] = useState(""), field = useRef<HTMLInputElement>(null);
-  const line = (r: string[], i: number) => <p key={i} style={css({ "--x": `${[-3, -11, -6, -14, -4][i]}vw` })}>{r.map((t) => <span key={t}>{t}</span>)}</p>;
+  const line = (r: string[], i: number) => <p key={i} style={css({ "--x": `${SHIFT[i]}vw` })}>{r.map((t) => <span key={t}>{t}</span>)}</p>;
   return (
     <Scene room="ink" className="hx heroE" label="First screen" at={0}>
       <div className="k-in heroE-top">
@@ -26,9 +19,9 @@ export default function HeroE() {
       </div>
       <div className="heroE-wall">
         <div className="heroE-grey" aria-hidden="true">{NAMELESS.slice(0, 2).map(line)}</div>
-        <div className="heroE-one" onClick={() => field.current?.focus()}>
+        <div className="heroE-one">
           <i className="k-red k-slide" style={css({ "--from": "-40vw" })} />
-          <label className="k-lay" style={css({ "--k": Math.min(1, 12 / Math.max(1, name.length)) })}><span className="heroE-size" aria-hidden="true">{name || "Your company"}</span><input ref={field} value={name} onChange={(e) => setName(e.target.value.slice(0, 22))} placeholder="Your company" aria-label="Type your company's name" autoComplete="organization" spellCheck={false} maxLength={22} size={1} /></label>
+          <div className="k-lay"><NameLine /></div>
           <span className="heroE-tag">the one they&rsquo;ve heard of<small>Type your company&rsquo;s name</small></span>
         </div>
         <div className="heroE-grey" aria-hidden="true">{NAMELESS.slice(2).map((r, i) => line(r, i + 2))}</div>
