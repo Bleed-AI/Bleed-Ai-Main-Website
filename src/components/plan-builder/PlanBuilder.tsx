@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { ALL_BLOCKS, BARS, BASE, GOALS, KINDS, TIERS, adds, areaOf, clean, decode, encode, fillTo, goalOf, interested, money, nameOf, onceOf, orderOf, points, priceOf, put, readWho, readyFor, room, tierOf, total, type Goal, type Plan, type Spot, type Tier } from "./math";
 import Always from "./Always";
-import BarRow, { effect, full, keyOf, noteOf, press } from "./BarRow";
+import BarRow, { monthly, full, keyOf, noteOf, press } from "./BarRow";
 import { BottomSheet, Bubble, type Pointed } from "./Explain";
 import HowEmail from "./HowEmail";
 import Ic from "./icons";
@@ -93,7 +93,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
     setFresh(drops); landed.current = setTimeout(() => setFresh({}), 700 + n * 70);
     setPlan(clean(next));
   };
-  const hand = (next: Plan) => move(next);
+  const hand = (next: Plan) => { setUndo(null); move(next); };   // a goal pressed by hand starts from here: no way back that would throw it away
   /** A start or a level swaps many goals at once: keep the way back, and say it when the one-time cost changes. */
   const swap = (next: Plan, by: "goal" | "level", words?: string) => {
     const x = onceOf(plan), y = onceOf(next);
@@ -118,7 +118,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
   const stay = useCallback(() => { if (wait.current) clearTimeout(wait.current); }, []);
   useEffect(() => { if (!at) return; const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setAt(null); }; document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc); }, [at]);
 
-  const mails = plan.email ? areaOf("email").levels[plan.email].n : 0, reach = !!(plan.email || plan.linkedin);
+  const mails = plan.email ? areaOf("email").levels[plan.email].n : 0, reach = !!(plan.email || plan.linkedin), listed = who === "picked" || who === "own";   // their own list: we write to as many as it holds
   const more = nextTier ? adds(plan, fillTo(goal, nextTier.id, plan)) : [];
   const tapNext = tapped ? press(plan, tapped) : null;
   const hope = interested(plan);
@@ -169,17 +169,17 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
         <PlanCard box={card} plan={plan} site={site} call={call} goal={goal} who={who} onBook={() => setSending(true)} onMore={() => { levels.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); levels.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true }); }} />
 
         <div ref={bars} className="pb-bars">
-          <p className="pb-tipline">Red pieces are in your plan. <span className="is-mouse">Hover over anything</span><span className="is-touch">Tap anything</span> to see what you get.</p>
+          <p className="pb-tipline">What is red is in your plan. <span className="is-mouse">Hover over anything</span><span className="is-touch">Tap anything</span> to see what you get.</p>
           {order.map((b) => (
             <BarRow key={b.id} bar={b} main={b === mine} plan={plan} skip={skip} fresh={fresh} ghost={ghost} setGhost={setGhost} leaving={leaving} setLeaving={setLeaving} onSet={setBar} onPress={pressBlock} onPoint={point} onAway={away} onTap={setTapped} noteKey={note?.key ?? ""}
               top={b.id === "outbound" ? (
                 <p className={`ob${mails ? "" : " is-none"}`}>
-                  <span className="pb-sr">{mails ? `Up to ${mails.toLocaleString("en-US")} emails to about ${(mails / 2).toLocaleString("en-US")} people a month` : "No emails in this plan"}</span>
-                  <span aria-hidden="true">{mails ? <><small>up to</small> <strong><Roll value={mails} /></strong> emails <span className="ob-p">to about <b><Roll value={mails / 2} /></b> people</span></> : "No emails in this plan yet"}</span>
-                  {hope && <span className="ob-h">Our average: {hope[0]} to {hope[1]} of them interested, no promise. Sending starts in week three.</span>}
+                  <span className="pb-sr">{mails ? `Up to ${mails.toLocaleString("en-US")} emails a month${listed ? ", as far as your list goes" : ` to about ${(mails / 2).toLocaleString("en-US")} people`}` : "No emails in this plan"}</span>
+                  <span aria-hidden="true">{mails ? <><small>up to</small> <strong><Roll value={mails} /></strong> emails a month{listed ? ", " : " "}<span className="ob-p">{listed ? "as far as your list goes" : <>to about <b><Roll value={mails / 2} /></b> people</>}</span></> : "No emails in this plan yet"}</span>
                 </p>
               ) : undefined}>
               {b.id === "inbound" && <p className="br-n">Built once, then we start the next thing you pick. Same price.</p>}
+              {b.id === "outbound" && !!mails && <p className="br-n">{hope && !listed && <>On our average, {hope[0]} to {hope[1]} of them write back interested. Not a promise. </>}Email starts in week three.</p>}
               {b.id === "outbound" && (
                 <div className="wh" hidden={!reach}>
                   <span id={`${uid}-w`}>Who we write to</span>
@@ -196,15 +196,15 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
         </div>
       </div>
 
-      <Always tier={tier} onPoint={point} onAway={away} noteKey={note?.key ?? ""} />
+      <Always once={onceOf(plan) > 0} onPoint={point} onAway={away} noteKey={note?.key ?? ""} />
 
       <div className={`pb-dock${docked ? "" : " is-away"}`} aria-hidden={!docked}>
-        <button type="button" className="dk-p" tabIndex={docked ? 0 : -1} onClick={toCard}><b>{money(sum)}</b> a month<small>{nameOf(plan)}. See the plan</small></button>
+        <button type="button" className="dk-p" tabIndex={docked ? 0 : -1} onClick={toCard}><b>{money(sum)}</b> a month<small>{onceOf(plan) ? `plus ${money(onceOf(plan))} once. See the plan` : `${nameOf(plan)}. See the plan`}</small></button>
         <button type="button" className="pp-btn is-small" tabIndex={docked ? 0 : -1} aria-disabled={used === 0} onClick={() => { if (used) setSending(true); }}>{call ? "Save" : "Book a call"}</button>
       </div>
 
       <Bubble el={at?.el ?? null} note={note} onStay={stay} onLeave={away} onShut={shut} />
-      {tapped && tapNext && <BottomSheet note={noteOf(plan, tapped, true)} act={(() => { const e = effect(plan, tapNext.next), v = tapNext.does === "add" ? "Add it" : tapNext.does === "off" ? "Take it off" : "Go back to this"; return `${v}, ${e}`; })()} onAct={() => pressBlock(tapped)} onClose={() => setTapped(null)} />}
+      {tapped && tapNext && <BottomSheet note={noteOf(plan, tapped, true)} act={(() => { const e = monthly(plan, tapNext.next), v = tapNext.does === "add" ? "Add it" : tapNext.does === "off" ? "Take it off" : "Go back to this"; return `${v}, ${e}`; })()} extra={(() => { const a = onceOf(plan), b = onceOf(tapNext.next); return a === b ? "" : b ? `Sending domains: ${money(b)} once${a ? `, instead of ${money(a)}` : ""}.` : tapNext.next.email ? "Sending domains become included." : "No sending domains to pay."; })()} onAct={() => pressBlock(tapped)} onClose={() => setTapped(null)} />}
       {how && <HowEmail onClose={() => setHow(false)} />}
       {sending && <SendPlan site={site} call={call} goal={goal} plan={plan} who={who} was={was} form={form} setForm={setForm} company={lead.company} slug={lead.slug} sent={sent} onSent={() => setSent(true)} onClose={() => setSending(false)} />}
     </div>

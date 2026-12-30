@@ -7,6 +7,8 @@ import { AREAS, KINDS, encode, money, onceOf, nameOf, total, type Plan } from ".
 const API = process.env.NEXT_PUBLIC_PLAN_API || "https://services.bleedai.com/api";
 
 export type Form = { name: string; email: string; site: string; note: string; hp: string };
+/** The site opens its own "Book a call" window on every link to /book-call/. From inside this window that one would open behind it and the press would look dead, so these links go to the calendar page itself. */
+const toCalendar = (e: React.MouseEvent<HTMLAnchorElement>) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.assign(e.currentTarget.href); };
 type Err = { f: "" | "name" | "email"; t: string };
 
 /** Saves the plan with a name and email, then opens the calendar page (which does not know the name yet: pages/pricing.md, "For the merge"). What they typed lives in the parent, so closing loses nothing. */
@@ -48,7 +50,7 @@ export default function SendPlan({ site, call, goal, plan, who, was, form: f, se
           <div>
             <h2 ref={doneH} tabIndex={-1} id="pb-send-h" className="pb-dh">{call ? "Saved." : "Got it. Now pick a time."}</h2>
             <p>{call ? how || "The plan is stored." : "Taha will have this plan open when you talk."}</p>
-            {!call && <a className="pp-btn" href={`${site}/book-call/`}>See the calendar</a>}
+            {!call && <a className="pp-btn" href={`${site}/book-call/`} onClick={toCalendar}>See the calendar</a>}
           </div>
         ) : (
           <form onSubmit={send} noValidate>
@@ -62,9 +64,11 @@ export default function SendPlan({ site, call, goal, plan, who, was, form: f, se
             <label className="pp-field">Website (optional)<input className="pp-input" inputMode="url" autoComplete="url" maxLength={200} value={siteV} onChange={up("site")} /></label>
             <label className="pp-field">Anything we should know? (optional)<textarea className="pp-input" rows={2} maxLength={2000} value={f.note} onChange={up("note")} /></label>
             <input className="pb-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.hp} onChange={up("hp")} />
-            {err.t && <p id="pb-err" className="pp-err" role="alert">{err.t}{!err.f && !call && <> <a className="pp-link" href={`${site}/book-call/`}>Pick a time without it</a></>}</p>}
+            <div className="pb-go">
+            {err.t && <p id="pb-err" className="pp-err" role="alert">{err.t}{!err.f && !call && <> <a className="pp-link" href={`${site}/book-call/`} onClick={toCalendar}>Pick a time without it</a></>}</p>}
             <button type="submit" className="pp-btn" aria-disabled={state === "busy"}>{state === "busy" ? "Sending" : call ? "Save it" : "Send and pick a time"}</button>
-            {!call && <p className="pb-use">We use this to prepare your call. <a className="pp-link" href={`${site}/book-call/`}>See the times first</a></p>}
+            </div>
+            {!call && <p className="pb-use">We use this to prepare your call. <a className="pp-link" href={`${site}/book-call/`} onClick={toCalendar}>See the times first</a></p>}
           </form>
         )}
       </div>

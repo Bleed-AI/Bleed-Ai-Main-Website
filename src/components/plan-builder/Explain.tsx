@@ -43,7 +43,7 @@ export function Bubble({ el, note, onStay, onLeave, onShut }: { el: HTMLElement 
 }
 
 /** The same note at the bottom of the screen, for a finger, with the press inside it. */
-export function BottomSheet({ note, act, onAct, onClose, children }: { note: Note; act?: string; onAct?: () => void; onClose: () => void; children?: ReactNode }) {
+export function BottomSheet({ note, act, extra, onAct, onClose, children }: { note: Note; act?: string; /** what else the press changes */ extra?: string; onAct?: () => void; onClose: () => void; children?: ReactNode }) {
   const box = useRef<HTMLDialogElement>(null);
   useEffect(() => { const d = box.current; if (d && !d.open) d.showModal(); }, []);
   return (
@@ -53,6 +53,7 @@ export function BottomSheet({ note, act, onAct, onClose, children }: { note: Not
         <h2 id="bs-h">{note.title}</h2>
         <Lines note={note} />
         {children}
+        {extra && <p className="bs-x">{extra}</p>}
         {act && <button type="button" className="pp-btn is-ink bs-go" onClick={() => { onAct?.(); box.current?.close(); }}>{act}</button>}
       </div>
     </dialog>
