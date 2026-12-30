@@ -9,7 +9,7 @@
 @media (min-width:761px) { .hn-in > * { white-space:pre; overflow-wrap:normal; } }
 /* the empty line never breaks, so nothing jumps when the letters load */
 .hn:not(.is-named) .hn-in > * { white-space:pre; }
-@media (max-width:760px) { .hn { max-width:none; width:100%; --b:clamp(44px,15.4vw,62px); --w:calc(100vw - 40px); } .hn-in { font-size:min(calc(var(--b)*var(--word)),max(36px,calc(var(--b)*var(--fit)))); line-height:1.2; } }
+@media (max-width:760px) { .hn { max-width:none; width:100%; --b:clamp(44px,15.4vw,62px); --w:calc(100vw - 40px); } .hn-in {  line-height:1.2; } }
 /* an empty field shows its caret: blinks eight times, then stands */
 .hn-caret { align-self:flex-end; flex:none; width:max(2px,calc(var(--b)*.028)); height:calc(var(--b)*.92); margin:0 0 calc(var(--b)*.16) calc(var(--b)*.02); background:currentColor; } .hn:focus-within .hn-caret { visibility:hidden; }
 @media (prefers-reduced-motion:no-preference) { .hn-caret { animation:hn-blink 1.1s step-end 1.2s 8; } } @keyframes hn-blink { 50% { opacity:0; } }

@@ -1,8 +1,9 @@
 .heroF { display:flex; flex-direction:column; --t:clamp(28px,3vw,44px); }
 .heroF-top { display:grid; grid-template-columns:auto minmax(320px,430px); justify-content:space-between; align-items:start; gap:40px; padding-top:clamp(26px,5svh,50px); } .heroF .hx-lead { color:var(--k-ink); text-wrap:pretty; font-size:clamp(17px,1.32vw,19px); padding-top:.35em; }
 @media (min-width:761px) { .heroF .hx-h1 { white-space:nowrap; } }
-.heroF-do { display:flex; align-items:center; gap:20px; margin-top:16px; }
-.heroF-wall { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; margin-top:clamp(10px,2svh,22px); }
+.heroF-do { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:16px; } .heroF-note { order:3; flex-basis:100%; text-wrap:balance; font-size:14.5px; line-height:20px; color:var(--k-grey); }
+.heroF-wall { flex:1; min-height:0; overflow:clip; display:flex; flex-direction:column; margin-top:clamp(10px,2svh,22px); } /* clip, not hidden: a hidden box can still be pushed sideways by the caret */
+.heroF-label { display:block; width:fit-content; padding:clamp(8px,1.6svh,16px) 0 0; font-size:clamp(20px,1.7vw,24px); line-height:1.3; font-weight:600; letter-spacing:-.02em; color:var(--k-ink); cursor:text; }
 .heroF-why { flex:none; width:100%; max-width:1304px; margin-inline:auto; padding:clamp(12px,2.2svh,20px) 32px clamp(4px,.8svh,8px); font-size:clamp(21px,2vw,28px); line-height:1.3; font-weight:500; letter-spacing:-.022em; }
 .heroF-grey > div { padding-left:0; margin-left:var(--x); } .heroF-grey p { width:max-content; white-space:nowrap; font-size:var(--t); line-height:1.42; font-weight:500; letter-spacing:-.03em; color:var(--k-ink); opacity:.27; } .heroF-grey span { padding-right:.95em; }
 .heroF-one { flex:none; padding:0 max(32px,calc(50vw - 620px)) clamp(10px,2svh,22px); color:var(--k-red); } .heroF-one .hn { --b:min(11vw,18.5svh,168px); box-shadow:0 2px 0 rgba(196,22,28,.28); }
@@ -16,8 +17,8 @@
 }
 .heroF-grey p { opacity:1; } .heroF-grey > div { opacity:.27; }
 @keyframes heroF-back { from { opacity:.86; } } @keyframes heroF-in { from { opacity:.2; } } @keyframes heroF-drift { to { transform:translate3d(-50%,0,0); } }
-@media (max-width:1180px) and (min-width:761px) { .heroF-top { grid-template-columns:auto minmax(280px,330px); gap:24px; } .heroF .hx-lead { font-size:16px; padding-top:0; } .heroF-do { flex-direction:column; align-items:flex-start; gap:8px; margin-top:12px; } .heroF-do .k-btn { min-height:48px; padding:0 20px; font-size:16px; } }
+@media (max-width:1180px) and (min-width:761px) { .heroF-top { grid-template-columns:auto minmax(280px,330px); gap:24px; } .heroF .hx-lead { font-size:16px; padding-top:0; } .heroF-do { gap:6px 16px; margin-top:12px; } .heroF-do .hx-rate { flex-basis:100%; order:4; } .heroF-note { font-size:14px; } .heroF-do .k-btn { min-height:48px; padding:0 20px; font-size:16px; } }
 @media (max-width:760px) {
-  .heroF { --t:27px; } .heroF-top { display:block; padding-top:28px; } .heroF-top br { display:none; } .heroF .hx-lead { margin-top:14px; padding:0; font-size:17px; line-height:25px; } .heroF-do { display:block; margin-top:18px; } .heroF-do .k-btn { width:100%; } .heroF-do .hx-rate { margin-top:12px; }
-  .heroF-wall { margin-top:22px; padding:0 0 20px; } .heroF-why { padding:16px 20px 6px; font-size:20px; } .heroF-one { padding:4px 20px 10px; } .heroF-one .hn { --b:clamp(44px,15.4vw,62px); } .heroF-say { margin-top:10px; gap:8px 18px; font-size:16px; } .heroF-kinds { gap:0 10px; font-size:15px; letter-spacing:-.01em; } .heroF .heroF-say .k-btn { width:100%; }
+  .heroF { --t:27px; } .heroF-top { display:block; padding-top:22px; } .heroF-top br { display:none; } .heroF .hx-lead { margin-top:12px; padding:0; font-size:16.5px; line-height:23px; } .heroF-do { display:block; margin-top:14px; } .heroF-do .k-btn { width:100%; } .heroF-note { margin-top:9px; font-size:14px; letter-spacing:-.015em; } .heroF-do .hx-rate { margin-top:0; }
+  .heroF-wall { margin-top:12px; padding:0 0 20px; } .heroF-why { padding:8px 20px 4px; font-size:19px; line-height:24px; } .heroF-label { padding-top:6px; font-size:19px; } .heroF-one { padding:4px 20px 10px; } .heroF-one .hn { --b:clamp(44px,15.4vw,62px); } .heroF-say { margin-top:10px; gap:8px 18px; font-size:16px; } .heroF-kinds { gap:0 10px; font-size:15px; letter-spacing:-.01em; } .heroF .heroF-say .k-btn { width:100%; order:-1; }
 }
