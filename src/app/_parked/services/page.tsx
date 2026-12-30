@@ -4,7 +4,7 @@ import { generateMetadata as buildMeta } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import FooterCompact from "@/components/FooterCompact";
 import SlotIndex from "@/components/slot-page/SlotIndex";
-import "../home-light.css";
+import "@/app/home-light.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
 

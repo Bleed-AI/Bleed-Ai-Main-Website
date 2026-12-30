@@ -9,11 +9,11 @@ import '../home-light.css';
 import './_paper/paper-sub.css';
 
 export const metadata: Metadata = buildMeta({
-  title: 'Blog | Insights on AI Outbound & B2B Growth',
+  title: 'Articles: AI search and cold email, tested',
   description:
-    'Practical breakdowns of AI-powered outbound, B2B prospecting strategy, and the campaigns moving pipeline in 2026.',
+    'Who ChatGPT and other AI assistants name, what they read before they do, and what really gets a cold email answered. Our own tests and counts, including the ones that went against us.',
   path: '/blog',
-  keywords: ['AI outbound blog', 'B2B prospecting', 'cold email strategy', 'sales automation'],
+  keywords: ['AI search visibility', 'does ChatGPT recommend my company', 'cold email data', 'cold email tests'],
 });
 
 function formatDate(iso: string): string {
@@ -30,9 +30,9 @@ export default function BlogIndexPage() {
         <Navigation light />
 
         <section className="ps-wrap ps-top">
-          <h1 className="ps-h1">Insights on AI Outbound</h1>
+          <h1 className="ps-h1">We test it, then we write it down.</h1>
           <p className="ps-lede">
-            Practical breakdowns of what&apos;s working in B2B prospecting, straight from the campaigns we&apos;re running.
+            Who AI assistants name and why, and what gets a cold email answered. Our own numbers, including the ones that went against us.
           </p>
         </section>
 

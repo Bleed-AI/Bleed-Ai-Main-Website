@@ -18,8 +18,9 @@ export const DEFINING_SENTENCE =
 /** The second half of the defining sentence, for use right under the headline. */
 export const TAGLINE = "It measures what is actually growing your business and moves its effort there every month, without changing what you pay.";
 
-/** Category and terms. No price in this sentence: prices live on /pricing/ only (Taha's wording, pricing-plan-2026-12-24 branch; applied 2026-12-25). */
-export const FACT_SENTENCE = `For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month.`;
+/** Category and terms. No price in this sentence: prices live on /pricing/ only. Taha's sentence of 2026-12-24, with its list
+ *  brought in line with his four service pages of 2026-12-30 (sprint-2027-01 DECISIONS S3); open to his veto. */
+export const FACT_SENTENCE = `For B2B companies it runs outbound, inbound, LinkedIn authority and AI visibility, month to month.`;
 
 /** Both sentences as one description (meta description, structured data). */
 export const BRAND_DESCRIPTION = `${DEFINING_SENTENCE} ${FACT_SENTENCE}`;

@@ -39,3 +39,6 @@ out/_next/static/chunks/app/home-test/
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Check builds (NEXT_DIST=.next-check)
+.next-check/

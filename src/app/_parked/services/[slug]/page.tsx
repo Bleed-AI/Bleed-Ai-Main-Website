@@ -6,7 +6,7 @@ import FooterCompact from "@/components/FooterCompact";
 import SlotPage, { servicePriceSentence } from "@/components/slot-page/SlotPage";
 import { SLOTS } from "@/lib/slots";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import "../../home-light.css";
+import "@/app/home-light.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
 

@@ -84,19 +84,27 @@ export const viewport = {
 export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  // The pages that name a provider point here (pricing already does).
+  '@id': 'https://bleedai.com/#organization',
   name: 'BleedAI',
+  alternateName: 'Bleed AI',
   // Same two sentences as everywhere else we describe ourselves (lib/brand.ts).
   description: BRAND_DESCRIPTION,
   url: 'https://bleedai.com',
   logo: 'https://bleedai.com/images/bleed-ai-logo.svg',
+  foundingDate: '2021',
+  founder: { '@type': 'Person', name: 'Taha Anwar', jobTitle: 'Founder', sameAs: ['https://www.linkedin.com/in/taha-outbound'] },
+  address: { '@type': 'PostalAddress', addressRegion: 'WY', addressCountry: 'US' },
+  knowsAbout: ['B2B outbound', 'Inbound marketing', 'LinkedIn authority', 'AI visibility'],
   sameAs: [
-    'https://twitter.com/bleedai',
-    'https://linkedin.com/company/bleedai',
+    'https://www.linkedin.com/company/bleedai',
+    'https://clutch.co/profile/bleed-ai',
+    'https://techreviewer.co/companies/bleed-ai',
   ],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'Sales',
-    url: 'https://bleedai.com/book-call',
+    url: 'https://bleedai.com/book-call/',
   },
 };
 

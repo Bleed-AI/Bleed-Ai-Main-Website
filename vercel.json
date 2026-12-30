@@ -22,22 +22,12 @@
     },
     {
       "source": "/services/consultation",
-      "destination": "/book-call",
+      "destination": "/book-call/",
       "permanent": true
     },
     {
       "source": "/services/consultation/",
-      "destination": "/book-call",
-      "permanent": true
-    },
-    {
-      "source": "/slots",
-      "destination": "/services/",
-      "permanent": true
-    },
-    {
-      "source": "/slots/:path*",
-      "destination": "/services/:path*",
+      "destination": "/book-call/",
       "permanent": true
     },
     {
@@ -71,14 +61,124 @@
       "permanent": true
     },
     {
-      "source": "/slots/",
-      "destination": "/services/",
-      "permanent": true
+      "source": "/(services|slots)/(linkedin-posts|post-engagers|network-growth|competitor-engagers|video|video-repurpose|smart-engagement)",
+      "destination": "/linkedin-authority/",
+      "permanent": false
     },
     {
-      "source": "/slots/:path*/",
-      "destination": "/services/:path*/",
-      "permanent": true
+      "source": "/(services|slots)/(linkedin-posts|post-engagers|network-growth|competitor-engagers|video|video-repurpose|smart-engagement)/",
+      "destination": "/linkedin-authority/",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(articles|ai-search|citations)",
+      "destination": "/get-recommended-by-ai/#month",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(articles|ai-search|citations)/",
+      "destination": "/get-recommended-by-ai/#month",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(page-revamp)",
+      "destination": "/inbound-engine/#page",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(page-revamp)/",
+      "destination": "/inbound-engine/#page",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-app)",
+      "destination": "/inbound-engine/#try",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-app)/",
+      "destination": "/inbound-engine/#try",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-posts)",
+      "destination": "/inbound-engine/#post",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-posts)/",
+      "destination": "/inbound-engine/#post",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(website-visitors)",
+      "destination": "/inbound-engine/",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(website-visitors)/",
+      "destination": "/inbound-engine/",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(email-campaign|buyer-list|linkedin-outreach|direct-mail|job-signals|reactivation)",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(email-campaign|buyer-list|linkedin-outreach|direct-mail|job-signals|reactivation)/",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)",
+      "destination": "/pricing/",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/",
+      "destination": "/pricing/",
+      "permanent": false
+    },
+    {
+      "source": "/pass-system",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/pass-system/",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/industries",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/industries/",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/industries/([^/]+)",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/industries/([^/]+)/",
+      "destination": "/outbound/",
+      "permanent": false
+    },
+    {
+      "source": "/trial",
+      "destination": "/free-build/",
+      "permanent": false
+    },
+    {
+      "source": "/trial/",
+      "destination": "/free-build/",
+      "permanent": false
     }
   ]
 }

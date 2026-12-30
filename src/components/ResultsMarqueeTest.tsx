@@ -1,71 +1,75 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
-import { useMounted } from "@/components/useMounted";
 
 
+/**
+ * Proof rule (2026-12-30): only counts the proof sheet allows (campaign-master PROOF-AND-CREDIBILITY.md section 1a).
+ * Taken out that day: "45 qualified leads" from 43 replies (cannot be true: 48 of 423 wrote back), the marketing agency card
+ * (its own picture disagrees with it), and the pipeline dollars (a typed in deal value, not money anyone made).
+ */
 type Camp = {
   icon: string;
   title: string;
   sub: string;
   stats: { v: string; l: string; green?: boolean }[];
-  img: string;
+  /** The campaign's own dashboard. Without one the card draws the count, one dot a person. */
+  img?: string;
+  dots?: { all: number; on: number; label: string };
 };
 
 const campaigns: Camp[] = [
   {
     icon: "💻",
-    title: "SaaS Signup Trial Offer",
-    sub: "529 opportunities · $942K pipeline",
+    title: "SaaS signup trial offer",
+    sub: "529 people interested",
     stats: [
-      { v: "11,436", l: "Sequences" },
-      { v: "8.32%", l: "Reply Rate" },
-      { v: "55.57%", l: "Positive Reply", green: true },
-      { v: "529", l: "Opportunities" },
+      { v: "11,436", l: "People emailed" },
+      { v: "8.32%", l: "Reply rate" },
+      { v: "529", l: "Interested", green: true },
     ],
     img: "/images/saas-signup-trial-offer.png",
   },
   {
     icon: "🎟️",
-    title: "Paid Events Tickets Offer",
-    sub: "102 opportunities · $107K pipeline",
+    title: "Paid events tickets offer",
+    sub: "102 people interested in one month",
     stats: [
-      { v: "17,181", l: "Sequences" },
-      { v: "2%", l: "Reply Rate" },
-      { v: "65.8%", l: "Positive Reply", green: true },
-      { v: "102", l: "Opportunities" },
+      { v: "17,181", l: "People emailed" },
+      { v: "1 month", l: "December 2025" },
+      { v: "102", l: "Interested", green: true },
     ],
     img: "/images/onezerotwo-oppurtunity-snaps.png",
   },
   {
     icon: "🎥",
-    title: "SaaS / Tech: Video Production",
-    sub: "45 qualified leads from 423 sequences",
+    title: "Video production for software companies",
+    sub: "48 of 423 founders wrote back",
     stats: [
-      { v: "423", l: "Sequences" },
-      { v: "10.17%", l: "Reply Rate" },
-      { v: "46%", l: "Positive Reply", green: true },
-      { v: "45", l: "Qualified Leads" },
+      { v: "423", l: "Founders emailed" },
+      { v: "11.3%", l: "Wrote back" },
+      { v: "48", l: "Replies", green: true },
     ],
-    img: "/images/video-production-camp.png",
-  },
-  {
-    icon: "📊",
-    title: "Marketing Agency",
-    sub: "18 sales opportunities in 1 month",
-    stats: [
-      { v: "1,572", l: "Sequences" },
-      { v: "2.4%", l: "Reply Rate" },
-      { v: "43.2%", l: "Positive Reply", green: true },
-      { v: "18", l: "Opportunities" },
-    ],
-    img: "/images/sixteen-oppurtunity-snapshot.png",
+    dots: { all: 423, on: 48, label: "423 dots, one for each founder we emailed. The 48 red ones wrote back." },
   },
 ];
 
-function Card({ c, hidden, compact }: { c: Camp; hidden?: boolean; compact?: boolean }) {
+/** One dot a person, the ones who answered in red, spread evenly so nobody reads a pattern into it. */
+function Dots({ all, on, label }: { all: number; on: number; label: string }) {
+  const cols = 33, gap = 9;
   return (
-    <div className="camp-card" aria-hidden={hidden}>
+    <svg viewBox={`0 0 ${cols * gap} ${Math.ceil(all / cols) * gap}`} role="img" aria-label={label} style={{ display: "block", width: "100%", height: "auto" }}>
+      {Array.from({ length: all }, (_, i) => {
+        const hit = Math.floor(((i + 1) * on) / all) > Math.floor((i * on) / all);
+        return <circle key={i} cx={(i % cols) * gap + gap / 2} cy={Math.floor(i / cols) * gap + gap / 2} r={hit ? 3.4 : 2.1} fill={hit ? "#C4161C" : "#CFC8B8"} />;
+      })}
+    </svg>
+  );
+}
+
+function Card({ c, compact }: { c: Camp; compact?: boolean }) {
+  return (
+    <div className="camp-card" style={{ width: "auto" }}>
       <div className="camp-head">
         {!compact && <div className="camp-icon">{c.icon}</div>}
         <div>
@@ -73,7 +77,7 @@ function Card({ c, hidden, compact }: { c: Camp; hidden?: boolean; compact?: boo
           <div className="camp-sub">{c.sub}</div>
         </div>
       </div>
-      <div className="camp-stats">
+      <div className="camp-stats" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
         {c.stats.map((s, i) => (
           <div key={i}>
             <div className="camp-stat-v" style={s.green ? { color: "var(--green)" } : undefined}>
@@ -85,14 +89,14 @@ function Card({ c, hidden, compact }: { c: Camp; hidden?: boolean; compact?: boo
       </div>
       <div className="camp-shot">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={c.img} alt={`${c.title} campaign dashboard`} loading="lazy" />
+        {c.img && <img src={c.img} alt={`${c.title} campaign dashboard`} loading="lazy" />}
+        {c.dots && <Dots {...c.dots} />}
       </div>
     </div>
   );
 }
 
 export default function ResultsMarqueeTest({ compact = false }: { compact?: boolean } = {}) {
-  const mounted = useMounted();
   return (
     <section id="results-section">
       <div className="sec dark">
@@ -124,22 +128,19 @@ export default function ResultsMarqueeTest({ compact = false }: { compact?: bool
           </Reveal>
           {!compact && (
             <Reveal as="p" className="sec-sub" delay={80}>
-              Real campaigns, real clients, real data. These aren't cherry-picked outliers - they're what happens when outbound is engineered, not improvised.
+              Three campaigns we ran for clients, counted in the sending tool.
             </Reveal>
           )}
 
-          <Reveal className="camp-marquee">
-            <div className="camp-track">
-              {[...campaigns, ...(mounted ? campaigns : [])].map((c, i) => (
-                <Card key={i} c={c} hidden={i >= campaigns.length} compact={compact} />
-              ))}
-            </div>
+          <Reveal className="mt-8 grid gap-5 md:grid-cols-3">
+            {campaigns.map((c) => (
+              <Card key={c.title} c={c} compact={compact} />
+            ))}
           </Reveal>
-          <div className="results-fade" />
 
-          <div style={{ textAlign: "center", marginTop: 12 }}>
+          <div style={{ textAlign: "center", marginTop: 32 }}>
             <a href="/outbound/" className="btn-red" style={{ fontSize: 13, padding: "11px 24px" }}>
-              Get results like these →
+              See how outbound works →
             </a>
           </div>
         </div>

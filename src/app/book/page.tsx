@@ -1,19 +1,13 @@
-"use client";
+import type { Metadata } from "next";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+// A short address for /book-call/. On bleedai.com vercel.json forwards it; this page does the same everywhere else.
+export const metadata: Metadata = { title: "Book a call | BleedAI", robots: { index: false, follow: true }, alternates: { canonical: "https://bleedai.com/book-call/" } };
 
-// Redirect only: nothing to read here. White page (the paper theme's table) so a dark flash never shows before /book-call/ loads.
 export default function BookRedirect() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.replace("/book-call");
-  }, [router]);
-
   return (
-    <div className="bai bai-light" style={{ minHeight: "100vh", background: "var(--surface-elevated, #fff)" }}>
-      <meta httpEquiv="refresh" content="0; url=/book-call" />
+    <div className="bai bai-light" style={{ minHeight: "100vh", background: "#fff", padding: 32 }}>
+      <meta httpEquiv="refresh" content="0; url=/book-call/" />
+      <a href="/book-call/" data-direct="">Book a call</a>
     </div>
   );
 }

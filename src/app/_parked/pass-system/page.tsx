@@ -6,7 +6,7 @@ import PassSystem from "@/components/PassSystem";
 import FooterCompact from "@/components/FooterCompact";
 import FinalAsk from "@/components/home/FinalAsk";
 import HomeMotion from "@/components/home/HomeMotion";
-import "../home-light.css";
+import "@/app/home-light.css";
 import "@/components/shortlisted/paper-sub.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
