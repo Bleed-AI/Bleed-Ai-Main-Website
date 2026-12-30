@@ -3,3 +3,7 @@
 :is(.waysA,.waysB,.waysC,.waysD) .xe-file i { font-size:14px; line-height:20px; padding-inline:5px; }
 /* a film inside a LinkedIn post */
 .ways-film { aspect-ratio:4/5; background:#C9CFC6; overflow:hidden; } .ways-film video { width:100%; height:100%; object-fit:cover; display:block; }
+/* the visitor's own name in a post and in an answer (named.tsx); 40 letters must fit everywhere */
+.ways-card { background:#17171A; color:#fff; padding:44px 36px 32px; min-height:400px; display:flex; flex-direction:column; justify-content:space-between; gap:40px; font-family:var(--font-jakarta),system-ui,sans-serif; } .ways-card b { font-size:clamp(44px,13cqw,66px); line-height:1; letter-spacing:-.045em; font-weight:600; text-wrap:balance; } .ways-card p { display:flex; align-items:center; gap:12px; font-size:18px; line-height:24px; font-weight:600; overflow-wrap:anywhere; } .ways-card i { flex:none; width:36px; height:36px; border-radius:7px; display:grid; place-items:center; font-style:normal; }
+.ways-goal { background:#fff; } .ways-goal > p { background:#17171A; color:#fff; padding:14px 22px; font-size:16px; line-height:23px; } .ways-goal > p b { font-weight:600; } .ways-goal > .k-win { box-shadow:none; border-radius:0; }
+.waysB .xe-head, .waysB .xl-head p, .waysB .xe-body p { min-width:0; overflow-wrap:anywhere; } .waysB .xl-head b { line-height:20px; } .waysB .is-named .xe-head p b { white-space:normal; line-height:21px; }
