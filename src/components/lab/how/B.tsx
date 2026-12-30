@@ -1,7 +1,7 @@
 import { Scene } from "../kit/kit";
 import { freeBuildHref } from "@/lib/free-build";
 import { PRICING_LINK } from "@/lib/offer";
-import { Article } from "./samples";
+import { ArticlePage } from "../exhibits";
 import { FINE, LAUNCH } from "./plans";
 import "./B.css";
 
@@ -17,7 +17,7 @@ export default function HowB() {
           <p className="howB-say">An article, a page, a post, 25 buyers, or who AI names. One finished piece, made for your company. Yours either way.</p>
           <a className="k-btn is-white" href={freeBuildHref()} data-penn-cta="">Get your first build free</a>
         </div>
-        <div className="howB-piece k-lay" aria-hidden="true"><div className="k-sheet"><Article bar={false} /></div></div>
+        <div className="howB-piece k-lay" aria-hidden="true"><ArticlePage /></div>
       </div>
       <div className="howB-paid">
         <div className="howB-in">

@@ -1,11 +1,17 @@
 import { Scene, css } from "../kit/kit";
 import { FREE_BUILD } from "@/lib/offer";
 import { freeBuildHref } from "@/lib/free-build";
+import { EmailThread, type Mail } from "../exhibits";
 import "./D.css";
-/* eslint-disable @next/next/no-img-element */
 
 /** The whole thing is four emails. An example thread: asked, answered, delivered, priced. Prices from plans.ts, the promise about time from lib/free-build. */
-const T = "/images/taha-headshot.jpg";
+const TAHA = { from: "Taha Anwar", addr: "owner@bleedai.com", photo: "/images/taha-headshot.jpg", to: "megan" }, MEGAN = { from: "Megan Cole", addr: "megan@rotafield.example", tone: "#1F4E5F", to: "taha" };
+const THREAD: Mail[] = [
+  { ...MEGAN, when: "Mon, 10:12 AM", body: ["Could you do the article? We sell shift planning software."] },
+  { ...TAHA, when: "Tue, 9:40 AM", body: ["On it. We read your site. Your buyers keep asking one thing nobody answers well, so that's the one we'll write."] },
+  { ...TAHA, when: "when it's finished", body: ["Here it is. Publish it, change it, or leave it. It's yours either way.", <span key="f" className="howD-file"><b>How do you plan shifts across two warehouses?</b><small>Finished article, ready for your site</small></span>] },
+  { ...MEGAN, when: "whenever you like", body: ["This is good. What would a month of you cost?"] },
+];
 export default function HowD() {
   return (
     <Scene label="How it starts, in four emails" className="howD" at={0.3}>
@@ -18,16 +24,9 @@ export default function HowD() {
         </div>
         <div className="howD-r">
           <span className="k-red k-slide howD-red" aria-hidden="true" />
-          <div className="k-win k-lay howD-win">
-            <p className="howD-sub"><b>One article, please</b><span>Example</span></p>
-            <ol>
-              <li className="k-line" style={css({ "--i": -0.8 })}><i className="howD-av">M</i><div><p className="howD-h"><b>Megan</b><span>Monday, 10:12</span></p><p>Could you do the article? We sell shift planning software. rotafield.example</p></div></li>
-              <li className="k-line" style={css({ "--i": 0.2 })}><img src={T} alt="" width={44} height={44} /><div><p className="howD-h"><b>Taha, BleedAI</b><span>Tuesday, 9:40</span></p><p>On it. We read your site. Your buyers ask one thing nobody answers well, so that&apos;s the one we&apos;ll write.</p></div></li>
-              <li className="k-line" style={css({ "--i": 1.2 })}><img src={T} alt="" width={44} height={44} /><div><p className="howD-h"><b>Taha, BleedAI</b><span>When it&apos;s finished</span></p><p>Here it is. Publish it, change it, or leave it. It&apos;s yours either way.</p>
-                <div className="howD-file"><p>How do you plan shifts across two warehouses?</p><span>Finished article, ready for your site</span></div></div></li>
-              <li className="k-line" style={css({ "--i": 2.2 })}><i className="howD-av">M</i><div><p className="howD-h"><b>Megan</b><span>Whenever you like</span></p><p>This is good. What would a month of you cost?</p></div></li>
-            </ol>
-            <div className="howD-ans k-line" style={css({ "--i": 3 })}><b>$2,500 a month.</b><p>That&apos;s Launch: one goal pushed properly, unlimited posts (up to 5 a week), unlimited articles (up to 1 a week), and every email reply answered. Stop any month. <a className="k-link" href="/pricing/">See all three plans</a></p></div>
+          <div className="k-lay howD-win">
+            <EmailThread subject="One article, please" messages={THREAD} end={false} tools={false} />
+            <div className="howD-ans k-line" style={css({ "--i": 0.6 })}><b>$2,500 a month.</b><p>That&apos;s Launch: one goal pushed properly, unlimited posts (up to 5 a week), unlimited articles (up to 1 a week), and every email reply answered. Stop any month. <a className="k-link" href="/pricing/">See all three plans</a></p></div>
           </div>
         </div>
       </div>

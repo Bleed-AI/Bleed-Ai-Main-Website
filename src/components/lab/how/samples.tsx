@@ -1,14 +1,12 @@
 "use client";
-import { useState, type ReactNode } from "react";
-import board from "@/content/boards/managed-it-providers.json";
-import { ARTICLE, BOARD, BUYERS, EMAILS, POST, TOOL } from "@/components/free-build/examples.data";
+import { useState, type ComponentType, type ReactNode } from "react";
+import { BOARD, BUYERS, EMAILS, POST, TOOL } from "@/components/free-build/examples.data";
 import type { BuildId } from "@/lib/free-build";
+import { AiAnswer, ArticlePage, LinkedInPost } from "../exhibits";
 import "./samples.css";
 
 /* The five free builds as live pages, sharp at any size. The words and numbers are the ones on the real pieces:
-   buyers = the made-up example of /free-build/, tool = our own calculator and its sums, article and post = published,
-   AI = the count behind /who-ai-names/managed-it-providers/. */
-/* eslint-disable @next/next/no-img-element */
+   buyers = the made-up example of /free-build/, tool = our own calculator and its sums, article, post and AI answer = the shared exhibits. */
 
 export function Bar({ children }: { children: ReactNode }) {
   return <div className="smp-bar"><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><span>{children}</span></div>;
@@ -48,54 +46,11 @@ export function Tool() {
   );
 }
 
-export function Article({ bar = true }: { bar?: boolean }) {
-  return (
-    <div className="smp smp-art">
-      {bar && <Bar>{ARTICLE.bar}</Bar>}
-      <div className="smp-art-in">
-        <small>December 23, 2026 &nbsp; Taha Anwar</small>
-        <p className="smp-art-h">Does ChatGPT Read Your Website? Check the Firewall Too</p>
-        <p className="smp-art-s">Your site can welcome AI crawlers in one file and turn them away at the door. We tried 364 ordinary B2B companies, and 24 turned away a crawler their own file allows.</p>
-        <img src="/images/blog/does-chatgpt-read-your-website.png" alt="The article's picture: a row of doors, one of them locked. About 1 in 13 B2B sites turned away an AI search crawler when we knocked." width={1600} height={900} />
-        <p>ChatGPT can use your pages in its search only if your site lets it in twice: once in a small file called robots.txt, and once at your firewall. Most people only check the file.</p>
-      </div>
-    </div>
-  );
-}
-
-const NAMED: [string, number][] = [["WebPT", 32], ["Prompt Health", 30], ["Jane", 28], ["Physitrack", 17], ["Raintree", 14], ["TheraOffice", 14]];
-export function Post() {
-  return (
-    <div className="smp smp-post">
-      <div className="smp-post-h"><img src="/images/taha-headshot.jpg" alt="" width={52} height={52} /><span><b>Taha Anwar</b><small>Founder, BleedAI</small></span><img className="smp-in" src="/images/brand/linkedin.png" alt="LinkedIn" width={24} height={24} /></div>
-      {POST.lines.map((l) => <p key={l}>{l}</p>)}
-      <div className="smp-chart" role="img" aria-label="Which physical therapy software four AI assistants name in 32 answers. WebPT 32, Prompt Health 30, Jane 28, Physitrack 17, Raintree 14, TheraOffice 14.">
-        <p>Software for physical therapy clinics: who AI assistants name</p><small>Out of 32 answers, 17 and 20 December 2026</small>
-        <ul>{NAMED.map(([n, v]) => <li key={n}><span>{n}</span><i><u style={{ width: `${(v / 32) * 100}%` }} /></i><b>{v}</b></li>)}</ul>
-      </div>
-    </div>
-  );
-}
-
-export function Ai() {
-  return (
-    <div className="smp smp-ai">
-      <Bar>Who AI names for managed IT</Bar>
-      <p className="smp-ask">{BOARD.ask}</p>
-      <div className="smp-ai-in">
-        <p>We asked ChatGPT, Claude, Perplexity and Google AI, <b>{board.answers} answers</b> in all. <b>{board.namesTotal} companies</b> came up. These five came up most.</p>
-        <ol>{board.providers.slice(0, 5).map((p, i) => <li key={p.name}><span>{p.name}</span><i><u className={i < 2 ? "is-top" : ""} style={{ width: `${(p.total / board.answers) * 100}%` }} /></i><b>{p.total}</b></li>)}</ol>
-        <a className="smp-next" href={BOARD.article.href}><img src={BOARD.article.img} alt="" width={1600} height={900} /><span><small>Plus an article for your biggest gap. One of ours:</small><b>{BOARD.article.title}</b></span></a>
-      </div>
-    </div>
-  );
-}
-
-export type Pick = { id: Exclude<BuildId, "any">; build: string; name: string; line: string; real: string; href?: string; open?: string; View: () => ReactNode };
+export type Pick = { id: Exclude<BuildId, "any">; build: string; name: string; line: string; real: string; href?: string; open?: string; View: ComponentType };
 export const PICKS: Pick[] = [
-  { id: "article", build: "article", name: "An article", line: "One question your buyers keep asking, answered with real numbers.", real: "Real. Ours, on this site.", href: ARTICLE.href, open: "Read it", View: Article },
-  { id: "outbound", build: "outbound", name: "25 buyers", line: "By name, why each one now, and three emails to send them.", real: "Example, for a made-up seller of shift planning software.", View: Buyers },
-  { id: "linkedin", build: "linkedin", name: "A LinkedIn post", line: "Written and designed, ready to publish.", real: "Real. Taha's post of 23 December 2026.", href: POST.href, open: "See it on LinkedIn", View: Post },
+  { id: "article", build: "article", name: "An article", line: "One question your buyers keep asking, answered with real numbers.", real: "Real. Ours, live on this site.", href: "/blog/cold-email-length-microsoft-spam/", open: "Read it", View: () => <ArticlePage /> },
+  { id: "outbound", build: "outbound", name: "25 buyers", line: "By name, why each one now, and three emails to send them.", real: "Example, for a made-up seller of shift planning software.", View: () => <Buyers /> },
+  { id: "linkedin", build: "linkedin", name: "A LinkedIn post", line: "Written and designed, ready to publish.", real: "Real. Taha's post of 24 December 2026.", href: POST.href, open: "See it on LinkedIn", View: () => <LinkedInPost /> },
   { id: "inbound", build: "calculator", name: "A page or a tool", line: "That collects leads for you. This one works, move it.", real: "Real. Our calculator, a short version.", href: TOOL.href, open: "Open the full one", View: Tool },
-  { id: "ai", build: "ai", name: "Who AI names", line: "When your buyers ask, plus an article for the biggest gap.", real: "Real. Counted by us, 20 and 22 December 2026.", href: BOARD.href, open: "Open the count", View: Ai },
+  { id: "ai", build: "ai", name: "Who AI names", line: "When your buyers ask, plus an article for the biggest gap.", real: "A real answer from ChatGPT, 20 December 2026. We ask four assistants and count.", href: BOARD.href, open: "See a whole count", View: () => <AiAnswer /> },
 ];
