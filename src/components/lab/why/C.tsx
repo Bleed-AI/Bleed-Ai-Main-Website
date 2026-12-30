@@ -14,20 +14,24 @@ const WAYS: { id: string; name: string; left: number[]; line: string }[] = [
   { id: "us", name: "BleedAI", left: [6, 12, 13], line: "You know things nobody else knows, you say yes, you take the call. Films come with Growth." },
 ];
 export default function WhyC() {
-  const [at, setAt] = useState(0), w = WAYS[at], [mine, setMine] = useState(false), { ref, seen } = useSeen<HTMLDivElement>("-30% 0px"), ran = useRef(false);
-  // Once, the first time it is well on screen: 12, 8, 7, 3. A press takes over at any moment.
+  const [at, setAt] = useState(0), w = WAYS[at], [mine, setMine] = useState(false), { ref, seen } = useSeen<HTMLDivElement>("-30% 0px"), ran = useRef(false), run = useRef<number[]>([]);
+  // Once, the first time it is well on screen: 12, 8, 7, 3. The first press ends it for good.
   useEffect(() => {
-    if (!seen || mine || ran.current) return;
-    if (reduced()) { ran.current = true; return setAt(3); }
-    const t = [900, 1600, 2300].map((ms, i) => setTimeout(() => { setAt(i + 1); if (i === 2) ran.current = true; }, ms));
-    return () => t.forEach(clearTimeout);
-  }, [seen, mine]);
+    if (!seen || ran.current) return;
+    ran.current = true;
+    if (reduced()) return setAt(3);
+    run.current = [900, 1600, 2300].map((ms, i) => window.setTimeout(() => setAt(i + 1), ms));
+  }, [seen]);
+  const stop = () => { ran.current = true; run.current.forEach(clearTimeout); run.current = []; };
+  useEffect(() => () => run.current.forEach(clearTimeout), []);
+  const press = (i: number) => { stop(); setMine(true); setAt(i); };
   return (
     <Scene room="ink" label="What is still left for you to do" className="whyC">
       <div className="whyC-head"><h2 className="k-h1">What’s still on your desk?</h2><p>Fourteen jobs. How many stay yours?</p></div>
       <div className="whyC-ways" role="group" aria-label="Who does your marketing" ref={ref}>
-        {WAYS.map((x, i) => <button key={x.id} type="button" aria-pressed={i === at} onClick={() => { setMine(true); setAt(i); }}><b>{x.left.length}</b><span>with {x.name}</span></button>)}
+        {WAYS.map((x, i) => <button key={x.id} type="button" aria-pressed={i === at} onClick={() => press(i)}><b>{x.left.length}</b><span>with {x.name}</span></button>)}
       </div>
+      <p className="k-cap whyC-key"><b>White:</b> still yours. Grey: done for you.</p>
       <ul className="whyC-jobs">{JOBS.map((j, i) => <li key={j} data-yours={w.left.includes(i) || undefined}>{j}.<span className="sr-only">{w.left.includes(i) ? " Still yours." : " Done for you."}</span> </li>)}</ul>
       <div className="whyC-foot"><p key={w.id} className="whyC-line k-swap" aria-live={mine ? "polite" : "off"}>{w.line}</p><a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a></div>
       <p className="k-cap whyC-src">Our own count. A great hire or a great agency may do better.</p>
