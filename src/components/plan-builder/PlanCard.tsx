@@ -17,11 +17,11 @@ export default function PlanCard({ box, plan, site, call, goal, who, onBook, onM
     try { await navigator.clipboard.writeText(u.href); setCopied("Link copied"); } catch { setCopied("Copy it from the address bar"); }
     setTimeout(() => setCopied(""), 2500);
   };
-  const tools = once > 0 ? <>All tools included. One time: {money(once)} for {domainsOf(plan)} sending domains, so your main one stays safe. You keep them.</> : plan.email ? <>All tools included, your sending domains too.</> : <>All tools included. Nothing on top.</>;
+  const tools = once > 0 ? <>All tools included. Plus {money(once)} once for {domainsOf(plan)} extra domains we send from, so your own stays safe. You keep them.</> : plan.email ? <>All tools included, your sending domains too.</> : <>All tools included. Nothing on top.</>;
   return (
     <aside className="pc-w" aria-label="Your plan">
       <div ref={box} className="pc" tabIndex={-1} id="your-plan">
-        <p className="pc-t">Your plan: <b>{nameOf(plan)}</b><button type="button" className="tx pc-more" onClick={onMore}>Go bigger or smaller</button></p>
+        <p className="pc-t">Your plan: <b>{nameOf(plan)}</b><button type="button" className="tx pc-more" onClick={onMore}>{points(plan) > 5 ? "Go bigger or smaller" : "Make it bigger"}</button></p>
         <p className="pc-sum"><strong className={sum % 600 === 100 ? "is-a" : "is-b"}><Roll value={sum} prefix="$" /></strong><span className="pb-sr">{money(sum)}</span> <span>a month</span></p>
         <p className="pc-top">{empty ? "Add something first. Every plan starts here." : tools}</p>
         <button type="button" className="pp-btn pc-go" aria-disabled={empty} onClick={() => { if (!empty) onBook(); }}>{call ? "Save this plan" : "Book a call with this plan"}</button>

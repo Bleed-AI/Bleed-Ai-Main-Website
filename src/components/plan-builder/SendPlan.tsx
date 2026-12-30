@@ -62,8 +62,10 @@ export default function SendPlan({ site, call, goal, plan, who, was, form: f, se
             <label className="pp-field">Website (optional)<input className="pp-input" inputMode="url" autoComplete="url" maxLength={200} value={siteV} onChange={up("site")} /></label>
             <label className="pp-field">Anything we should know? (optional)<textarea className="pp-input" rows={2} maxLength={2000} value={f.note} onChange={up("note")} /></label>
             <input className="pb-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.hp} onChange={up("hp")} />
+            <div className="pb-go">
             {err.t && <p id="pb-err" className="pp-err" role="alert">{err.t}{!err.f && !call && <> <a className="pp-link" href={`${site}/book-call/`}>Pick a time without it</a></>}</p>}
             <button type="submit" className="pp-btn" aria-disabled={state === "busy"}>{state === "busy" ? "Sending" : call ? "Save it" : "Send and pick a time"}</button>
+            </div>
             {!call && <p className="pb-use">We use this to prepare your call. <a className="pp-link" href={`${site}/book-call/`}>See the times first</a></p>}
           </form>
         )}

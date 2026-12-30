@@ -48,7 +48,9 @@ export default function BarRow({ bar, main, plan, skip, fresh, ghost, setGhost, 
         <h3><span className="br-long">{bar.name}</span><span className="br-short" aria-hidden="true">{bar.short}</span></h3>
         <button type="button" className={`br-b is-minus${down ? "" : " is-gone"}`} aria-label={down && minus ? `Take off ${full(down)}: ${effect(plan, minus)}` : `Nothing to take off in ${bar.name}`} aria-disabled={!down}
           onPointerEnter={(e) => { if (e.pointerType === "mouse") setLeaving(down); }} onPointerLeave={() => setLeaving(null)} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setLeaving(down); }} onBlur={() => setLeaving(null)}
-          onClick={() => { if (minus) { onSet(minus); if (leaving) setLeaving(lastIn(bar, minus)); } }}>&minus;</button>
+          onClick={(e) => { if (!minus) return; onSet(minus); if (leaving) setLeaving(lastIn(bar, minus));
+            // nothing left to take off: the button goes away, so the keyboard moves to plus
+            if (!lastIn(bar, minus) && e.currentTarget.matches(":focus-visible")) (e.currentTarget.nextElementSibling as HTMLButtonElement | null)?.focus({ preventScroll: true }); }}><b aria-hidden="true">&minus;</b>{minus && <small aria-hidden="true">{money(total(minus))}</small>}</button>
         <button type="button" className="br-b is-plus" aria-disabled={!up}
           onPointerEnter={(e) => { if (e.pointerType === "mouse") setGhost(up); }} onPointerLeave={() => setGhost(null)} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setGhost(up); }} onBlur={() => setGhost(null)}
           onClick={() => { if (plus) { onSet(plus); if (ghost) setGhost(nextIn(bar, plus, skip)); } }}>
