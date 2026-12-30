@@ -93,6 +93,7 @@ export default function AskAgain() {
         <p className="av-q">
           <span className="sr-only">The question: </span>
           {Q.text}
+          {q > 1 && <small> (an MSP is an outside IT company)</small>}
         </p>
         <p className="av-by" aria-hidden="true">
           {rest ? (
@@ -143,9 +144,9 @@ export default function AskAgain() {
       <div className="av-foot">
         <p className="av-tally">
           {rest ? (
-            <><b>{VERDICT[q]}</b> 12 answers, {Q.lists} different lists. {Q.names.length} names, {Q.once} of them once.</>
+            <><b>{VERDICT[q]}</b> {Q.lists === PER ? "12 answers, no two the same." : `12 answers, ${Q.lists} of them different.`} {Q.names.length} names, {Q.once} of them once.</>
           ) : (
-            <><b>Answer {n} of 12.</b> {n === 1 ? `${soFar} names. Now ask again.` : `${lists} different lists so far, ${soFar} names.`}</>
+            <><b>Answer {n} of 12.</b> {n === 1 ? `${soFar} names. Now ask again.` : `${lists === n ? `${n} answers, no two the same.` : `${n} answers, ${lists} of them different.`} ${soFar} names so far.`}</>
           )}
         </p>
         <div className="av-ctl">

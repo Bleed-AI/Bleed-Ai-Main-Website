@@ -53,6 +53,7 @@ const check = { answers: [raw.length, pub.answers], names: [total.length, pub.na
 for (const p of pub.providers) check[p.name] = [(total.find((t) => t[0] === p.name) || [])[1], p.total];
 const bad = Object.entries(check).filter(([, [a, b]]) => a !== b);
 if (bad.length) { console.error("does not match the published board", bad); process.exit(1); }
-const out = { asks, questions, pages, once: total.filter((t) => t[1] === 1).length, namesTotal: total.length, answersWithSources: withSrc.length, readAList: check.lists[0] };
+const out = { asks, questions, pages, once: total.filter((t) => t[1] === 1).length, namesTotal: total.length, answersWithSources: withSrc.length, readAList: check.lists[0],
+  noChatgpt: [withSrc.filter((r) => r.e !== "chatgpt").length, withSrc.filter((r) => r.e !== "chatgpt" && r.urls.some(isList)).length] };
 fs.writeFileSync(path.join(__dirname, "askAgain.json"), JSON.stringify(out));
 console.log("ok, matches the published board", check, pages, questions.map((q) => [q.names.length, q.once, q.lists, q.withSources, q.sites]));

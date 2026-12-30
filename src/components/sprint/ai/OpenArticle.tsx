@@ -15,7 +15,7 @@ export default function OpenArticle() {
   const t = T[k];
   return (
     <div className="av-chart">
-      <p className="av-say">&ldquo;Which CRM should we get? We&apos;re a <mark>{t.say}</mark>.&rdquo;</p>
+      <p className="av-say">&ldquo;Which CRM should we get? We&apos;re {/^[aeiou]/.test(t.say) ? "an" : "a"} <mark>{t.say}</mark>.&rdquo;</p>
       <div className="av-chips" role="group" aria-label="Change the kind of company">
         {T.map((x, i) => <button key={x.say} type="button" aria-pressed={i === k} onClick={() => setK(i)}>{x.chip}</button>)}
       </div>

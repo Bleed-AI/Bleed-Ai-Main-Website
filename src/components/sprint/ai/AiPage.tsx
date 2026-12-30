@@ -2,7 +2,7 @@
 // campaign-master clients/bleedai/strategy/sprint-2027-01/pages/ai-visibility.md
 /* eslint-disable @next/next/no-img-element */
 import type { CSSProperties, ReactNode } from "react";
-import { Section, SectionHead, Sheet, Ticks, Btn, TextLink, Example, Faq, PaperWindow, TornEdge, type QA } from "@/components/paper/Pieces";
+import { Section, SectionHead, Sheet, Ticks, Btn, TextLink, Example, Faq, TornEdge, type QA } from "@/components/paper/Pieces";
 import { ENDING, TERMS_LINE } from "@/lib/offer";
 import AskAgain from "./AskAgain";
 import MonthDisc, { type Job } from "./MonthDisc";
@@ -29,10 +29,10 @@ const CheckSheet = () => (
 );
 const Fan = () => (
   <div className="av-fan">
-    {["what-sources-does-chatgpt-use", "does-chatgpt-read-your-website", "chatgpt-same-question-different-answers", "how-small-companies-get-recommended-by-chatgpt"].map((s, i) => (
-      <img key={s} src={`/images/blog/${s}.png`} alt="" width={1200} height={630} loading="lazy" style={{ "--k": i } as CSSProperties} />
+    {["how-small-companies-get-recommended-by-chatgpt", "chatgpt-same-question-different-answers", "does-chatgpt-read-your-website", "what-sources-does-chatgpt-use"].map((s) => (
+      <a key={s} href={`/blog/${s}/`}><img src={`/images/blog/${s}.png`} alt={`Our article: ${s.replace(/-/g, " ")}`} width={1200} height={630} loading="lazy" /></a>
     ))}
-    <p>Four of ours, all live</p>
+    <p>Four of ours. Press one to read it.</p>
   </div>
 );
 const Listing = () => (
@@ -53,11 +53,11 @@ const JOBS: Job[] = [
   { key: "check", name: "Check", title: "20 questions, 4 assistants, asked more than once", line: "We write down every name that comes up and every website behind it, and check that AI can open your own.", show: <CheckSheet /> },
   { key: "write", name: "Write", title: "Unlimited articles, up to one new one a week", line: "Each answers one question your buyers ask, with real numbers, on your own site. You approve it first.", show: <Fan /> },
   { key: "fix", name: "Fix", title: "Your listings, rewritten", line: "Marketplaces, directories, profiles. In plain words: what you do, for whom, at what price. You paste them in.", show: <Listing /> },
-  { key: "ask", name: "Ask", title: "20 sites asked and chased, up to 40 when you want more", line: "The lists and guides AI already reads. You see every answer we get, the no's too.", show: <Ledger /> },
+  { key: "ask", name: "Ask", title: "20 sites asked and chased, or up to 40", line: "The lists and guides AI already reads. You see every answer we get, the no's too.", show: <Ledger /> },
 ];
 
 const MONTHS = [
-  { did: "First count, before we touch anything. First article live. Listings rewritten.", see: "You may see nothing yet." },
+  { did: "First count, before we touch anything. First article live. Listings rewritten. Sites to ask, picked.", see: "You may see nothing yet." },
   { did: "The sites AI quotes get asked, then chased. New articles. Second count.", see: "If something moves, it can be one narrow question." },
   { did: "Third count, side by side with the first two. More work goes where it moved.", see: "Enough to judge us on." },
 ];
@@ -83,6 +83,7 @@ export const FAQ: QA[] = [
   { q: "Can you promise ChatGPT will name us?", text: "No, and nobody honestly can. We promise the work, the count, and the truth about what moved and what didn't." },
   { q: "The answer changes every time I ask. How do you measure it?", text: "By asking many times. Your 20 questions go to four assistants, more than once each, and we compare how often you're named from month to month. For one client a single count was 252 answers." },
   { q: "Is this just SEO?", text: "Partly. A page that answers one question well helps on Google too. The difference is the rest: finding which websites each assistant used, asking the people behind them, and counting names instead of rankings." },
+  { q: "How many of the sites say yes?", text: "A small share. Many never answer, some want to be paid, and a few add you. You see which is which. That's why the articles and the listings don't wait for them." },
   { q: "What do you need from us?", text: "About two hours a month: a call, your facts and prices, and a yes on every article before it goes live." },
   { q: "We're in health, law or finance. Does it change anything?", text: "Yes. Up to two articles a month instead of one a week, and your own expert approves each one before it's published." },
   { q: "What do we keep if we stop?", text: "Everything. The articles are on your site, the listings are yours, and so are the counts. It's month to month." },
@@ -94,7 +95,7 @@ export default function AiPage() {
       <header className="pp-in av-hero">
         <h1 className="pp-h1">Somebody gets named. We work on making it <span className="pp-strip">you</span>.</h1>
         <div className="av-hero-r">
-          <p className="pp-sub">When buyers ask ChatGPT, Claude, Perplexity or Google who to hire, the answer is mostly put together from web pages. We find out which ones, and get to work.</p>
+          <p className="pp-sub">When buyers ask ChatGPT, Claude, Perplexity or Google who to hire, the answer is mostly put together from web pages. We find out which ones, write what they&apos;re missing, and ask them to add you.</p>
           <div><Btn href="#ask" plain>Try a question of yours</Btn></div>
         </div>
       </header>
@@ -105,24 +106,23 @@ export default function AiPage() {
           <h2 id="again" className="pp-h2">One screenshot proves nothing. Ask again.</h2>
           <p className="av-why">We put a buyer&apos;s question about IT providers to four AI assistants, again and again. Every company below was named at least once.</p>
           <AskAgain />
-          <p className="av-src">Real answers: four questions, asked 12 times each on 20 and 22 December 2026. We used developer access, so the app on your phone can say something else. <TextLink href={BOARD}>See the whole count</TextLink></p>
+          <p className="av-src">Real answers: four questions, asked 12 times each on 20 and 22 December 2026. We asked through the assistants&apos; developer connection, so the app on your phone can say something else. <TextLink href={BOARD}>See the whole count</TextLink></p>
         </div>
         <TornEdge tone="ink" side="bottom" seed={8} />
       </section>
 
       <Section id="lists">
-        <div className="av-two is-lists">
-          <div className="rv">
-            <h2 className="pp-h2">It reads other people&apos;s lists. So that&apos;s where we go.</h2>
-            <p className="pp-sub mt-4"><b className="av-ink">{data.readAList} of the {data.answersWithSources}</b> answers that showed their sources had a best-of list or a directory among them. These four came up most. The first one sits on the website of a company AI also named.</p>
-          </div>
-          <ol className="av-rank rv">
-            {data.pages.slice(0, 4).map((p) => {
-              const [host, ...rest] = p.u.split("/");
-              return <li key={p.u}><span><b>{host}</b><em>/{rest.join("/")}</em></span><strong>{p.c}<small> of {data.answersWithSources}</small></strong><span className="av-bar" style={{ "--w": p.c / data.answersWithSources } as CSSProperties} /></li>;
-            })}
-          </ol>
+        <div className="av-lead rv">
+          <h2 className="pp-h2">It reads other people&apos;s lists.<br />So that&apos;s where we go.</h2>
+          <p className="pp-sub"><b className="av-ink">{data.readAList} of the {data.answersWithSources}</b> answers that showed sources had a best-of list or a directory among them. The first page here sits on the website of a company AI also named.</p>
         </div>
+        <ol className="av-rank rv">
+          {data.pages.slice(0, 4).map((p) => {
+            const [host, ...rest] = p.u.split("/");
+            return <li key={p.u}><span><b>{host}</b><em>/{rest.join("/")}</em></span><strong>{p.c}<small> of {data.answersWithSources}</small></strong><span className="av-bar" style={{ "--w": p.c / data.answersWithSources } as CSSProperties} /></li>;
+          })}
+        </ol>
+        <p className="pp-small av-note">The four single pages that came up most. For ChatGPT we can only see everything its search brought back, not what it used. Without ChatGPT it&apos;s {data.noChatgpt[1]} of {data.noChatgpt[0]}.</p>
       </Section>
 
       <Section id="month" tone="paper" seed={3}>
@@ -156,7 +156,7 @@ export default function AiPage() {
           <Sheet className="av-reads rv">
             <table>
               <caption className="sr-only">How often four assistants named the company for the question the article answers</caption>
-              <thead><tr><th scope="col">That question</th><th scope="col">Before</th><th scope="col">3 days after</th><th scope="col">11 days after</th></tr></thead>
+              <thead><tr><th scope="col">That question</th><th scope="col">Before<small>asked once</small></th><th scope="col">3 days after<small>asked 3 times</small></th><th scope="col">11 days after<small>reworded, 3 times</small></th></tr></thead>
               <tbody>
                 {READ.map((r, i) => (
                   <tr key={r.who}>
@@ -172,25 +172,25 @@ export default function AiPage() {
           </Sheet>
           <div className="av-rest rv">
             <h3 className="pp-h3">All their other questions</h3>
-            <Field hit={4} of={76} label="before" />
-            <Field hit={7} of={240} label="after. No real change." />
+            <Field hit={4} of={76} label="before, about 5 in 100" />
+            <Field hit={7} of={240} label="3 days after, about 3 in 100. No real change." />
           </div>
         </div>
-        <p className="pp-small av-note">Read in December 2026 through developer access. On day 3, every answer that named them had the article as a source. On day 11 we asked the same thing in other words. It&apos;s one client and one question, so read it as a start, not a rule.</p>
+        <p className="pp-small av-note">Days count from the article going live, December 2026. On day 3, every answer that named them had the article as a source. It&apos;s one client and one question, so read it as a start, not a rule.</p>
       </Section>
 
       <Section id="promise">
         <SectionHead title="What we promise, and what nobody can." />
-        <div className="av-deal rv">
+        <div className="rv"><div className="av-deal">
           <div className="av-half is-l"><div>
             <h3 className="pp-h3">We promise</h3>
-            <Ticks items={["The four jobs, done every month.", "The count, with the questions that didn't move.", "Every site we asked, and what it said."]} />
+            <Ticks items={["The work, done every month, and shown to you.", "The count, with the questions that didn't move.", "Every site we asked, and what it said."]} />
           </div></div>
           <div className="av-half is-r"><div>
             <h3 className="pp-h3">Nobody can promise</h3>
             <Ticks no items={["That ChatGPT will name you.", "A date it happens by.", "That it stays once it does."]} />
           </div></div>
-        </div>
+        </div></div>
       </Section>
 
       <Section id="worth">
@@ -205,13 +205,11 @@ export default function AiPage() {
             </ol>
           </div>
           <div className="rv">
-            <PaperWindow title="yourcompany.com/contact" example>
-              <div className="av-form" aria-label="An example contact form">
-                <p>Work email</p><span>dana@harborlegal.example</span>
-                <p>How did you hear about us?</p><span className="is-typed">Asked ChatGPT who does IT for law firms</span>
-                <em>Send</em>
-              </div>
-            </PaperWindow>
+            <div className="av-slip">
+              <span aria-hidden="true" className="pp-tape" />
+              <div className="av-sheet-h"><span>How did you hear about us?</span><Example /></div>
+              <ul>{["A friend", "Google", "LinkedIn", "I asked ChatGPT, or another AI"].map((x, i) => <li key={x} data-on={i === 3 || undefined}><i>{i === 3 && <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 10.8C5 12.2 6.4 13.9 7.7 15.8 10 10.9 12.8 7.2 16.8 2" /></svg>}</i>{x}</li>)}</ul>
+            </div>
           </div>
         </div>
       </Section>
@@ -233,25 +231,26 @@ export default function AiPage() {
               <li><span>Outside tools</span><b>Paid by us</b></li>
               <li><span>Call and report</span><b>Every month</b></li>
             </ul>
-            <p className="pp-small">{TERMS_LINE} Need more, like 40 sites? <TextLink href="/pricing/">See how the price grows</TextLink></p>
+            <p className="pp-small">{TERMS_LINE} In health, law or finance it&apos;s up to 2 articles a month. Need more, like 40 sites? <TextLink href="/pricing/">See how the price grows</TextLink></p>
           </Sheet>
         </div>
         <p className="av-auth">The plan also has two LinkedIn posts a week in it. <TextLink href="/linkedin-authority/">That work has its own page</TextLink></p>
       </Section>
 
-      <Section id="questions" width="text">
-        <SectionHead title="Common questions." />
-        <div className="mt-8"><Faq items={FAQ} schema /></div>
+      <Section id="questions">
+        <div className="av-qs">
+          <SectionHead title="Common questions." />
+          <div><Faq items={FAQ} schema /></div>
+        </div>
       </Section>
 
       <section id="ask" className="pp-sec is-band is-last pp-tone-red av-end">
         <TornEdge tone="red" seed={17} />
-        <div className="pp-in is-mid">
-          <h2 className="pp-h2">{ENDING.title}</h2>
-          <p className="pp-sub mt-3">{ENDING.sub}</p>
+        <div className="pp-in">
+          <div className="av-endhead"><h2 className="pp-h2">{ENDING.title}</h2><p className="pp-sub">{ENDING.sub}</p></div>
           <AskBox id="buyer-question" />
-          <p className="av-gift">We ask it for real, show you who gets named, and write the article aimed at the biggest gap. Free, no card.</p>
-          <p className="av-story">We sent a health software company one finished article. It was on their blog the next day. Two days after we sent it, they paid for their first month.</p>
+          <div className="av-after"><p className="av-gift">We ask it for real, show you who gets named, and write the article aimed at the biggest gap. Free, no card.</p>
+          <p className="av-story">We sent a health software company one finished article. It was on their blog the next day. Two days after we sent it, they paid for their first month.</p></div>
         </div>
       </section>
     </>
