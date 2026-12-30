@@ -18,14 +18,14 @@ export default function ResultsC() {
   return (
     <Scene className="resC" label="One in twelve wrote back">
       <div className="k-in resC-head">
-        <h2 className="k-h1">We wrote to strangers. <span className="k-soft">Every twelfth wrote back.</span></h2>
+        <h2 className="k-h1"><span className="k-soft">We wrote to strangers.</span> Every twelfth wrote back.</h2>
       </div>
       <div className="resC-row" role="img" aria-label="Twelve envelopes. Eleven are closed. The twelfth is open, with an answer in it.">
         <span className="k-red k-slide" aria-hidden="true" />
         {Array.from({ length: 11 }, (_, i) => <span key={i} className="resC-e k-lay" style={css({ "--n": i, "--i": i * 0.6 })}><Envelope /></span>)}
         <span className="resC-e is-open k-lay" style={css({ "--n": 11, "--i": 7 })}>
           <Envelope open />
-          <span className="resC-letter"><b>952</b>people wrote back</span>
+          <span className="resC-pocket"><span className="resC-letter"><b>952</b>people wrote back</span></span>
           <svg viewBox="0 0 300 200" className="resC-front" aria-hidden="true"><path d="M0 0 150 112 300 0V198a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z" fill="#F1ECE1" /><path d="M0 200 128 95M300 200 172 95" fill="none" stroke="#DED6C6" strokeWidth="1.2" /><path d="M0 0 150 112 300 0" fill="none" stroke="#CFC6B3" strokeWidth="1.2" /></svg>
         </span>
       </div>

@@ -1,31 +1,45 @@
 .resA .k-h1 { max-width:13em; } .resA-dim { color:#8A8A94; } .resA .k-p { margin-top:28px; }
-.resA-field { display:grid; grid-template-columns:repeat(auto-fill,minmax(25px,1fr)); gap:5px; margin:72px 32px 0; }
+.resA-field { display:grid; grid-template-columns:repeat(auto-fill,minmax(25px,1fr)); gap:5px; margin:72px 32px 0; clip-path:inset(-4px -32px -40px); }
 .resA-field i { display:block; aspect-ratio:25/17; border-radius:1.5px; background:#2F2F35 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 25 17%27%3E%3Cpath d=%27M0 1l12.5 9L25 1%27 fill=%27none%27 stroke=%27%2317171A%27 stroke-width=%271.6%27/%3E%3C/svg%3E") center/100% 100% no-repeat; }
 .resA-field i.is-yes { background-color:#F4F1EA; }
 @media (prefers-reduced-motion:no-preference) { .k-go .resA-field i { animation:resA-sort 1.15s var(--k-slide) both; animation-delay:var(--d); } }
 @keyframes resA-sort { from { transform:translate(var(--x),var(--y)); } }
 @media (hover:hover) and (pointer:fine) { .resA-field i { transition:transform .5s var(--k-land); } .resA-field i:hover { transform:scale(2.4); transition-duration:.12s; position:relative; z-index:1; } }
 @media (max-width:760px) { .resA-field { grid-template-columns:repeat(21,1fr); gap:3px; margin:44px 20px 0; } }
-.resA-field i:nth-child(23n+1) { --x:-380px; --y:143px; --d:121ms; }
-.resA-field i:nth-child(23n+2) { --x:-220px; --y:78px; --d:224ms; }
-.resA-field i:nth-child(23n+3) { --x:-130px; --y:86px; --d:317ms; }
-.resA-field i:nth-child(23n+4) { --x:33px; --y:63px; --d:267ms; }
-.resA-field i:nth-child(23n+5) { --x:241px; --y:-88px; --d:157ms; }
-.resA-field i:nth-child(23n+6) { --x:158px; --y:67px; --d:23ms; }
-.resA-field i:nth-child(23n+7) { --x:140px; --y:-11px; --d:387ms; }
-.resA-field i:nth-child(23n+8) { --x:234px; --y:-128px; --d:215ms; }
-.resA-field i:nth-child(23n+9) { --x:322px; --y:64px; --d:270ms; }
-.resA-field i:nth-child(23n+10) { --x:59px; --y:140px; --d:382ms; }
-.resA-field i:nth-child(23n+11) { --x:-97px; --y:-56px; --d:352ms; }
-.resA-field i:nth-child(23n+12) { --x:-127px; --y:-118px; --d:125ms; }
-.resA-field i:nth-child(23n+13) { --x:-54px; --y:-70px; --d:394ms; }
-.resA-field i:nth-child(23n+14) { --x:44px; --y:78px; --d:369ms; }
-.resA-field i:nth-child(23n+15) { --x:-335px; --y:-77px; --d:235ms; }
-.resA-field i:nth-child(23n+16) { --x:7px; --y:-27px; --d:81ms; }
-.resA-field i:nth-child(23n+17) { --x:311px; --y:-151px; --d:153ms; }
-.resA-field i:nth-child(23n+18) { --x:-118px; --y:56px; --d:388ms; }
-.resA-field i:nth-child(23n+19) { --x:11px; --y:-114px; --d:170ms; }
-.resA-field i:nth-child(23n+20) { --x:-164px; --y:-46px; --d:178ms; }
-.resA-field i:nth-child(23n+21) { --x:-127px; --y:11px; --d:258ms; }
-.resA-field i:nth-child(23n+22) { --x:-203px; --y:138px; --d:192ms; }
-.resA-field i:nth-child(23n+23) { --x:276px; --y:46px; --d:266ms; }
+.resA-field i:nth-child(37n+1) { --x:-310px; --y:194px; --d:121ms; }
+.resA-field i:nth-child(37n+2) { --x:-179px; --y:106px; --d:224ms; }
+.resA-field i:nth-child(37n+3) { --x:-106px; --y:116px; --d:317ms; }
+.resA-field i:nth-child(37n+4) { --x:27px; --y:85px; --d:267ms; }
+.resA-field i:nth-child(37n+5) { --x:196px; --y:-119px; --d:157ms; }
+.resA-field i:nth-child(37n+6) { --x:129px; --y:91px; --d:23ms; }
+.resA-field i:nth-child(37n+7) { --x:114px; --y:-15px; --d:387ms; }
+.resA-field i:nth-child(37n+8) { --x:191px; --y:-173px; --d:215ms; }
+.resA-field i:nth-child(37n+9) { --x:262px; --y:87px; --d:270ms; }
+.resA-field i:nth-child(37n+10) { --x:48px; --y:190px; --d:382ms; }
+.resA-field i:nth-child(37n+11) { --x:-79px; --y:-76px; --d:352ms; }
+.resA-field i:nth-child(37n+12) { --x:-104px; --y:-160px; --d:125ms; }
+.resA-field i:nth-child(37n+13) { --x:-44px; --y:-94px; --d:394ms; }
+.resA-field i:nth-child(37n+14) { --x:36px; --y:105px; --d:369ms; }
+.resA-field i:nth-child(37n+15) { --x:-274px; --y:-104px; --d:235ms; }
+.resA-field i:nth-child(37n+16) { --x:5px; --y:-36px; --d:81ms; }
+.resA-field i:nth-child(37n+17) { --x:254px; --y:-205px; --d:153ms; }
+.resA-field i:nth-child(37n+18) { --x:-97px; --y:76px; --d:388ms; }
+.resA-field i:nth-child(37n+19) { --x:9px; --y:-154px; --d:170ms; }
+.resA-field i:nth-child(37n+20) { --x:-134px; --y:-62px; --d:178ms; }
+.resA-field i:nth-child(37n+21) { --x:-104px; --y:15px; --d:258ms; }
+.resA-field i:nth-child(37n+22) { --x:-165px; --y:187px; --d:192ms; }
+.resA-field i:nth-child(37n+23) { --x:225px; --y:62px; --d:266ms; }
+.resA-field i:nth-child(37n+24) { --x:10px; --y:2px; --d:289ms; }
+.resA-field i:nth-child(37n+25) { --x:273px; --y:-48px; --d:297ms; }
+.resA-field i:nth-child(37n+26) { --x:-154px; --y:40px; --d:147ms; }
+.resA-field i:nth-child(37n+27) { --x:-105px; --y:-50px; --d:334ms; }
+.resA-field i:nth-child(37n+28) { --x:234px; --y:-179px; --d:344ms; }
+.resA-field i:nth-child(37n+29) { --x:-262px; --y:-43px; --d:65ms; }
+.resA-field i:nth-child(37n+30) { --x:-262px; --y:228px; --d:92ms; }
+.resA-field i:nth-child(37n+31) { --x:82px; --y:-164px; --d:192ms; }
+.resA-field i:nth-child(37n+32) { --x:58px; --y:-167px; --d:387ms; }
+.resA-field i:nth-child(37n+33) { --x:238px; --y:180px; --d:372ms; }
+.resA-field i:nth-child(37n+34) { --x:253px; --y:120px; --d:116ms; }
+.resA-field i:nth-child(37n+35) { --x:-303px; --y:-116px; --d:32ms; }
+.resA-field i:nth-child(37n+36) { --x:-309px; --y:54px; --d:97ms; }
+.resA-field i:nth-child(37n+37) { --x:150px; --y:-5px; --d:289ms; }

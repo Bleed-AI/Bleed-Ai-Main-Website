@@ -6,7 +6,7 @@ import "./D.css";
 const ROWS = [
   { n: "529", of: "of 11,436", what: "people were interested in a software trial offer." },
   { n: "102", of: "of 17,181", what: "were interested in one month, for a company that runs a conference." },
-  { n: "48", of: "of 423", what: "wrote back to a video studio they'd never heard of." },
+  { n: "48", of: "of 423", what: "founders wrote back, for a studio that makes explainer videos." },
   { n: "1", of: "article", what: "sent to a client who had stalled. Two days later they paid for month one." },
 ];
 export default function ResultsD() {
@@ -14,7 +14,7 @@ export default function ResultsD() {
     <Scene room="paperroom" className="resD" label="Results">
       <div className="k-in">
         <h2 className="k-h2">What came back. <span className="k-soft">And how many we had to ask.</span></h2>
-        <ul>{ROWS.map((r, i) => <li key={r.n} className="k-lay" style={css({ "--i": i })}><b>{r.n}</b><span className="resD-of">{r.of}</span><p>{r.what}</p></li>)}</ul>
+        <ul>{ROWS.map((r, i) => <li key={r.n} className="k-lay" style={css({ "--i": i })}><b>{r.n}</b><p><span className="k-soft">{r.of}</span> {r.what}</p></li>)}</ul>
       </div>
     </Scene>
   );

@@ -4,7 +4,7 @@ import { CLIPS, Play, useWatch } from "./Watch";
 import "./A.css";
 
 /** THE WITNESS. One client, large, saying it; what other clients wrote and what we counted sit under him on hairlines.
- *  Sources: PROOF-AND-CREDIBILITY.md 1a (his words on video 2:11; the health software article, unnamed; 529) and 3 (John, Hunter). */
+ *  Sources: PROOF-AND-CREDIBILITY.md 1a (his words on video 2:11; the finished article, client unnamed; 529) and 3 (John, Hunter). */
 export default function ProofA() {
   const { watch, dialog } = useWatch();
   return (

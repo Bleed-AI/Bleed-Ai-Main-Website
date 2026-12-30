@@ -19,7 +19,7 @@ export default function FilmsD() {
         <div>
           <h2 className="filD-h">You&apos;ve heard every one of these. So have your buyers.</h2>
           <ul>{LINES.map((l, i) => <li key={l.id}><button type="button" aria-pressed={i === at} onClick={() => setAt(i)} onMouseEnter={() => setAt(i)}>&ldquo;{l.say}&rdquo;</button></li>)}</ul>
-          <p className="k-p">We turn lines like these into short films people send to a colleague. You approve the script first.</p>
+          <p className="k-p">We turn lines like these into short films made to be sent to a colleague. You approve the script first.</p>
         </div>
         <div className="filD-film">
           <span className="k-red k-slide" aria-hidden="true" />

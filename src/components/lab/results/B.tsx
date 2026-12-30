@@ -16,11 +16,12 @@ export default function ResultsB() {
               <p className="k-cap">The article. Covered, because they&apos;re a client.</p></div>
           </li>
           <li className="k-lay" style={css({ "--i": 3 })}>
-            <div className="k-sheet is-paper resB-s"><p className="resB-day">The next day</p><p className="resB-verb">They put it on their own blog.</p><p className="k-cap">With a few edits of their own.</p></div>
+            <div className="k-win resB-web"><div className="resB-bar" aria-hidden="true"><i /><i /><i /><span>their own blog</span></div><div className="resB-in"><p className="resB-day">The next day</p><p className="resB-verb">They published it.</p>
+              <div className="resB-doc" aria-hidden="true">{COVER.slice(0, 12).map((w, i) => w ? <i key={i} style={{ width: `${w}%` }} /> : <br key={i} />)}</div></div></div>
           </li>
           <li>
             <span className="k-red k-slide" aria-hidden="true" />
-            <div className="k-lay" style={css({ "--i": 6 })}><div className="k-sheet resB-s"><p className="resB-day">The day after that</p><p className="resB-verb is-big">They paid.</p><p className="k-cap">Their first month with us, two days after we sent the article.</p></div></div>
+            <div className="k-lay" style={css({ "--i": 6 })}><div className="k-sheet resB-s"><p className="resB-day">The day after that</p><p className="resB-verb is-big">They paid.</p><p className="resB-bill"><span>First month</span><b>Paid</b></p><p className="k-cap">Two days after we sent the article.</p></div></div>
           </li>
         </ol>
       </div>
