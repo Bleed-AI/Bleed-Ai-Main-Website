@@ -1,0 +1,10 @@
+.heroC > .k-red { top:0; bottom:0; right:0; left:62%; border-radius:0; }
+.heroC-in { position:relative; height:100%; display:grid; grid-template-columns:minmax(0,1fr) min(620px,47vw); gap:clamp(32px,4.5vw,72px); }
+.heroC-say { align-self:center; padding-bottom:3svh; } .heroC .heroC-h { font-size:min(7.2vw,13svh,108px); line-height:.98; letter-spacing:-.045em; text-wrap:initial; } .heroC-say .hx-lead { margin:clamp(18px,3svh,28px) 0 clamp(20px,3.4svh,32px); max-width:22em; } .heroC-say .hx-rate { margin-top:18px; }
+.heroC-side { position:relative; padding-top:clamp(28px,6svh,64px); }
+.heroC-cap { position:absolute; right:max(32px,calc(50vw - 620px)); bottom:0; width:min(620px,47vw); padding:18px 28px 20px; background:var(--k-ink); color:#fff; } .heroC-cap b { font-weight:600; }
+@media (max-height:859px) and (min-width:761px) { .heroC .xq-ask { display:none; } }
+@media (max-width:760px) { .heroC .xq-ask, .heroC-h br { display:none; }
+  .heroC-in { display:block; padding-top:32px; } .heroC .heroC-h { font-size:52px !important; line-height:52px !important; } .heroC-say { padding-bottom:0; } .heroC-say .k-btn { width:100%; } .heroC-say .hx-rate { margin-top:14px; }
+  .heroC > .k-red { left:0; top:auto; height:560px; } .heroC-side { padding-top:36px; } .heroC-cap { position:relative; right:0; width:auto; }
+}

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Icon from "./Icon";
 import { Message } from "./EmailThread";
 import { DANA_SUBJECT, DANA_THREAD, ROWS, type Mail, type Row } from "./data";
@@ -15,14 +14,14 @@ export default function Inbox({ rows = ROWS, subject = DANA_SUBJECT, messages = 
         {side && <div className="xb-side" aria-hidden="true"><span className="xb-new"><Icon n="edit" s={18} />Compose</span><b><Icon n="inbox" s={18} />Inbox<em>{unread}</em></b><span><Icon n="star" s={18} />Starred</span><span><Icon n="clock" s={18} />Snoozed</span><span><Icon n="send" s={18} />Sent</span><span><Icon n="file" s={18} />Drafts</span></div>}
         <ul className="xb-list">
           {rows.map((r, i) => (
-            <li key={r.from + i} className={`${i === open ? "is-open" : ""} ${r.unread ? "is-new" : ""} x-l`} style={{ "--d": `${120 + i * 70}ms` } as CSSProperties}>
-              <p><b>{r.from}</b><time>{r.when}</time></p><p className="xb-sub">{r.subject}</p><p className="xb-say">{r.say}</p>{r.label && <em>{r.label}</em>}
+            <li key={r.from + i} className={`${i === open ? "is-open" : ""} ${r.unread ? "is-new" : ""}`}>
+              <p><b>{r.from}</b><time>{r.when}</time></p><p className="xb-sub">{r.subject}</p><p className="xb-say">{r.say}</p>{r.label && <em className={i === open ? "x-l is-late" : ""}>{r.label}</em>}
             </li>
           ))}
         </ul>
         <div className="xb-read">
           <div className="xe-subject"><h3>{subject}</h3><span className="x-chip">Inbox</span></div>
-          {messages.map((m, i) => <Message key={i} m={m} at={i === messages.length - 1 ? 1100 : 0} />)}
+          {messages.map((m, i) => <Message key={i} m={m} at={i === messages.length - 1 ? 900 : 0} />)}
         </div>
       </div>
     </div>

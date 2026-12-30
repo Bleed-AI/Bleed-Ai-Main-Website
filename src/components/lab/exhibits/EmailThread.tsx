@@ -11,7 +11,7 @@ export const Face = ({ name, tone = "#55555F", photo, s = 40 }: { name: string; 
 export function Message({ m, at = 0 }: { m: Mail; at?: number }) {
   if (m.folded) return <div className="xe-msg is-folded"><Face name={m.from} tone={m.tone} photo={m.photo} /><b>{m.from}</b><p>{m.body.filter((b) => typeof b === "string").join(" ")}</p><time>{m.when.replace(/^\w+, /, "").replace(/, .*$/, "")}</time></div>;
   return (
-    <div className="xe-msg x-l" style={d(at)}>
+    <div className={`xe-msg ${at ? "x-l" : ""}`} style={d(at)}>
       <Face name={m.from} tone={m.tone} photo={m.photo} />
       <div className="xe-head"><p><b>{m.from}</b>{m.addr && <span>&lt;{m.addr}&gt;</span>}</p><small>to {m.to ?? "me"} <Icon n="down" s={14} /></small></div>
       <div className="xe-when"><time><span>{m.when.replace(/[^,]*$/, "")}&nbsp;</span>{m.when.replace(/^.*, /, "")}</time><Icon n="star" s={18} /><Icon n="reply" s={18} /><Icon n="more" s={18} /></div>

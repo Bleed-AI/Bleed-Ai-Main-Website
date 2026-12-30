@@ -9,7 +9,7 @@ const OPEN = <><b>For a small U.S. outpatient PT clinic, I&apos;d start by compa
 export default function AiAnswer({ q = PT_ANSWER.q, open = OPEN, named = PT_ANSWER.named, close = PT_ANSWER.close, short = false, big = false, bar = true, ask = true, play = false, example = false, className = "" }: {
   q?: string; open?: ReactNode; named?: Named[]; close?: string; /** first sentence of each only */ short?: boolean; /** names set large */ big?: boolean; bar?: boolean; /** the empty question box at the bottom */ ask?: boolean; play?: boolean; example?: boolean; className?: string;
 }) {
-  const l = (i: number) => ({ "--d": `${500 + i * 380}ms` }) as CSSProperties;
+  const l = (i: number) => ({ "--d": `${300 + (open ? i : i - 1) * 340}ms` }) as CSSProperties;
   const cut = (t: string) => (short ? t.split(/(?<=\.)\s/)[0] : t);
   return (
     <div className={`x xq k-win ${play ? "x-play" : ""} ${big ? "is-big" : ""} ${className}`} role="group" aria-label={`ChatGPT, asked: ${q}${example ? " Example" : ""}`}>
