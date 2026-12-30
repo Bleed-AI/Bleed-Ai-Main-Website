@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { generateMetadata } from "@/lib/seo";
 import { PaperShell, TextLink } from "@/components/paper";
+import Calendar from "@/components/book/Calendar";
 import TrustStrip from "@/components/home/TrustStrip";
 import { freeBuildHref } from "@/lib/free-build";
 import "@/components/book/book.css";
@@ -39,6 +40,7 @@ export default function BookCall() {
                 <div><h2>{m.title}</h2><p>{m.body}</p></div>
               </li>
             ))}
+            <li className="bk-mark" aria-hidden="true" />
             <li className="bk-end"><span className="bk-min">15<i>min</i></span><div><p>Not a fit? You&apos;ll hear that too.</p></div></li>
           </ol>
         </div>
@@ -48,7 +50,7 @@ export default function BookCall() {
             <img src="/images/taha-headshot.jpg" alt="Taha Anwar" width={72} height={72} />
             <p><b>Taha Anwar</b><span>Taught AI to more than a million students, then built BleedAI.</span></p>
           </div>
-          <div className="bk-cal"><iframe src={CAL} title="Pick a time with Taha" /></div>
+          <Calendar src={CAL} />
           <p className="pp-small mt-4">Rather see our work first? <TextLink href={freeBuildHref()}>Get your first build free</TextLink></p>
         </div>
       </div>

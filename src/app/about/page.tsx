@@ -24,8 +24,13 @@ const PEOPLE: [string, string][] = [
   ["Shahwaiz", "Builds our client app, and runs the sending domains, the mailboxes and the automations."],
 ];
 
-/** Count again on go-live day. Emails: PROOF-AND-CREDIBILITY.md 1c (17 Apr to 22 Dec 2026, for clients and for us). Articles: src/content/blog. Films: research D, service 12. */
-const SO_FAR: [string, string][] = [["120,000", "people written to, give or take"], ["14", "articles published"], ["22", "films finished"]];
+/** Count again on go-live day. Articles: src/content/blog. Films: research D, service 12. The other two: PROOF-COMMENT-FACTS.md, held-68-emails and four-of-twenty-sent-back. */
+const COUNTS: { n: number; of?: number; big: string; line: string; kind: "sheet" | "film" | "mail" | "draft" }[] = [
+  { n: 14, big: "14", line: "articles published", kind: "sheet" },
+  { n: 22, big: "22", line: "films finished", kind: "film" },
+  { n: 68, big: "68", line: "emails held back, for one line", kind: "mail" },
+  { n: 20, of: 4, big: "4 of 20", line: "post drafts sent back", kind: "draft" },
+];
 
 export default function AboutPage() {
   return (
@@ -46,8 +51,15 @@ export default function AboutPage() {
       </header>
 
       <Section>
-        <SectionHead title="Since April, the same three people." />
-        <div className="ab-sofar">{SO_FAR.map(([n, l]) => <div key={l} className="rv"><b>{n}</b><span>{l}</span></div>)}</div>
+        <SectionHead title="What got out this year, and what didn't." />
+        <div className="ab-sofar">
+          {COUNTS.map((c) => (
+            <div key={c.kind} className={`rv is-${c.kind}`}>
+              <p><b>{c.big}</b><span>{c.line}</span></p>
+              <div className="ab-marks" aria-hidden="true">{Array.from({ length: c.n }, (_, k) => <i key={k} className={c.of && [3, 8, 14, 17].includes(k) ? "is-back" : ""} />)}</div>
+            </div>
+          ))}
+        </div>
         <SectionHead title="Whose hands is it in?" />
         <div className="mt-6"><WhoDoesWhat /></div>
       </Section>

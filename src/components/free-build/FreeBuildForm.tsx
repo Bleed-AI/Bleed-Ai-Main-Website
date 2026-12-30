@@ -174,7 +174,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
             <ol className="fb-then" aria-label="What happens after you send it">{C.after.map((x) => <li key={x}>{x}</li>)}</ol>
             <p className="pp-small">{C.privacy} <a className="pp-link" href="/privacy-policy/">Privacy policy</a></p>
           </div>
-          <div className="fb-stage" style={place(3 + at * 2)}>
+          <div className={`fb-stage ${want === "any" ? "is-open" : ""}`} style={place(3 + at * 2)}>
             <ForYou site={f.website} />
             <div className="fb-piece" key={want} aria-live="off">
               <Example id={want} typed={typed} hold={!!f.website} kind={kind} onKind={setKind} onPick={setWant} />

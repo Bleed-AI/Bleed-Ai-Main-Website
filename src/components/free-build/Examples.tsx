@@ -149,7 +149,7 @@ function Deck({ onPick, hold }: { onPick: (id: BuildId) => void; hold: boolean }
         {DECK.slice(0, at + 1).map((x, i) => (
           <div key={x.id} className="fb-card" aria-hidden={i !== at} style={{ "--r": `${[-1.2, 0.9, -0.6, 1.1, -0.4][i]}deg` } as CSSProperties}>
             {x.img ? <img src={x.img} alt="" /> : (
-              <span className="fb-mini"><b>25 companies, and why now</b>{BUYERS.slice(0, 9).map(([co, why], k) => <span key={co}><em>{k + 1}</em>{co.split(",")[0]}<u>{why}</u></span>)}</span>
+              <span className="fb-mini"><b>25 companies, and why now</b>{BUYERS.slice(0, 5).map(([co, why], k) => <span key={co}><em>{k + 1}</em>{co.split(",")[0]}<u>{why}</u></span>)}</span>
             )}
           </div>
         ))}
@@ -157,7 +157,7 @@ function Deck({ onPick, hold }: { onPick: (id: BuildId) => void; hold: boolean }
       <p className="fb-deck-t"><b>{b.name}</b> <span>{c.real}</span></p>
       <div className="fb-deck-n">
         {DECK.map((x, i) => <button key={x.id} type="button" aria-label={`Show ${BUILDS.find((y) => y.id === x.id)!.name}`} aria-current={i === at} onClick={() => { setFree(false); setAt(i); }} />)}
-        <button type="button" className="is-pick" onClick={() => onPick(c.id)}>Make me this one</button>
+        <button type="button" className="is-pick" onClick={() => onPick(c.id)}>Make me one</button>
       </div>
     </div>
   );

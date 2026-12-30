@@ -11,12 +11,12 @@ export type BuildId = "outbound" | "inbound" | "article" | "linkedin" | "ai" | "
  * print it as it is, so each one reads as a thing, never as "my" or "our".
  */
 export const BUILDS: { id: BuildId; name: string; want: string; line: string }[] = [
-  { id: "outbound", name: "25 buyers", want: "25 buyers for your company, why each one now, and three emails", line: "for your company, why each one now, and three emails" },
+  { id: "outbound", name: "25 buyers", want: "25 buyers for your company, why each one now, and three emails", line: "why each one now, and three emails" },
   { id: "inbound", name: "A page or a tool", want: "A page or a small tool that collects leads", line: "that collects leads for you" },
-  { id: "article", name: "An article", want: "An article that answers one question buyers keep asking", line: "that answers one question your buyers keep asking" },
+  { id: "article", name: "An article", want: "An article that answers one question buyers keep asking", line: "that answers one question buyers ask" },
   { id: "linkedin", name: "A LinkedIn post", want: "A LinkedIn post, written and designed", line: "written and designed, ready to publish" },
-  { id: "ai", name: "Who AI names", want: "Who AI names when buyers ask, with an article for the biggest gap", line: "when your buyers ask, and an article for the biggest gap" },
-  { id: "any", name: "You choose for me", want: "Not sure, you pick", line: "we read your site and pick one of these" },
+  { id: "ai", name: "Who AI names", want: "Who AI names when buyers ask, with an article for the biggest gap", line: "when buyers ask, plus an article" },
+  { id: "any", name: "You choose for me", want: "Not sure, you pick", line: "we read your site and pick" },
 ];
 export const buildById = (id: BuildId) => BUILDS.find((b) => b.id === id)!;
 

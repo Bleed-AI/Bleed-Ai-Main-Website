@@ -40,6 +40,8 @@ export default function Office() {
   const good = marks.filter(Boolean).length;
   const thrown = SLIPS.slice(0, at + (mine ? 1 : 0)).filter((x) => x.fate === "bin").length;
 
+  const sent = SLIPS.slice(0, at + (mine ? 1 : 0)).filter((x) => x.fate === "send").length;
+
   const decide = (f: Fate) => {
     if (fly || mine || over) return;
     touched.current = true;
@@ -79,7 +81,7 @@ export default function Office() {
             <p className="of-from">You and us</p>
             <p className="of-text">{good} of {SLIPS.length} the same.</p>
             <p className="of-why">{good >= 4 ? "That chair is yours whenever you want it." : good >= 2 ? "We argue about these too." : "You'd have made our week a lot louder."} This is what the three of us do all day.</p>
-            <div className="of-acts"><button type="button" className="pp-btn is-plain is-small" onClick={again} data-first="">Again</button></div>
+            <div className="of-acts"><a href="/free-build/" className="pp-btn is-small" data-first="">See what we&apos;d make you</a><button type="button" className="pp-btn is-plain is-small" onClick={again}>Again</button></div>
           </div>
         ) : (
           <div className={`of-slip ${fly ? `is-${fly}` : ""} ${mine ? "is-told" : ""}`} ref={slip} key={at}>
@@ -101,7 +103,7 @@ export default function Office() {
       </div>
 
       <div className="of-front" aria-hidden="true">
-        <div className="of-out" ref={out}><b>Out</b></div>
+        <div className="of-out" ref={out}>{Array.from({ length: sent }, (_, i) => <i key={i} />)}<b>Out</b></div>
         {TEAM.map((p, i) => {
           const speaks = !!mine && !over && s.who === i;
           return (
