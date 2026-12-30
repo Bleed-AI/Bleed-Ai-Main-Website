@@ -5,7 +5,7 @@ import { NOTE_ID, type Pointed } from "./Explain";
 import Ic from "./icons";
 import Roll from "./Roll";
 import { areaOf, levelAt, money, put, total, type Plan, type Spot } from "./math";
-import { effect, full, monthly, spotOf } from "./words";
+import { domains, effect, full, monthly, spotOf } from "./words";
 
 /** Three of our own films, one more for every press. */
 const REELS = ["email-credit-score", "circle-back", "tap-the-song"];
@@ -41,9 +41,9 @@ export default function Kind({ id, wide, plan, about, onSet, onPoint, onAway, on
         {down && <button ref={minusB} type="button" className="kd-m" aria-label={`Less: ${now > 1 ? full({ area: id, level: now - 1 }) : `take ${a.name} out`}. ${effect(plan, down)}`}
           onPointerEnter={(e) => { if (e.pointerType === "mouse") setPeek(-1); }} onPointerLeave={() => setPeek(0)}
           onClick={(e) => { onSet(down); if (now === 1) { setPeek(0); if (e.currentTarget.matches(":focus-visible")) requestAnimationFrame(() => plusB.current?.focus({ preventScroll: true })); } }}><b aria-hidden="true">&minus;</b><small aria-hidden="true">{money(total(down))}</small></button>}
-        {up && go ? <button ref={plusB} type="button" className={`kd-p${less ? " is-less" : ""}`} aria-label={`${now ? `${go.step}: more, ` : "Add "}${full({ area: id, level: now + 1 })}. ${effect(plan, up)}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") setPeek(1); }} onPointerLeave={() => setPeek(0)}
+        {up && go ? <button ref={plusB} type="button" className={`kd-p${less ? " is-less" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") setPeek(1); }} onPointerLeave={() => setPeek(0)}
           onClick={(e) => { onSet(up); if (now + 1 === most) { setPeek(0); if (e.currentTarget.matches(":focus-visible")) requestAnimationFrame(() => minusB.current?.focus({ preventScroll: true })); } }}>
-          <b aria-hidden="true">+</b><span className="kd-w">{less ?? <>{now > 0 && <span>{go.step} </span>}<Says t={monthly(plan, up)} /></>}</span></button>
+          <b aria-hidden="true">{less ? <>&minus;</> : "+"}</b><span className="kd-w">{less ?? <>{now > 0 ? <span>{go.step} </span> : <span className="pb-sr">Add {full({ area: id, level: 1 })}, </span>}<Says t={monthly(plan, up)} /><span className="pb-sr">. {domains(plan, up)}</span></>}</span></button>
           : <span className="kd-full kd-w">{less ?? (most > 1 ? "The most we do" : "In your plan")}</span>}
       </div>
     </div>
