@@ -82,11 +82,11 @@ export const SLOTS: Slot[] = [
     theme: "linkedin",
     name: "LinkedIn posts",
     title: "Show up in your buyers' feed every week",
-    monthly: "8 high quality LinkedIn posts a month, researched against your competitors, each with an image, carousel or GIF",
-    tooltip: "We research what your market and your competitors are saying, then write and design 8 posts in your voice. You approve them before they go out.",
+    monthly: "Up to 5 high quality LinkedIn posts a week, researched against your competitors, each with an image, carousel or GIF",
+    tooltip: "We research what your market and your competitors are saying, then write and design up to 5 posts a week in your voice. You approve them before they go out.",
     weight: 1,
     status: "live",
-    months: {1: "Kickoff: your voice, rules and topics set from your site and a short call; 8 posts made, ideas first, each approved or changed by you; how they go out is agreed (your profile connected, or you post them).",2: "8 posts shaped by what got reach and comments in month 1, with a short note on what worked and what we changed.",3: "8 posts with more of the formats and topics that worked; the weekly ideas pass now draws on your own results."},
+    months: {1: "Kickoff: your voice, rules and topics set from your site and a short call; the first posts made, ideas first, each approved or changed by you; how they go out is agreed (your profile connected, or you post them).",2: "Posts shaped by what got reach and comments in month 1, with a short note on what worked and what we changed.",3: "Posts with more of the formats and topics that worked; the weekly ideas pass now draws on your own results."},
   },
   {
     id: "lead-magnet-posts",
@@ -179,11 +179,11 @@ export const SLOTS: Slot[] = [
     theme: "website",
     name: "Articles",
     title: "Rank on Google and get quoted by AI",
-    monthly: "2 in-depth articles a month on your site, with interactive elements, custom images and GIFs, built on keyword research",
+    monthly: "Up to 1 new in-depth article a week on your site, with interactive elements, custom images and GIFs, built on keyword research",
     tooltip: "Articles that answer the exact questions your buyers ask Google, ChatGPT and Claude, with calculators, charts and sources AI likes to quote.",
     weight: 1,
     status: "live",
-    months: {1: "Your buyers' questions agreed; your site checked so search engines and AI crawlers can read it; 2 articles as finished pages, each source linked; published by you or by us once we have access.",2: "2 more articles; month 1's articles checked for being indexed and submitted where they are not.",3: "2 more articles; a first read of how the articles show in Google for long, specific questions (needs your Search Console). No AI mention is promised by a date."},
+    months: {1: "Your buyers' questions agreed; your site checked so search engines and AI crawlers can read it; the first articles as finished pages, each source linked; published by you or by us once we have access.",2: "More articles, up to 1 a week; month 1's articles checked for being indexed and submitted where they are not.",3: "More articles, up to 1 a week; a first read of how the articles show in Google for long, specific questions (needs your Search Console). No AI mention is promised by a date."},
     volume: "Each 2 more articles is one more service",
   },
   {
@@ -526,7 +526,7 @@ export function monthlyFor(id: string, qty = 1): string {
   if (qty <= 1) return s.monthly;
   const n = (x: number) => (x * qty).toLocaleString("en-US");
   if (id === "email-campaign") return `${qty} targeted campaigns: ${n(1500)} emails a month to about ${n(750)} buyers you pick, 2 emails each, every reply handled and followed up`;
-  if (id === "articles") return `${n(2)} in-depth articles a month on your site, with interactive elements, custom images and GIFs, built on keyword research`;
+  if (id === "articles") return `Up to 1 new in-depth article a week on your site, with interactive elements, custom images and GIFs, built on keyword research`;
   if (id === "video") return `${qty} videos a month, 10 to 12 minutes each: idea, script, editing and screen recording handled`;
   return `${s.monthly} (x${qty})`;
 }
