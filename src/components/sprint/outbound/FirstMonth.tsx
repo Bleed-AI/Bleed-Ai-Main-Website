@@ -5,14 +5,14 @@ import { useSeen } from "./useSeen";
 const WE = [
   { a: 1, b: 3, t: "Learn who your best customers are" },
   { a: 2, b: 15, t: "New domains and inboxes warm up", quiet: true },
-  { a: 4, b: 9, t: "Build the list, throw companies out" },
+  { a: 3, b: 9, t: "Build the list, throw companies out" },
   { a: 9, b: 14, t: "Write the emails" },
-  { a: 5, b: 30, t: "LinkedIn requests go out" },
+  { a: 7, b: 30, t: "LinkedIn requests go out" },
   { a: 15, b: 30, t: "Emails go out, replies get answered", red: true },
 ];
 const YOU = [
   { a: 1, b: 2, t: "One call, 30 minutes" },
-  { a: 9, b: 10, t: "Yes or no to the list" },
+  { a: 5, b: 6, t: "Yes or no to the names and the LinkedIn note" },
   { a: 13, b: 14, t: "Yes or no to the emails" },
   { a: 17, b: 28, t: "Take the calls" },
   { a: 29, b: 30, t: "Read the results with us" },

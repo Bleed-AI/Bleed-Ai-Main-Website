@@ -16,10 +16,10 @@ function Finder() {
   const spots = useMemo(() => { const r = rng(5), a = Array.from({ length: 60 }, (_, i) => i); for (let j = 59; j > 0; j--) { const m = Math.floor(r() * (j + 1)); [a[j], a[m]] = [a[m], a[j]]; } return a; }, []);
   return (
     <div className="ox-m is-finder">
-      <h3>One tool knew who decides at 40 of 60 companies. Three knew 47.</h3>
-      <div className="ox-doors" aria-hidden="true">{spots.map((id, k) => <i key={k} className={has(tool, id) ? "in" : id >= 47 ? "left" : ""} style={{ transitionDelay: `${(k % 12) * 12}ms` }} />)}</div>
+      <h3>Three tools, 60 companies, 13 with nobody to write to.</h3>
+      <div className="ox-doors" aria-hidden="true">{spots.map((id, k) => <svg key={k} viewBox="0 0 20 24" className={has(tool, id) ? "in" : ""} style={{ transitionDelay: `${(k % 12) * 12}ms` }}><path d="M10 11.5a4.6 4.6 0 1 0-.1-9.2 4.6 4.6 0 0 0 .1 9.2ZM1.8 22.4c.4-5.6 3.6-8.4 8.2-8.4s7.8 2.8 8.2 8.4Z" /></svg>)}</div>
       <div className="ox-chips" role="group" aria-label="People databases">{TOOLS.map((x, i) => <button key={x.t} type="button" aria-pressed={tool === i} onClick={() => setTool(i)}>{x.t}<b>{x.n}</b></button>)}</div>
-      <p role="status">{tool === 3 ? "The 13 nobody had stay on the list as open work. We look for them by hand: their own site, the local news, the town's records." : `${60 - TOOLS[tool].n} companies you'd have skipped, and nothing would have told you.`}</p>
+      <p role="status">{tool === 3 ? "All three together know who decides at 47. The other 13 stay on the list as open work, and we look by hand: their own site, the local news, the town's records." : `On its own it leaves ${60 - TOOLS[tool].n} companies blank, and nothing tells you.`}</p>
     </div>
   );
 }
@@ -32,21 +32,23 @@ function Length() {
     <div className="ox-rack">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <p><img src={src} width={18} height={18} alt="" loading="lazy" />{name}<b>{v}%</b></p>
-      <div aria-hidden="true">{Array.from({ length: 20 }, (_, k) => <i key={k} className={k < Math.round(v / 5) ? "in" : ""} style={{ transitionDelay: `${k * 14}ms` }} />)}</div>
+      <div aria-hidden="true"><i style={{ width: `${v}%` }} /></div>
     </div>
   );
   return (
     <div className="ox-m is-length">
-      <h3>Thirty words too many and Microsoft calls it spam.</h3>
+      <h3>In our test, 30 more words cost us the Microsoft inbox.</h3>
       <div className="ox-lenrow">
         <div className="ox-lenmail" aria-hidden="true" style={{ "--n": i } as React.CSSProperties}>{Array.from({ length: [6, 9, 17][i] }, (_, k) => <i key={k} style={{ width: `${[92, 78, 96, 64, 88, 40, 90, 82, 52][k % 9]}%` }} />)}</div>
         <div className="ox-racks">{rack("Gmail", "/images/outbound/brand/gmail.png", x.g)}{rack("Microsoft 365", "/images/outbound/brand/outlook.svg", x.m)}</div>
       </div>
       <div className="ox-chips" role="group" aria-label="Length of the email">{LEN.map((l, k) => <button key={l.w} type="button" aria-pressed={i === k} onClick={() => setI(k)}>{l.w} words</button>)}</div>
-      <p>Same pitch, share that reached the inbox in our own test. Length didn&rsquo;t change how many people answer, it decided who ever saw it. <a className="pp-link" href={LENGTH_ARTICLE}>The test</a></p>
+      <p>Same pitch, three lengths, and the share that reached the inbox. In 24 other tests length made no difference to replies. It decides if you&rsquo;re seen. <a className="pp-link" href={LENGTH_ARTICLE}>The test</a></p>
     </div>
   );
 }
+
+const Env = () => <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1.5 1.5h19v13h-19zM1.5 2.2 11 9.4l9.5-7.2" /></svg>;
 
 /* 3. Separate domains, resting and swapping. 15,000 emails / 22 days / 30 a day = 23 inboxes, so 24 on 12 domains, plus 2 spare. */
 function Domains() {
@@ -59,9 +61,9 @@ function Domains() {
       <div className="ox-doms" role="group" aria-label="Sending domains. Press one to tire it out.">
         {Array.from({ length: 12 }, (_, i) => { const t = tired.includes(i); return (
           <button key={i} type="button" aria-pressed={t} className={t ? "is-tired" : ""} onClick={() => wear(i)} aria-label={`Sending domain ${i + 1}, ${t ? "resting" : "sending"}`}>
-            <i /><i /><em>{t ? "resting" : "sending"}</em>
+            <Env /><Env /><em>{t ? "resting" : "sending"}</em>
           </button>); })}
-        {[0, 1].map((k) => <span key={k} className={`ox-spare ${tired.length > k ? "is-in" : ""}`}><i /><i /><em>{tired.length > k ? "stepped in" : "spare, warm"}</em></span>)}
+        {[0, 1].map((k) => <span key={k} className={`ox-spare ${tired.length > k ? "is-in" : ""}`}><Env /><Env /><em>{tired.length > k ? "stepped in" : "spare, warm"}</em></span>)}
       </div>
       <p role="status">{tired.length ? "It rests, a warm spare steps in the same day, and your campaign doesn't notice." : "Twelve separate domains, two inboxes each, no inbox over 30 emails a day. Press one to wear it out."}</p>
     </div>
@@ -78,6 +80,7 @@ function TwoDoors() {
     <div className="ox-m is-doors">
       <h3>Two ways in, and we know when to stop.</h3>
       <ol className="ox-days">
+        <li className="ox-axis" aria-hidden="true">{[1, 2, 3, 4, 5, 6, 7].map((d) => <i key={d}>{d}</i>)}</li>
         {TOUCH.map((x) => (
           <li key={x.t} className={`${x.ch} ${ans && x.d > 3 ? "is-off" : ""}`} style={{ "--d": x.d } as React.CSSProperties}>
             <span>Day {x.d}</span>

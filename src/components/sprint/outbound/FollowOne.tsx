@@ -79,8 +79,8 @@ export default function FollowOne() {
                 {gone === facts.length && <><b>All five cut.</b> You deleted this one this morning.</>}
               </div>
               <div className="ox-sign">
-                <span>Sam</span>
-                <span className="ox-count">{count + 1} words{gone === 0 ? ", short on purpose" : ""}</span>
+                <span>Sam<small>Not for you? Say so and I&rsquo;ll stop.</small></span>
+                <span className="ox-count">{count + 9} words{gone === 0 ? ", short on purpose" : ""}</span>
               </div>
               <button type="button" className="pp-btn is-small is-plain ox-all" onClick={() => setAll(gone !== facts.length)}>{gone === facts.length ? "Tie them all back" : "Cut all five"}</button>
             </div>

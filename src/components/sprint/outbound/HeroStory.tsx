@@ -1,11 +1,7 @@
-"use client";
-import { useSeen } from "./useSeen";
-
-/** One buyer in four slips of paper, held on one red thread: the reason, the email, the reply, the call. Plays once, then stays. */
+/** One buyer in four slips of paper, held on one red thread: the reason, the email, the reply, the call. Plays once in plain CSS, so it shows without waiting for any script. */
 export default function HeroStory() {
-  const { ref, seen } = useSeen<HTMLDivElement>(0.2);
   return (
-    <div ref={ref} className={`ox-hero ${seen ? "on" : ""}`} role="img" aria-label="An example, start to finish. A job ad at Brindlewood Pet Food, an email to Dana that mentions it, Dana's reply, and a call on Thursday at 2:30.">
+    <div className="ox-hero" role="img" aria-label="An example, start to finish. A job ad at Brindlewood Pet Food, an email to Dana that mentions it, Dana's reply, and a call on Thursday at 2:30.">
       <svg className="ox-hero-thread" viewBox="0 0 520 560" aria-hidden="true">
         <path className="a" pathLength={1} d="M256 40 C 372 -4, 470 58, 424 170" />
         <path className="b" pathLength={1} d="M214 246 C 96 206, 22 268, 108 344" />

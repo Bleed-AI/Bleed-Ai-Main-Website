@@ -15,7 +15,7 @@ const n = (x: number) => x.toLocaleString("en-US");
 
 const HOLDS = [
   { b: "Up to 15,000 emails", s: "to about 7,500 people" },
-  { b: "Up to 600 LinkedIn requests", s: "from your own profile" },
+  { b: "Up to 600 LinkedIn requests", s: "from your own profile, built up week by week" },
   { b: "2 LinkedIn posts a week", s: "so whoever looks you up finds somebody" },
   { b: "Every email reply answered", s: "and followed up, by Penn" },
   { b: "One call and a report a month", s: "what came back, counted in people" },
@@ -34,8 +34,7 @@ export default function OutboundPage() {
           <h1 className="pp-h1">Book meetings with buyers you picked.</h1>
           <p className="pp-sub">We find the companies that fit, write to the person who decides, and answer every email reply until a call is on your calendar.</p>
           <p className="ox-from25">From $2,500 a month</p>
-          <div className="ox-acts"><Btn href={ASK.href}>{ASK.label}</Btn><TextLink href={CALL.href}>{CALL.label}</TextLink></div>
-          <p className="pp-small">Free, no card. 25 people by name, why each one now, and the email for three of them.</p>
+          <div className="ox-acts"><Btn href={ASK.href}>{ASK.label}</Btn><p className="pp-small">Free, no card. Tell us your website and you get 25 people by name, why each one now, and the email for three of them. A person writes back within one working day.</p><TextLink href={CALL.href}>{CALL.label}</TextLink></div>
         </div>
         <HeroStory />
       </header>
@@ -52,17 +51,17 @@ export default function OutboundPage() {
       </Section>
 
       <Section id="replies">
-        <SectionHead title="Easy replies get answered. The hard one waits for you." sub="That's Penn, our AI agent, day and night. Press a button and see what you'd do." />
+        <SectionHead title="Penn answers the easy replies and asks you about the hard ones." sub="Penn is our AI agent, on day and night. Go on, answer Marcus." />
         <PennDesk />
       </Section>
 
       <Section id="how-we-run-it" tone="ink" seed={27}>
-        <SectionHead title="The part you never get to see." sub="It decides if your email is seen at all. Press anything." />
+        <SectionHead title="Getting seen is its own job." sub="Most of this you'd never see. Press anything." />
         <Machine />
       </Section>
 
       <Section id="aim">
-        <SectionHead title="Who should we write to?" sub="Every mark is a company in your market. Mix the three, switch any month, same price." />
+        <SectionHead title="Who should we write to?" sub="Every square is a company in your market, every dot a person. Mix the three, switch any month, same price." />
         <Aim />
       </Section>
 
@@ -82,14 +81,14 @@ export default function OutboundPage() {
                 <h3>{r.who}</h3>
                 <div className="ox-scale" aria-hidden="true"><i style={{ width: `${(r.sent / MAX) * 100}%` }}><u style={{ width: `${(r.hit / r.sent) * 100}%` }} /></i></div>
                 <p>{n(r.sent)} people{r.when ? `, ${r.when}` : ""}. {r.line}</p>
-                {r.shot && <details><summary>See the dashboard</summary>
+                {r.shot && <details><summary>See the dashboard</summary><p>The dollar figure is the tool&rsquo;s guess from a typed in deal size. Ignore it, we do.</p>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={r.shot} width={600} height={120} alt={`Sending dashboard of this campaign: ${r.big} ${r.unit}, ${n(r.sent)} sequences started`} loading="lazy" /></details>}
+                  <img src={r.shot} width={1507} height={667} alt={`Sending dashboard of this campaign: ${r.big} ${r.unit}, ${n(r.sent)} sequences started`} loading="lazy" /></details>}
               </div>
             </article>
           ))}
         </div>
-        <p className="ox-all120"><b>And everything together:</b> about 120,000 people between April and December 2026, for clients and for ourselves. 1.9% wrote back, 0.5% were interested. Without our best campaign it&rsquo;s 1.6% and 0.3%.</p>
+        <p className="ox-all120"><b>And everything together:</b> about 120,000 people between April and December 2026, for clients and for ourselves. 1.9% wrote back, 0.5% were interested. Without our best campaign it&rsquo;s 1.6% and 0.3%. The first two above are not in that count.</p>
         <div className="ox-voices">
           <figure>
             <a href="https://www.youtube.com/watch?v=ze3G9OwQcUg" target="_blank" rel="noopener">
@@ -113,7 +112,7 @@ export default function OutboundPage() {
             <p className="ox-usd"><b>$2,500</b> a month</p>
             <p>Every outside tool is paid by us. Only the sending domains are on top, about $13 each, once. The full 15,000 emails need about 14.</p>
             <p><b>Yours to keep if you stop:</b> the list, the emails, the replies, the domains.</p>
-            <p>Month to month.</p>
+            <p>Month to month. Month one costs the same and sends less, because email starts in week three.</p>
             <TextLink href="/pricing/">Want more emails, or a different mix? See pricing</TextLink>
           </div>
         </div>
@@ -130,9 +129,11 @@ export default function OutboundPage() {
         </div>
       </Section>
 
-      <Section id="questions" width="text">
+      <Section id="questions">
+        <div className="ox-ask">
         <SectionHead title="Before you ask." />
-        <div className="pp-sheet hm-faq ox-faq"><Faq schema items={QUESTIONS} /></div>
+        <div className="pp-sheet hm-faq ox-faq"><Faq schema items={QUESTIONS.map((x, i) => ({ ...x, open: i === 0 }))} /></div>
+        </div>
       </Section>
 
       <Section id="show-me-25" className="ox-end">

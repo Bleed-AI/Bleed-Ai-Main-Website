@@ -63,8 +63,8 @@ export const TOTAL = 3842, PEOPLE = 1205, YES = 343;
 
 /* ------------------------------------------------------------------ results, good and bad */
 export const RESULTS = [
-  { who: "A software company offering a free trial", when: "", sent: 11436, hit: 529, big: "529", unit: "opportunities", line: "8.3% of the people we wrote to answered.", shot: "/images/outbound/saas-signup-trial-offer.png" },
-  { who: "A company that runs a conference", when: "December 2025", sent: 17181, hit: 102, big: "102", unit: "interested", line: "All in one month.", shot: "/images/outbound/onezerotwo-oppurtunity-snaps.png" },
+  { who: "A software company offering a free trial", when: "March and April", sent: 11436, hit: 529, big: "529", unit: "interested", line: "About one in 22.", shot: "/images/outbound/saas-signup-trial-offer.png" },
+  { who: "A company that runs a conference", when: "December 2025", sent: 17181, hit: 102, big: "102", unit: "interested", line: "About one in 170.", shot: "" },
   { who: "A video studio writing to founders", when: "April 2026", sent: 423, hit: 33, big: "33", unit: "interested", line: "A small list. 48 of them wrote back, 11.3%.", shot: "" },
   { who: "Software companies that had just raised money", when: "mid 2026", sent: 1457, hit: 0, big: "0", unit: "interested", line: "Not one. Our guess is everybody else had the same idea that week.", shot: "", bad: true },
 ];

@@ -24,14 +24,14 @@ export default function PennDesk() {
           <div className="ox-hold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/images/penn/face-${did === "send" || did === "yes3" || did === "no" ? "happy" : "thinking"}.webp`} width={64} height={64} alt="" loading="lazy" />
-            <p><b>Held for you.</b> It&rsquo;s your price, so it&rsquo;s your answer. My draft is ready.</p>
+            {did === "send" || did === "yes3" || did === "no" ? <p><b>Sent.</b> I&rsquo;ll follow up if Marcus goes quiet.</p> : did === "dont" ? <p><b>Not sent.</b> Nothing goes out. Marcus is yours.</p> : <p><b>Held for you.</b> It&rsquo;s your price, so it&rsquo;s your answer. My draft is ready.</p>}
           </div>
           <div className={`ox-us is-draft ${did === "dont" ? "is-off" : ""}`} aria-live="polite"><small>{did && did !== "adjust" && did !== "dont" ? "Penn, in your voice" : "Draft"}</small>{draft}</div>
           <div className="ox-btns" aria-live="polite">
             {did === null && (<><button type="button" onClick={() => setDid("send")}>Send</button><button type="button" onClick={() => setDid("adjust")}>Adjust</button><button type="button" onClick={() => setDid("dont")}>Don&rsquo;t send</button></>)}
             {did === "adjust" && (<><span>Tell Penn what to say:</span><button type="button" onClick={() => setDid("yes3")}>Yes, for three months</button><button type="button" onClick={() => setDid("no")}>No, but nicely</button></>)}
-            {(did === "send" || did === "yes3" || did === "no") && (<><span>Sent. Penn follows up if Marcus goes quiet.</span><button type="button" onClick={() => setDid(null)}>Try another</button></>)}
-            {did === "dont" && (<><span>Nothing goes out. Marcus is yours.</span><button type="button" onClick={() => setDid(null)}>Try another</button></>)}
+            {(did === "send" || did === "yes3" || did === "no") && (<><button className="is-plain" type="button" onClick={() => setDid(null)}>Try another</button></>)}
+            {did === "dont" && (<><button className="is-plain" type="button" onClick={() => setDid(null)}>Try another</button></>)}
           </div>
         </article>
       </div>

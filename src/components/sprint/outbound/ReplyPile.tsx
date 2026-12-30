@@ -74,7 +74,7 @@ export default function ReplyPile() {
     const s = S.current; if (!s) return; stepRef.current = st; setStep(st);
     const { to, L } = layout(st, s.w, s.h); setLabs(L); cancelAnimationFrame(s.raf);
     if (instant || s.calm) { s.now.set(to); setShown(STEPS[st].n); draw(); return; }
-    s.from.set(s.now); s.to.set(to); s.t0 = performance.now(); const n0 = Number(cv.current?.dataset.n ?? TOTAL), n1 = STEPS[st].n;
+    s.from.set(s.now); s.to.set(to); s.t0 = performance.now(); setShown(STEPS[st].n);
     const D = 900, spread = 700;
     const tick = (t: number) => {
       const e = t - s.t0; let busy = false;
@@ -83,14 +83,14 @@ export default function ReplyPile() {
         const falls = s.to[o + 3] === 0 && s.from[o + 3] > 0; const q = falls ? p * p : p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         for (let j = 0; j < 4; j++) s.now[o + j] = s.from[o + j] + (s.to[o + j] - s.from[o + j]) * (falls && j === 3 ? Math.max(0, p * 3 - 2) : q);
       }
-      draw(); const m = Math.min(1, e / 600), v = Math.round(n0 + (n1 - n0) * (1 - Math.pow(1 - m, 3))); setShown(v); if (cv.current) cv.current.dataset.n = String(v);
-      if (busy) s.raf = requestAnimationFrame(tick); else { setShown(n1); if (cv.current) cv.current.dataset.n = String(n1); }
+      draw(); 
+      if (busy) s.raf = requestAnimationFrame(tick);
     };
     s.raf = requestAnimationFrame(tick);
   }, [draw, layout]);
 
   const play = useCallback(() => {
-    timers.current.forEach(clearTimeout); go(0, true); if (cv.current) cv.current.dataset.n = String(TOTAL);
+    timers.current.forEach(clearTimeout); go(0, true);
     timers.current = [setTimeout(() => go(1), 1300), setTimeout(() => go(2), 5600), setTimeout(() => go(3), 9200)];
   }, [go]);
 
@@ -123,6 +123,7 @@ export default function ReplyPile() {
       </div>
       <div ref={box} className="ox-field">
         <canvas ref={cv} aria-hidden="true" />
+        <noscript><ul>{PILE.map((p) => <li key={p.k}>{p.label}: {p.n.toLocaleString("en-US")}</li>)}</ul></noscript>
         {labs.map((l) => { const p = PILE.find((x) => x.k === l.k)!; return (
           <button key={`${step}${l.k}`} type="button" className={`ox-lab ${open === l.k ? "is-on" : ""}`} style={{ left: l.x, top: l.y, width: Math.max(l.w, 1) }} onClick={() => setOpen(l.k)} aria-label={`${p.label}: ${p.n}`}>
             <b>{p.n.toLocaleString("en-US")}</b> <span>{p.short}</span>
