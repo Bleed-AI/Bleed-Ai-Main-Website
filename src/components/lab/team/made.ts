@@ -3,8 +3,8 @@
  *  FILMS 23: table content_pieces in campaign-master (client bleedai, kind video): 22 with status "approved" (21 for Taha's profile, 1 for the
  *    company page) plus "let's circle back after Easter", published 28 Dec. Finished films, not yet all posted. Same 22 as jobs.ts, plus the live one.
  *  POSTS 32: the same table, status "published" with a LinkedIn link, published_at from 31 Oct: 34 rows, minus the film above (counted as a film)
- *    and minus one repost on the company page. 29 of the 32 carry a picture, slides or a clip we made. 23 covers are shown (left out: text only, prices we no longer charge, one early cover whose small line we have since corrected);
- *    the held email is our own, with the names blacked out.
+ *    and minus one repost on the company page. 29 of the 32 carry a picture, slides or a clip we made. 22 covers are shown (left out: text only, prices we no longer charge, one early cover whose small line we have since corrected);
+ *    the picture of a held email stays off the wall too, because its circled line is the one we held it for. It is only in B, where that is the point.
  *  Count again on the day this goes live. */
 export const SPAN = "31 October to 30 December 2026";
 export const COUNT = { articles: 10, films: 23, posts: 32 } as const;
@@ -27,7 +27,7 @@ export const ARTICLES: Piece[] = [
   a("ai-search-citation-study-2026", "Which agency does AI name? 400 answers"), a("does-chatgpt-recommend-your-company", "Does ChatGPT recommend your company?"),
 ];
 export const POSTS: Piece[] = [
-  p("night-shift", "20 posts written. 8 fixes before I saw one"), p("held-emails", "Four sentences from an email we held back"), p("switched-off", "We switched all of it off"), p("pt-software", "Who AI assistants name, physical therapy software"),
+  p("night-shift", "20 posts written. 8 fixes before I saw one"), p("switched-off", "We switched all of it off"), p("pt-software", "Who AI assistants name, physical therapy software"),
   p("bring-something", "A follow-up has to bring something"), p("not-on-list", "We asked ChatGPT who to hire. We weren't on the list"), p("no-reply", "The best reply is sometimes no reply"), p("four-ais", "We asked four AIs 20 agency questions, twice"),
   p("told-once", "I told it once. It kept it"), p("shortlist", "ChatGPT's agency shortlist is wide open"), p("last-posted", "Check when they last posted before you send a request"), p("three-databases", "Same 60 companies, three databases"),
   p("check-chatgpt", "Check if ChatGPT recommends your company"), p("guessed", "Guessed emails: 29 of 79 bounced"), p("board", "Tell me what you sell"), p("build-yourself", "Writing the email is the easy part"),

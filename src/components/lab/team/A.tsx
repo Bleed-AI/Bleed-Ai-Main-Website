@@ -15,15 +15,15 @@ const NOTE: Record<Kind | "all", string> = {
 const LEGEND: [Kind, string][] = [["articles", "articles"], ["films", "films"], ["posts", "LinkedIn posts"]];
 /** Rows fill the width exactly: an article is 1.905 wide for 1 high, everything else 0.8. f[0] is the big film. */
 const LEFT = [[f[1], f[2]], [f[3], p[0]], [f[4], f[5]]];
-const RIGHT = [[a[0], f[6], p[1]], [f[7], p[2], a[1]], [a[2], f[8], f[9]]];
+const RIGHT = [[a[0], f[6], p[21]], [f[7], p[1], a[1]], [a[2], f[8], f[9]]];
 const BELOW = [
-  [f[10], a[3], p[3], f[11], p[4], a[4], p[5], f[12]],
-  [p[7], f[13], p[6], f[14], a[5], f[15], p[8], f[16]],
-  [f[17], a[6], p[9], f[18], p[10], f[19], a[7]],
-  [p[11], f[20], p[12], a[8], f[21], p[13], p[14], f[22], p[15]],
-  [p[16], p[17], p[18], a[9], p[19], p[20], p[21], p[22]],
+  [f[10], a[3], p[2], f[11], p[3], a[4], p[4], f[12]],
+  [p[6], f[13], p[5], f[14], a[5], f[15], p[7], f[16]],
+  [f[17], a[6], p[8], f[18], p[9], f[19], a[7]],
+  [p[10], f[20], p[11], a[8], f[21], p[12], p[13], f[22], p[14]],
+  [p[15], p[16], p[17], a[9], p[18], p[19], p[20]],
 ];
-const PHONE = [[f[1], f[2], f[3]], [a[0], f[6]], [p[0], f[4], p[1]], [f[5], a[1]], [f[8], f[9], p[2]], [a[3], f[10]], [p[3], f[11], f[7]], [f[13], a[4]], [p[8], f[16], f[12]], [a[6], f[15]], [f[17], p[4], f[20]]];
+const PHONE = [[f[1], f[2], f[3]], [a[0], f[6]], [p[0], f[4], p[21]], [f[5], a[1]], [f[8], f[9], p[1]], [a[3], f[10]], [p[2], f[11], f[7]], [f[13], a[4]], [p[7], f[16], f[12]], [a[6], f[15]], [f[17], p[3], f[20]]];
 
 function Tile({ x, i, lit }: { x: Piece; i: number; lit: Kind | null }) {
   const [on, setOn] = useState(false), film = x.kind === "films";

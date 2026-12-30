@@ -4,6 +4,7 @@ import { AiAnswer, EmailThread, LinkedInPost } from "../exhibits";
 import { css, Scene } from "../kit/kit";
 import Calc from "./Calc";
 import { WAYS, type WayId } from "./ways";
+import "./labels.css";
 import "./B.css";
 
 /** PICK YOUR PROBLEM. Four sentences a founder says out loud; press the one that's true and the work that fixes it lands beside it. */
