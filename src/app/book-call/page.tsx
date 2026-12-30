@@ -17,6 +17,7 @@ export const metadata: Metadata = generateMetadata({
 });
 
 import Image from "next/image";
+import { BookedFrame, BookedSlip, BookedText } from "@/components/plan-builder/booked";
 import Navigation from "@/components/Navigation";
 import BackgroundOrbs from "@/components/BackgroundOrbs";
 import Footer from "@/components/Footer";
@@ -132,12 +133,13 @@ export default function BookCall() {
               <span className="text-sm font-medium text-[var(--text-secondary)]">Free Strategy Session</span>
             </div>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold text-[var(--text-primary)] leading-[1.1] mb-5">
-              Book Your{" "}
-              <span className="gradient-text">Free Strategy Call</span>
+              <BookedText plain="Book Your Free" booked="Pick a time." />{" "}
+              <span className="gradient-text"><BookedText plain="Strategy Call" booked="Taha has your plan." /></span>
             </h1>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto">
-              Let&apos;s look at where your buyers find you, and pick the services that will get you in front of them: AI search, LinkedIn, your website and outbound.
+              <BookedText plain="Let's look at where your buyers find you, and pick the services that will get you in front of them: AI search, LinkedIn, your website and outbound." booked="A 15 minute strategy call: what we'd keep, change or leave out, and what happens in week one." />
             </p>
+            <BookedSlip className="mx-auto mt-6 grid max-w-2xl gap-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] px-6 py-4 text-left text-[15px] leading-relaxed text-[var(--text-secondary)] [&_b]:text-lg [&_b]:text-[var(--text-primary)]" />
           </div>
 
           {/* Main Content Grid */}
@@ -194,11 +196,8 @@ export default function BookCall() {
             <div className="order-1 lg:order-2 relative z-10">
               <div className="p-1 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
                 <div className="bg-white rounded-xl overflow-hidden">
-                  <iframe
+                  <BookedFrame
                     src="https://calendly.com/bleedai/bleedai-start-your-services-or-a-2-week-free-trial?embed_domain=bleedai.com&embed_type=Inline&text_color=000000&primary_color=b1130f&hide_gdpr_banner=1"
-                    width="100%"
-                    height="700"
-                    frameBorder="0"
                     title="Schedule a call"
                     className="w-full"
                   />
