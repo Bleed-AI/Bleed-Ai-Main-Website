@@ -1,10 +1,10 @@
 "use client";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AiAnswer, EmailThread } from "../exhibits";
-import { useCompany } from "../kit/company";
-import { Scene } from "../kit/kit";
+import { useCompany, useKind, type Kind } from "../kit/company";
+import { reduced, Scene } from "../kit/kit";
 import Calc from "./Calc";
-import { NamedAnswer, NamedEmail, NamedPost } from "./named";
+import { NamedAnswer, NamedCalc, NamedEmail, NamedPost } from "./named";
 import { FilmPost, SUBJECT, THREAD } from "./own";
 import { WAYS, type WayId } from "./ways";
 import "./labels.css";
@@ -24,40 +24,53 @@ const LINK: Record<WayId, string> = { outbound: "How the emailing works", author
 const SHOW: Record<WayId, ReactNode> = { outbound: <EmailThread subject={SUBJECT} messages={THREAD.slice(0, 2)} tools={false} />, authority: <FilmPost />, ai: <AiAnswer short ask={false} />, inbound: <Calc /> };
 const NOTE: Partial<Record<WayId, string>> = { authority: "A real post by Taha, 28 December 2026.", ai: "A real ChatGPT answer, through OpenAI’s API, 20 December 2026.", inbound: "Go on, drag the sliders." };
 
-/** With a typed company name the same places carry it; the calculator stays as it is. */
-const named = (n: string): Partial<Record<WayId, ReactNode>> => ({ outbound: <NamedEmail n={n} />, authority: <NamedPost n={n} />, ai: <NamedAnswer n={n} /> });
-const NAMED_NOTE = "An example, with your name in it.";
+/** With a typed company name the same places carry it, in words for what they sell. */
+const named = (n: string, kind: Kind): Record<WayId, ReactNode> => ({ outbound: <NamedEmail n={n} kind={kind} />, authority: <NamedPost n={n} kind={kind} />, ai: <NamedAnswer n={n} kind={kind} />, inbound: <NamedCalc key={kind} n={n} kind={kind} /> });
+const SHORT: Record<WayId, string> = { outbound: "Nobody knows us", authority: "They don’t write", ai: "ChatGPT names others", inbound: "Visitors leave" };
 
 export default function WaysProblem() {
-  const name = useCompany(), mine = name ? named(name) : {};
-  const [id, show] = useState<WayId>("outbound"), [moved, setMoved] = useState(false), tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const setId = (x: WayId) => { setMoved(true); show(x); };
+  const name = useCompany(), kind = useKind(), show = name ? named(name, kind) : SHOW;
+  const [id, pick] = useState<WayId>("outbound"), [moved, setMoved] = useState(false), tabs = useRef<(HTMLButtonElement | null)[]>([]), mob = useRef<HTMLDivElement | null>(null);
+  const setId = (x: WayId) => { setMoved(true); pick(x); };
   const key = (e: KeyboardEvent, i: number) => { const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0; if (!d) return; e.preventDefault(); const n = (i + d + 4) % 4; setId(WAYS[n].id); tabs.current[n]?.focus(); };
-  const panel = (w: WayId, where: string) => (
-    <div className="waysB-panel" id={`waysB-${where}-${w}`} role="tabpanel" aria-label={PLAIN[w]}>
-      <div className={`waysB-show is-${w} ${mine[w] ? "is-named" : ""} ${moved ? "k-swap" : ""}`} key={w}>{mine[w] ?? SHOW[w]}</div>
-      {w === "ai" && name ? null : (mine[w] || NOTE[w]) && <p className="k-cap waysB-note">{mine[w] ? NAMED_NOTE : NOTE[w]}</p>}
+  // on a phone the four sentences stay under the menu while you read; a press far down brings you back to the start of the next answer
+  const chip = (x: WayId, el: HTMLButtonElement) => {
+    setId(x); el.parentElement?.scrollTo({ left: el.offsetLeft - 60, behavior: reduced() ? "instant" : "smooth" });
+    const top = mob.current?.getBoundingClientRect().top ?? 0; if (top < 40) scrollTo({ top: scrollY + top - 56, behavior: "instant" });
+  };
+  const note = name ? (id === "ai" ? "" : "An example, with your name in it.") : NOTE[id];
+  const panel = (where: string) => (
+    <div className="waysB-panel" id={`waysB-${where}`} role="tabpanel" aria-label={PLAIN[id]}>
+      <div className={`waysB-show is-${id} ${name ? "is-named" : ""} ${moved ? "k-swap" : ""}`} key={id}>{show[id]}</div>
+      {note && <p className="k-cap waysB-note">{note}</p>}
     </div>
   );
+  const w = WAYS.find((x) => x.id === id)!, more = <div className={`waysB-more ${moved ? "k-swap" : ""}`} key={`more-${id}`}><p>{THEN[id]}</p><a className="k-link" href={w.href}>{LINK[id]}</a></div>;
   return (
     <Scene className="waysB" label="What we do" at={0.2}>
       <div className="waysB-in">
         <div className="waysB-left">
           <h2 className="k-h2">What’s true for {name || "you"}?</h2>
           <div className="waysB-tabs" role="tablist" aria-orientation="vertical" aria-label="Pick your problem">
-            {WAYS.map((w, i) => {
-              const on = w.id === id;
+            {WAYS.map((x, i) => {
+              const on = x.id === id;
               return (
-                <div key={w.id} className={`waysB-one ${on ? "is-on" : ""}`}>
-                  <button ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" aria-selected={on} aria-controls={`waysB-wide-${w.id}`} tabIndex={on ? 0 : -1} onClick={() => setId(w.id)} onKeyDown={(e) => key(e, i)}><b>{TRUE[w.id]}</b><span>{PLAIN[w.id]}</span></button>
-                  {on && <div className={`waysB-more ${moved ? "k-swap" : ""}`}><p>{THEN[w.id]}</p><a className="k-link" href={w.href}>{LINK[w.id]}</a></div>}
-                  {on && <div className="waysB-phone">{panel(w.id, "phone")}</div>}
+                <div key={x.id} className={`waysB-one ${on ? "is-on" : ""}`}>
+                  <button ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" aria-selected={on} aria-controls="waysB-wide" tabIndex={on ? 0 : -1} onClick={() => setId(x.id)} onKeyDown={(e) => key(e, i)}><b>{TRUE[x.id]}</b><span>{PLAIN[x.id]}</span></button>
+                  {on && more}
                 </div>
               );
             })}
           </div>
         </div>
-        <div className="waysB-right">{panel(id, "wide")}</div>
+        <div className="waysB-right">{panel("wide")}</div>
+      </div>
+      <div className="waysB-mob" ref={mob}>
+        <h2 className="k-h2">What’s true for {name || "you"}?</h2>
+        <div className="waysB-chips" role="group" aria-label="Pick your problem">{WAYS.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={(e) => chip(x.id, e.currentTarget)}>{SHORT[x.id]}</button>)}</div>
+        <div className={`waysB-now ${moved ? "k-swap" : ""}`} key={`now-${id}`}><h3>{TRUE[id]}</h3><p>{PLAIN[id]}</p></div>
+        {more}
+        {panel("phone")}
       </div>
     </Scene>
   );
