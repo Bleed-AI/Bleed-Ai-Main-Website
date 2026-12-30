@@ -51,7 +51,7 @@ export const SECTIONS: Section[] = [
     { id: "B", name: "Talk to me", idea: "Taha's photo fills half the screen. His words and two buttons." },
     { id: "C", name: "Two doors", idea: "The page ends in two halves: the free build, or 15 minutes with Taha." },
     { id: "D", name: "Yours is next", idea: "A finished post, a film, and a sheet that is still empty." } ] },
-  { id: "team", name: "Small team, big output", job: "Three people that feel like thirty.", fresh: true, off: true, note: "Not on Claude's page, to keep it short. The section above it already makes the point: three jobs stay yours, we do the rest.", versions: [
+  { id: "team", name: "Small team, big output", job: "Three people that feel like thirty.", fresh: true, off: true, note: "Not on Claude's page, to keep it short. The ChatGPT section already makes the point: three jobs stay yours, we do the rest.", versions: [
     { id: "A", name: "The wall", idea: "The covers we made in two months, large, with films that play.", pick: true },
     { id: "B", name: "Thirty jobs", idea: "Thirty job titles in one paragraph. Press one and see it done." },
     { id: "C", name: "3 and 30", idea: "A poster: 3 people you can call, and a 30 with our films playing inside it." } ] },
