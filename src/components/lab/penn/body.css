@@ -1,4 +1,4 @@
 /* Penn's body (PennBody.tsx) */
 .pbody { position: relative; display: block; width: 100%; aspect-ratio: 1.2 / 1.08; }
-.pbody canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .25s; }
+.pbody canvas, .k .pbody img, .pbody img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; } .pbody canvas { opacity: 0; }
 .pbody[data-live="1"] canvas { opacity: 1; }

@@ -37,7 +37,7 @@ export default function D() {
                   <span key="b">So I&apos;m writing the page a head teacher should land on. It&apos;s the next thing you get from me. <F id="note">No call needed.</F></span>] }]} />
           </div>
         </div>
-        <div className="pnD-b"><p className="k-h3">In 234 of the 260 messages he wrote for us, he used something he had looked up.</p><p className="k-cap">Our own campaigns, 18 November to 30 December 2026. The emails and papers above are an example.</p></div>
+        <div className="pnD-b"><p className="k-h3">In 234 of the 260 messages he wrote for us, he used something he had looked up.</p><p className="k-cap">Our own campaigns, 18 November to 30 December 2026. The emails and papers above are an example. In our campaigns he writes in Taha&apos;s name, in yours he writes in yours.</p></div>
       </div>
     </Scene>
   );

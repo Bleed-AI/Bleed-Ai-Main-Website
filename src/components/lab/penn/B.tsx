@@ -47,7 +47,7 @@ export default function B() {
           </div>
         </div>
       </div>
-      <p className="k-in k-cap pnB-ex">Real reasons from his notes. Names, dates and the drafts are changed.</p>
+      <p className="k-in k-cap pnB-ex">Real reasons from his notes. Drafts in Taha&apos;s name; people, dates and drafts are changed.</p>
     </Scene>
   );
 }

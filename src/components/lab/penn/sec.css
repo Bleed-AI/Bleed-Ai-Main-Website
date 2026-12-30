@@ -8,3 +8,4 @@
 /* the shared email window, inside our sections */
 .ps-win .xe-msg:first-child { border-top: 0; } .ps-win .xe-msg { padding-top: 18px; padding-bottom: 20px; } .ps-win .xe-when .x-i { display: none; } .ps-win .xe-body { font-size: 16.5px; line-height: 25px; } .ps-win .ps-foot { padding: 0 22px 20px 76px; font-family: var(--font-jakarta), system-ui, sans-serif; }
 @container (max-width: 560px) { .ps-win .ps-foot { padding-left: 16px; } }
+.k .ps-win img.x-face { width: 40px; height: 40px; object-fit: cover; }

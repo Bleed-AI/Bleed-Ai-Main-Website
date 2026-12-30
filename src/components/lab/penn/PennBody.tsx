@@ -1,7 +1,11 @@
 "use client";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { Mood, PennRig } from "./rig";
+import calm from "./img/calm.webp"; import curious from "./img/curious.webp"; import happy from "./img/happy.webp"; import thinking from "./img/thinking.webp"; import reading from "./img/reading.webp"; import proud from "./img/proud.webp"; import waving from "./img/waving.webp"; import celebrating from "./img/celebrating.webp"; import sleepy from "./img/sleepy.webp"; import sleeping from "./img/sleeping.webp"; import startled from "./img/startled.webp"; import concerned from "./img/concerned.webp";
 import "./body.css";
+
+/** Pictures of the same 3D Penn, for the first moments and for browsers that cannot draw him. */
+const STILL: Record<Mood, { src: string }> = { calm, curious, happy, thinking, reading, proud, waving, celebrating, sleepy, sleeping, startled, concerned };
 
 export type PennHandle = { rig: () => PennRig | null; el: () => HTMLSpanElement | null };
 /** Penn himself, at any size. A still picture first, the live one takes over when the page is idle and he is on screen. `follow` makes him watch the pointer. */
@@ -29,6 +33,8 @@ const PennBody = forwardRef<PennHandle, { mood?: Mood; follow?: boolean; talking
   }, [follow, eager]);
   return (
     <span ref={box} className={`pbody ${className}`} data-live={on ? "1" : "0"} role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {!on && <img src={STILL[mood].src} alt="" width={600} height={540} draggable={false} />}
       <canvas ref={cv} aria-hidden="true" />
     </span>
   );
