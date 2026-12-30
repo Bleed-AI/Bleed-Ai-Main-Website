@@ -120,18 +120,19 @@ function Site() {
         <div className="sh-cost"><span>At $600 a contract</span><b>${(n * 600).toLocaleString("en-US")}</b></div>
         <div className="sh-mail"><span>{step >= 5 ? "ruth@brightfloors.example" : "Send me the full sheet"}</span><em>{step >= 6 ? "Sent" : "Send"}</em></div>
       </div>
-      <div className="sh-lead"><b>New lead</b>Ruth, 14 quotes lost a month</div>
+      <div className="sh-lead"><b>New lead</b>Ruth, 14 quotes lost a month <small>Example</small></div>
     </div>
   );
 }
 const SCENES = [Inbox, Feed, Ask, Site];
 
+/** She keeps a straight face until the thing written for her opens; the big smile is saved for 3:12. At 12:30 on a laptop the thumb is hers. */
 /** Ruth, cut from the same paper. She watches over the edge of whatever she is looking at, and it gets to her a moment later. */
 const MOOD: { before: Look; after: Look }[] = [
-  { before: { face: "flat" }, after: { face: "smile" } },
+  { before: { face: "flat" }, after: { face: "calm" } },
   { before: { face: "flat" }, after: { face: "wow" } },
-  { before: { face: "calm" }, after: { face: "smile", arms: "point" } },
-  { before: { face: "wow" }, after: { face: "smile", arms: "up" } },
+  { before: { face: "flat" }, after: { face: "calm", arms: "point" } },
+  { before: { face: "calm" }, after: { face: "smile", arms: "up" } },
 ];
 function Ruth({ i, still }: { i: number; still: boolean }) {
   const [late, setLate] = useState(still);

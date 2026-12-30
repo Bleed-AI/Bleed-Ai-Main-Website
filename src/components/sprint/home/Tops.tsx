@@ -26,7 +26,9 @@ const ADS = [
   { job: "Sales assistant", kind: "Full time", done: "Reply, answered" },
   { job: "Web designer", kind: "Contract", done: "Page, built" },
 ];
-const AD_WAITS = [600, ...ADS.flatMap(() => [420, 260])];
+const DOWN = 1 + ADS.length * 2;
+// the ads, then the hand comes to the headline, draws the line, and leaves
+const AD_WAITS = [600, ...ADS.flatMap(() => [420, 260]), 350, 900];
 
 function Piece({ i }: { i: number }) {
   if (i === 0) return <div className="sh-w sh-w-mail"><b>The quote I asked for on Tuesday</b><p>Hi Ruth, I asked for a quote on Tuesday and heard back on Friday. How many people wait that long?</p></div>;
@@ -43,7 +45,7 @@ function Top1() {
   const ref = useRef<HTMLDivElement>(null);
   const { step } = useScene(ref, AD_WAITS, { threshold: 0.2 });
   const at = Math.min(ADS.length - 1, Math.max(0, Math.floor((step - 1) / 2)));
-  const working = step > 0 && step < AD_WAITS.length;
+  const working = step > 0 && step < DOWN;
   return (
     <div ref={ref} className="sh-top sh-t1">
       <div className="sh-t1-stage" aria-hidden="true">
@@ -67,7 +69,9 @@ function Top1() {
         <img className={`sh-hand is-r at${Math.max(at, 3)} ${working && at >= 3 ? "is-in" : ""}`} src="/images/paper/hand.webp" alt="" width={560} height={578} />
       </div>
       <div className="sh-t1-words">
-        <h1 className="sh-h1">The last <span className="pp-strip">marketing</span> team you&rsquo;ll ever hire.</h1>
+        <h1 className="sh-h1">The last <span className="pp-strip">marketing</span> team you&rsquo;ll <span className={`sh-ever ${step > DOWN ? "is-on" : ""} ${step === DOWN + 1 ? "is-drawing" : ""}`}>ever hire.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6.4C22 2.6 45 8.2 68 4.6C82 2.6 92 5 99 3.4" /></svg>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/paper/hand.webp" alt="" width={560} height={578} aria-hidden="true" /></span></h1>
         <p className="sh-sub">For founder-led companies of about 10 to 50 people with nobody in marketing. We write, post, film and answer the replies. You can take the job ads down.</p>
         <Go />
       </div>
