@@ -27,7 +27,7 @@ export default function Board() {
             <li key={v.id} data-on={on || undefined}>
               <a href={`/lab/home/${s.id}/${v.id}/`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/lab/${s.id}-${v.id}.webp`} alt="" width={720} height={450} loading="lazy" />
+                <img src={`/images/lab/${s.id}-${v.id}.webp`} alt="" width={720} height={450} decoding="async" />
                 <b>{v.hers ? v.name : `${v.id}. ${v.name}`}{v.pick && <i>Claude&apos;s pick</i>}</b><span>{v.idea}</span>
               </a>
               <button type="button" aria-pressed={on} onClick={() => choose(s.id, v.id)}>{on ? "Chosen" : "Choose"}</button>
