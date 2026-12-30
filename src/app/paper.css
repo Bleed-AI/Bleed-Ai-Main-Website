@@ -163,6 +163,10 @@ a.pp-sheet { display: block; color: inherit; text-decoration: none; transition: 
 
 /* ---- header ---- */
 .pp-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--p-hair); }
+/* the menu and the footer stand on the edges of the page under them: 1,088 px of content on the paper pages, 1,240 on the pages built with the lab kit */
+.pp-nav-in { max-width: 1152px; }
+@media (min-width: 640px) { body:has(main .k-in) :is(.pp-nav-in, .pp-foot .pp-in) { max-width: 1304px; } }
+.pp-nav .pp-btn { border-radius: 8px; box-shadow: none; } .pp-nav .pp-btn:active { translate: 0; box-shadow: none; }
 .pp-nav a, .pp-nav button { -webkit-tap-highlight-color: transparent; }
 .pp-nav-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 500; color: #3A3A42; background: none; border: 0; cursor: pointer; transition: color .15s; }
 .pp-nav-link:hover, .pp-nav-link[aria-expanded="true"], .pp-nav-link[aria-current="page"] { color: var(--p-red); }

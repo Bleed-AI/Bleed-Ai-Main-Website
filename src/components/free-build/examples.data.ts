@@ -52,7 +52,7 @@ export const POST = {
 
 /** The three inbound pieces, all real and all on this site. */
 export const TOOL = {
-  href: "/free-tools/cold-email-roi-calculator/", img: "/images/free-build/tool-roi-calculator.webp", w: 1050, h: 958, bar: "bleedai.com/free-tools",
+  href: "/free-tools/cold-email-roi-calculator/", img: "/images/free-build/tool-roi-calculator-flat.webp", w: 1074, h: 976, bar: "bleedai.com/free-tools",
   alt: "Our cold email calculator: sliders for leads, reply rate and deal size, and the revenue they lead to",
   label: "A calculator we built, live on this site.", open: "Try it", under: "Your buyers put in their numbers and see what it's worth to them.",
 };
@@ -62,7 +62,7 @@ export const PAGE = {
   label: "A landing page of ours, live on this site.", open: "Open it", under: "One offer, one thing to do, and nothing that pulls the reader away from it.",
 };
 export const ARTICLE = {
-  href: "/blog/does-chatgpt-read-your-website/", img: "/images/free-build/article-crawler-check.webp", w: 1050, h: 860, bar: "bleedai.com/blog",
-  alt: "The opening of our article Does ChatGPT Read Your Website, with its picture",
-  label: "An article of ours, with a free check built into it.", open: "Read it", under: "One question your buyers ask, answered with real numbers and something to try.",
+  href: "/blog/cold-email-length-microsoft-spam/", img: "/images/blog/cold-email-length-microsoft-spam.png", w: 1200, h: 630, bar: "bleedai.com/blog",
+  alt: "Our article How Long Should a Cold Email Be, with the chart of our own test",
+  label: "An article of ours, live on this site.", open: "Read it", under: "One question your buyers ask, answered with real numbers from a test of our own.",
 };
