@@ -49,11 +49,11 @@ export default function RootLayout({
         {/* Before analytics: text a visitor typed on another page never stays in the address (src/lib/free-build.ts). */}
         <script dangerouslySetInnerHTML={{ __html: TAKE_TYPED_TEXT }} />
 
-        {/* Google Analytics */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-EV5EF53JYP"></script>
+        {/* Google Analytics, only on bleedai.com: previews, the options board and a developer's machine are never counted */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              if (/(^|\\.)bleedai\\.com$/.test(location.hostname)) { var ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-EV5EF53JYP'; document.head.appendChild(ga); }
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
@@ -65,7 +65,7 @@ export default function RootLayout({
         {/* RB2B Visitor Tracking */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `!function(key) {if (window.reb2b) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://b2bjsstore.s3.us-west-2.amazonaws.com/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("4N210H5LZL6Z");`
+            __html: `!function(key) {if (window.reb2b || !/(^|\\.)bleedai\\.com$/.test(location.hostname)) return;window.reb2b = {loaded: true};var s = document.createElement("script");s.async = true;s.src = "https://b2bjsstore.s3.us-west-2.amazonaws.com/b/" + key + "/" + key + ".js.gz";document.getElementsByTagName("script")[0].parentNode.insertBefore(s, document.getElementsByTagName("script")[0]);}("4N210H5LZL6Z");`
           }}
         />
 
