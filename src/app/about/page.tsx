@@ -1,80 +1,74 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { generateMetadata as genMeta, organizationSchema } from "@/lib/seo";
 import { FinalCta, PaperShell, Section, SectionHead } from "@/components/paper";
+import { TornEdge } from "@/components/paper/Pieces";
+import Office from "@/components/about/Office";
 import WhoDoesWhat from "@/components/about/WhoDoesWhat";
 
-// About (rebuilt 2026-12-30, campaign-master sprint-2027-01/pages/rest-of-site.md). One location story everywhere, Taha's
-// ruling 2026-11-07: "we're a Wyoming-registered LLC and the team works remotely". AI assistants read this page too, so the
-// facts at the end are plain and match the directory profiles. Titles are the ones already on the site.
+// About (round 2, 2026-12-30, campaign-master sprint-2027-01/pages/rest-of-site.md). One location story everywhere, Taha's
+// ruling 2026-11-07: "we're a Wyoming-registered LLC and the team works remotely".
 export const metadata: Metadata = genMeta({
-  title: "About us: three people and the agents they built",
+  title: "About us: three people, and a very full bin",
   description:
-    "BleedAI is three people, Taha, Sophiya and Shahwaiz, and the AI agents they built. Who we are, who does what on your work, and how to talk to us. A Wyoming-registered LLC with a remote team, since 2021.",
+    "BleedAI is three people: Taha, Sophiya and Shahwaiz. AI does the drafting and the counting, they decide what never goes out. Who we are, who does what on your work, and how to talk to us.",
   path: "/about",
   keywords: ["about BleedAI", "Bleed AI team", "Taha Anwar", "done-for-you marketing team"],
 });
 
 const schema = { "@context": "https://schema.org", "@type": "AboutPage", url: "https://bleedai.com/about/", mainEntity: { ...organizationSchema, "@context": undefined, numberOfEmployees: { "@type": "QuantitativeValue", value: 3 } } };
 
-/**
- * PHOTO SLOTS. Only Taha's photo is approved for the site. To fill a slot, put the picture in public/images/ and set `photo`.
- * (Pictures of both exist on the unpublished branch site-service-2026-12-16, commit 07f5882, public/images/team/; neither
- * Sophiya nor Shahwaiz has said yes to them for the site.)
- */
-const PEOPLE: { name: string; role: string; photo: string | null; initials: string }[] = [
-  { name: "Taha Anwar", initials: "TA", photo: "/images/taha-anwar-640.webp", role: "Founder and engineer. Taught AI to more than a million people before this. He's who you meet on the first call." },
-  { name: "Sophiya Imran", initials: "SI", photo: null, role: "Client strategy and the commercial side." },
-  { name: "Shahwaiz", initials: "S", photo: null, role: "Domains, mailboxes, deliverability and automations." },
+/** Sophiya's and Shahwaiz's lines wait for their own yes (campaign-master pages/rest-of-site.md, section 4). */
+const PEOPLE: [string, string][] = [
+  ["Taha Anwar", "Founder and engineer. Taught AI to more than a million students before this. He's who you meet on the first call."],
+  ["Sophiya Imran", "Client strategy and the commercial side. Every post of ours needs her yes before it goes out."],
+  ["Shahwaiz", "Builds our client app, and runs the sending domains, the mailboxes and the automations."],
 ];
 
-const FACTS: [string, string][] = [
-  ["What we do", "Outbound, inbound, LinkedIn authority and AI visibility for B2B companies, run as one plan, month to month."],
-  ["Who it's for", "Companies of 2 to 60 people that already sell and have nobody with the time to run marketing."],
-  ["Since", "2021."],
-  ["Where", "A Wyoming-registered LLC. The team works remotely."],
-];
+/** Count again on go-live day. Emails: PROOF-AND-CREDIBILITY.md 1c (17 Apr to 22 Dec 2026, for clients and for us). Articles: src/content/blog. Films: research D, service 12. */
+const SO_FAR: [string, string][] = [["120,000", "people written to, give or take"], ["14", "articles published"], ["22", "films finished"]];
 
 export default function AboutPage() {
   return (
     <PaperShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="pp-in" style={{ paddingTop: "clamp(38px, 5.4vw, 74px)" }}>
-        <h1 className="pp-h1" style={{ maxWidth: "15em" }}>Three people. From the outside it doesn&apos;t look like it.</h1>
-        <p className="pp-sub mt-5" style={{ maxWidth: "38em" }}>We built AI agents to find, draft, check and count. That leaves the three of us with the part that needs a person: deciding what&apos;s worth sending.</p>
-        <div className="ab-people">
-          {PEOPLE.map((p, i) => (
-            <div key={p.name} className="ab-person rv" style={{ "--d": `${i * 90}ms`, "--r": `${[-1.1, 0.8, -0.6][i]}deg` } as CSSProperties}>
-              <div className="ab-photo">
-                {p.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.photo} alt={`${p.name} at his desk`} width={640} height={854} />
-                ) : (
-                  <div className="ab-slot" data-photo-slot={p.name}><b aria-hidden="true">{p.initials}</b><span>Photo to come</span></div>
-                )}
-              </div>
-              <h2 className="ab-name">{p.name}</h2>
-              <p className="ab-role">{p.role}</p>
-            </div>
-          ))}
+      <header className="ab-night">
+        <div className="pp-in">
+          <div className="ab-top">
+            <h1 className="pp-h1">Three people, and a very full bin.</h1>
+            <p>AI does the drafting and the counting here. What&apos;s left for the three of us is deciding what never goes out. Take the fourth chair. These five are real.</p>
+          </div>
+          <Office />
+          <div className="ab-people">
+            {PEOPLE.map(([n, r]) => <div key={n}><h2>{n}</h2><p>{r}</p></div>)}
+          </div>
         </div>
-      </div>
+        <TornEdge tone="ink" side="bottom" seed={12} />
+      </header>
 
-      <Section tone="paper" seed={4}>
-        <SectionHead title="How three people do this much." sub="Follow one piece of work and see whose hands it's in." />
-        <div className="mt-9"><WhoDoesWhat /></div>
+      <Section>
+        <SectionHead title="Since April, the same three people." />
+        <div className="ab-sofar">{SO_FAR.map(([n, l]) => <div key={l} className="rv"><b>{n}</b><span>{l}</span></div>)}</div>
+        <SectionHead title="Whose hands is it in?" />
+        <div className="mt-6"><WhoDoesWhat /></div>
       </Section>
 
       <Section>
-        <SectionHead title="Talk to us." />
         <div className="ab-talk">
-          <a href="/book-call/"><b>Book 15 minutes with Taha</b><span>He reads your site before you talk.</span></a>
-          <a href="mailto:contact@bleedai.com"><b>contact@bleedai.com</b><span>For anything that isn&apos;t a call.</span></a>
-          <a href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer"><b>Taha on LinkedIn</b><span>He posts what we test, and what went wrong.</span></a>
+          <div className="ab-pic">
+            <span aria-hidden="true" className="pp-tape" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/taha-anwar-640.webp" alt="Taha Anwar at his desk" width={640} height={854} loading="lazy" />
+          </div>
+          <div>
+            <h2 className="pp-h2">Talk to one of the three.</h2>
+            <ul className="ab-ways">
+              <li><a href="/book-call/"><b>15 minutes with Taha</b><span>The one in the picture.</span></a></li>
+              <li><a href="mailto:contact@bleedai.com"><b>contact@bleedai.com</b><span>For anything that isn&apos;t a call.</span></a></li>
+              <li><a href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer"><b>Taha on LinkedIn</b><span>What we test, and what went wrong.</span></a></li>
+            </ul>
+            <p className="ab-plain">BleedAI works for founder-led companies of about 10 to 50 people with nobody in marketing. Started in 2021, registered in Wyoming, USA. We work remotely.</p>
+          </div>
         </div>
-        <dl className="ab-facts">
-          {FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-        </dl>
       </Section>
       <FinalCta />
     </PaperShell>

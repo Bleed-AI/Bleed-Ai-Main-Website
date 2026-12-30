@@ -79,6 +79,7 @@ export default function SiteFooter({ fact = FACT_SENTENCE }: { dark?: boolean; f
           <span className="w-full py-2 sm:w-auto">&copy; BleedAI 2021 to 2026</span>
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/terms/">Terms</a>
+          <span className="w-full py-2 text-[13.5px] sm:ml-auto sm:w-auto">Other companies&apos; names and logos are theirs. None of them endorses us.</span>
         </div>
       </div>
     </footer>

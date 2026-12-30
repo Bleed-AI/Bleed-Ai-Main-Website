@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BUILDS, FREE_BUILD_PAGE as C, INBOUND_KINDS, buildById, readFreeBuild, typedAsNote, type BuildId, type InboundKind } from "@/lib/free-build";
 import Example from "./Examples";
+import ForYou from "./ForYou";
 import "./free-build.css";
 
 // The free build door (Taha 2026-12-16, DECISIONS #18 #33): who you are, your site, what you want built.
@@ -68,7 +69,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
     setTouched(true);
     if (state === "sending") return;
     if (!ready) {
-      const bad = !f.name.trim() ? "name" : !emailOk ? "email" : "website";
+      const bad = !f.website.trim() ? "website" : !f.name.trim() ? "name" : "email";
       (e.currentTarget as HTMLFormElement).querySelector<HTMLInputElement>(`[name="${bad}"]`)?.focus();
       return;
     }
@@ -115,74 +116,72 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
   };
 
   const err = (show: boolean, msg: string) => (show ? <span className="pp-err">{msg}</span> : null);
+  const place = (i: number) => ({ "--o": i }) as React.CSSProperties;
+  const at = BUILDS.findIndex((b) => b.id === want);
 
+  // One flat grid: on a laptop the words are the left column and the finished piece stands beside them, on a phone the
+  // finished piece opens right under the choice that was pressed (see --o in free-build.css).
   return (
-    <form ref={form} onSubmit={submit} noValidate className="fb" aria-label="Get your first build free">
-      <fieldset className="fb-tabs" disabled={state !== "form"}>
-        <legend className="sr-only">{C.fields.want}</legend>
-        {BUILDS.map((b) => (
-          <label key={b.id} className={`fb-tab ${want === b.id ? "is-on" : ""}`}>
-            <input type="radio" name="want" value={b.id} checked={want === b.id} onChange={() => setWant(b.id)} className="sr-only" />
-            <small>{b.service}</small>
-            <b>{b.name}</b>
-            <span>{b.line}</span>
+    <form ref={form} onSubmit={submit} noValidate className={`fb ${state === "done" ? "is-done" : ""}`} aria-label="Get your first build free">
+      {state === "done" ? (
+        <div className="fb-end pp-sheet" role="status">
+          <svg className="fb-done" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 23 C 13 27, 16 31, 18 35 C 24 24, 30 15, 37 9" /></svg>
+          <h2 ref={doneRef} tabIndex={-1} className="fb-h outline-none">{C.doneTitle}</h2>
+          <p className="mt-3 text-[16.5px] leading-[1.6] text-[#55555F]">{C.doneBody}{C.fit} {C.doneNo}</p>
+          {preview && <p className="fb-alert">Preview site: nothing was sent. On bleedai.com this goes to the team.</p>}
+          <p className="mt-5"><a href="/book-call/" data-direct="" className="pp-link">{C.doneCall}</a></p>
+        </div>
+      ) : (
+        <>
+          <label className="fb-site" style={place(0)}>
+            {C.fields.website}
+            <input className="pp-input" name="website" value={f.website} onChange={set("website")} placeholder="yourcompany.com" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} required aria-invalid={touched && !f.website.trim()} />
+            {err(touched && !f.website.trim(), "Your site, so we can read it first.")}
           </label>
-        ))}
-      </fieldset>
-
-      <div className="fb-desk">
-        <div className="fb-stage" key={want}>
-          <Example id={want} typed={typed} kind={kind} onKind={setKind} onPick={setWant} />
-        </div>
-
-        <div className="fb-side">
-          {state === "done" ? (
-            <div className="pp-sheet" role="status">
-              <svg className="fb-done" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 23 C 13 27, 16 31, 18 35 C 24 24, 30 15, 37 9" /></svg>
-              <h2 ref={doneRef} tabIndex={-1} className="fb-h outline-none">{C.doneTitle}</h2>
-              <p className="mt-3 text-[16px] leading-[1.6] text-[#55555F]">{C.doneBody}</p>
-              {preview && <p className="fb-alert">Preview site: nothing was sent. On bleedai.com this goes to the team.</p>}
-              <p className="mt-5"><a href="/book-call/" data-direct="" className="pp-link">{C.doneCall}</a></p>
+          <p id="fb-want" className="fb-q" style={place(1)}>{C.fields.want}</p>
+          {BUILDS.map((b, i) => (
+            <label key={b.id} className={`fb-tab ${want === b.id ? "is-on" : ""}`} style={place(2 + i * 2)}>
+              <input type="radio" name="want" value={b.id} checked={want === b.id} onChange={() => setWant(b.id)} className="sr-only" aria-describedby="fb-want" />
+              <b>{b.name}</b>
+              <span>{b.line}</span>
+            </label>
+          ))}
+          <div className="fb-rest" style={place(40)}>
+            <div className="fb-two">
+              <label className="pp-field">
+                {C.fields.name}
+                <input className="pp-input" name="name" value={f.name} onChange={set("name")} autoComplete="name" maxLength={120} required aria-invalid={touched && !f.name.trim()} />
+                {err(touched && !f.name.trim(), "Your name, please.")}
+              </label>
+              <label className="pp-field">
+                {C.fields.email}
+                <input className="pp-input" name="email" type="email" value={f.email} onChange={set("email")} autoComplete="email" maxLength={200} required aria-invalid={touched && !emailOk} />
+                {err(touched && !emailOk, "An email we can reply to.")}
+              </label>
             </div>
-          ) : (
-            <div className="pp-sheet">
-              <span aria-hidden="true" className="pp-tape" />
-              <h2 className="fb-h">{C.formTitle}</h2>
-              <p className="fb-picked"><b>{picked.name}</b> {picked.line}</p>
-              <div className="mt-5 grid gap-4">
-                <label className="pp-field">
-                  {C.fields.name}
-                  <input className="pp-input" name="name" value={f.name} onChange={set("name")} autoComplete="name" required aria-invalid={touched && !f.name.trim()} />
-                  {err(touched && !f.name.trim(), "Your name, please.")}
-                </label>
-                <label className="pp-field">
-                  {C.fields.email}
-                  <input className="pp-input" name="email" type="email" value={f.email} onChange={set("email")} autoComplete="email" required aria-invalid={touched && !emailOk} />
-                  {err(touched && !emailOk, "An email we can reply to.")}
-                </label>
-                <label className="pp-field">
-                  {C.fields.website}
-                  <input className="pp-input" name="website" value={f.website} onChange={set("website")} placeholder="yourcompany.com" autoComplete="url" required aria-invalid={touched && !f.website.trim()} />
-                  {err(touched && !f.website.trim(), "Your site, so we can read it first.")}
-                </label>
-                <label className="pp-field">
-                  {C.fields.note}
-                  <textarea className="pp-input min-h-[84px] resize-y" name="note" value={f.note} onChange={set("note")} maxLength={1200} />
-                </label>
-              </div>
-              <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
-              {failed && (
-                <p role="alert" className="fb-alert">
-                  That did not reach us. Check your connection and press send again, or book 15 minutes with Taha instead. Everything you typed is still here.
-                </p>
-              )}
-              <button type="submit" className="pp-btn mt-6 w-full" disabled={state === "sending"}>{state === "sending" ? C.sending : C.submit}</button>
-              <p className="pp-small mt-4">{C.replyLine}</p>
-              <p className="pp-small mt-2">{C.privacy}</p>
+            <label className="pp-field">
+              {C.fields.note}
+              <textarea className="pp-input min-h-[76px] resize-y" name="note" value={f.note} onChange={set("note")} maxLength={1200} />
+            </label>
+            <input type="text" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
+            {failed && (
+              <p role="alert" className="fb-alert">
+                That did not reach us. Check your connection and press send again, or book 15 minutes with Taha instead. Everything you typed is still here.
+              </p>
+            )}
+            <button type="submit" className="pp-btn w-full" disabled={state === "sending"}>{state === "sending" ? C.sending : C.submit}</button>
+            <p className="fb-fit">{C.fit}</p>
+            <ol className="fb-then" aria-label="What happens after you send it">{C.after.map((x) => <li key={x}>{x}</li>)}</ol>
+            <p className="pp-small">{C.privacy} <a className="pp-link" href="/privacy-policy/">Privacy policy</a></p>
+          </div>
+          <div className="fb-stage" style={place(3 + at * 2)}>
+            <ForYou site={f.website} />
+            <div className="fb-piece" key={want} aria-live="off">
+              <Example id={want} typed={typed} kind={kind} onKind={setKind} onPick={setWant} />
             </div>
-          )}
-        </div>
-      </div>
+          </div>
+        </>
+      )}
     </form>
   );
 }

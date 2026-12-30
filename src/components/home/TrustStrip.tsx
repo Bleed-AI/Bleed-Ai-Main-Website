@@ -10,13 +10,13 @@ export default function TrustStrip() {
   return (
     <section className="relative bg-white pb-12 pt-2 lg:pb-16">
       <div className="rv mx-auto flex max-w-5xl flex-col items-center gap-4 px-5">
-        <div className="trust-row flex flex-wrap items-center justify-center gap-3">
+        <div className="grid w-full grid-cols-3 gap-2 sm:flex sm:justify-center sm:gap-3">
           {BADGES.map((p) => (
-            <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="trust-tag inline-flex items-center gap-2.5">
+            <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="trust-tag flex flex-col items-center gap-1 text-center sm:inline-flex sm:flex-row sm:gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.icon} alt="" width={20} height={20} className="ink-mark h-5 w-5 shrink-0" />
-              <span className="text-[15px] font-medium text-[#0E0E10]">{p.name}</span>
-              <span className="text-[13.5px] text-[#5B5B66]">{p.note}</span>
+              <span className="text-[14px] font-medium leading-tight text-[#0E0E10] sm:text-[15px]">{p.name}</span>
+              <span className="text-[13px] leading-tight text-[#5B5B66] sm:text-[13.5px]">{p.note}</span>
             </a>
           ))}
         </div>

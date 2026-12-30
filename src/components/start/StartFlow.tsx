@@ -76,7 +76,7 @@ export default function StartFlow({ selection, page = "" }: { selection: StartSe
   return (
     <form onSubmit={submit} noValidate>
       <h2 className="st-h">15 minutes with Taha.</h2>
-      <p className="pp-sub mt-2" style={{ fontSize: 16 }}>Tell him who you are, so he has read your site before you talk. Then pick a time.</p>
+      <p className="pp-sub mt-2" style={{ fontSize: 16 }}>Tell him who you are, then pick a time. Plans start at $2,500 a month.</p>
       {selection.label && (
         <p className="pp-tag mt-4">
           About: {selection.label}
@@ -86,7 +86,7 @@ export default function StartFlow({ selection, page = "" }: { selection: StartSe
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <label className="pp-field">Your name<input className="pp-input" value={f.name} onChange={set("name")} autoComplete="name" required aria-invalid={touched && !f.name.trim()} />{err(touched && !f.name.trim(), "Your name, please.")}</label>
         <label className="pp-field">Work email<input className="pp-input" type="email" value={f.email} onChange={set("email")} autoComplete="email" required aria-invalid={touched && !emailOk} />{err(touched && !emailOk, "An email we can reply to.")}</label>
-        <label className="pp-field">Company website<input className="pp-input" value={f.website} onChange={set("website")} placeholder="yourcompany.com" autoComplete="url" required aria-invalid={touched && !f.website.trim()} />{err(touched && !f.website.trim(), "Your site, so he can read it first.")}</label>
+        <label className="pp-field">Company website<input className="pp-input" value={f.website} onChange={set("website")} placeholder="yourcompany.com" autoComplete="url" required aria-invalid={touched && !f.website.trim()} />{err(touched && !f.website.trim(), "Your site, please.")}</label>
         <label className="pp-field">Anything we should know? (optional)<input className="pp-input" value={f.note} onChange={set("note")} maxLength={600} /></label>
       </div>
       <input tabIndex={-1} autoComplete="off" value={f.hp} onChange={set("hp")} className="hidden" aria-hidden="true" />
