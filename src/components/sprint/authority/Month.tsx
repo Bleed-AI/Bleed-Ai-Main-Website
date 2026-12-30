@@ -1,0 +1,53 @@
+"use client";
+import { useState } from "react";
+import { Btn } from "@/components/paper/Pieces";
+
+const PICK = [4, 8, 12] as const;
+
+/** What a month holds. The pace is printed beside the word, never in a hover. Numbers: sprint-2027-01/PRICING-MODEL.md. */
+export default function Month() {
+  const [films, setFilms] = useState<number>(4);
+  return (
+    <div className="sa-month">
+      <div className="sa-rows">
+        <div className="sa-row">
+          <h3>Unlimited posts</h3>
+          <div><p><b>Up to 5 a week, across both pages.</b> Text, pictures, and carousels people swipe through. Each page gets its own words.</p>
+            <div className="sa-week" aria-hidden="true">{["M", "T", "W", "T", "F"].map((d, i) => <i key={i} className={i % 2 ? "is-co" : "is-you"}>{d}</i>)}</div>
+          </div>
+        </div>
+        <div className="sa-row">
+          <h3>
+            <span className="sa-pick" role="group" aria-label="Films a month">
+              {PICK.map((n) => <button key={n} type="button" aria-pressed={films === n} onClick={() => setFilms(n)}>{n}</button>)}
+            </span> films
+          </h3>
+          <div><p><b>4, 8 or 12 a month, up to 90 seconds each.</b> Any style, mixed as you like. Each comes with its post and a wide cut for your website.</p>
+            <div className="sa-frames" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} className={i < films ? "is-on" : ""} />)}</div>
+          </div>
+        </div>
+        <div className="sa-row">
+          <h3>The founder interview</h3>
+          <div><p><b>30 minutes, once a month.</b> We come with questions only you can answer. Your stories go into a bank we write from.</p></div>
+        </div>
+        <div className="sa-row">
+          <h3>Your articles, twice</h3>
+          <div><p><b>Every article can also become a LinkedIn article draft.</b> We lay it out, you press publish.</p></div>
+        </div>
+      </div>
+      <aside className="sa-price">
+        <h3>$2,500<small>a month</small></h3>
+        <p>A plan to start with:</p>
+        <ul>
+          <li>Unlimited posts, up to 5 a week</li>
+          <li>4 films</li>
+          <li>LinkedIn outreach, up to 600 connection requests</li>
+          <li>2 articles</li>
+          <li>A call with us each month</li>
+        </ul>
+        <p>Month to month. We pay for the outside tools.</p>
+        <Btn href="/pricing/" plain>Shape your own month</Btn>
+      </aside>
+    </div>
+  );
+}
