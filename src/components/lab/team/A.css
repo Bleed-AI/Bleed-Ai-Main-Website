@@ -1,5 +1,5 @@
 /* The wall: rows of real covers, each row filled exactly to both edges of the screen, one film playing large. */
-.teamA { padding-bottom:0; --g:8px; }
+.k.teamA { padding-bottom:0; --g:8px; }
 .teamA-top { display:grid; grid-template-columns:minmax(0,760px) minmax(0,384px); justify-content:space-between; gap:24px 72px; align-items:end; }
 .teamA-legend { display:flex; justify-content:space-between; align-items:center; gap:12px 32px; margin-top:56px; margin-bottom:28px; }
 .teamA-nums { display:flex; flex-wrap:wrap; gap:4px 28px; margin-left:-10px; }
@@ -23,6 +23,6 @@
 .teamA-t[data-off], .teamA-big[data-off] { opacity:.12; }
 @media (max-width:1100px) { .teamA-top { grid-template-columns:1fr; } .teamA-legend { flex-direction:column; align-items:flex-start; } }
 @media (max-width:760px) {
-  .teamA { --g:6px; } .teamA-legend { margin-top:28px; margin-bottom:20px; } .teamA-nums { flex-direction:column; gap:0; } .teamA-nums button { text-align:left; font-size:22px; } .teamA-legend .k-cap { width:auto; min-height:40px; }
+  .k.teamA { --g:6px; } .teamA-legend { margin-top:28px; margin-bottom:20px; } .teamA-nums { flex-direction:column; gap:0; } .teamA-nums button { text-align:left; font-size:22px; } .teamA-legend .k-cap { width:auto; min-height:40px; }
   .teamA-wall.is-wide { display:none; } .teamA-wall.is-phone { display:grid; } .teamA-big { aspect-ratio:4/5; }
 }

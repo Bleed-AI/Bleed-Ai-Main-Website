@@ -1,3 +1,5 @@
 /* The smallest labels inside the shared exhibits, raised to 14 px wherever this section shows them. */
 :is(.waysA,.waysB,.waysC,.waysD) .x :is(.x-chip,.xq-src,small) { font-size:14px; }
 :is(.waysA,.waysB,.waysC,.waysD) .xe-file i { font-size:14px; line-height:20px; padding-inline:5px; }
+/* a film inside a LinkedIn post */
+.ways-film { aspect-ratio:4/5; background:#C9CFC6; overflow:hidden; } .ways-film video { width:100%; height:100%; object-fit:cover; display:block; }
