@@ -12,6 +12,7 @@ function Go({ left }: { left?: boolean }) {
     <div className={`sh-go ${left ? "is-left" : ""}`}>
       <a href={FREE_BUILD.href} data-penn-cta="" className="pp-btn">{FREE_BUILD.label}<Arrow /></a>
       <a href="/pricing/" className="pp-link sh-quiet">Plans from $2,500 a month</a>
+      <small>An article, a LinkedIn post, an AI search check or a buyer list. No card, no call.</small>
     </div>
   );
 }
@@ -65,8 +66,8 @@ function Top1() {
         <img className={`sh-hand is-r at${Math.max(at, 3)} ${working && at >= 3 ? "is-in" : ""}`} src="/images/paper/hand.webp" alt="" width={560} height={578} />
       </div>
       <div className="sh-t1-words">
-        <h1 className="sh-h1">The last <span className="pp-strip">marketing</span> team you&apos;ll ever hire.</h1>
-        <p className="sh-sub">We do the thirty jobs that get a company known, and move to whatever works. You can take the job ads down.</p>
+        <h1 className="sh-h1">The last <span className="pp-strip">marketing</span> team you&rsquo;ll ever hire.</h1>
+        <p className="sh-sub">We write the emails, posts and articles, make the films, build the pages and answer the replies. You can take the job ads down.</p>
         <Go />
       </div>
     </div>
@@ -84,8 +85,8 @@ function Top2() {
   return (
     <div ref={ref} className="sh-top sh-t2">
       <div className="sh-t2-words">
-        <h1 className="sh-h1">Anyone can build it now.<br />Be the one they&apos;ve <span className="pp-strip">heard of</span>.</h1>
-        <p className="sh-sub">ChatGPT and Claude will help anyone make the product. Getting people to bring up your name is the hard part, and it&apos;s the part we do.</p>
+        <h1 className="sh-h1">Anyone can build it now.<br />Be the one they&rsquo;ve <span className="pp-strip">heard of</span>.</h1>
+        <p className="sh-sub">ChatGPT and Claude will help anyone make the product. Getting people to bring up your name is the hard part, and it&apos;s the part we do, every month.</p>
         <Go />
       </div>
       <div className="sh-belt" aria-hidden="true">
@@ -96,7 +97,7 @@ function Top2() {
         <div className="sh-boxes" style={css({ "--s": step })}>
           {BELT.map((k) => {
             const mine = k === 7;
-            return <div key={k} className={`sh-box ${mine ? "is-you" : ""}`}><i /><b>{mine ? you : "New app"}</b><span>{mine ? "" : "Made this morning"}</span></div>;
+            return <div key={k} className={`sh-box ${mine ? "is-you" : ""}`}><i /><b>{mine ? you : "Another one"}</b><span>{mine ? "" : "Started today"}</span></div>;
           })}
         </div>
         <div className="sh-rail"><i style={css({ "--s": step })} /></div>

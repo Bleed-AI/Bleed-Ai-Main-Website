@@ -34,7 +34,7 @@ const CASES: Case[] = [
 export default function PennReplies() {
   const ref = useRef<HTMLDivElement>(null);
   const [c, setC] = useState(0);
-  const { step, setStep, still } = useScene(ref, [900, 800, 800, 900, 1100, 1300], { threshold: 0.35 });
+  const { step, setStep, still } = useScene(ref, [300, 600, 700, 700, 900, 1000], { threshold: 0.35 });
   const k = CASES[c];
   const choose = (i: number) => {
     setC(i);

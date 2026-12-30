@@ -26,7 +26,7 @@ function Words({ t, way, title, line, href, link }: { t: string; way: string; ti
 const JUNK = [["Growth Team", "10x your pipeline this quarter"], ["Mark S.", "Quick question"], ["Mark S.", "Re: Quick question"], ["SalesBoost", "Dana, are you the right person?"], ["Mark S.", "Just bumping this"], ["Webinar Desk", "Last chance to save your seat"]];
 function Inbox() {
   const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScene(ref, [1300, 900, 900, 1300]);
+  const { step } = useScene(ref, [900, 450, 760, 1000]);
   return (
     <div ref={ref} className={`sh-inbox s${step}`} role="img" aria-label="An inbox. The junk slides off the table and one short, personal email stays open.">
       <div className="pp-win-bar"><i /><i /><i /><b>Dana&apos;s inbox</b><span className="pp-ex">Example</span></div>
@@ -46,7 +46,7 @@ function Inbox() {
 function Feed() {
   const ref = useRef<HTMLDivElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
-  const { step, on, still } = useScene(ref, [900, 700, 700, 900]);
+  const { step, on, still } = useScene(ref, [500, 520, 520, 900]);
   useEffect(() => {
     const v = vid.current;
     if (!v || still) return;
@@ -73,7 +73,7 @@ function Feed() {
 
 function Ask() {
   const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScene(ref, [700, 1700, 800, 500, 500, 1000]);
+  const { step } = useScene(ref, [100, 900, 150, 150, 500, 1000]);
   return (
     <div ref={ref} className={`sh-ask s${step}`} role="img" aria-label="Dana asks an AI assistant who to use. It lists three names, and the last one is yours.">
       <div className="sh-q"><span>Who should a 12 person clinic use to stop missing patient calls?</span></div>
@@ -100,7 +100,7 @@ function Site() {
         <h4>What do missed calls cost your clinic?</h4>
         <label><span>Missed calls a week</span><b>{calls}</b></label>
         <div className="sh-range"><i style={{ width: `${(calls / 30) * 100}%` }} /><u style={{ left: `${(calls / 30) * 100}%` }} /></div>
-        <div className="sh-cost"><span>A month, at $140 a visit</span><b>${(calls * 4 * 140).toLocaleString("en-US")}</b></div>
+        <div className="sh-cost"><span>A month, if each one was a $140 visit</span><b>${(calls * 4 * 140).toLocaleString("en-US")}</b></div>
         <div className="sh-mail"><span>{step >= 5 ? "dana@northsideclinic.example" : "Send me the full sheet"}</span><em>{step >= 6 ? "Sent" : "Send"}</em></div>
       </div>
       <div className="sh-lead"><b>New lead</b>Dana Reyes, clinic manager, 23 missed calls a week</div>
@@ -113,8 +113,8 @@ export default function Tuesday() {
     <section id="services" className="pp-sec sh-tue">
       <div className="pp-in">
         <div className="sh-tue-head rv">
-          <h2 className="pp-h2 sh-big2">Meet Dana. By 3:12 on Tuesday she knows your name.</h2>
-          <p className="pp-sub">Dana runs a clinic and has never heard of you. An example day, and the four ways we get you into it.</p>
+          <h2 className="pp-h2 sh-big2">At 9:04 on Tuesday, Dana has never heard of you</h2>
+          <p className="pp-sub">She runs a clinic. By 3:12 she knows your name. One example day, and the four ways you get into it.</p>
         </div>
         <div className="sh-r r1"><Words t="9:04" way="Outbound" title="She answers an email." line="One of forty that morning, and the only one written for her." href="/outbound/" link="How we do outbound" /><Inbox /></div>
         <div className="sh-r r2"><Feed /><Words t="12:30" way="Authority and branding" title="She stops scrolling." line="Your founder has something to say, and it's worth lunch. Posts and films, for the founder and the company page." href="/linkedin-authority/" link="How we make you the known name" /></div>

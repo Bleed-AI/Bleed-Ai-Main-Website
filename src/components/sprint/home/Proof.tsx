@@ -27,18 +27,16 @@ function Vid({ v }: { v: (typeof VIDS)[number] }) {
   );
 }
 
-export default function Proof() {
+/** One real client, day by day. Sits right after the building, before the example buyer. */
+export function Story() {
   const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScene(ref, [500, 800, 800, 900], { threshold: 0.3 });
-  const climb = useRef<HTMLDivElement>(null);
-  const c = useScene(climb, [500, 260, 260, 260, 260], { threshold: 0.6 });
-  const rank = ["72+", "41", "19", "6", "2", "1"][c.step];
+  const { step } = useScene(ref, [300, 600, 600, 700], { threshold: 0.3 });
   return (
-    <section id="results-section" className="pp-sec sh-proof">
+    <section id="one-client" className="pp-sec sh-story">
       <div className="pp-in">
-        <h2 className="pp-h2 sh-big2 rv">Enough about Dana. These are real.</h2>
+        <h2 className="pp-h2 sh-big2 rv">What one article did in 13 days</h2>
         <div ref={ref} className={`sh-days s${step}`}>
-          <h3>A health software company near Dallas, and one article</h3>
+          <h3>A real client, a health software company near Dallas</h3>
           <ol>
             <li><b>Day 1</b><p>They were still deciding. We sent one finished article instead of another email.</p></li>
             <li><b>Day 2</b><p>It was live on their own site, with their edits.</p></li>
@@ -54,15 +52,27 @@ export default function Proof() {
           </ol>
           <p className="sh-honest">ChatGPT and Claude still don&apos;t, and on their other questions nothing has moved yet. One page moves one question.</p>
         </div>
+      </div>
+    </section>
+  );
+}
 
+export default function Proof() {
+  const climb = useRef<HTMLDivElement>(null);
+  const c = useScene(climb, [500, 260, 260, 260, 260], { threshold: 0.6 });
+  const rank = ["72+", "41", "19", "6", "2", "1"][c.step];
+  return (
+    <section id="results-section" className="pp-sec sh-proof">
+      <div className="pp-in">
+        <h2 className="pp-h2 sh-big2 rv">And now some people who aren&apos;t made up</h2>
         <div className="sh-nums">
           <figure className="sh-dash">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/saas-signup-trial-offer.png" alt="The campaign's own dashboard: 11,436 sequences, 8.32% reply rate, 529 opportunities" loading="lazy" />
-            <figcaption><b>529</b><span>opportunities from one email campaign for a software trial. 11,436 people written to, 8.32% wrote back.</span></figcaption>
+            <img src="/images/sprint-home/campaign-numbers.webp" width={1086} height={148} alt="From the campaign's own dashboard: 11,436 sequences started, 8.32% reply rate, 952 replies, 55.57% positive, 529 people" loading="lazy" />
+            <figcaption><b>529</b><span>people wrote back interested, from one email campaign for a software trial. The strip is its own dashboard.</span></figcaption>
           </figure>
           <div className="sh-climb" ref={climb}><b className={c.done ? "is-top" : ""}>{rank === "72+" ? "72+" : `#${rank}`}</b><span>A software company&apos;s listing, for one search on a big marketplace. Outside the top 72 to first, a week after we rewrote it.</span></div>
-          <div className="sh-dec"><b>102</b><span>opportunities in one December, for a company that sells event tickets.</span></div>
+          <div className="sh-dec"><b>102</b><span>people interested in one December, for a company that sells event tickets.</span></div>
         </div>
 
         <div className="sh-vids">{VIDS.map((v) => <Vid key={v.id} v={v} />)}</div>

@@ -13,7 +13,7 @@ import { NameField, Person, Say, useName, useScene } from "./kit";
  */
 // the order the windows light in: scattered, the way a real building does it
 const ORDER = [14, 3, 21, 8, 27, 0, 17, 11, 24, 5, 19, 29, 2, 13, 26, 7, 22, 10, 16, 1, 28, 12, 6, 23, 18, 4, 25, 9, 20, 15];
-const WAITS = [1500, 520, 460, 420, 380, 340, 310, 280, 260, ...Array(20).fill(230), 230, 700];
+const WAITS = [500, 340, 300, 260, 220, ...Array(25).fill(125), 400];
 const REAL = JOBS.map((j, i) => (j.real ? i : -1)).filter((i) => i >= 0);
 
 export default function Building() {
@@ -30,7 +30,7 @@ export default function Building() {
     const t = setTimeout(() => setTurn((n) => (n + 1) % REAL.length), 4200);
     return () => clearTimeout(t);
   }, [done, still, on, pick, turn]);
-  const newest = lit ? ORDER[lit - 1] : null;
+  const newest = lit ? ORDER[Math.min(lit, 5) - 1] : null;
   const show = pick ?? (done ? REAL[turn] : newest);
   const job = show === null ? null : JOBS[show];
 
@@ -40,7 +40,7 @@ export default function Building() {
       <div className="pp-in sh-night-in" ref={box}>
         <div className="sh-night-words">
           <h2 className="pp-h2 sh-big2">Three people work here.<span className={done ? "is-on" : ""}> From the street, nobody can tell.</span></h2>
-          <p className="pp-sub">Your three stay on what they&apos;re good at. We light the other windows. The chairs are empty on purpose: you hire nobody.</p>
+          <p className="pp-sub">Yours might be forty. Either way nobody has to own marketing. We light the other windows, and the chairs stay empty because you hire nobody.</p>
           <div className="sh-count" aria-hidden="true"><b>3</b><span>people</span><b className="is-red">{lit}</b><span>{lit === 1 ? "job" : "jobs"} done</span></div>
           <div className="sh-card" aria-live="off">
             {job ? (
@@ -77,14 +77,14 @@ export default function Building() {
           </div>
           <div className="sh-street" aria-hidden="true">
             <div className="sh-pass">
-              <Say key={done ? "b" : "a"} tail="right" red={done}>{done ? "Oh, them. Everybody's using them." : "Who's that?"}</Say>
+              <Say key={done ? "b" : "a"} tail="right" red={done}>{done ? "Oh, them. They're everywhere lately." : "Who's that?"}</Say>
               <Person hair="cap" hairTone="#C4161C" top="#55555F" arms={done ? "point" : "down"} face={done ? "wow" : "flat"} />
               <Person hair="bob" hairTone="#3A2A22" tone="#C99F78" top="#F4F1EA" face={done ? "smile" : "flat"} />
             </div>
           </div>
         </div>
       </div>
-      <p className="sh-we pp-in">We know it can be done. Bleed AI is three people too, and AI agents do most of the production.</p>
+      <p className="sh-we pp-in">We know it can be done. Bleed AI is three people too. AI agents do most of the production, and you approve every piece of content.</p>
       <TornEdge tone="ink" side="bottom" seed={34} />
     </section>
   );

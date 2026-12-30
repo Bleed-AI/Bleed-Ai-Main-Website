@@ -14,7 +14,7 @@ import Building from "@/components/sprint/home/Building";
 import Tuesday from "@/components/sprint/home/Tuesday";
 import PennReplies from "@/components/sprint/home/Penn";
 import Films from "@/components/sprint/home/Films";
-import Proof from "@/components/sprint/home/Proof";
+import Proof, { Story } from "@/components/sprint/home/Proof";
 import Price from "@/components/sprint/home/Price";
 import Questions from "@/components/sprint/home/Questions";
 import "./home-light.css";
@@ -38,6 +38,7 @@ export default function Home() {
           <Tops />
           <Trust />
           <Building />
+          <Story />
           <Tuesday />
           <PennReplies />
           <Films />

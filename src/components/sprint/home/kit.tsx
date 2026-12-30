@@ -97,9 +97,9 @@ export function Person({ hair = "short", tone = SKIN, hairTone = "#17171A", top 
       {hair === "curl" && <path d="M27 27C22 24 25 16 30 16C28 9 36 6 40 9C43 3 52 4 53 9C59 7 64 13 61 18C67 20 65 27 62 28C60 22 56 19 50 20C44 17 37 21 32 20C30 22 29 25 27 27Z" fill={hairTone} />}
       {hair === "cap" && <path d="M28 23C28 11 36 6 45 6S62 11 62 21L73 23C73 26 71 27 68 27L28 25Z" fill={hairTone} />}
       {face === "wow" ? (
-        <g fill="#0E0E10"><circle cx="39" cy="28" r="2.6" /><circle cx="52" cy="28" r="2.6" /><ellipse cx="46" cy="37" rx="2.8" ry="3.4" /></g>
+        <g fill="#0E0E10"><g fill="#fff"><circle cx="39" cy="28" r="5.4" /><circle cx="52" cy="28" r="5.4" /></g><circle cx="40" cy="28" r="2.2" /><circle cx="53" cy="28" r="2.2" /><path d="M34.5 19.5q4.5-3 9 0M47.5 19.5q4.5-3 9 0" fill="none" stroke="#17171A" strokeWidth="1.7" strokeLinecap="round" /><ellipse cx="46" cy="38.4" rx="2.8" ry="3.2" /></g>
       ) : (
-        <g fill="#0E0E10"><circle cx="39" cy="29" r="2" /><circle cx="52" cy="29" r="2" />
+        <g fill="#0E0E10"><g fill="#fff"><circle cx="39" cy="28.5" r="4.8" /><circle cx="52" cy="28.5" r="4.8" /></g><circle cx="40" cy="28.7" r="2.1" /><circle cx="53" cy="28.7" r="2.1" /><path d="M35 21.6q4-2.5 8 0M48 21.6q4-2.5 8 0" fill="none" stroke="#17171A" strokeWidth="1.6" strokeLinecap="round" />
           <path d={face === "smile" ? "M40 35.5C43 39 48 39 51 35.5" : face === "flat" ? "M41 37H50" : "M42 36.6C44.5 38 47 38 49 36.6"} stroke="#0E0E10" strokeWidth="1.7" fill="none" strokeLinecap="round" />
         </g>
       )}
@@ -107,7 +107,7 @@ export function Person({ hair = "short", tone = SKIN, hairTone = "#17171A", top 
       {arms === "point" && <><path d="M31 60C27 70 27 80 28 88" {...sleeve} />{hand(28, 92)}<path d="M59 60C68 56 76 48 82 40" {...sleeve} />{hand(84, 37)}</>}
       {arms === "up" && <>{hand(17.5, 26)}<path d="M60 60C68 50 70 40 72 30" {...sleeve} />{hand(72.5, 26)}</>}
       {arms === "pull" && <>{hand(68, 43)}<path d="M57 62C64 60 70 57 76 53" {...sleeve} />{hand(80, 51)}</>}
-      {arms === "desk" && <><path d="M31 60C27 70 32 78 42 80" {...sleeve} /><path d="M59 60C63 70 58 78 50 80" {...sleeve} />{hand(45, 81)}{hand(52, 81)}</>}
+      {arms === "desk" && <><path d="M31 60C27 70 32 78 42 80" {...sleeve} /><path d="M59 60C63 70 58 78 50 80" {...sleeve} />{hand(45, 81)}{hand(52, 81)}<path d="M25 68h40l2 24H23Z" fill="#CFC8B8" /><circle cx="45" cy="79" r="2.6" fill="#C4161C" /></>}
     </svg>
   );
 }
