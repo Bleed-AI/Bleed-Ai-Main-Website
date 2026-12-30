@@ -8,12 +8,12 @@ export const HERS = (idea: string): Version => ({ id: "hers", name: "Sophiya's",
 export const SECTIONS: Section[] = [
   { id: "hero", name: "First screen", job: "Say who we are, and make them stay.", versions: [
     HERS("The word in the red strip changes, with app icons and questions around it."),
-    { id: "A", name: "The stack", idea: "Finished pieces of real work, large, changing places one at a time." },
-    { id: "B", name: "The inbox", idea: "One big inbox with example answers in it." },
+    { id: "A", name: "The stack", idea: "Finished pieces of real work, large. An article first, then the others take its place." },
+    { id: "B", name: "One reply", idea: "One email thread, very large: a buyer writes back and Penn answers." },
     { id: "C", name: "The answer", idea: "A buyer asks ChatGPT who to hire. Its own line: be the name they bring up." },
     { id: "D", name: "The poster", idea: "The line, huge, on red. Nothing else competes." },
     { id: "E", name: "The nameless", idea: "Anyone can build it now. Getting known is the hard part. The visitor types their name and stands out." },
-    { id: "F", name: "The line and the nameless", idea: "Taha's line on top, his point under it: anyone can build it now, getting known is the hard part. The visitor's name stands out.", pick: true } ] },
+    { id: "F", name: "The one with a name", idea: "Taha's line on top. Under it a wall of nameless companies, and the visitor's own name, very large, in red.", pick: true } ] },
   { id: "ways", name: "What we do", job: "The four ways buyers find a company, understood at once.", versions: [
     HERS("Six tiles, one for each kind of work."),
     { id: "A", name: "Four sheets", idea: "One full-width sheet per way, each with one large piece of work. They slide over each other." },
