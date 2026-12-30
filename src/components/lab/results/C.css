@@ -1,0 +1,12 @@
+.resC .k-h1 { max-width:12em; } .resC-p { max-width:32em; }
+.resC-row { --w:clamp(250px,24vw,352px); position:relative; height:calc(var(--w)*1.3); margin:24px 0 72px; }
+.resC-e { position:absolute; bottom:0; left:calc(32px + (100vw - 64px - 64px - var(--w))/11*var(--n)); width:var(--w); }
+.resC-e .resC-env { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 1px 1px rgba(20,16,10,.16)) drop-shadow(-8px 10px 14px rgba(20,16,10,.13)); }
+.resC-e.is-open { bottom:28px; } .resC-front { position:absolute; inset:0; width:100%; height:100%; }
+.resC-pocket { position:absolute; left:0; right:0; bottom:2px; top:-70%; overflow:hidden; }
+.resC-letter { position:absolute; left:6%; right:6%; bottom:8.4%; height:79%; padding:9% 8%; text-align:center; background:#fff; box-shadow:var(--k-sh-s); color:var(--k-grey); font-size:clamp(16px,1.35vw,20px); line-height:1.3; } .resC-letter b { display:block; color:var(--k-ink); font-size:calc(var(--w)*.34); line-height:.95; letter-spacing:-.055em; font-weight:500; margin-bottom:6px; }
+@media (prefers-reduced-motion:no-preference) { .k-go .resC-letter { animation:resC-up .9s var(--k-land) .95s both; } }
+@keyframes resC-up { from { transform:translateY(58%); } }
+.resC .k-red { --from:160px; right:0; bottom:-32px; width:calc(var(--w) + 40px); height:calc(var(--w)*1.05); }
+@media (max-width:760px) { .resC-e .resC-env { filter:drop-shadow(0 0 1px rgba(20,16,10,.3)); } .resC-letter { padding-top:6%; font-size:15px; } .resC-letter b { font-size:72px; margin-bottom:2px; } .resC-row { --w:236px; height:340px; margin:20px 0 60px; } .resC-e { left:calc(20px + (100vw - 40px - 16px - var(--w))/11*var(--n)); } }
+@media (min-width:761px) and (max-width:1200px) { .resC-letter { padding-top:7%; font-size:15px; } .resC-letter b { font-size:78px; margin-bottom:2px; } }

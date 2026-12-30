@@ -1,0 +1,6 @@
+.wt { width:min(1120px,calc(100vw - 32px)); max-width:none; max-height:none; margin:auto; padding:0; border:0; background:#17171A; color:#fff; border-radius:12px; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,.5); }
+.wt::backdrop { background:rgba(23,23,26,.86); }
+.wt-top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:10px 12px 10px 20px; font-size:16px; color:#A9A9B2; } .wt-top b { color:#fff; font-weight:600; margin-right:6px; }
+.wt-top button { min-height:44px; padding:0 16px; border-radius:8px; background:#2D2D32; color:#fff; font-size:15px; font-weight:600; }
+.wt iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#000; }
+.wt button:focus-visible { outline:3px solid #fff; outline-offset:2px; }

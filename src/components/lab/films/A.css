@@ -1,0 +1,12 @@
+.filA { padding-block:112px; overflow:hidden; }
+.filA-grid { --side:max(32px,calc((100vw - 1240px)/2)); --film:clamp(420px,40vw,576px); display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:clamp(40px,6vw,96px); padding-left:var(--side); align-items:stretch; }
+.filA-text { display:flex; flex-direction:column; } .filA-text .k-p { margin-top:24px; }
+.filA-now { margin-top:auto; padding-top:48px; min-height:128px; } .filA-now p { font-size:18px; line-height:28px; color:var(--k-grey); } .filA-now b { display:block; color:#fff; font-size:28px; line-height:34px; font-weight:500; letter-spacing:-.02em; margin-bottom:4px; }
+.filA-do { display:flex; gap:8px; margin-top:24px; } .filA-do .k-btn { min-width:182px; }
+.filA-arrow { width:56px; height:56px; display:grid; place-items:center; border-radius:8px; background:#2A2A2F; color:#fff; transition:background .2s var(--k-swap); } .filA-arrow path { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.filA-track { list-style:none; margin:0; padding:0; display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; } .filA-track::-webkit-scrollbar { display:none; }
+.filA-track li { flex:none; width:var(--film); aspect-ratio:4/5; scroll-snap-align:start; opacity:.3; transition:opacity .5s var(--k-swap); cursor:pointer; } .filA-track li[data-on] { opacity:1; cursor:auto; } .filA-track .filA-end { width:calc(100% - var(--film) - 24px); aspect-ratio:auto; min-width:1px; cursor:auto; }
+.filA-track video { display:block; width:100%; height:100%; object-fit:cover; background:#000; border-radius:2px; }
+.k-ink .filA-track:focus-visible,.filA :focus-visible { outline-color:#fff; }
+@media (hover:hover) and (pointer:fine) { .filA-arrow:hover { background:#3A3A41; } .filA-track li:not([data-on]):hover { opacity:.55; } }
+@media (max-width:900px) { .filA { padding-block:88px; } .filA-grid { --film:min(82vw,460px); grid-template-columns:minmax(0,1fr); padding-left:0; gap:36px; } .filA-text { display:contents; } .filA-text > * { margin-inline:20px; } .filA-text .k-p { margin-top:-16px; } .filA-track { order:3; gap:12px; padding-left:20px; scroll-padding-left:20px; } .filA-now { order:4; margin-top:-8px; padding-top:0; min-height:92px; } .filA-do { order:5; margin-top:-16px; } .filA-do .k-btn { flex:1; } .filA-now b { font-size:24px; line-height:30px; } }

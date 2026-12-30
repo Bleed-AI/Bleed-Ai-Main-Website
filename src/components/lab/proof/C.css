@@ -1,0 +1,7 @@
+.proofC-h { font-size:18px; line-height:28px; font-weight:500; color:var(--k-grey); }
+.proofC ul { list-style:none; margin:40px 0 0; padding:0; }
+.proofC li { display:grid; grid-template-columns:232px 1fr; column-gap:24px; align-items:baseline; border-top:1px solid var(--k-hair); padding:40px 0 48px; transition:opacity .28s var(--k-swap); } .proofC li:last-child { border-bottom:1px solid var(--k-hair); }
+.proofC-who { font-size:16px; line-height:24px; color:var(--k-grey); } .proofC-who b { display:block; color:#fff; font-weight:600; }
+.proofC blockquote { font-size:clamp(30px,4.45vw,64px); line-height:1.08; letter-spacing:-.036em; font-weight:500; text-indent:-.42em; text-wrap:balance; } .proofC blockquote span { color:#6F6F79; }
+@media (hover:hover) and (pointer:fine) { .proofC ul:hover li:not(:hover) { opacity:.38; } }
+@media (max-width:760px) { .k .proofC-h { font-size:18px !important; line-height:28px !important; } .proofC li { display:flex; flex-direction:column-reverse; gap:16px; padding:28px 0 32px; } .proofC blockquote { font-size:34px; line-height:38px; text-indent:0; } .proofC-who b { display:inline; margin-right:8px; } }
