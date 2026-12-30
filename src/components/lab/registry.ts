@@ -44,7 +44,9 @@ export const SECTIONS: Section[] = [
   { id: "founder", name: "Taha", job: "A person to trust.", versions: [
     HERS("Hi, I'm Taha."),
     { id: "A", name: "Four reasons not to hire us", idea: "We say no first, beside a large photo of Taha.", pick: true } ] },
-  { id: "faq", name: "Questions", job: "The last doubts.", note: "Hers is good as it is. We made no other version.", versions: [HERS("Sixteen questions.")] },
+  { id: "faq", name: "Questions", job: "The last doubts.", versions: [
+    HERS("Sixteen questions. A few answers are older than the new plans."),
+    { id: "A", name: "Seven, with today's facts", idea: "Starts with the two questions our test buyers still had at the end: what do I get back, and when.", pick: true } ] },
   { id: "ending", name: "Ending", job: "One last clear step.", versions: [
     HERS("The final ask with the answer card."),
     { id: "A", name: "The empty sheet", idea: "A red room and one blank sheet: type your website, pick the first piece, go.", pick: true },
