@@ -11,17 +11,19 @@ This folder is served with the site. When versions are chosen, delete what is no
 
 | Film | Status | Date | Still 1080x1350 and silent loop 864x1080 | With sound 720x900 | Used in |
 |---|---|---|---|---|---|
-| circle-back | **published** | 28 Dec | yes, from 33.2 s, 8 s | yes | films A B C D, ending D |
+| circle-back | **published** | 28 Dec | yes, from 33.2 s, 8 s | yes | films A B C D |
 | just-say-ovens | approved | 11 Jan | yes, 13.4 s, 8 s | yes | films A C D |
 | forty-chairs | approved | 18 Jan | yes, 10.5 s, 8 s | yes | films A C D |
 | empty-hands | approved | 25 Jan | yes, 5.8 s, 8 s | yes | films A C D |
-| said-at-dinner | approved | 8 Feb | yes, 6.6 s, 7 s | yes | films A C |
+| said-at-dinner | approved | 8 Feb | yes, 6.6 s, 7 s | yes | films C, spare (out of films A: it says AI does not name us) |
 | sunday-homepage | approved | 12 Feb | yes, 8.6 s, 8 s | yes | films A C D |
 | tap-the-song | approved | 30 Dec | yes, 14.3 s, 7 s | no | films C, spare |
 | still-says-valid | approved | 13 Jan | yes, 27.2 s, 7 s | no | films C, spare |
-| silence-buys | approved | 22 Jan | yes, 9.6 s, 8 s | no | films C, spare |
-| what-comes-back | approved | 10 Feb | yes, 17.5 s, 8 s | no | films C, spare |
+| silence-buys | approved | 22 Jan | yes, 2.6 s, 5.3 s (ends before the scene changes; nobody drawn in it) | yes, 3.3 MB | films A (first), films C, ending D |
+| what-comes-back | approved | 10 Feb | yes, 17.5 s, 8 s | no | spare (out of the wall: it opens on a homicide trial) |
 | email-credit-score 2 Jan · fast-friend 4 Jan · too-perfect 6 Jan · outlook-or-gmail 8 Jan · wrong-hour 15 Jan · same-question-100 20 Jan · asleep 27 Jan · two-words 29 Jan · shut-out 1 Feb · podcast-price 3 Feb · brain-bleeds 5 Feb · thirty-six-pages 15 Feb | approved | | wall only | no | films C |
+
+Out of the wall since round 2, files kept: `what-comes-back`, `wrong-hour`, `too-perfect`. The 23rd film, "What Bleed AI does" (company page, 4 Jan), has no finished file on this laptop.
 
 Left out on purpose: `upwork-real` and `dish-hubs` (still in review), `eighteen-minutes` and `which-one-is-me` (dropped), the samples made for a client.
 

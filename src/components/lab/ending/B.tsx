@@ -12,9 +12,9 @@ export default function EndingB() {
       <div className="k-in">
         <div className="endB-text">
           <h2 className="k-h1">Talk to me, not a salesman.</h2>
-          <p className="k-p">I&apos;m an engineer. I taught AI to more than a million students, and I run marketing the same way: make one thing properly, then measure what it does.</p>
+          <p className="k-p">I’m an engineer. I taught AI to more than a million students, and I run marketing the same way: make one thing properly, then measure what it does.</p>
           <p className="endB-who"><b>Taha Anwar</b>Founder, BleedAI</p>
-          <div className="endB-do"><a className="k-btn" href="/book-call/">Book 15 minutes with me</a><FreeButton kind="is-line" /></div>
+          <div className="endB-do"><a className="k-btn" href="/book-call/">Book 15 minutes with me</a><FreeButton kind="is-line">Get your first piece free</FreeButton></div>
         </div>
       </div>
     </Scene>

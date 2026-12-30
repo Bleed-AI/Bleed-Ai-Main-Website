@@ -1,4 +1,4 @@
-.resC .k-h1 { max-width:12em; } .resC-p { max-width:32em; }
+.resC .k-h1 { max-width:12em; } .resC-p + .k-p { margin-top:14px; }
 .resC-row { --w:clamp(250px,24vw,352px); position:relative; height:calc(var(--w)*1.3); margin:24px 0 72px; }
 .resC-e { position:absolute; bottom:0; left:calc(32px + (100vw - 64px - 64px - var(--w))/11*var(--n)); width:var(--w); }
 .resC-e .resC-env { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 1px 1px rgba(20,16,10,.16)) drop-shadow(-8px 10px 14px rgba(20,16,10,.13)); }
