@@ -1,4 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+"use client";
+
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import board from "@/content/boards/managed-it-providers.json";
 import { ARTICLE, BOARD, BUYERS, EMAILS, PAGE, POST, TOOL } from "./examples.data";
 import { BUILDS, INBOUND_KINDS, type BuildId, type InboundKind } from "@/lib/free-build";
@@ -45,7 +47,19 @@ function Outbound() {
   );
 }
 
-const PIECE: Record<InboundKind, { href: string; img: string; w: number; h: number; bar: string; alt: string; label: string; open: string; under: string }> = { calculator: TOOL, "landing-page": PAGE, article: ARTICLE };
+const PIECE: Record<InboundKind | "article", { href: string; img: string; w: number; h: number; bar: string; alt: string; label: string; open: string; under: string }> = { calculator: TOOL, "landing-page": PAGE, article: ARTICLE };
+function Article() {
+  return (
+    <>
+      <Label real href={ARTICLE.href} open={ARTICLE.open}>{ARTICLE.label}</Label>
+      <a href={ARTICLE.href} target="_blank" rel="noopener" className="fb-win fb-in" style={d(40)}>
+        <span className="fb-bar" aria-hidden="true"><i /><i /><i /><b>{ARTICLE.bar}</b></span>
+        <img src={ARTICLE.img} alt={ARTICLE.alt} width={ARTICLE.w} height={ARTICLE.h} />
+      </a>
+      <p className="fb-under">{ARTICLE.under}</p>
+    </>
+  );
+}
 function Inbound({ kind, onKind }: { kind: InboundKind | null; onKind: (k: InboundKind) => void }) {
   const at = kind ?? "calculator", p = PIECE[at];
   return (
@@ -112,32 +126,48 @@ function Ai({ typed: question }: { typed: string }) {
   );
 }
 
-const THUMB: Record<string, string> = { inbound: TOOL.img, linkedin: POST.img, ai: BOARD.article.img };
-/** Not sure: the four finished pieces laid out like cards. Picking one is the same as picking its choice. */
-function Fan({ onPick }: { onPick: (id: BuildId) => void }) {
+/** Not chosen yet: the finished pieces, one large at a time, each on top of the last. Goes round once, then waits. */
+const DECK: { id: BuildId; img?: string; real: string }[] = [
+  { id: "ai", img: BOARD.article.img, real: "From an article of ours, December 2026" },
+  { id: "outbound", real: "An example, for a made up company" },
+  { id: "linkedin", img: POST.img, real: "From Taha's post of 23 December 2026" },
+  { id: "inbound", img: TOOL.img, real: "A calculator on this site" },
+  { id: "article", img: ARTICLE.img, real: "An article on this site" },
+];
+function Deck({ onPick, hold }: { onPick: (id: BuildId) => void; hold: boolean }) {
+  const [at, setAt] = useState(0);
+  const [free, setFree] = useState(true);
+  useEffect(() => {
+    if (!free || hold || at >= DECK.length - 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setAt((n) => n + 1), 3200);
+    return () => clearTimeout(t);
+  }, [at, free, hold]);
+  const c = DECK[at], b = BUILDS.find((x) => x.id === c.id)!;
   return (
-    <>
-      <p className="fb-label"><span>We read your website, pick the one that helps you most, and tell you why before we start. It&apos;ll be one of these.</span></p>
-      <div className="fb-fan">
-        {BUILDS.filter((b) => b.id !== "any").map((b, i) => (
-          <button key={b.id} type="button" className="fb-card fb-in" style={{ ...d(i * 90), "--r": `${[-1.4, 0.9, -0.7, 1.3][i]}deg` } as CSSProperties} onClick={() => onPick(b.id)}>
-            <span className="fb-card-pic" aria-hidden="true">
-              {THUMB[b.id] ? <img src={THUMB[b.id]} alt="" loading="lazy" /> : (
-                <span className="fb-mini">{BUYERS.slice(0, 7).map(([co, why], k) => <span key={co}><em>{k + 1}</em>{co.split(",")[0]}<u>{why}</u></span>)}</span>
-              )}
-            </span>
-            <span className="fb-card-t"><b>{b.name}</b> {b.line}<span className="sr-only">. See a finished one</span></span>
-          </button>
+    <div className="fb-deck">
+      <div className="fb-pile">
+        {DECK.slice(0, at + 1).map((x, i) => (
+          <div key={x.id} className="fb-card" aria-hidden={i !== at} style={{ "--r": `${[-1.2, 0.9, -0.6, 1.1, -0.4][i]}deg` } as CSSProperties}>
+            {x.img ? <img src={x.img} alt="" /> : (
+              <span className="fb-mini"><b>25 companies, and why now</b>{BUYERS.slice(0, 5).map(([co, why], k) => <span key={co}><em>{k + 1}</em>{co.split(",")[0]}<u>{why}</u></span>)}</span>
+            )}
+          </div>
         ))}
       </div>
-    </>
+      <p className="fb-deck-t"><b>{b.name}</b> <span>{c.real}</span></p>
+      <div className="fb-deck-n">
+        {DECK.map((x, i) => <button key={x.id} type="button" aria-label={`Show ${BUILDS.find((y) => y.id === x.id)!.name}`} aria-current={i === at} onClick={() => { setFree(false); setAt(i); }} />)}
+        <button type="button" className="is-pick" onClick={() => onPick(c.id)}>Make me one</button>
+      </div>
+    </div>
   );
 }
 
-export default function Example({ id, typed, kind, onKind, onPick }: { id: BuildId; typed: string; kind: InboundKind | null; onKind: (k: InboundKind) => void; onPick: (id: BuildId) => void }) {
+export default function Example({ id, typed, kind, hold, onKind, onPick }: { id: BuildId; typed: string; hold: boolean; kind: InboundKind | null; onKind: (k: InboundKind) => void; onPick: (id: BuildId) => void }) {
   if (id === "outbound") return <Outbound />;
   if (id === "inbound") return <Inbound kind={kind} onKind={onKind} />;
   if (id === "linkedin") return <LinkedIn typed={typed} />;
   if (id === "ai") return <Ai typed={typed} />;
-  return <Fan onPick={onPick} />;
+  if (id === "article") return <Article />;
+  return <Deck onPick={onPick} hold={hold} />;
 }

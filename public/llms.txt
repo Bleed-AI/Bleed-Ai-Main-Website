@@ -2,7 +2,7 @@
 
 > BleedAI is the last marketing team you'll ever hire: it measures what is actually growing your business and moves its effort there every month, without changing what you pay. For B2B companies it runs outbound, inbound, LinkedIn authority and AI visibility, month to month.
 
-BleedAI is a done-for-you marketing team for B2B companies that already sell, usually with 2 to 60 people and nobody with the time to run marketing. Three people and the AI agents they built do the work of four kinds of supplier as one plan, with one aim: that the company becomes the name its buyers and AI assistants bring up. The client approves every article and post before it is published, and reads the emails before the first one goes out. The first build is free: one finished piece of work made for the company, no card.
+BleedAI is a done-for-you marketing team for founder-led B2B companies of about 10 to 50 people with nobody in marketing. Three people and the AI agents they built do the work of four kinds of supplier as one plan, with one aim: that the company becomes the name its buyers and AI assistants bring up. The client approves every article and post before it is published, and reads the emails before the first one goes out. The first build is free: one finished piece of work made for the company, no card.
 
 ## What we do
 
@@ -14,13 +14,13 @@ BleedAI is a done-for-you marketing team for B2B companies that already sell, us
 ## Main pages
 
 - [Homepage](https://bleedai.com/): What BleedAI does and who it is for
-- [Pricing](https://bleedai.com/pricing/): Three sizes, month to month: Steady at $2,500 a month, Strong at $4,600 and Full at $8,500. The client picks the goals and can move the work between them at the same price. A Steady plan for outbound holds up to 15,000 emails, LinkedIn requests and two posts a week. AI visibility checks, email replies and outside tools are part of every plan
-- [Get your first build free](https://bleedai.com/free-build/): 25 buyers with the reason for each and three emails, a page or a tool, a LinkedIn post, or a count of who AI names with an article. Finished examples of each are on the page
+- [Pricing](https://bleedai.com/pricing/): Three sizes, month to month: Steady at $2,500 a month, Strong at $4,600 and Full at $8,500. The client picks the goals and can move the work between them at the same price. A Steady plan for outbound holds up to 15,000 emails, LinkedIn requests and two posts a week. AI visibility checks, email replies and outside tools are part of every plan. Sending domains are the one extra on Steady, about $13 each, once, and they stay the client's
+- [Get your first build free](https://bleedai.com/free-build/): 25 buyers with the reason for each and three emails, a page or a tool, an article, a LinkedIn post, or a count of who AI names with an article. Finished examples of each are on the page
 - [Book a call](https://bleedai.com/book-call/): 15 minutes with Taha Anwar, the founder
 - [About](https://bleedai.com/about/): The three people, who does what on a piece of work, and how to reach us
 - [How we build sending infrastructure](https://infra.bleedai.com/): The cold email setup, step by step
 
-## Results you can check
+## Results of our campaigns
 
 - 529 people interested out of 11,436 emailed for a software company offering a free trial (8.32% replied)
 - 102 people interested in one month out of 17,181 emailed for a paid conference

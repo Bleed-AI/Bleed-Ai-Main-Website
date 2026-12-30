@@ -1,6 +1,6 @@
 /* /book-call/: a 15 minute tape on the left, the calendar on the right. Paper tokens from src/app/paper.css. */
 .bk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 56px; align-items: start; }
-.bk-tape { list-style: none; margin: 34px 0 0; padding: 0; }
+.bk-tape { position: relative; list-style: none; margin: 34px 0 0; padding: 0; }
 .bk-tape > li { position: relative; display: grid; grid-template-columns: 74px 1fr; gap: 22px; min-height: calc(var(--len, 1) * 21px + 34px); padding-bottom: 14px; }
 /* the tape: one tick a minute, so the longest part is the tallest */
 .bk-tape > li:not(.bk-end)::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 74px; background: var(--p-paper) var(--p-grain); box-shadow: var(--p-sh1); }
@@ -10,6 +10,18 @@
 .bk-end { min-height: 0 !important; } .bk-end .bk-min { color: var(--p-red); }
 .bk-end p { margin-top: 7px !important; }
 .bk-who { display: grid; grid-template-columns: 62px 1fr; gap: 15px; align-items: center; margin-bottom: 18px; } .bk-who img { width: 62px; height: 62px; object-fit: cover; border-radius: 4px 7px 5px 6px; box-shadow: var(--p-sh1); } .bk-who b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; } .bk-who span { display: block; font-size: 15px; line-height: 1.45; color: var(--p-grey); }
-.bk-cal { background: #fff; border-radius: var(--p-cut); box-shadow: 5px 6px 0 -1px var(--p-paper), 5px 6px 0 0 rgba(40,32,20,.10), var(--p-sh2); padding: 8px; } .bk-cal iframe { display: block; width: 100%; height: 640px; border: 0; }
+.bk-cal { position: relative; background: #fff; border-radius: var(--p-cut); box-shadow: 5px 6px 0 -1px var(--p-paper), 5px 6px 0 0 rgba(40,32,20,.10), var(--p-sh2); padding: 8px; } .bk-cal iframe { display: block; position: relative; width: 100%; height: 600px; border: 0; }
 @media (max-width: 960px) { .bk { grid-template-columns: 1fr; gap: 34px; } .bk-r { order: 0; } .bk-l { display: contents; } .bk-l > h1 { order: -3; } .bk-l > p { order: -2; margin-top: -18px !important; } .bk-l > .bk-tape { order: 2; margin-top: 8px; } .bk-r { order: 1; } }
 @media (max-width: 640px) { .bk-cal { margin: 0 -8px; padding: 4px; } .bk-cal iframe { height: 600px; } }
+/* on a phone the calendar comes first, so what the call gives you stands above it in three lines */
+.bk-short { display: none; }
+@media (max-width: 960px) { .bk-l > .bk-short { order: -1; display: grid; gap: 7px; margin: -14px 0 0; padding: 0; list-style: none; font-size: 16.5px; font-weight: 500; line-height: 1.4; } .bk-short li { position: relative; padding-left: 26px; } .bk-short li::before { content: ""; position: absolute; left: 0; top: 3px; width: 17px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23C4161C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.4 10.8C5 12.2 6.4 13.9 7.7 15.8 10 10.9 12.8 7.2 16.8 4'/%3E%3C/svg%3E") center / contain no-repeat; } }
+@media (max-width: 640px) { .bk-cal iframe { height: 545px; } }
+.bk-wait { position: absolute; inset: 8px; display: grid; align-content: center; justify-items: center; gap: 22px; font-size: 18px; } .bk-wait b { font-weight: 600; } .bk-wait span { display: grid; grid-template-columns: repeat(7, 34px); gap: 8px; } .bk-wait i { height: 34px; background: var(--p-paper) var(--p-grain); border-radius: 3px 5px 4px 4px; box-shadow: var(--p-sh1); }
+/* the red marker runs through the fifteen minutes once */
+.bk-tape > .bk-mark { display: block; min-height: 0; padding: 0; position: absolute; z-index: 2; left: 46px; bottom: 52px; width: 40px; height: 14px; } .bk-tape > li.bk-mark::before { left: 0; top: 0; bottom: auto; width: 34px; height: 13px; background: var(--p-red); box-shadow: 0 2px 2px rgba(40,32,20,.3); clip-path: polygon(0 50%, 26% 0, 100% 0, 100% 100%, 26% 100%); } .bk-tape > li.bk-mark::after { display: none; }
+@media (scripting: enabled) { .bk-cal:not(.is-ready) iframe { opacity: 0; } .bk-cal iframe { transition: opacity .25s; } }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .bk-wait i { animation: bk-day .4s var(--ease-out, ease) backwards; } @keyframes bk-day { from { opacity: 0; transform: translateY(8px); } }
+  .bk-tape > .bk-mark { animation: bk-run 3.4s cubic-bezier(.45, .05, .4, 1) .5s backwards; } @keyframes bk-run { from { bottom: calc(100% - 14px); } }
+}

@@ -4,8 +4,8 @@
 export type Who = "you" | "us" | "agents";
 export const LANES: { id: Who; name: string; line: string }[] = [
   { id: "you", name: "You", line: "say what's true, and yes or no" },
-  { id: "us", name: "One of us", line: "decides what's worth sending" },
-  { id: "agents", name: "Our agents", line: "find, draft, check and count" },
+  { id: "us", name: "One of us", line: "decides what's worth making" },
+  { id: "agents", name: "Our AI", line: "finds, drafts, checks and counts" },
 ];
 export const WORK: { id: string; tab: string; done: string; steps: [Who, string][] }[] = [
   {
@@ -28,18 +28,18 @@ export const WORK: { id: string; tab: string; done: string; steps: [Who, string]
       ["us", "Read a sample, throw out what doesn't fit"],
       ["agents", "Look each one up, draft the emails"],
       ["you", "Read them before the first one goes out"],
-      ["agents", "Send, answer replies, follow up"],
+      ["agents", "Send, answer email replies, follow up"],
       ["you", "Take the call"],
     ],
   },
   {
     id: "post", tab: "A LinkedIn post", done: "in your buyers' feed",
     steps: [
-      ["you", "Talk to us for 30 minutes"],
-      ["agents", "Pull out the stories worth telling"],
+      ["us", "Ask you questions for 30 minutes"],
+      ["you", "Tell us what only you know"],
+      ["agents", "Pull out the stories"],
       ["agents", "Write and design the posts"],
-      ["us", "Read every one, once"],
-      ["you", "Approve, or change it by saying so"],
+      ["you", "Approve, or say what to change"],
       ["agents", "Post it, on you or your company page"],
       ["agents", "Count what worked, draft more of that"],
     ],
