@@ -14,13 +14,13 @@ const DAYS: Day[] = [
   { d: 22, t: "The weaker email goes, the better one stays" }, { d: 23, t: "Posts go out, follow-ups go out" }, { d: 24, t: "We ask the AI assistants again" }, { d: 25, t: "The first posts for March are ready", you: 15, y: "Read, say yes" }, { d: 26, t: "One page: what ran, what came back", you: 30, y: "One call about it" },
 ];
 export default function PartMonth() {
-  const [mine, setMine] = useState(false); let k = 0;
+  const [mine, setMine] = useState(true); let k = 0;
   return (
     <Scene className="partC" label="Your part of the month" at={0.2}>
       <div className="k-in">
         <div className="partC-top">
-          <h2 className="k-h2">It&apos;s our month. <br />You give it two hours.</h2>
-          <div className="partC-switch" role="group" aria-label="Show"><button type="button" aria-pressed={!mine} onClick={() => setMine(false)}>Everybody&apos;s work</button><button type="button" aria-pressed={mine} onClick={() => setMine(true)}>Only my part</button></div>
+          <h2 className="k-h2">It’s our month. <br />You give it two hours.</h2>
+          <div className="partC-switch" role="group" aria-label="Show"><button type="button" aria-pressed={mine} onClick={() => setMine(true)}>Only my part</button><button type="button" aria-pressed={!mine} onClick={() => setMine(false)}>Everybody’s work</button></div>
         </div>
         <div className={`partC-cal k-sheet ${mine ? "is-mine" : ""}`} role="group" aria-label="February 2027, a first month. Example">
           <p className="partC-month"><b>February</b><span>Example: a first month with posts, articles and email</span></p>

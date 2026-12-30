@@ -13,13 +13,13 @@ export default function Calc({ chrome = true, className = "" }: { chrome?: boole
     <label><span>{label}<b>{v}</b></span><input type="range" min={1} max={max} value={v} style={{ "--v": `${((v - 1) / (max - 1)) * 100}%` } as React.CSSProperties} onChange={(e) => { set(+e.target.value); setSent(false); }} /></label>
   );
   return (
-    <div className={`wc k-win ${className}`} role="group" aria-label="A calculator on a staffing firm's site. Example">
+    <div className={`wc k-win ${className}`} role="group" aria-label="A calculator on a staffing firm’s site. Example">
       {chrome && <div className="wc-bar" aria-hidden="true"><i /><i /><i /><span><Icon n="lock" s={14} />harrowlanestaffing.com/night-shift-cost</span><em>Example</em></div>}
       <div className="wc-in">
         <div className="wc-ask">
           <h3>What does an empty night shift cost you?</h3>
-          {slide("People you're short", spots, 40, setSpots)}
-          {slide("Weeks it's been open", weeks, 20, setWeeks)}
+          {slide("People you’re short", spots, 40, setSpots)}
+          {slide("Weeks it’s been open", weeks, 20, setWeeks)}
         </div>
         <div className="wc-out">
           <p>Overtime so far</p>

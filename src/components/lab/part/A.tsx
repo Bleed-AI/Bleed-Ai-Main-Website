@@ -7,7 +7,7 @@ import "./A.css";
 
 /** YES OR NO. The approval screen of our client app, working. Approve and the next piece comes up; ask for a change and you get a second version.
  *  Rebuilt from campaign-master apps/client-app (menu: navGroups, page: wDetail, change box: "What should change?"). Company and pieces are made up. */
-const MENU: [string, string[]][] = [["", ["Home", "What we did"]], ["Live services", ["LinkedIn posts", "AI articles", "Outbound"]], ["Your data", ["Your to do's", "Company"]]];
+const MENU: [string, string[]][] = [["", ["Home", "What we did"]], ["Live services", ["LinkedIn posts", "AI articles", "Outbound"]], ["Your data", ["Your to do’s", "Company"]]];
 const ON = { post: "LinkedIn posts", article: "AI articles", emails: "Outbound" } as const;
 type Step = "look" | "ask" | "making" | "yes";
 export default function PartApprove() {
@@ -26,7 +26,7 @@ export default function PartApprove() {
           <div className="partA-win k-win k-lay" role="group" aria-label="The approval screen of our client app. Example">
             <div className="partA-side" aria-hidden="true">
               <p className="partA-co"><i>H</i><span><b>Harrow Lane Staffing</b><small>Example</small></span></p>
-              {MENU.map(([g, items]) => <div key={g}>{g && <small>{g}</small>}{items.map((x) => <span key={x} className={p && ON[p.id] === x ? "is-on" : ""}>{x}{x === "Your to do's" && left > 0 && <em>{left}</em>}</span>)}</div>)}
+              {MENU.map(([g, items]) => <div key={g}>{g && <small>{g}</small>}{items.map((x) => <span key={x} className={p && ON[p.id] === x ? "is-on" : ""}>{x}{x === "Your to do’s" && left > 0 && <em>{left}</em>}</span>)}</div>)}
               <p className="partA-penn"><img src="/images/penn/face-happy.webp" alt="" width={40} height={40} /><span><b>Ask Penn</b><small>Your AI assistant</small></span></p>
             </div>
             <div className="partA-main">

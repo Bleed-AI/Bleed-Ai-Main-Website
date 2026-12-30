@@ -21,7 +21,7 @@ export const JOBS: Job[] = [
   { id: "post", way: "authority", name: "LinkedIn writer", does: "Posts for the founder and for the company page, each in its own voice." },
   { id: "carousel", way: "authority", name: "Carousel designer", does: "Turns one idea into slides people swipe to the end." },
   { id: "schedule", way: "authority", name: "Post scheduler", does: "You say yes, it goes out at the right hour." },
-  { id: "script", way: "authority", name: "Film writer", does: "One idea, ninety seconds, funny if it can be.", real: "22 of our own films are finished and approved." },
+  { id: "script", way: "authority", name: "Film writer", does: "One idea, ninety seconds, funny if it can be.", real: "23 of our own films are finished and approved." },
   { id: "animate", way: "authority", name: "Film animator", does: "Draws the scene and moves the paper, frame by frame." },
   { id: "sound", way: "authority", name: "Sound editor", does: "Every knock, rip and door, on the right frame." },
   { id: "cut", way: "authority", name: "Video cutter", does: "The same film, tall for LinkedIn and phones, wide for YouTube and your site." },
