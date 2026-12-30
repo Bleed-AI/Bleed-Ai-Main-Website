@@ -7,7 +7,7 @@
   "pointPrice": 300,
   "levels": [
     {"id":"steady","name":"Launch","blocks":5,"calls":1,"badge":"Best place to start","line":"One goal, every week"},
-    {"id":"strong","name":"Growth","blocks":12,"calls":2,"line":"Every kind of work, together"},
+    {"id":"strong","name":"Growth","blocks":12,"calls":2,"line":"Four kinds of work, together"},
     {"id":"full","name":"Full team","blocks":25,"calls":3,"line":"Everything, at full size"}
   ],
   "bars": [

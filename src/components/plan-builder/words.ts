@@ -7,7 +7,7 @@ export const full = (s: Spot) => { const l = levelAt(s); return `${l.name}${l.pa
 /** What a press does to the monthly price, said before the press. */
 export function monthly(plan: Plan, next: Plan): string {
   const a = total(plan), b = total(next);
-  return b > a ? `plan becomes ${money(b)}` : b < a ? `plan drops to ${money(b)}` : points(next) > points(plan) ? "included" : `plan stays ${money(b)}`;
+  return b > a ? `plan becomes ${money(b)}` : b < a ? `plan drops to ${money(b)}` : points(next) > points(plan) ? `still ${money(b)}` : `plan stays ${money(b)}`;
 }
 /** What happens to the one-time domains. Empty when nothing does. */
 export function domains(plan: Plan, next: Plan): string {
@@ -19,6 +19,6 @@ export const effect = (plan: Plan, next: Plan) => [`${monthly(plan, next)}.`, do
 /** The goal a box talks about: what is in the plan, or what the first press would put there. */
 export const spotOf = (plan: Plan, area: string): Spot => ({ area, level: Math.max(1, plan[area] || 0) });
 export function noteOf(plan: Plan, s: Spot): Note {
-  const h = levelAt(s).hover, now = plan[s.area] || 0, up = areaOf(s.area).levels[now + 1], say = (sign: string, to: number) => `${sign} ${effect(plan, put(plan, s.area, to)).replace(/^included/, "included at this price")}`;
+  const h = levelAt(s).hover, now = plan[s.area] || 0, up = areaOf(s.area).levels[now + 1], say = (sign: string, to: number) => `${sign} ${effect(plan, put(plan, s.area, to))}`;
   return { key: s.area, title: full(s), lines: [["What it is", h.what], ["You get", h.get], ["We need", h.need], ["You see it", h.when]], foot: [up ? say("Plus:", now + 1) : "", now ? say("Minus:", now - 1) : ""].filter(Boolean) };
 }

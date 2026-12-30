@@ -146,7 +146,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
           </div>
           <div className="lv-m">
             {used === 0 ? <p>Add anything to start. Every plan holds at least {money(BASE)} of work.</p>
-              : left > 0 ? <p><b>You have room left.</b> What says &ldquo;included&rdquo; keeps the price at {money(BASE)}.</p>
+              : left > 0 ? <p><b>You have room left.</b> Add anything that says &ldquo;still {money(BASE)}&rdquo;.</p>
               : nextTier && later ? <details><summary>See what {nextTier.name} adds</summary><p><b>{money(total(later) - sum)} more a month</b></p><ul>{[...growth, { id: "call", label: `A ${nextTier.calls === 2 ? "second" : "third"} strategy call` }, ...(onceOf(plan) && !onceOf(later) ? [{ id: "paid", label: "Email domains included" }] : [])].map((x) => <li key={x.id}><Ic id={x.id} />{x.label}</li>)}</ul></details>
               : <p><b>Every box is full.</b> This is the most we do for one company.</p>}
             {(turn || (undo?.by === "level" && way)) && <p>{turn} {undo?.by === "level" && way}</p>}
