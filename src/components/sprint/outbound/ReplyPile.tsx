@@ -130,7 +130,7 @@ export default function ReplyPile() {
           </button>); })}
       </div>
       <div ref={note} className="ox-note" aria-live="polite">
-        <p className="ox-notek"><i style={{ background: INK[o.k] }} />{o.label}, {o.n.toLocaleString("en-US")} ({pct(o.n)})</p>
+        <p className="ox-notek"><i style={{ background: INK[o.k] }} />{o.label}: {o.n.toLocaleString("en-US")} <span>{pct(o.n)} of everything</span></p>
         {o.said && <p className="ox-said">&ldquo;{o.said}&rdquo;</p>}
         <p className="ox-notew">{o.note}</p>
       </div>

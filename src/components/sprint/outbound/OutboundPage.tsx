@@ -3,6 +3,7 @@ import { PLAN_FROM } from "@/lib/offer";
 import { ASK, CALL, QUESTIONS, RESULTS } from "./data";
 import HeroStory from "./HeroStory";
 import PenMark from "./PenMark";
+import EndHand from "./EndHand";
 import Burned from "./Burned";
 import FollowOne from "./FollowOne";
 import ReplyPile from "./ReplyPile";
@@ -89,11 +90,12 @@ export default function OutboundPage() {
       </Section>
 
       <Section id="results" tone="paper" seed={47}>
-        <SectionHead title="120,000 people written to since April. This is what came back." sub="Our campaigns and our clients' campaigns, 17 April to 22 December 2026, automatic replies not counted." />
+        <div className="ox-count120">
+        <SectionHead title="120,000 people written to since April. This is what came back." />
         <p className="ox-rates rv"><b>1.9%</b> wrote back. <b>0.5%</b> were interested.</p>
-        <p className="ox-inter">Interested means they wrote back and wanted to know more. It is not a call yet. Without our best campaign it&rsquo;s 1.6% and 0.3%.</p>
-        <h3 className="ox-four">Four campaigns, the flop included.</h3>
-        <p className="ox-inter">The first two are not in the count above.</p>
+        <p className="ox-inter">Interested means they wrote back and wanted to know more. It is not a call yet. Ours and our clients&rsquo; campaigns, 17 April to 22 December 2026, automatic replies left out. Without our best one it&rsquo;s 1.6% and 0.3%.</p>
+        </div>
+        <h3 className="ox-four">Four campaigns, the flop included. <span>The first two are not in that count.</span></h3>
         <div className="ox-results">
           {RESULTS.map((r) => (
             <article key={r.who} className={r.bad ? "is-bad" : ""}>
@@ -150,7 +152,7 @@ export default function OutboundPage() {
           <div className="ox-list25" role="img" aria-label="An example of the list: a name, a company and the reason to write now, 25 rows.">
             <div className="pp-sheet" aria-hidden="true">
               {SAMPLE.map((s, i) => <div key={s[0]} className="r"><span>{i + 1}</span><b>{s[0]}</b><em>{s[1]}</em><p>{s[2]}</p><i>email written</i></div>)}
-              <div className="more">and 22 more</div>
+              <div className="more"><span>and 22 more<EndHand /></span></div>
             </div>
             <span className="pp-ex">Example</span>
           </div>
