@@ -31,22 +31,23 @@ export default function HeroF() {
         <h1 className="k-h1 hx-h1">The last marketing <br />team you&rsquo;ll ever hire.</h1>
         <div>
           <p className="hx-lead">We find your buyers, write to them, post in your name and answer the email replies. Three people and our own AI, for founder-led companies of 10 to 50.</p>
-          <div className="heroF-do"><FreeButton /><Rate /></div>
+          <div className="heroF-do"><FreeButton /><p className="heroF-note">An article, 25 buyers or a page, made for you. No card.</p><Rate /></div>
         </div>
       </div>
       <div ref={wall} className={`heroF-wall ${seen ? "is-seen" : ""}`}>
         <p className="heroF-why">Anyone can build anything now. Getting known is the hard part.</p>
-        <div className="heroF-grey" aria-hidden="true">{NAMELESS.slice(0, 2).map(row)}</div>
+        <div className="heroF-grey" aria-hidden="true">{NAMELESS.slice(0, 1).map(row)}</div>
         <div className="heroF-one">
-          <NameLine field={field} onDone={see} onName={onName} />
+          <label className="heroF-label" htmlFor="company-name">Type your company&rsquo;s name</label>
+          <NameLine id="company-name" field={field} onDone={see} onName={onName} />
           {/* one row, always the same height: first what to do, then what they sell */}
           <div className="heroF-say">
             {named
               ? <><div className="heroF-kinds k-swap" role="group" aria-label="We sell">We sell {KINDS.map(([k, t]) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => sell(k)}>{t.toLowerCase()}</button>)}</div><button type="button" className="k-btn is-ink k-swap" onClick={see}>See it in the work</button></>
-              : <p>Type your company&rsquo;s name once. It goes into the work below.</p>}
+              : <p>It goes into the work below.</p>}
           </div>
         </div>
-        <div className="heroF-grey" aria-hidden="true">{NAMELESS.slice(2).map((r, i) => row(r, i + 2))}</div>
+        <div className="heroF-grey" aria-hidden="true">{NAMELESS.slice(1).map((r, i) => row(r, i + 1))}</div>
       </div>
     </Scene>
   );
