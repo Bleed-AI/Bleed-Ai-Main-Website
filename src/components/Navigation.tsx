@@ -7,8 +7,8 @@ import { FREE_BUILD, SERVICES } from "@/lib/offer";
 import { freeBuildHref } from "@/lib/free-build";
 import "@/app/paper.css";
 
-// The menu (Taha 2026-12-30, sprint-2027-01): the four service pages and Pricing in one flat row, and a quiet Free build
-// button. No dropdown, no "Packages", no list of services. The red button belongs to the page, never to the menu.
+// The menu (Taha 2026-12-30, sprint-2027-01): the four service pages and Pricing in one flat row, and one red button,
+// "First build free". No dropdown, no "Packages", no list of services.
 // `light` is accepted so every page keeps compiling: there is only the white header now.
 
 /** The free build opens on the choice that fits the page the visitor is on. */
@@ -72,10 +72,10 @@ export default function Navigation({}: { light?: boolean } = {}) {
             ))}
             <span aria-hidden="true" className="h-4 w-px bg-[#D9D3C5]" />
             <a href="/pricing/" aria-current={here("/pricing/")} className="pp-nav-link">Pricing</a>
-            <a href={free} className="pp-btn is-plain is-small">{FREE_BUILD.short}</a>
+            <a href={free} className="pp-btn is-small" data-penn-cta="">{FREE_BUILD.short}</a>
           </div>
           <div className="flex items-center gap-1 lg:hidden">
-            <a href={free} className="pp-btn is-plain is-small whitespace-nowrap">{FREE_BUILD.short}</a>
+            <a href={free} className="pp-btn is-small whitespace-nowrap" data-penn-cta="">{FREE_BUILD.short}</a>
             <button ref={toggle} type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"} className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-[#0E0E10]">
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
                 {open ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

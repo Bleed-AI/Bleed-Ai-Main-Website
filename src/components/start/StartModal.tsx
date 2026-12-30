@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { jakarta } from "@/app/blog/_paper/font";
 import StartFlow from "./StartFlow";
 import { isBookCall, readStartSelection, type StartSelection } from "./startQuery";
 
@@ -43,7 +44,7 @@ export default function StartModal() {
     <dialog
       ref={box}
       aria-label="Book a call"
-      className="pp st-dialog"
+      className={`${jakarta.variable} pp st-dialog`}
       onClose={() => setOpen(null)}
       onMouseDown={(e) => e.target === box.current && box.current?.close()}
     >

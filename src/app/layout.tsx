@@ -5,6 +5,7 @@ import CursorGlow from "@/components/CursorGlow";
 import StartModal from "@/components/start/StartModal";
 import { generateMetadata, organizationSchema, viewport as defaultViewport } from "@/lib/seo";
 import { BRAND_DESCRIPTION } from "@/lib/brand";
+import { TAKE_TYPED_TEXT } from "@/lib/free-build";
 import "./globals.css";
 import "./phone.css";
 import "./phone-global.css";
@@ -45,6 +46,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Before analytics: text a visitor typed on another page never stays in the address (src/lib/free-build.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: TAKE_TYPED_TEXT }} />
 
         {/* Google Analytics */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-EV5EF53JYP"></script>

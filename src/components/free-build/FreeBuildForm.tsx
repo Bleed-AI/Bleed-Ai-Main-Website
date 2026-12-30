@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BUILDS, FREE_BUILD_PAGE as C, buildById, readFreeBuild, type BuildId } from "@/lib/free-build";
+import { BUILDS, FREE_BUILD_PAGE as C, INBOUND_KINDS, buildById, readFreeBuild, typedAsNote, type BuildId, type InboundKind } from "@/lib/free-build";
 import Example from "./Examples";
 import "./free-build.css";
 
@@ -19,7 +19,10 @@ type F = { name: string; email: string; website: string; note: string; hp: strin
 
 export default function FreeBuildForm({ page = "" }: { page?: string }) {
   const [want, setWant] = useState<BuildId>("any");
-  const [question, setQuestion] = useState("");
+  /** Which inbound piece. Null until the visitor (or the link) says so. */
+  const [kind, setKind] = useState<InboundKind | null>(null);
+  /** What they typed on the page they came from. */
+  const [typed, setTyped] = useState("");
   const [f, setF] = useState<F>({ name: "", email: "", website: "", note: "", hp: "" });
   const [state, setState] = useState<"form" | "sending" | "done">("form");
   const [preview, setPreview] = useState(false);
@@ -30,20 +33,20 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
 
   // Opened from another page: take the choice and the typed question, then clean the address so the question stays here.
   useEffect(() => {
-    const r = readFreeBuild(window.location.search, window.location.hash);
+    const r = readFreeBuild(window.location.search, window.location.hash, (window as { __fbTyped?: string }).__fbTyped);
     // A choice pressed before the page was ready is on the radio but not in here yet.
     const early = form.current?.querySelector<HTMLInputElement>('input[name="want"]:checked')?.value as BuildId | undefined;
     if (early && early !== "any") setWant(early);
     else if (r.id) setWant(r.id);
-    if (r.question) setQuestion(r.question);
-    const note = [r.note, r.question && `The question my buyers ask: ${r.question}`].filter(Boolean).join(" ");
-    if (note) setF((p) => (p.note ? p : { ...p, note }));
-    if (r.question) {
-      const u = new URL(window.location.href);
-      u.hash = "";
-      u.searchParams.delete("q");
-      window.history.replaceState(window.history.state, "", u.pathname + u.search);
-    }
+    if (r.kind) setKind(r.kind);
+    if (!r.typed) return;
+    setTyped(r.typed);
+    setF((p) => (p.note ? p : { ...p, note: typedAsNote(r.id, r.typed).slice(0, 1200) }));
+    // The script in the page head has usually done this already, before analytics looked.
+    const u = new URL(window.location.href);
+    u.hash = "";
+    for (const k of ["q", "note"]) u.searchParams.delete(k);
+    window.history.replaceState(window.history.state, "", u.pathname + u.search);
   }, []);
 
   // On a phone the confirmation is shorter than the form it replaces, so it can land above the screen: bring it into view and focus it.
@@ -56,7 +59,9 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
   const set = (k: keyof F) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
   const emailOk = /^\S+@\S+\.\S+$/.test(f.email.trim());
   const ready = f.name.trim() && emailOk && f.website.trim();
-  const picked = buildById(want);
+  const base = buildById(want);
+  const exact = want === "inbound" ? INBOUND_KINDS.find((k) => k.id === kind) : undefined;
+  const picked = exact ? { ...base, name: exact.name, want: exact.want, line: exact.want.slice(exact.name.length).trim() } : base;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,7 +132,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
 
       <div className="fb-desk">
         <div className="fb-stage" key={want}>
-          <Example id={want} question={question} onPick={setWant} />
+          <Example id={want} typed={typed} kind={kind} onKind={setKind} onPick={setWant} />
         </div>
 
         <div className="fb-side">

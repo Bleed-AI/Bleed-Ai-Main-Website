@@ -32,7 +32,7 @@ if (serve) {
   const TYPE = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".jfif": "image/jpeg", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".mp4": "video/mp4", ".webm": "video/webm", ".woff2": "font/woff2" };
   http.createServer((q, s) => {
     const u = new URL(q.url, "http://x"), r = forward(u.pathname);
-    if (r) return s.writeHead(r.permanent ? 308 : 307, { Location: r.destination + u.search }).end();
+    if (r) { const [to, hash] = r.destination.split("#"); return s.writeHead(r.permanent ? 308 : 307, { Location: to + u.search + (hash ? `#${hash}` : "") }).end(); }
     const f = fileFor(u.pathname);
     if (!f) return s.writeHead(404, { "Content-Type": "text/html" }).end(fs.existsSync(path.join(DIR, "404.html")) ? fs.readFileSync(path.join(DIR, "404.html")) : "404");
     s.writeHead(200, { "Content-Type": TYPE[path.extname(f).toLowerCase()] || "application/octet-stream" });
@@ -110,10 +110,10 @@ for (const [name, re] of [["sitemap.xml", /<loc>([^<]+)<\/loc>/g], ["llms.txt", 
   if (name === "sitemap.xml") for (const [p, h] of html) if (!seen.has(p) && !/noindex/.test((h.match(/<meta name="robots" content="[^"]*"/) || [""])[0]) && !/^\/(404|book\/)/.test(p)) fail(name, `${p} is open to search but not listed`);
   for (const re2 of OLD) if (name === "llms.txt" && re2.test(t)) fail(name, `old words ${re2}`);
 }
-for (const r of RULES) { if (forward(r.destination)) fail("vercel.json", `${r.source} lands on another redirect (${r.destination})`); if (!fileFor(r.destination)) fail("vercel.json", `${r.source} lands on nothing (${r.destination})`); }
+for (const r of RULES) { const [to, hash] = r.destination.split("#"); if (hash && html.has(to) && !ids(html.get(to)).has(hash)) anchors.set(`vercel.json ${r.destination}`, 1); if (forward(to)) fail("vercel.json", `${r.source} lands on another redirect (${r.destination})`); if (!fileFor(to)) fail("vercel.json", `${r.source} lands on nothing (${r.destination})`); }
 const home = fs.readFileSync(path.join(ROOT, "src/lib/slots.ts"), "utf8").match(/SERVICE_HOME[^=]*= \{([\s\S]*?)\n\};/)[1];
 let services = 0;
-for (const m of home.matchAll(/"?([a-z-]+)"?: "(\/[a-z-]+\/)"/g)) { services++; for (const p of [`/services/${m[1]}/`, `/services/${m[1]}`, `/slots/${m[1]}/`]) { const r = forward(p); if (!r || r.destination !== m[2] || r.permanent) fail("vercel.json", `${p} should forward to ${m[2]} for now, it goes to ${r ? r.destination : "nothing"}`); } }
+for (const m of home.matchAll(/"?([a-z-]+)"?: "(\/[a-z-]+\/(?:#[a-z-]+)?)"/g)) { services++; for (const p of [`/services/${m[1]}/`, `/services/${m[1]}`, `/slots/${m[1]}/`]) { const r = forward(p); if (!r || r.destination !== m[2] || r.permanent) fail("vercel.json", `${p} should forward to ${m[2]} for now, it goes to ${r ? r.destination : "nothing"}`); } }
 
 console.log(`${html.size} pages, ${RULES.length} redirect rules, ${services} parked services checked.`);
 if (viaRedirect.size) { console.log("\nLinks that work only because of a redirect (change them on the page):"); for (const [k, v] of viaRedirect) console.log(`  ${k}   on ${[...new Set(v)].join(", ")}`); }

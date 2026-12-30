@@ -50,4 +50,19 @@ export const POST = {
   lines: ["ChatGPT's search pulled up one company's articles while answering buyers.", "Then it named other companies, and never that one."],
 };
 
-export const TOOL = { href: "/free-tools/cold-email-roi-calculator/", img: "/images/free-build/tool-roi-calculator.webp" };
+/** The three inbound pieces, all real and all on this site. */
+export const TOOL = {
+  href: "/free-tools/cold-email-roi-calculator/", img: "/images/free-build/tool-roi-calculator.webp", w: 1050, h: 958, bar: "bleedai.com/free-tools",
+  alt: "Our cold email calculator: sliders for leads, reply rate and deal size, and the revenue they lead to",
+  label: "A calculator we built, live on this site.", open: "Try it", under: "Your buyers put in their numbers and see what it's worth to them.",
+};
+export const PAGE = {
+  href: "/book-call/", img: "/images/free-build/page-book-call.webp", w: 1050, h: 760, bar: "bleedai.com/book-call",
+  alt: "Our own booking page: 15 minutes with Taha, what each minute holds, and the calendar beside it",
+  label: "A landing page of ours, live on this site.", open: "Open it", under: "One offer, one thing to do, and nothing that pulls the reader away from it.",
+};
+export const ARTICLE = {
+  href: "/blog/does-chatgpt-read-your-website/", img: "/images/free-build/article-crawler-check.webp", w: 1050, h: 860, bar: "bleedai.com/blog",
+  alt: "The opening of our article Does ChatGPT Read Your Website, with its picture",
+  label: "An article of ours, with a free check built into it.", open: "Read it", under: "One question your buyers ask, answered with real numbers and something to try.",
+};

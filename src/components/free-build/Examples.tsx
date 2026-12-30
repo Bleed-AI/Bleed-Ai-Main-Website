@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import board from "@/content/boards/managed-it-providers.json";
-import { BOARD, BUYERS, EMAILS, POST, TOOL } from "./examples.data";
-import { BUILDS, type BuildId } from "@/lib/free-build";
+import { ARTICLE, BOARD, BUYERS, EMAILS, PAGE, POST, TOOL } from "./examples.data";
+import { BUILDS, INBOUND_KINDS, type BuildId, type InboundKind } from "@/lib/free-build";
 
 /* eslint-disable @next/next/no-img-element */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -45,22 +45,28 @@ function Outbound() {
   );
 }
 
-function Inbound() {
+const PIECE: Record<InboundKind, { href: string; img: string; w: number; h: number; bar: string; alt: string; label: string; open: string; under: string }> = { calculator: TOOL, "landing-page": PAGE, article: ARTICLE };
+function Inbound({ kind, onKind }: { kind: InboundKind | null; onKind: (k: InboundKind) => void }) {
+  const at = kind ?? "calculator", p = PIECE[at];
   return (
     <>
-      <Label real href={TOOL.href} open="Try it">A calculator we built, live on this site.</Label>
-      <a href={TOOL.href} target="_blank" rel="noopener" className="fb-win fb-in" style={d(60)}>
-        <span className="fb-bar" aria-hidden="true"><i /><i /><i /><b>bleedai.com/free-tools</b></span>
-        <img src={TOOL.img} alt="Our cold email calculator: sliders for leads, reply rate and deal size, and the revenue they lead to" width={1050} height={958} />
+      <div className="fb-kinds" role="group" aria-label="Which one?">
+        {INBOUND_KINDS.map((k) => <button key={k.id} type="button" aria-pressed={kind === k.id} data-showing={at === k.id ? "" : undefined} onClick={() => onKind(k.id)}>{k.name}</button>)}
+      </div>
+      <Label real href={p.href} open={p.open}>{p.label}</Label>
+      <a key={at} href={p.href} target="_blank" rel="noopener" className="fb-win fb-in" style={d(40)}>
+        <span className="fb-bar" aria-hidden="true"><i /><i /><i /><b>{p.bar}</b></span>
+        <img src={p.img} alt={p.alt} width={p.w} height={p.h} />
       </a>
-      <p className="fb-under">Your buyers put in their numbers and see what it&apos;s worth to them. Rather have a page? Same work: one offer, one form, one thing to do.</p>
+      <p className="fb-under">{p.under}</p>
     </>
   );
 }
 
-function LinkedIn() {
+function LinkedIn({ typed }: { typed: string }) {
   return (
     <>
+      {typed && <p className="fb-sheet fb-line fb-in"><b>Your line.</b> &ldquo;{typed}&rdquo; We&apos;ll build the post around it. This is a finished one:</p>}
       <Label real href={POST.href} open="See it on LinkedIn">Taha&apos;s post of 23 December 2026.</Label>
       <div className="fb-sheet fb-post fb-in" style={d(60)}>
         <div className="fb-post-h">
@@ -76,7 +82,7 @@ function LinkedIn() {
   );
 }
 
-function Ai({ question }: { question: string }) {
+function Ai({ typed: question }: { typed: string }) {
   const top = board.providers.slice(0, 5);
   return (
     <>
@@ -128,10 +134,10 @@ function Fan({ onPick }: { onPick: (id: BuildId) => void }) {
   );
 }
 
-export default function Example({ id, question, onPick }: { id: BuildId; question: string; onPick: (id: BuildId) => void }) {
+export default function Example({ id, typed, kind, onKind, onPick }: { id: BuildId; typed: string; kind: InboundKind | null; onKind: (k: InboundKind) => void; onPick: (id: BuildId) => void }) {
   if (id === "outbound") return <Outbound />;
-  if (id === "inbound") return <Inbound />;
-  if (id === "linkedin") return <LinkedIn />;
-  if (id === "ai") return <Ai question={question} />;
+  if (id === "inbound") return <Inbound kind={kind} onKind={onKind} />;
+  if (id === "linkedin") return <LinkedIn typed={typed} />;
+  if (id === "ai") return <Ai typed={typed} />;
   return <Fan onPick={onPick} />;
 }

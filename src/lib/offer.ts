@@ -18,7 +18,7 @@ export const SERVICES = [
 export const FREE_BUILD = {
   href: "/free-build/",
   label: "Get your first build free",
-  short: "Free build",
+  short: "First build free",
   sub: "One finished piece of work made for your company. No card, no call needed.",
 };
 

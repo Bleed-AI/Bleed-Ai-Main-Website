@@ -488,7 +488,7 @@ export const TRIAL = {
   href: "/free-build/",
   label: "Get your first build free",
   /** Nav button, where the full label does not fit. */
-  short: "Free build",
+  short: "First build free",
   sub: "Tell us your site and what you want built. We make it and send it to you. No card.",
 };
 
@@ -572,8 +572,8 @@ export function customiseHref(_packageId?: string): string {
 export const SERVICE_HOME: Record<string, string> = {
   "linkedin-posts": "/linkedin-authority/", "post-engagers": "/linkedin-authority/", "network-growth": "/linkedin-authority/", "competitor-engagers": "/linkedin-authority/",
   video: "/linkedin-authority/", "video-repurpose": "/linkedin-authority/", "smart-engagement": "/linkedin-authority/",
-  articles: "/get-recommended-by-ai/", "ai-search": "/get-recommended-by-ai/", citations: "/get-recommended-by-ai/",
-  "lead-magnet-app": "/inbound-engine/", "page-revamp": "/inbound-engine/", "website-visitors": "/inbound-engine/", "lead-magnet-posts": "/inbound-engine/",
+  articles: "/get-recommended-by-ai/#month", "ai-search": "/get-recommended-by-ai/#month", citations: "/get-recommended-by-ai/#month",
+  "page-revamp": "/inbound-engine/#page", "lead-magnet-app": "/inbound-engine/#try", "lead-magnet-posts": "/inbound-engine/#post", "website-visitors": "/inbound-engine/",
   "email-campaign": "/outbound/", "buyer-list": "/outbound/", "linkedin-outreach": "/outbound/", "direct-mail": "/outbound/", "job-signals": "/outbound/", reactivation: "/outbound/",
 };
 

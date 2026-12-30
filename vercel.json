@@ -72,21 +72,51 @@
     },
     {
       "source": "/(services|slots)/(articles|ai-search|citations)",
-      "destination": "/get-recommended-by-ai/",
+      "destination": "/get-recommended-by-ai/#month",
       "permanent": false
     },
     {
       "source": "/(services|slots)/(articles|ai-search|citations)/",
-      "destination": "/get-recommended-by-ai/",
+      "destination": "/get-recommended-by-ai/#month",
       "permanent": false
     },
     {
-      "source": "/(services|slots)/(lead-magnet-app|page-revamp|website-visitors|lead-magnet-posts)",
+      "source": "/(services|slots)/(page-revamp)",
+      "destination": "/inbound-engine/#page",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(page-revamp)/",
+      "destination": "/inbound-engine/#page",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-app)",
+      "destination": "/inbound-engine/#try",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-app)/",
+      "destination": "/inbound-engine/#try",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-posts)",
+      "destination": "/inbound-engine/#post",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(lead-magnet-posts)/",
+      "destination": "/inbound-engine/#post",
+      "permanent": false
+    },
+    {
+      "source": "/(services|slots)/(website-visitors)",
       "destination": "/inbound-engine/",
       "permanent": false
     },
     {
-      "source": "/(services|slots)/(lead-magnet-app|page-revamp|website-visitors|lead-magnet-posts)/",
+      "source": "/(services|slots)/(website-visitors)/",
       "destination": "/inbound-engine/",
       "permanent": false
     },

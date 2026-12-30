@@ -6,7 +6,7 @@ Next.js does not serve a folder that starts with an underscore, so these pages a
 | Folder | Old address | Where the address goes now (vercel.json) | Kind |
 |---|---|---|---|
 | `services/page.tsx` | `/services/` | `/pricing/` | temporary (307) |
-| `services/[slug]/page.tsx` | `/services/<service>/`, 20 of them, and the older `/slots/<service>/` | the main page in `SERVICE_HOME` (`src/lib/slots.ts`) | temporary (307) |
+| `services/[slug]/page.tsx` | `/services/<service>/`, 20 of them, and the older `/slots/<service>/` | the main page, at the matching section where there is one: `SERVICE_HOME` (`src/lib/slots.ts`) | temporary (307) |
 | `pass-system/` | `/pass-system/` | `/outbound/` | temporary (307) |
 | `industries/[slug]/` | `/industries/<industry>/` | `/outbound/` | temporary (307) |
 | `trial/` | `/trial/` | `/free-build/`, with `?outcome=` carried along | temporary (307) |
