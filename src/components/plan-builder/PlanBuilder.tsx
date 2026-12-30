@@ -147,7 +147,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
           <div className="lv-m">
             {used === 0 ? <p>Add anything to start. Every plan holds at least {money(BASE)} of work.</p>
               : left > 0 ? <p><b>You have room left.</b> What says &ldquo;included&rdquo; keeps the price at {money(BASE)}.</p>
-              : nextTier && later ? <details><summary>See what {nextTier.name} adds</summary><p><b>{money(total(later) - sum)} more a month</b></p><ul>{[...growth, { id: "call", label: `A ${nextTier.calls === 2 ? "second" : "third"} strategy call` }, ...(onceOf(plan) && !onceOf(later) ? [{ id: "paid", label: "Sending domains included" }] : [])].map((x) => <li key={x.id}><Ic id={x.id} />{x.label}</li>)}</ul></details>
+              : nextTier && later ? <details><summary>See what {nextTier.name} adds</summary><p><b>{money(total(later) - sum)} more a month</b></p><ul>{[...growth, { id: "call", label: `A ${nextTier.calls === 2 ? "second" : "third"} strategy call` }, ...(onceOf(plan) && !onceOf(later) ? [{ id: "paid", label: "Email domains included" }] : [])].map((x) => <li key={x.id}><Ic id={x.id} />{x.label}</li>)}</ul></details>
               : <p><b>Every box is full.</b> This is the most we do for one company.</p>}
             {(turn || (undo?.by === "level" && way)) && <p>{turn} {undo?.by === "level" && way}</p>}
             {old && <p className="lv-old">{touched.current ? `Your older link showed ${money(was)} a month.` : <>This link is from our older price list, so we matched it to the nearest plan of today.{was !== sum && ` It showed ${money(was)} a month. This one is ${money(sum)}.`}</>}</p>}
@@ -189,7 +189,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
       {!call && <Always once={onceOf(plan) > 0} calls={tier.calls} />}
 
       <div className={`pb-dock${docked ? "" : " is-away"}`} aria-hidden={!docked}>
-        <button type="button" className="dk-p" tabIndex={docked ? 0 : -1} onClick={toCard}><b>{money(sum)}</b> a month<small>{used === 0 ? "Add anything to start" : left > 0 ? "Room for more at this price" : onceOf(plan) ? `plus ${money(onceOf(plan))} once` : nameOf(plan)}</small></button>
+        <button type="button" className="dk-p" tabIndex={docked ? 0 : -1} onClick={toCard}><b>{money(sum)}</b> a month<small>{used === 0 ? "Add anything to start" : left > 0 ? `Room for more${onceOf(plan) ? `, plus ${money(onceOf(plan))} once` : " at this price"}` : onceOf(plan) ? `plus ${money(onceOf(plan))} once` : nameOf(plan)}</small></button>
         <button type="button" className="pp-btn is-small" tabIndex={docked ? 0 : -1} aria-disabled={used === 0} onClick={() => { if (used) setSending(true); }}>{call ? "Save" : "Strategy call"}</button>
       </div>
 
