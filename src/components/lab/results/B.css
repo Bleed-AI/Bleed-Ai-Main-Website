@@ -1,0 +1,15 @@
+.resB .k-h2 { max-width:860px; }
+.resB-table { list-style:none; margin:80px 0 0; padding:0; position:relative; height:660px; }
+.resB-table li { position:absolute; } .resB-table li:nth-child(1) { left:0; top:0; width:440px; } .resB-table li:nth-child(2) { left:372px; top:96px; width:440px; } .resB-table li:nth-child(3) { right:32px; top:176px; width:488px; }
+.resB-s { display:flex; flex-direction:column; padding:32px 36px 28px; height:560px; } .resB-table li:nth-child(2) .resB-s { height:500px; } .resB-table li:nth-child(3) .resB-s { height:420px; position:relative; }
+.resB-day { font-size:16px; line-height:24px; color:var(--k-grey); }
+.resB-verb { margin-top:10px; font-size:48px; line-height:50px; letter-spacing:-.036em; font-weight:500; text-wrap:balance; } .resB-verb.is-big { font-size:92px; line-height:88px; letter-spacing:-.05em; margin-top:20px; }
+.resB-s .k-cap { margin-top:auto; padding-top:20px; }
+.resB-doc { margin-top:30px; overflow:hidden; } .resB-doc i { display:block; height:9px; margin-bottom:8px; background:#17171A; } .resB-doc br { display:block; content:""; margin-bottom:12px; } .resB-doc i:nth-child(1),.resB-doc i:nth-child(2) { height:20px; margin-bottom:8px; }
+.resB .k-red { --from:140px; inset:64px -64px -56px 72px; }
+@media (max-width:1180px) { .resB-table li:nth-child(1),.resB-table li:nth-child(2) { width:380px; } .resB-table li:nth-child(2) { left:290px; } .resB-table li:nth-child(3) { width:400px; right:20px; } .resB-verb.is-big { font-size:72px; line-height:70px; } .resB .k-red { right:-52px; } }
+@media (max-width:900px) {
+  .resB-table { height:auto; margin-top:44px; display:grid; gap:0; } .resB-table li,.resB-table li:nth-child(n) { position:relative; inset:auto; width:auto; }
+  .resB-table li:nth-child(1) { margin-right:36px; } .resB-table li:nth-child(2) { margin:-40px 18px 0; } .resB-table li:nth-child(3) { margin:-28px 0 40px 36px; }
+  .resB-s,.resB-table li:nth-child(n) .resB-s { height:auto; padding:24px 24px 60px; } .resB-table li:nth-child(3) .resB-s { padding-bottom:28px; min-height:260px; } .resB-verb { font-size:36px; line-height:38px; } .resB-doc { height:150px; margin-top:22px; } .resB .k-red { inset:48px -20px -32px 40px; }
+}
