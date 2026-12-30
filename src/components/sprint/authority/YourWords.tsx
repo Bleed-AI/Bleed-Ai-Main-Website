@@ -97,7 +97,7 @@ export default function YourWords() {
             <p><M n={2} side="b">It made us $400K+.</M></p>
             <p><M n={3} side="b">We still hold a 100% Job Success score there.</M></p>
           </blockquote>
-          <p className="sa-fact">The $400K+ is on our public Upwork page. Every number has to come from somewhere.</p>
+          <p className="sa-fact">The $400K+ is on our public Upwork page.</p>
           <a className="pp-link" href={POST} target="_blank" rel="noopener noreferrer">Read the whole post on LinkedIn</a>
         </figure>
       </div>

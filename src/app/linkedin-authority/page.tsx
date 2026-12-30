@@ -35,7 +35,7 @@ export default function LinkedinAuthorityPage() {
         <Navigation light />
       </div>
       <main id="main" className="bai bai-light"><AuthorityPage /></main>
-      <SiteFooterPaper fact="For B2B companies it runs outbound, LinkedIn, AI search, citations, branding and more, month to month." />
+      <SiteFooterPaper />
       {ld.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}

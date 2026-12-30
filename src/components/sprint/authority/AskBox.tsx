@@ -12,9 +12,9 @@ export default function AskBox() {
       className="sa-ask" action="/free-build/" method="get"
       onSubmit={(e) => { e.preventDefault(); const n = v.trim(); window.location.href = n ? `${ASK_HREF}#q=${encodeURIComponent(n)}` : ASK_HREF; }}
     >
-      <input type="hidden" name="want" value="linkedin" />
+      <input type="hidden" name="build" value="linkedin" />
       <label htmlFor="sa-note">Everyone in my market thinks</label>
-      <textarea id="sa-note" name="note" rows={3} maxLength={600} value={v} onChange={(e) => setV(e.target.value)} placeholder="a longer email gets more replies. It doesn't." />
+      <textarea id="sa-note" rows={3} maxLength={600} value={v} onChange={(e) => setV(e.target.value)} placeholder="a longer email gets more replies. It doesn't." />
       <button type="submit" className="pp-btn is-ink" data-penn-cta="">Make it a post, free<Arrow /></button>
     </form>
   );
