@@ -14,7 +14,7 @@ function App() {
       </header>
       <main>
         {!call && <h1 className="pp-h1">A whole marketing team, for less than one hire.</h1>}
-        {!call && <p className="pp-sub">Plans start at {money(BASE)} a month. Month to month.</p>}
+        {!call && <p className="pp-sub">Plans start at {money(BASE)} a month. Stop any time.</p>}
         <PlanBuilder site="https://bleedai.com" />
       </main>
     </div>

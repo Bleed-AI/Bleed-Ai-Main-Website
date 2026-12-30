@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { withBooked } from "@/components/plan-builder/booked";
 
 /** Taha's calendar. A paper calendar stands in its place until the real one has loaded, and in the last days of a month it opens on the next one. */
 export default function Calendar({ src }: { src: string }) {
@@ -9,7 +10,7 @@ export default function Calendar({ src }: { src: string }) {
   const t = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => {
     const d = new Date(), last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), n = new Date(d.getFullYear(), d.getMonth() + 1, 1);
-    setUrl(last - d.getDate() < 4 ? `${src}&month=${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}` : src);
+    setUrl(withBooked(last - d.getDate() < 4 ? `${src}&month=${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}` : src));   // from the pricing page it knows their name, email and plan
     const cut = setTimeout(() => setReady(true), 9000); // never hide a slow calendar for good
     return () => { clearTimeout(cut); clearTimeout(t.current); };
   }, [src]);
