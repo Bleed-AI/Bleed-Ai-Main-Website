@@ -12,14 +12,14 @@ const STEPS = [
   { n: TOTAL, tab: "All of it", big: "replies came back.", say: "A report that counts everything stops here." },
   { n: TOTAL, tab: "Sort it", big: "replies, sorted.", say: "Four in ten are away. One in five has left the company. Press a pile to read one." },
   { n: PEOPLE, tab: "People", big: "came from a person.", say: "The other 69% came from nobody you can sell to." },
-  { n: YES, tab: "Worth a call", big: "said yes, show me.", say: "Not sales yet: they asked to see what was on offer. These are the ones we stay on until there's a call." },
+  { n: YES, tab: "Worth a call", big: "said yes, show me.", say: "They asked to see what was on offer. These are the ones we stay on until there's a call." },
 ];
 const INK: Record<Kind, string> = { away: "#B9B2A2", gone: "#8F8878", machine: "#CDC6B5", no: "#17171A", stop: "#4A4A52", other: "#85858E", yes: "#C4161C" };
 const DEAD = new Set<Kind>(["away", "gone", "machine"]);
 type Lab = { k: Kind; x: number; y: number; w: number };
 
 export default function ReplyPile() {
-  const box = useRef<HTMLDivElement | null>(null), cv = useRef<HTMLCanvasElement | null>(null);
+  const box = useRef<HTMLDivElement | null>(null), cv = useRef<HTMLCanvasElement | null>(null), note = useRef<HTMLDivElement | null>(null);
   const [step, setStep] = useState(3), [labs, setLabs] = useState<Lab[]>([]), [shown, setShown] = useState(YES), [open, setOpen] = useState<Kind>("yes");
   const S = useRef<{ kinds: Uint8Array; order: Uint16Array; from: Float32Array; to: Float32Array; now: Float32Array; delay: Float32Array; w: number; h: number; raf: number; t0: number; calm: boolean } | null>(null);
   const stepRef = useRef(3), timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -125,16 +125,16 @@ export default function ReplyPile() {
         <canvas ref={cv} aria-hidden="true" />
         <noscript><ul>{PILE.map((p) => <li key={p.k}>{p.label}: {p.n.toLocaleString("en-US")}</li>)}</ul></noscript>
         {labs.map((l) => { const p = PILE.find((x) => x.k === l.k)!; return (
-          <button key={`${step}${l.k}`} type="button" className={`ox-lab ${open === l.k ? "is-on" : ""}`} style={{ left: l.x, top: l.y, width: Math.max(l.w, 1) }} onClick={() => setOpen(l.k)} aria-label={`${p.label}: ${p.n}`}>
+          <button key={`${step}${l.k}`} type="button" className={`ox-lab ${open === l.k ? "is-on" : ""}`} style={{ left: l.x, top: l.y, width: Math.max(l.w, 1) }} onClick={() => { setOpen(l.k); note.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }} aria-label={`${p.label}: ${p.n}`}>
             <b>{p.n.toLocaleString("en-US")}</b> <span>{p.short}</span>
           </button>); })}
       </div>
-      <div className="ox-note" aria-live="polite">
-        <p className="ox-notek"><i style={{ background: INK[o.k] }} />{o.label}, {o.n.toLocaleString("en-US")} ({pct(o.n)})</p>
+      <div ref={note} className="ox-note" aria-live="polite">
+        <p className="ox-notek"><i style={{ background: INK[o.k] }} />{o.label}: {o.n.toLocaleString("en-US")} <span>{pct(o.n)} of everything</span></p>
         {o.said && <p className="ox-said">&ldquo;{o.said}&rdquo;</p>}
         <p className="ox-notew">{o.note}</p>
       </div>
-      <p className="pp-small ox-src">Real first replies to cold emails, from our campaigns and our clients&rsquo; campaigns, 15 August to 22 December 2026. The quotes are real, the names stay out. <a className="pp-link" href={ARTICLE}>How we sorted them</a></p>
+      <p className="pp-small ox-src">Real first replies, our campaigns and our clients&rsquo; campaigns, 15 August to 22 December 2026. <a className="pp-link" href={ARTICLE}>How we sorted them</a></p>
     </div>
   );
 }

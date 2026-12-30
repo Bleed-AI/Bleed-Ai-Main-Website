@@ -1,39 +1,36 @@
 "use client";
 import { useSeen } from "./useSeen";
 
-/** Thirty days on a paper ruler, two lanes. A plan of a normal month, not a promise of dates. */
-const WE = [
-  { a: 1, b: 3, t: "Learn who your best customers are" },
-  { a: 2, b: 15, t: "New domains and inboxes warm up", quiet: true },
-  { a: 3, b: 9, t: "Build the list, throw companies out" },
-  { a: 9, b: 14, t: "Write the emails" },
-  { a: 7, b: 30, t: "LinkedIn requests go out" },
-  { a: 15, b: 30, t: "Emails go out, replies get answered", red: true },
-];
-const YOU = [
-  { a: 1, b: 2, t: "One call, 30 minutes" },
-  { a: 5, b: 6, t: "Yes or no to the names and the LinkedIn note" },
-  { a: 13, b: 14, t: "Yes or no to the emails" },
-  { a: 17, b: 28, t: "Take the calls" },
-  { a: 29, b: 30, t: "Read the results with us" },
+/** Month one on a wall calendar. Black is ours, the red pen is what we need from you. A normal month, days can move. */
+type Note = { at: number; span: number; t: string; end?: boolean };
+type Bar = { a: number; b: number; t: string; k: "ink" | "warm" | "red" };
+const WEEKS: { you?: Note; bars: Bar[]; more?: Note }[] = [
+  { you: { at: 1, span: 2, t: "One call, 30 minutes" }, more: { at: 4, span: 2, t: "Yes or no to the names", end: true }, bars: [{ a: 1, b: 5, t: "We build the list and throw companies out", k: "ink" }, { a: 2, b: 5, t: "New inboxes warm up", k: "warm" }] },
+  { you: { at: 4, span: 2, t: "Yes or no to the emails", end: true }, bars: [{ a: 1, b: 5, t: "LinkedIn requests start", k: "ink" }, { a: 1, b: 5, t: "Still warming up", k: "warm" }] },
+  { bars: [{ a: 1, b: 5, t: "LinkedIn goes on", k: "ink" }, { a: 1, b: 5, t: "First emails go out, replies get answered", k: "red" }] },
+  { you: { at: 1, span: 2, t: "Take any calls" }, more: { at: 4, span: 2, t: "Read the results with us", end: true }, bars: [{ a: 1, b: 5, t: "LinkedIn", k: "ink" }, { a: 1, b: 5, t: "Emails and replies", k: "red" }] },
 ];
 export default function FirstMonth() {
   const { ref, seen } = useSeen<HTMLDivElement>(0.3);
-  const lane = (name: string, rows: { a: number; b: number; t: string; quiet?: boolean; red?: boolean }[], cls: string) => (
-    <div className={`ox-lane ${cls}`}>
-      <h3>{name}</h3>
-      <ol>{rows.map((r, i) => (
-        <li key={r.t} className={`${r.quiet ? "is-quiet" : ""} ${r.red ? "is-red" : ""}`} style={{ "--a": r.a, "--b": r.b + 1, "--i": i, "--end": r.a > 18 ? 1 : 0 } as React.CSSProperties} data-late={r.a > 18 ? "" : undefined}>
-          <span className="bar" /><b>{r.t}</b><em>{r.b - r.a <= 1 ? `Day ${r.a}` : `Day ${r.a} to ${r.b}`}</em>
-        </li>))}
-      </ol>
-    </div>
+  const note = (n: Note) => (
+    <p className={`you ${n.end ? "is-end" : ""}`} style={{ gridColumn: `${n.at} / span ${n.span}` }}>{n.t}
+      <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength={1} vectorEffect="none" d="M28 12C90 0 196 4 195 30 194 56 8 60 5 32 3 8 100 1 172 11" /></svg></p>
   );
   return (
-    <div ref={ref} className={`ox-month pp-sheet ${seen ? "on" : ""}`}>
-      <div className="ox-ruler" aria-hidden="true">{Array.from({ length: 30 }, (_, i) => <i key={i} className={(i + 1) % 5 === 0 || i === 0 ? "big" : ""}>{(i + 1) % 5 === 0 || i === 0 ? i + 1 : ""}</i>)}</div>
-      {lane("We do", WE, "is-we")}
-      {lane("You do", YOU, "is-you")}
+    <div ref={ref} className={`ox-cal ${seen ? "on" : ""}`}>
+      <div className="ox-caltop"><b>Month one</b><span><i />What we need from you</span></div>
+      <ol>
+        {WEEKS.map((w, i) => (
+          <li key={i} style={{ "--w": i } as React.CSSProperties}>
+            <h3>Week {i + 1}</h3>
+            <div className={`wk ${w.more ? "is-two" : ""} ${w.you ? "" : "is-none"}`}>
+              {[1, 2, 3, 4, 5].map((d) => <i key={d} style={{ gridColumn: d }} aria-hidden="true">{["M", "T", "W", "T", "F"][d - 1]}</i>)}
+              {w.you && note(w.you)}{w.more && note(w.more)}
+              {w.bars.map((b, k) => <span key={b.t} className={`bar is-${b.k}`} style={{ gridColumn: `${b.a} / ${b.b + 1}`, gridRow: k + 3 }}>{b.t}</span>)}
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

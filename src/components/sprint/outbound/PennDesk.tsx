@@ -8,15 +8,15 @@ type Did = null | "send" | "adjust" | "yes3" | "no" | "dont";
 export default function PennDesk() {
   const { ref, seen } = useSeen<HTMLDivElement>(0.3);
   const [did, setDid] = useState<Did>(null);
-  const draft = did === "yes3" ? "Yes, for your first three months. After that it goes back to the normal rate. Does that work for you?" : did === "no" ? "I'd rather say it straight: we can't match that. What you get for the difference is a full crew on night one. Worth a quick call?" : "Let me check that and come back to you this afternoon with a straight answer.";
+  const draft = did === "yes3" ? "Yes, for your first three months. After that it goes back to the normal rate. Does that work for you?" : did === "no" ? "We can't match that one. What you get for the difference is a full crew on night one. Worth a quick call?" : "Let me check that and come back to you this afternoon with a straight answer.";
   return (
     <div ref={ref} className={`ox-penn ${seen ? "on" : ""}`}>
       <div className="ox-desk">
         <article className="ox-talk">
           <p className="ox-kind">The easy one</p>
           <div className="ox-them"><small>Dana, Brindlewood Pet Food</small>Sure, send it. Thursday after 2 works.</div>
-          <div className="ox-us"><small>Penn, in your voice</small>Here it is, two pages. I&rsquo;ve put us down for 2:30 on Thursday, fifteen minutes. Shout if that moves.</div>
-          <p className="ox-done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 10.8C5 12.2 6.4 13.9 7.7 15.8 10 10.9 12.8 7.2 16.8 4" /></svg>Answered, and on your calendar</p>
+          <div className="ox-us"><small>Penn, in your voice</small>Here it is, two pages. 2:30 on Thursday, fifteen minutes?</div>
+          <p className="ox-done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 10.8C5 12.2 6.4 13.9 7.7 15.8 10 10.9 12.8 7.2 16.8 4" /></svg>Answered, time offered</p>
         </article>
         <article className="ox-talk is-held">
           <p className="ox-kind">The hard one</p>
@@ -36,7 +36,7 @@ export default function PennDesk() {
         </article>
       </div>
       <p className="ox-pennline"><span>You choose: Penn waits for your yes every time, or answers by itself and holds the hard ones.</span> <a className="pp-link" href={PENN} target="_blank" rel="noopener">Meet Penn</a></p>
-      <p className="pp-ex">Example. Penn answers email. On LinkedIn, a person does.</p>
+      <p className="pp-ex">Example. Penn answers email. On LinkedIn you answer, and we tell you who wrote.</p>
     </div>
   );
 }
