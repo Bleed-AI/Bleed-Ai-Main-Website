@@ -13,8 +13,8 @@ function App() {
         {call && <a className="pp-link" href={`/deck/${company ? `?company=${encodeURIComponent(company)}` : ""}`} target="_blank" rel="noopener">Open the deck</a>}
       </header>
       <main>
-        {!call && <h1 className="pp-h1">Plans start at {money(BASE)} a month.</h1>}
-        {!call && <p className="pp-sub">You decide what the work goes into{company ? `, ${company}` : ""}.</p>}
+        {!call && <h1 className="pp-h1">A whole marketing team, for less than one hire.</h1>}
+        {!call && <p className="pp-sub">Plans start at {money(BASE)} a month. Month to month.</p>}
         <PlanBuilder site="https://bleedai.com" />
       </main>
     </div>

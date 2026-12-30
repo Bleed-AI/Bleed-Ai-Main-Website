@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { API } from "./LookBox";
-import { AREAS, encode, money, row, toolLine, tools, total, wishes, type Plan } from "./math";
+import { AREAS, KINDS, encode, money, onceOf, tierOf, total, type Plan } from "./math";
+
+/** Where a plan is saved: the small functions on services.bleedai.com (campaign-master apps/services-page/api). */
+const API = process.env.NEXT_PUBLIC_PLAN_API || "https://services.bleedai.com/api";
 
 export type Form = { name: string; email: string; site: string; note: string; hp: string };
 type Err = { f: "" | "name" | "email"; t: string };
 
 /** Saves the plan with a name and email, then hands them to the calendar. What they typed lives in the parent, so closing loses nothing. */
-export default function SendPlan({ site, call, goal, plan, flips, form: f, setForm, company, slug, sent, onSent, onClose }: { site: string; call: boolean; goal: string; plan: Plan; flips: string[]; form: Form; setForm: (f: Form) => void; company: string; slug: string; sent: boolean; onSent: () => void; onClose: () => void }) {
+export default function SendPlan({ site, call, goal, plan, who, was, form: f, setForm, company, slug, sent, onSent, onClose }: { site: string; call: boolean; goal: string; plan: Plan; who: string; was: number; form: Form; setForm: (f: Form) => void; company: string; slug: string; sent: boolean; onSent: () => void; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null), nameI = useRef<HTMLInputElement>(null), emailI = useRef<HTMLInputElement>(null), doneH = useRef<HTMLHeadingElement>(null), down = useRef(false), born = useRef(0);
   const [state, setState] = useState<"form" | "busy" | "done">(sent ? "done" : "form");
   const [err, setErr] = useState<Err>({ f: "", t: "" });
@@ -16,7 +18,7 @@ export default function SendPlan({ site, call, goal, plan, flips, form: f, setFo
   useEffect(() => { if (state === "done") doneH.current?.focus(); }, [state]);
   const up = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setForm({ ...f, [k]: e.target.value }); setErr({ f: "", t: "" }); };
   const fail = (k: "name" | "email", t: string) => { setErr({ f: k, t }); (k === "name" ? nameI : emailI).current?.focus(); };
-  const siteV = f.site, wants = wishes(plan, flips);
+  const siteV = f.site, kind = KINDS.find((k) => k.id === who) ?? KINDS[0], once = onceOf(plan);
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +28,7 @@ export default function SendPlan({ site, call, goal, plan, flips, form: f, setFo
     setState("busy"); setErr({ f: "", t: "" });
     const c = new AbortController(), cut = setTimeout(() => c.abort(), 25000);
     try {
-      const r = await fetch(`${API}/plan`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal, body: JSON.stringify({ name: f.name, email: f.email, site: siteV, note: f.note, website: f.hp, company, for: slug, goal, plan: encode(plan), do: flips.join("."), shown: total(plan), mode: call ? "call" : "alone", test: new URLSearchParams(location.search).get("test") === "1" }) });
+      const r = await fetch(`${API}/plan`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: c.signal, body: JSON.stringify({ name: f.name, email: f.email, site: siteV, note: f.note, website: f.hp, company, for: slug, goal, plan: encode(plan), who: kind.id, was: was || undefined, shown: total(plan), mode: call ? "call" : "alone", test: new URLSearchParams(location.search).get("test") === "1" }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.ok !== true) throw new Error(j.error || "");
       setState("done"); onSent();
@@ -50,9 +52,8 @@ export default function SendPlan({ site, call, goal, plan, flips, form: f, setFo
           <form onSubmit={send} noValidate>
             <h2 id="pb-send-h" className="pb-dh">{call ? "Save this plan" : "Your details, so Taha has this plan ready"}</h2>
             <div id="pb-send-d" className="pb-slip">
-              <ul>{AREAS.filter((a) => plan[a.id]).map((a) => { const r = row(a.id, plan[a.id]); return <li key={a.id}><b>{r.n}</b> {r.name}</li>; })}</ul>
-              {wants.length > 0 && <p>Your picks: {wants.join(", ").replace(/^to /, "")}</p>}
-              <p><b>{money(total(plan))} a month</b>{tools(plan).items.length > 0 && `, ${toolLine(tools(plan)).replace(/^O/, "o").replace(/\.$/, "")}`}. Nothing is charged today.</p>
+              <p><b>{tierOf(plan).name}, {money(total(plan))} a month</b>{once > 0 && `, and ${money(once)} once for sending domains`}. Nothing is charged today.</p>
+              <ul>{AREAS.filter((a) => plan[a.id]).map((a) => <li key={a.id}>{a.levels[plan[a.id]].row}</li>)}{kind !== KINDS[0] && (plan.email || plan.linkedin) ? <li>Written to: {kind.name.toLowerCase()}</li> : null}</ul>
             </div>
             <label className="pp-field">Name<input ref={nameI} className="pp-input" autoComplete="name" required aria-invalid={err.f === "name"} aria-describedby={err.f === "name" ? "pb-err" : undefined} maxLength={120} value={f.name} onChange={up("name")} /></label>
             <label className="pp-field">Work email<input ref={emailI} className="pp-input" type="email" autoComplete="email" required aria-invalid={err.f === "email"} aria-describedby={err.f === "email" ? "pb-err" : undefined} maxLength={200} value={f.email} onChange={up("email")} /></label>

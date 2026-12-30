@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LookBox, type Look } from "./LookBox";
 
+// OFF THE PAGE since 30 Dec 2026: it was built around the website box. The free build is offered once, at the end of the page.
 /** Shown once a visit, when a mouse leaves through the top of the page and no plan was sent. Never on a phone. */
 export default function ExitAsk({ off, site, onDone }: { off: boolean; site: string; onDone: (r: Look) => void }) {
   const [open, setOpen] = useState(false);

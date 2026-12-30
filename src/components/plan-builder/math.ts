@@ -1,23 +1,32 @@
 import model from "./model.json";
 
 /** Prices and amounts come from model.json only (a copy of campaign-master knowledge-base/company/pricing-model.json).
- *  Effort points are internal: never print them, never print a price beside one part. */
-export type Level = { pts: number; n: number };
-/** Something we do inside a bar. on = ticked from the start. Ticking never changes the price. */
-export type Part = { id: string; name: string; short: string; line: string; svc?: string; on?: boolean; note?: string };
-export type Area = { id: string; name: string; unit: string; one_unit?: string; say: string; one?: string; kinds?: Part[]; parts: Part[]; levels: Level[]; depth: string[]; href: string };
-export type Goal = { id: string; name: string; tag: string; short: string; line: string; show: string[]; plan: Plan };
+ *  THE BLOCK MODEL (30 Dec 2026): a goal is one or two blocks, five blocks are the base price, every block above adds the same amount.
+ *  Blocks are internal: draw them, never print the word, their number, or a price beside one goal. */
+export type Hover = { what: string; get: string; need: string; when: string };
+export type Level = { pts: number; n: number; name: string; pace: string; tag: string; sub: string; mini: [string, string]; row: string; text: string; once?: boolean; hover: Hover };
+export type Kind = { id: string; name: string; short: string; line: string };
+export type Area = { id: string; name: string; levels: Level[]; kinds?: Kind[] };
+export type Bar = { id: string; name: string; short: string; areas: string[] };
+export type Goal = { id: string; tag: string; name: string; short: string; line: string; plan: Plan; strong: Plan };
+export type Tier = { id: "steady" | "strong" | "full"; name: string; blocks: number; calls: number; badge?: string; line: string };
+/** { area: level }. A level is one goal and holds the ones under it. */
 export type Plan = Record<string, number>;
+/** One goal: the level of one kind of work. */
+export type Spot = { area: string; level: number };
 
 export const AREAS = model.areas as unknown as Area[];
+export const BARS = model.bars as Bar[];
 export const GOALS = model.goals as unknown as Goal[];
-export const ALWAYS = model.always;
+export const TIERS = model.levels as Tier[];
+export const ALWAYS = model.always as { id: string; name: string; short: string; note: string; link?: { href: string; label: string } }[];
 export const BASE = model.base;
-/** From this total on, all outside tools are included. */
-export const ALL_IN = (model.onTop.covered as { from: number; all?: boolean }[]).find((x) => x.all)?.from ?? Infinity;
+export const KINDS = AREAS.find((a) => a.kinds)!.kinds!;
+export const DOMAINS_IN_FROM = model.onTop.domains.includedFrom;
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const areaOf = (id: string) => AREAS.find((a) => a.id === id) as Area;
 export const goalOf = (id: string) => GOALS.find((g) => g.id === id) || GOALS[0];
+export const levelAt = (s: Spot) => areaOf(s.area).levels[s.level];
 
 export function clean(plan: Plan): Plan {
   const out: Plan = {};
@@ -28,96 +37,85 @@ export function clean(plan: Plan): Plan {
   return out;
 }
 export const points = (plan: Plan) => Object.entries(clean(plan)).reduce((s, [id, l]) => s + areaOf(id).levels[l].pts, 0);
-export const total = (plan: Plan) => Math.max(model.base, points(plan) * model.pointPrice);
+export const priceOf = (blocks: number) => model.base + Math.max(0, blocks - model.basePoints) * model.pointPrice;
+export const total = (plan: Plan) => priceOf(points(plan));
 export const room = (plan: Plan) => Math.max(0, model.basePoints - points(plan));
+export const FULL: Plan = Object.fromEntries(AREAS.map((a) => [a.id, a.levels.length - 1]));
+export const ALL_BLOCKS = points(FULL);
+export const tierOf = (plan: Plan): Tier => [...TIERS].reverse().find((t) => points(plan) >= t.blocks) ?? TIERS[0];
+
+/** The goals of a bar in the order plus adds them. */
+export const orderOf = (bar: Bar): Spot[] => bar.areas.flatMap((id) => areaOf(id).levels.slice(1).map((_, i) => ({ area: id, level: i + 1 })));
+export const sizeOf = (s: Spot) => levelAt(s).pts - areaOf(s.area).levels[s.level - 1].pts;
+/** What plus adds next. A goal taken off by hand (skip) comes last. null = the bar is full. */
+export function nextIn(bar: Bar, plan: Plan, skip: string[] = []): Spot | null {
+  const open = orderOf(bar).filter((g) => (plan[g.area] || 0) + 1 === g.level);
+  return open.find((g) => !skip.includes(g.area)) ?? open[0] ?? null;
+}
+/** What minus takes away: the last goal in the order. */
+export const lastIn = (bar: Bar, plan: Plan): Spot | null => [...orderOf(bar)].reverse().find((g) => plan[g.area] === g.level) ?? null;
+export const put = (plan: Plan, area: string, level: number): Plan => clean({ ...plan, [area]: level });
+export const readyFor = (goal: string, tier: Tier["id"]): Plan => (tier === "full" ? FULL : tier === "strong" ? goalOf(goal).strong : goalOf(goal).plan);
+/** A level shortcut: from above it is the ready plan; from below everything stays and the bars fill up to it. */
+export function fillTo(goal: string, tier: Tier["id"], plan: Plan): Plan {
+  const ready = readyFor(goal, tier), want = TIERS.find((t) => t.id === tier)!.blocks, p = clean(plan);
+  if (points(p) >= want) return clean(ready);
+  const at = (id: string) => p[id] || 0, cost = (id: string) => areaOf(id).levels[at(id) + 1].pts - areaOf(id).levels[at(id)].pts;
+  for (const [upTo, cap] of [[ready, want], [FULL, want], [FULL, want + 1]] as [Plan, number][])
+    while (points(p) < want) {
+      const id = AREAS.map((a) => a.id).find((x) => at(x) < (upTo[x] || 0) && points(p) + cost(x) <= cap);
+      if (!id) break;
+      p[id] = at(id) + 1;
+    }
+  return clean(p);
+}
 
 export function inboxes(plan: Plan): number {
   const l = clean(plan).email;
   if (!l) return 0;
-  const c = model.onTop.inboxes, n = areaOf("email").levels[l].n;
-  if (n <= c.freeUpTo) return 0;
-  const even = (k: number) => k + (k % 2);
-  const sending = Math.max(2, even(Math.ceil(n / c.sendDays / c.perDay)));
+  const c = model.onTop.inboxes, n = areaOf("email").levels[l].n, even = (k: number) => k + (k % 2), sending = Math.max(2, even(Math.ceil(n / c.sendDays / c.perDay)));
   return sending + Math.max(2, even(Math.ceil(sending * 0.15)));
 }
-/** Two inboxes on a domain (sending-infra-package.md), 20 domains at most, so the setup never falls as the emails rise. */
-const domains = (k: number) => Math.min(20, Math.ceil(k / 2));
-export type Tools = { items: { name: string; monthly?: number; once?: number }[]; monthly: number; once: number; coverMonthly: number; coverOnce: number; all: boolean };
-/** Outside tools a plan needs, the part our price covers at this total, and what is left to pay. */
-export function tools(plan: Plan): Tools {
-  const items: Tools["items"] = [], c = model.onTop.inboxes, k = inboxes(plan), t = total(plan);
-  if (k) {
-    const hit = c.tiers.find((x) => k <= x.upTo), top = c.tiers[c.tiers.length - 1], d = domains(k);
-    items.push({ name: `${k} sending inboxes of your own`, monthly: hit ? hit.monthly : top.monthly + (k - top.upTo) * c.extraEach }, { name: `${d} sending domains, set up`, once: d * model.onTop.domainOnce });
-  }
-  if (clean(plan).linkedin) items.push({ name: "The LinkedIn tool, at cost", monthly: model.onTop.linkedinSeat.monthly });
-  const tier = [...(model.onTop.covered as { from: number; monthly?: number; once?: number; all?: boolean }[])].reverse().find((x) => t >= x.from);
-  const cover = { monthly: tier?.all ? Infinity : tier?.monthly ?? 0, once: tier?.all ? Infinity : tier?.once ?? 0 };
-  const m = items.reduce((s, x) => s + (x.monthly ?? 0), 0), o = items.reduce((s, x) => s + (x.once ?? 0), 0), cm = Math.min(m, cover.monthly), co = Math.min(o, cover.once);
-  return { items, monthly: m - cm, once: o - co, coverMonthly: cm, coverOnce: co, all: !!tier?.all };
-}
-/** The tools line, in the same words everywhere it stands. */
-export function toolLine(t: Tools): string {
-  if (!t.items.length) return "No outside tools to pay for.";
-  const own = [t.monthly ? `${money(t.monthly)} a month` : "", t.once ? `${money(t.once)} once` : ""].filter(Boolean).join(" and ");
-  return own ? `plus ${own} for outside tools. We pay the rest.` : "All outside tools included.";
-}
-export const partsOf = (a: Area): Part[] => [...(a.kinds ?? []), ...a.parts];
-const ALL: Record<string, Part> = Object.fromEntries(AREAS.flatMap(partsOf).map((p) => [p.id, p]));
-const FIRST = new Set(AREAS.flatMap((a) => [...(a.kinds ?? []).slice(0, 1), ...a.parts.filter((p) => p.on)]).map((p) => p.id));
-/** What is ticked = the usual parts, minus or plus what somebody changed (`flips`). */
-export const ticked = (id: string, flips: string[]) => FIRST.has(id) !== flips.includes(id);
-export const readFlips = (s: string | null) => (s || "").split(".").filter((x, i, l) => ALL[x] && l.indexOf(x) === i);
+export const domainsOf = (plan: Plan) => Math.min(model.onTop.domains.most, Math.ceil(inboxes(plan) / model.onTop.inboxes.perDomain));
+/** The one thing on top: the sending domains, paid once, only under Strong. */
+export const onceOf = (plan: Plan) => (total(plan) >= DOMAINS_IN_FROM ? 0 : domainsOf(plan) * model.onTop.domains.each);
+/** Kept for the ROI calculator: nothing is paid monthly on top any more. */
+export const tools = (plan: Plan) => ({ monthly: 0, once: onceOf(plan) });
 
-const small = (s: string) => (/^(LinkedIn|AI|Google)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
-/** The same in words, one phrase each: "to accounts you pick", "hiring companies", "without charts". */
-export function wishes(plan: Plan, flips: string[], only?: string): string[] {
-  return AREAS.filter((a) => plan[a.id] && (!only || a.id === only)).flatMap((a) => {
-    const to = (a.kinds ?? []).filter((k) => ticked(k.id, flips)), moved = (a.kinds ?? []).some((k) => flips.includes(k.id));
-    return [...(moved && to.length ? [`to ${to.map((k) => small(k.name)).join(" and ")}`] : []), ...a.parts.filter((p) => flips.includes(p.id)).map((p) => (FIRST.has(p.id) ? `without ${small(p.short)}` : small(p.short)))];
+const few = (n: number) => n.toLocaleString("en-US");
+/** What a bigger plan adds to this one, in words: "10,000 more emails", "unlimited posts". */
+export function adds(from: Plan, to: Plan): string[] {
+  const low = (s: string) => (/^(LinkedIn|AI)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+  return AREAS.filter((a) => (to[a.id] || 0) > (from[a.id] || 0)).map((a) => {
+    const now = from[a.id] || 0, l = a.levels[to[a.id]], was = a.levels[now].n;
+    if (a.id === "email") return now ? `${few(l.n - was)} more emails` : `${few(l.n)} emails`;
+    if (a.id === "video") return now ? `${l.n - was} more films` : `${l.n} films`;
+    if (a.id === "posts" || a.id === "articles") return /^Unlimited/.test(l.name) ? `${low(l.name)} (${l.sub})` : low(a.name);
+    if (a.id === "mentions") return now ? "more sites AI quotes" : "sites AI quotes";
+    if (a.id === "listings") return "a listing";
+    if (a.id === "automation") return "an automation";
+    return low(l.name);
   });
 }
-export const amount = (a: Area, level: number) => { const n = a.levels[level].n, few = n.toLocaleString("en-US"); return { n: few, upTo: a.say.startsWith("Up to"), unit: n === 1 && a.one_unit ? a.one_unit : a.unit, text: n === 1 && a.one ? a.one : a.say.replace("{n}", few) }; };
-/** Up to two ways to use effort that is still free in the plan. */
-export function fits(plan: Plan, show: string[]): { id: string; level: number; label: string }[] {
-  const free = room(plan);
-  if (!free) return [];
-  return show
-    .map((id) => { const a = areaOf(id), now = plan[id] || 0, next = a.levels[now + 1]; return next && next.pts - a.levels[now].pts <= free ? { id, level: now + 1, cost: next.pts - a.levels[now].pts, label: `${amount(a, now + 1).n} ${amount(a, now + 1).unit}` } : null; })
-    .filter((x): x is NonNullable<typeof x> => !!x)
-    .sort((a, b) => b.cost - a.cost)
-    .slice(0, 2);
-}
 
-/** The plan in a link: ?goal=meetings&plan=email3.linkedin2.posts2&do=hiring.rivals (do = ticks that differ from the usual) */
-export const encode = (plan: Plan) => Object.entries(clean(plan)).map(([k, v]) => `${k}${v}`).join(".");
-export function decode(s: string | null): Plan | null {
+/** The plan in a link: ?goal=meetings&plan=b.linkedin1.email3.posts1&who=picked. b = today's blocks. Without it, a link from before 30 Dec 2026. */
+export const encode = (plan: Plan) => ["b", ...Object.entries(clean(plan)).map(([k, v]) => `${k}${v}`)].join(".");
+export function decode(s: string | null): { plan: Plan; old: boolean; was: number } | null {
   if (!s) return null;
-  const out: Plan = {};
-  for (const part of s.split(".")) { const m = /^([a-z]+)(\d+)$/.exec(part); if (m) out[m[1]] = Number(m[2]); }
-  const c = clean(out);
-  return Object.keys(c).length ? c : null;
-}
-/** Where the base price ends on each bar. With room left: as far as that bar could go for free. Over the base: what the goal's own
- *  ready plan holds counts as included first, then whatever is left, the bar moved last coming last. So the marks stay still. */
-export function marks(plan: Plan, ready: Plan, moved: string): Plan {
-  const out: Plan = {}, free = room(plan);
-  if (points(plan) <= model.basePoints) {
-    for (const a of AREAS) { const cap = a.levels[plan[a.id] || 0].pts + free; out[a.id] = a.levels.reduce((at, l, i) => (l.pts <= cap ? i : at), 0); }
-    return out;
+  const raw: Plan = {};
+  for (const part of s.slice(0, 300).split(".")) { const m = /^([a-z]+)(\d{1,2})$/.exec(part); if (m) raw[m[1]] = Number(m[2]); }
+  if (s.split(".")[0] === "b") { const plan = clean(raw); return Object.keys(plan).length ? { plan, old: false, was: 0 } : null; }
+  const plan: Plan = {}; let pts = 0;
+  for (const [id, a] of Object.entries(model.old.areas as unknown as Record<string, { to: [string, number[]][]; pts: number[] }>)) {
+    const l = Math.min(raw[id] || 0, a.pts.length - 1);
+    if (!l) continue;
+    pts += a.pts[l];
+    for (const [to, map] of a.to) plan[to] = Math.max(plan[to] || 0, map[l]);
   }
-  let left = model.basePoints;
-  for (const a of AREAS) { out[a.id] = Math.min(plan[a.id] || 0, ready[a.id] || 0); left -= a.levels[out[a.id]].pts; }
-  for (const a of [...AREAS.filter((x) => x.id !== moved), ...AREAS.filter((x) => x.id === moved)]) {
-    const from = a.levels[out[a.id]].pts;
-    for (let i = out[a.id] + 1; i <= (plan[a.id] || 0) && a.levels[i].pts - from <= left; i++) out[a.id] = i;
-    left -= a.levels[out[a.id]].pts - from;
-  }
-  return out;
+  return Object.keys(plan).length ? { plan: clean(plan), old: true, was: Math.max(BASE, pts * model.old.pointPrice) } : null;
 }
-/** One receipt row: a short name and a figure. */
-export function row(id: string, level: number): { name: string; n: string } {
-  const a = areaOf(id), m = amount(a, level), one = m.n === "1";
-  const names: Record<string, string> = { email: "Emails to buyers", linkedin: "LinkedIn requests", posts: "LinkedIn posts", articles: one ? "Article" : "Articles", mentions: "Sites asked to mention you", tools: "Calculator, quiz or guide", pages: one ? "Website page" : "Website pages", video: one ? "Explainer video" : "Explainer videos" };
-  return { name: names[id] ?? a.name, n: m.upTo ? `up to ${m.n}` : m.n };
+/** Who we write to, from a link of today or from the old ticks (?do=broad.picked, ?email=own). */
+export function readWho(q: URLSearchParams): string {
+  const has = (x: string | null | undefined) => KINDS.some((k) => k.id === x), old = (q.get("do") || "").split(".");
+  return [q.get("who"), q.get("email"), ...old.filter((x) => x !== "broad")].find(has) ?? KINDS[0].id;
 }
