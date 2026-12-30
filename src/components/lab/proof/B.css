@@ -1,16 +1,18 @@
 .proofB { padding-block:112px 104px; }
 .proofB-row { list-style:none; margin:56px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); }
 .proofB-row button { position:relative; display:block; width:100%; overflow:hidden; background:#4c4c4c; }
-.proofB-row img { display:block; width:100%; height:min(560px,42vw); object-fit:cover; object-position:50% 20%; transition:transform .8s var(--k-land); }
+.proofB-row img { display:block; width:100%; height:min(560px,42vw); object-fit:cover; object-position:50% 14%; transition:transform .8s var(--k-land); }
 .proofB-play { position:absolute; left:24px; bottom:24px; display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 20px; border-radius:8px; background:#fff; color:#17171A; font-size:16px; font-weight:600; transition:background .2s var(--k-swap),color .2s var(--k-swap); } .proofB-play .wt-play { width:14px; height:16px; }
 @media (hover:hover) and (pointer:fine) { .proofB-row button:hover img { transform:scale(1.02); } .proofB-row button:hover .proofB-play { background:var(--k-red); color:#fff; } }
 .proofB-row button:focus-visible { outline-offset:-6px; outline-color:#fff; border-radius:0; }
 .proofB-say { padding:24px 32px 0 24px; } .proofB-who { font-size:16px; line-height:24px; color:var(--k-grey); } .proofB-who b { color:var(--k-ink); font-weight:600; margin-right:8px; }
 .proofB-say blockquote,.proofB-about { margin-top:8px; font-size:20px; line-height:28px; letter-spacing:-.012em; font-weight:500; text-wrap:pretty; }
-.proofB-sum { margin-top:56px; padding-top:28px; border-top:1px solid var(--k-hair); font-size:clamp(22px,2vw,28px); line-height:1.3; letter-spacing:-.02em; font-weight:500; text-wrap:balance; }
+.proofB-wrote { list-style:none; margin:56px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; column-gap:24px; border-top:1px solid var(--k-hair); } .proofB-wrote li { padding:28px 48px 0 0; } .proofB-wrote blockquote { font-size:clamp(24px,2.2vw,32px); line-height:1.2; letter-spacing:-.025em; font-weight:500; text-wrap:balance; } .proofB-wrote .proofB-who { margin-top:14px; }
+.proofB-sum { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px; align-items:end; margin-top:48px; padding-top:28px; border-top:1px solid var(--k-hair); } .proofB-sum p:first-child { font-size:20px; line-height:28px; letter-spacing:-.012em; font-weight:500; max-width:27em; text-wrap:pretty; } .proofB-sum p + p { font-size:16px; line-height:24px; color:var(--k-grey); max-width:22em; text-wrap:pretty; }
 @media (min-width:1304px) { .proofB-row li:first-child .proofB-say { padding-left:calc((100vw - 1240px)/2); } }
 @media (max-width:760px) {
-  .proofB { padding-block:72px; } .proofB-row { display:flex; gap:12px; margin-top:28px; padding-inline:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:20px; scrollbar-width:none; } .proofB-row::-webkit-scrollbar { display:none; }
-  .proofB-row li { flex:none; width:78%; scroll-snap-align:start; } .proofB-row img { height:92vw; max-height:400px; } .proofB-play { left:16px; bottom:16px; } .proofB-say { padding:16px 0 0; } .proofB-say blockquote,.proofB-about { font-size:18px; line-height:25px; }
-  .proofB-sum { margin-top:32px; padding-top:20px; font-size:21px; line-height:28px; }
+  .proofB { padding-block:52px; } .proofB-row { display:flex; gap:12px; margin-top:22px; padding-inline:20px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:20px; scrollbar-width:none; } .proofB-row::-webkit-scrollbar { display:none; }
+  .proofB-row li { flex:none; width:78%; scroll-snap-align:start; } .proofB-row img { height:64vw; max-height:300px; object-position:50% 8%; } .proofB-play { position:static; display:flex; width:100%; min-height:46px; padding:0 16px; border-radius:0; background:#17171A; color:#fff; } .proofB-say { padding:14px 0 0; } .proofB-say blockquote,.proofB-about { font-size:18px; line-height:25px; }
+  .proofB-wrote { grid-template-columns:1fr; margin-top:18px; } .proofB-wrote li { padding:18px 0 0; } .proofB-wrote blockquote { font-size:21px; line-height:26px; } .proofB-wrote .proofB-who { margin-top:4px; }
+  .proofB-sum { grid-template-columns:1fr; row-gap:6px; margin-top:18px; padding-top:16px; } .proofB-sum p:first-child { font-size:18px; line-height:25px; }
 }

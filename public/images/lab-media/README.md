@@ -37,6 +37,7 @@ Left out on purpose: `upwork-real` and `dish-hubs` (still in review), `eighteen-
 |---|---|---|
 | `martijn-video.webp` 1568x980 | A frame of his video on our YouTube channel (`ze3G9OwQcUg`), the 960x540 copy in `night-2026-12-23/rooms/01b-site-pages/`, cropped, enlarged and lightly graded | Soft at full size. YouTube's own larger pictures are the lettered cover or show Taha. A frame from the original recording would fix it |
 | `martijn.webp`, `alberto.webp` 960x1200, 840x1050, grey | The portraits in our own public pitch deck (`tmp/org-cleanup/public-scan/pitch-deck/assets/proof/`), 800 and 397 px. The site already shows both men, smaller. Martijn's purple background is now grey | Alberto's is enlarged about two times |
-| `ahmad.webp` grey, `ahmad-video.webp` colour | YouTube's public still of his video (`zYmFS6kOFsY`) | The second one is not used yet |
+| `ahmad.webp` 840x1050, grey | The smiling picture on the cover of his video (`zYmFS6kOFsY`), the same photo Sophiya's section uses small (265 px). Cut out by hand onto plain grey, 30 Dec 2026 | Enlarged about two times; the hair edge is drawn, not photographed |
+| `ahmad-video.webp` colour | YouTube's public still of the same video | Not used yet |
 | `taha-close.webp` 1280x1708 | `images/taha-anwar-desk-640.webp`, already on the site, enlarged two times | A new photo at full size would be better |
 | `taha-desk.webp` 1344x1792 | `images/taha-anwar.png`, the wider original, colours calmed | Not used yet |
