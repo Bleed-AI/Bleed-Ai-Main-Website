@@ -7,9 +7,10 @@ const args = process.argv.slice(2), ci = args.indexOf("--check"), dir = ci > -1 
 const src = fs.readFileSync(path.join(__dirname, "../src/components/lab/map.tsx"), "utf8"), all = [...src.matchAll(/^\s*"([a-z]+\/[A-Za-z0-9]+)":/gm)].map((m) => m[1]);
 const list = args.length ? args : all, out = path.join(__dirname, "../public/images/lab"), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
-  const b = await pp.launch({ headless: "new", args: ["--no-sandbox"] }); if (dir) fs.mkdirSync(dir, { recursive: true });
+  if (dir) fs.mkdirSync(dir, { recursive: true });
   const queue = [...list]; let bad = 0;
-  await Promise.all(Array.from({ length: 4 }, async () => {
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    const b = await pp.launch({ headless: "new", args: ["--no-sandbox"], protocolTimeout: 40000 }); // a browser of its own: tabs in one browser starve each other
     for (let id; (id = queue.shift()); ) for (const w of dir ? [1440, 390] : [1440]) {
       const p = await b.newPage(), errs = []; p.on("pageerror", (e) => errs.push(e.message.slice(0, 160))); p.on("console", (m) => m.type() === "error" && !/404|favicon|net::/.test(m.text()) && errs.push(m.text().slice(0, 160)));
       try {
@@ -20,6 +21,6 @@ const list = args.length ? args : all, out = path.join(__dirname, "../public/ima
         if (dir) await p.screenshot({ path: path.join(dir, `${id.replace("/", "-")}-${w}.jpg`), type: "jpeg", quality: 72, fullPage: true });
         const ok = !errs.length && m.over <= 0; if (!ok) bad++; console.log(ok ? "ok  " : "BAD ", id, w, "height", m.h, m.over > 0 ? "SIDEWAYS " + m.over : "", errs.slice(0, 2).join(" | "));
       } catch (e) { bad++; console.log("BAD ", id, w, e.message.slice(0, 140)); } await p.close();
-    } }));
-  await b.close(); console.log(bad ? bad + " problems" : "all fine"); process.exit(bad ? 1 : 0);
+    } await b.close(); }));
+  console.log(bad ? bad + " problems" : "all fine"); process.exit(bad ? 1 : 0);
 })();
