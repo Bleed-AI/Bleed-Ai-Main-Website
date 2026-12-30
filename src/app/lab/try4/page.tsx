@@ -6,6 +6,7 @@ const M: Record<string, ComponentType> = {
   "how.A": dynamic(() => import("@/components/lab/how/A")), "how.B": dynamic(() => import("@/components/lab/how/B")), "how.C": dynamic(() => import("@/components/lab/how/C")), "how.D": dynamic(() => import("@/components/lab/how/D")),
   "why.A": dynamic(() => import("@/components/lab/why/A")), "why.B": dynamic(() => import("@/components/lab/why/B")), "why.C": dynamic(() => import("@/components/lab/why/C")), "why.D": dynamic(() => import("@/components/lab/why/D")),
   "missing.A": dynamic(() => import("@/components/lab/missing/A")), "missing.B": dynamic(() => import("@/components/lab/missing/B")), "missing.C": dynamic(() => import("@/components/lab/missing/C")),
+  "logo.A": dynamic(() => import("@/components/lab/logo/A")), "logo.B": dynamic(() => import("@/components/lab/logo/B")), "logo.C": dynamic(() => import("@/components/lab/logo/C")),
 };
 export default function Try() {
   const [v, setV] = useState<string[]>([]);

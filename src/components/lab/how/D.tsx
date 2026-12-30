@@ -17,7 +17,7 @@ export default function HowD() {
     <Scene label="How it starts, in four emails" className="howD" at={0.3}>
       <div className="k-in howD-in">
         <div className="howD-l">
-          <h2 className="k-h2">You&apos;re four emails from knowing.</h2>
+          <h2 className="k-h2">You’re four emails from knowing.</h2>
           <p className="k-p">No call, no card, no deck. You ask for one thing, you get it finished, and only then does anybody talk about money.</p>
           <a className="k-btn" href={freeBuildHref()} data-penn-cta="">{FREE_BUILD.label}</a>
           <p className="k-cap">You fill in your website and what you want. That&apos;s email one.</p>

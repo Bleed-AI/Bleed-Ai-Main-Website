@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Scene, css } from "../kit/kit";
 import { freeBuildHref } from "@/lib/free-build";
 import { PRICING_LINK } from "@/lib/offer";
-import { FINE } from "./plans";
+import { BRINGS } from "./plans";
 import "./C.css";
 
 /** One month of Launch on one page. The amounts are Launch for "book meetings" (PRICING-ROUND-2.md); the company and its posts are made up. */
@@ -24,7 +24,7 @@ export default function HowC() {
       <div className="k-in">
         <div className="howC-head"><h2 className="k-h2">This is a month for $2,500. <span className="k-soft">You hired nobody.</span></h2></div>
         <div className="howC-page">
-          <a className="howC-free" href={freeBuildHref()} data-penn-cta=""><b>Before day one: your first build, free.</b><span>Like it, and the month starts. Don&apos;t, and it&apos;s still yours.</span></a>
+          <a className="howC-free" href={freeBuildHref()} data-penn-cta=""><b>Before day one: your first piece of work, free.</b><span>Like it, and the month starts. Don&apos;t, and it&apos;s still yours.</span></a>
           <div className="k-sheet k-lay howC-sheet">
             <div className="howC-bar"><p><b>Launch</b><i>Best place to start</i></p><p className="howC-every">Every working day: up to 750 emails, up to 30 LinkedIn requests, and Penn, our AI, on the email replies.</p></div>
             <div className="howC-tabs" role="group" aria-label="Week">{WEEKS.map((_, w) => <button key={w} type="button" aria-pressed={w === week} onClick={() => setWeek(w)}>Week {w + 1}</button>)}</div>
@@ -40,7 +40,7 @@ export default function HowC() {
           </div>
         </div>
         <div className="howC-foot">
-          <p className="k-cap">Example: a month for a made-up shift planning company that wants meetings, once its inboxes are warm (about two weeks). Posts run up to 5 a week, articles up to 1. {FINE}</p>
+          <p className="k-cap">Example, for a made-up company, once its new inboxes are warm. New sending domains cost {BRINGS.once}, once.</p>
           <div><a className="k-btn" href={freeBuildHref()} data-penn-cta="">Get your first build free</a><a className="k-link" href={PRICING_LINK.href}>See Growth and Full team</a></div>
         </div>
       </div>
