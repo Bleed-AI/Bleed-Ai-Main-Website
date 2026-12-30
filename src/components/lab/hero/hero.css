@@ -1,0 +1,12 @@
+/* First screens A to E: what they share. The section fills the window under the menu (58px) and never more, so the button is always on screen.
+   --u: headline size, held by width AND height, so 1366x768 fits too. */
+.hx { padding-block:0 !important; overflow:clip; --u:min(6.1vw,9.8svh,88px); }
+.hx .hx-h1 { font-size:var(--u); }
+.hx-lead { font-size:clamp(17px,1.4vw,20px); line-height:1.5; color:var(--k-grey); text-wrap:balance; }
+.hx-rate { font-size:14px; line-height:20px; color:var(--k-grey); } .hx-rate a { color:inherit; white-space:nowrap; } .hx-rate a + a { margin-left:16px; } .hx-rate b { font-weight:600; color:var(--k-ink); } .k-ink .hx-rate b, .k-redroom .hx-rate b { color:#fff; }
+.hx-cap { font-size:16px; line-height:24px; text-wrap:pretty; }
+@media (min-width:761px) { .hx { height:calc(100svh - 58px); min-height:600px; max-height:980px; } }
+@media (hover:hover) { .hx-rate a:hover { text-decoration:underline; text-underline-offset:4px; } }
+@media (max-width:760px) { .hx-lead { font-size:17px; line-height:25px; } .hx-rate a + a { margin-left:12px; } .hx-lead, .hx-h1 { text-wrap:pretty; } }
+/* phone: globals.css gives every .bai main 56px on top although the menu already keeps its own place; the first screen takes it back */
+@media (max-width:760px) { .hx { margin-top:-56px; } .hx .k-btn { min-height:56px !important; } }
