@@ -43,7 +43,7 @@ export default function Films() {
         </div>
         <div className="sh-films-w">
           <h2 className="pp-h2 sh-big2">Nobody forwards a brochure.</h2>
-          <p className="pp-sub">So we make films about the world your buyers live in. You approve a script, we draw it, move it and post it. These three are ours.</p>
+          <p className="pp-sub">So we make short animated films about your buyers&apos; world. You approve the script. These three are ours.</p>
           <ul>
             {F.map((x, k) => (
               <li key={x.id}><button type="button" aria-pressed={k === i} onClick={() => { setI(k); setFull(false); }}>
@@ -56,7 +56,6 @@ export default function Films() {
           <p><a className="pp-link" href="/linkedin-authority/">See what else we make for a founder</a></p>
         </div>
       </div>
-      <TornEdge tone="red" side="bottom" seed={64} />
     </section>
   );
 }

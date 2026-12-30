@@ -5,12 +5,12 @@ import { TextLink } from "@/components/paper/Pieces";
 
 /** What the starting plan holds, per thing you want first. Source: sprint-2027-01/PRICING-MODEL.md, "Ready plans", Steady. Change both together. */
 const PLANS = [
-  { id: "out", want: "Booked meetings", items: ["Up to 15,000 emails a month", "Up to 600 LinkedIn requests a month", "2 LinkedIn posts a week"], foot: "Sending domains are a one-time cost, about $13 each, and they stay yours." },
-  { id: "aut", want: "A known name", items: ["Unlimited posts, up to 5 a week", "4 animated films a month", "LinkedIn outreach, up to 600 requests a month", "2 articles a month"] },
-  { id: "ai", want: "Named by AI", items: ["Unlimited articles, up to 1 new one a week", "Your listings and profiles, rewritten", "Up to 20 sites that AI quotes, asked to add you", "2 LinkedIn posts a week"] },
-  { id: "in", want: "Leads from your site", items: ["A landing page", "A calculator, quiz or guide", "Unlimited articles, up to 1 new one a week"] },
+  { id: "out", want: "Booked meetings", head: "One month of booking meetings", items: ["Up to 15,000 emails a month", "Up to 600 LinkedIn requests a month", "2 LinkedIn posts a week"], foot: "Sending domains are the one extra, about $13 each, once, and they stay yours." },
+  { id: "aut", want: "A known name", head: "One month of getting known", items: ["Unlimited posts, up to 5 a week", "4 animated films a month", "LinkedIn outreach, up to 600 requests a month", "2 articles a month"] },
+  { id: "ai", want: "Named by AI", head: "One month of getting named by AI", items: ["Unlimited articles, up to 1 new one a week", "Your listings and profiles, rewritten", "Up to 20 sites that AI quotes, asked to mention you", "2 LinkedIn posts a week"] },
+  { id: "in", want: "Leads from your site", head: "One month of leads from your site", items: ["A landing page", "A calculator, quiz or guide", "Unlimited articles, up to 1 new one a week"] },
 ];
-const ALWAYS = ["Penn, on every email reply", "The four assistants, asked 20 questions", "A call and a one page report", "All outside tools, paid by us"];
+const ALWAYS = ["Penn, our AI, on every email reply", "ChatGPT, Claude, Perplexity and Google, asked 20 questions", "A call and a one page report", "All outside tools, paid by us"];
 
 export default function Price() {
   const [i, setI] = useState(1);
@@ -23,13 +23,13 @@ export default function Price() {
           <div className="sh-wants" role="group" aria-label="What do you want first?">
             {PLANS.map((x, k) => <button key={x.id} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{x.want}</button>)}
           </div>
-          <p className="pp-sub">Plans start at $2,500 a month. Month to month, and you can move the work to something else any time at the same price.</p>
+          <p className="pp-sub">Plans start at $2,500 a month. Month to month. Move the work to something else any time, same price.</p>
           <p className="sh-price-l"><TextLink href="/pricing/">Build your own month</TextLink></p>
         </div>
         <div className="sh-receipt-w" aria-live="polite">
           <div className="sh-slot" aria-hidden="true" />
           <div key={p.id} className="sh-receipt">
-            <p className="sh-rh">One month: {p.want.toLowerCase()}</p>
+            <p className="sh-rh">{p.head}</p>
             <ul>{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
             <p className="sh-rh2">In every plan</p>
             <ul className="is-in">{ALWAYS.map((x) => <li key={x}>{x}</li>)}</ul>

@@ -3,79 +3,73 @@
 import { useRef, useState } from "react";
 import { useScene } from "./kit";
 
-/** Only lines with a row in PROOF-AND-CREDIBILITY.md or research D. Rows listed in pages/home.md section 5. */
+/** Only lines with a row in PROOF-AND-CREDIBILITY.md. Rows listed in pages/home.md section 5. */
+
+/** A client's marketplace listing. OFF until that client says yes (ROUND-2 rule 4). Two readings exist, 72+ and 1: never show steps between them. */
+const SHOW_LISTING = false;
+
 const VIDS = [
-  { id: "ze3G9OwQcUg", img: "/images/outbound/client-martijn.webp", name: "Martijn Versteeg", co: "Group Effort", q: "I think communication and speed is super relevant and those are really good with Bleed." },
+  { id: "ze3G9OwQcUg", img: "/images/outbound/client-martijn.webp", name: "Martijn Versteeg", co: "Group Effort" },
   { id: "8sIZ_i7SsRk", img: "/images/outbound/client-alberto.webp", name: "Alberto Castiel", co: "Minute Call" },
-  { id: "zYmFS6kOFsY", img: "/images/outbound/client-ahmad.webp", name: "Ahmad Jabbir", co: "TEDx speaker and coach" },
+  { id: "zYmFS6kOFsY", img: "/images/outbound/client-ahmad.webp", name: "Ahmad Jabbir", co: "TEDx speaker" },
+];
+const NOTES = [
+  { pre: "Great job on the emails boss. I have a ", hl: "letter of intent coming from a big player!", post: "", name: "John Speights", co: "JAMS Media" },
+  { pre: "Great job, Taha! We can ", hl: "scale easily", post: " with this campaign. You're always great to work with.", name: "Jayanthi Raja", co: "Rebus AI" },
 ];
 
 function Vid({ v }: { v: (typeof VIDS)[number] }) {
   const [on, setOn] = useState(false);
   return (
-    <figure className="sh-vid">
+    <figure className={`sh-vid ${on ? "is-on" : ""}`}>
       <div>
         {on ? <iframe src={`https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`} title={`${v.name} talks about working with us`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /> : (
           <button type="button" onClick={() => setOn(true)} aria-label={`Play the video of ${v.name}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={v.img} alt="" loading="lazy" /><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7l-12 7Z" /></svg></span>
+            <img src={v.img} alt="" loading="lazy" width={260} height={260} /><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7l-12 7Z" /></svg></span>
           </button>
         )}
       </div>
-      <figcaption>{v.q && <q>{v.q}</q>}<b>{v.name}</b>{v.co}</figcaption>
+      <figcaption><b>{v.name}</b>{v.co}</figcaption>
     </figure>
   );
 }
 
-/** One real client, day by day. Sits right after the building, before the example buyer. */
-export function Story() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScene(ref, [300, 600, 600, 700], { threshold: 0.3 });
+/** 952 marks, one for each reply. 529 of them turn red. cols x rows is always 952. */
+function Marks({ cols, rows, className }: { cols: number; rows: number; className: string }) {
+  const cell = (k: number) => `M${Math.floor(k / rows) + 0.14} ${(k % rows) + 0.16}h.7v.66h-.7Z`;
+  const all = Array.from({ length: 952 }, (_, k) => k);
   return (
-    <section id="one-client" className="pp-sec sh-story">
-      <div className="pp-in">
-        <h2 className="pp-h2 sh-big2 rv">What one article did in 13 days</h2>
-        <div ref={ref} className={`sh-days s${step}`}>
-          <h3>A real client, a health software company near Dallas</h3>
-          <ol>
-            <li><b>Day 1</b><p>They were still deciding. We sent one finished article instead of another email.</p></li>
-            <li><b>Day 2</b><p>It was live on their own site, with their edits.</p></li>
-            <li><b>Day 3</b><p>They paid for their first month.</p></li>
-            <li className="is-last"><b>Day 13</b><p>We asked four AI assistants the question it answers. Before, none named them.</p>
-              <div className="sh-tally" role="img" aria-label="Perplexity named them 3 times out of 3, Google AI 2 out of 3, ChatGPT and Claude 0">
-                {[["perplexity.png", 3], ["google.png", 2], ["chatgpt.png", 0], ["claude.png", 0]].map(([s, n]) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <span key={s}><img src={`/images/brand/${s}`} alt="" width={22} height={22} />{[0, 1, 2].map((k) => <i key={k} className={k < Number(n) ? "is-hit" : ""} />)}</span>
-                ))}
-              </div>
-            </li>
-          </ol>
-          <p className="sh-honest">ChatGPT and Claude still don&apos;t, and on their other questions nothing has moved yet. One page moves one question.</p>
-        </div>
-      </div>
-    </section>
+    <svg className={`sh-marks ${className}`} viewBox={`0 0 ${cols} ${rows}`} aria-hidden="true" focusable="false">
+      <path d={all.map(cell).join("")} fill="#CFC8B8" />
+      <path className="is-hit" d={all.slice(0, 529).map(cell).join("")} fill="#C4161C" />
+    </svg>
   );
 }
 
 export default function Proof() {
-  const climb = useRef<HTMLDivElement>(null);
-  const c = useScene(climb, [500, 260, 260, 260, 260], { threshold: 0.6 });
-  const rank = ["72+", "41", "19", "6", "2", "1"][c.step];
+  const ref = useRef<HTMLDivElement>(null);
+  const { step } = useScene(ref, [450, 900], { threshold: 0.4 });
   return (
     <section id="results-section" className="pp-sec sh-proof">
       <div className="pp-in">
-        <h2 className="pp-h2 sh-big2 rv">And now some people who aren&apos;t made up</h2>
-        <div className="sh-nums">
-          <figure className="sh-dash">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/sprint-home/campaign-numbers.webp" width={1086} height={148} alt="From the campaign's own dashboard: 11,436 sequences started, 8.32% reply rate, 952 replies, 55.57% positive, 529 people" loading="lazy" />
-            <figcaption><b>529</b><span>people wrote back interested, from one email campaign for a software trial. The strip is its own dashboard.</span></figcaption>
+        <h2 className="pp-h2 sh-big2">What clients say, and what we counted</h2>
+        <div className="sh-people">
+          <figure className="sh-first">
+            <Vid v={VIDS[0]} />
+            <blockquote>&ldquo;I think communication and speed is super relevant and those are really good with Bleed.&rdquo;</blockquote>
           </figure>
-          <div className="sh-climb" ref={climb}><b className={c.done ? "is-top" : ""}>{rank === "72+" ? "72+" : `#${rank}`}</b><span>A software company&apos;s listing, for one search on a big marketplace. Outside the top 72 to first, a week after we rewrote it.</span></div>
-          <div className="sh-dec"><b>102</b><span>people interested in one December, for a company that sells event tickets.</span></div>
+          {VIDS.slice(1).map((v) => <Vid key={v.id} v={v} />)}
         </div>
-
-        <div className="sh-vids">{VIDS.map((v) => <Vid key={v.id} v={v} />)}</div>
+        <ul className="sh-notes" aria-label="Messages from clients">
+          {NOTES.map((n) => <li key={n.name}><blockquote>&ldquo;{n.pre}<span className="pp-mark">{n.hl}</span>{n.post}&rdquo;</blockquote><p><b>{n.name}</b>{n.co}</p></li>)}
+        </ul>
+        <div ref={ref} className={`sh-count2 s${step}`}>
+          <div><b>529</b><p>of 952 people who wrote back were interested. One email campaign for a software trial, 11,436 people written to.</p></div>
+          <div className="sh-marks-w" role="img" aria-label="952 marks, one for each reply. 529 are red: interested."><Marks cols={56} rows={17} className="is-wide" /><Marks cols={34} rows={28} className="is-tall" /></div>
+        </div>
+        <p className="sh-one">A health software company had picked a plan and stalled. We sent one finished article. It was live on their own blog the next day, and they paid for their first month the day after that. <a className="pp-link" href="/get-recommended-by-ai/">What the AI assistants did with it</a></p>
+        {SHOW_LISTING && <p className="sh-one">A software company&apos;s listing on a big marketplace: outside the top 72 to first for one search, five days after our new wording went up.</p>}
       </div>
     </section>
   );
