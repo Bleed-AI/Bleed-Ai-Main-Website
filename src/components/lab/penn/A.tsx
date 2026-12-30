@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Scene } from "../kit/kit";
 import PennBody from "./PennBody";
+import MailWin from "./Mail";
 import type { Mood } from "./rig";
 import "./sec.css";
 import "./A.css";
@@ -11,7 +12,7 @@ import "./A.css";
  * trade and the details changed. Left: what Penn thought. Right: what went into the thread. His notes follow the ones he really wrote. The page's own
  * scroll carries the weeks. Nothing here says it ended in a sale: it did not, he got an answer. Taha's yes needed before it goes live (PENN-FACTS.md).
  */
-type Step = { day: number; mood: Mood; thought: string; note: string; from: "them" | "penn" | "held"; text: string[]; back?: string };
+type Step = { day: number; mood: Mood; thought: string; note: string; from: "penn" | "held"; text: string[]; back?: string };
 const STEPS: Step[] = [
   { day: 1, mood: "reading", thought: "He's confused. That isn't a no.", note: "So: plain words, no price, one idea.", from: "penn", back: "Not sure I understand. Can you explain?",
     text: ["Hi Oskar, in plain words. A café owner asks ChatGPT what to plan shifts with. It named two others and left you out.", "So I wrote a page for your site that answers that exact question. It's yours to publish."] },
@@ -49,9 +50,8 @@ export default function A() {
               <li key={i} data-on={i === at ? "" : undefined}>
                 <div className="pnA-t"><span className="k-cap">Day {x.day}, what Penn thought</span><p>{x.thought}</p><span className="pnA-n">{x.note}</span></div>
                 <div className="pnA-m">
-                  {x.back && <p className="pnA-them"><span>Oskar</span>{x.back}</p>}
-                  <div className="k-win ps-mail"><header><b>Penn</b><span>to Oskar</span><em>{x.from === "held" ? "Draft, waiting for Taha" : "Sent"}</em></header><div className="ps-body">{x.text.map((t) => <p key={t}>{t}</p>)}</div>
-                    {x.from === "held" && <div className="ps-foot" aria-hidden="true"><u className="is-main">Send</u><u>Adjust</u><u>Don&apos;t send</u></div>}</div>
+                  <MailWin label={`Day ${x.day}, the emails`} lines={[...(x.back ? [{ from: "Oskar", tone: "#1F4E5F", to: "taha", when: `Day ${x.day}`, body: [x.back] }] : []), { to: "oskar", when: x.from === "held" ? "Draft" : `Day ${x.day}`, body: x.text }]}
+                    foot={x.from === "held" && <div className="ps-foot"><u className="is-main">Send</u><u>Adjust</u><u>Don&apos;t send</u><span>Waiting for Taha</span></div>} />
                 </div>
               </li>
             ))}
@@ -61,7 +61,7 @@ export default function A() {
             </li>
           </ol>
         </div>
-        <p className="k-cap pnA-f">A real thread from December 2026. Names, trade and details changed, shortened.</p>
+        <p className="k-cap pnA-f">Penn writes in the name of the person whose campaign it is: Taha&apos;s in ours, yours in yours. A real thread from December 2026, shortened, with names, trade and details changed.</p>
       </div>
     </Scene>
   );

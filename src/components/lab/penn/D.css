@@ -24,3 +24,4 @@
   .pnD-t { grid-template-columns: 1fr; gap: 12px; margin-top: 112px; } .pnD-red { left: -20px; right: -20px; bottom: 46%; } .pnD-penn { width: 172px; top: -113px; margin-left: 0; left: auto; right: 2px; } .pnD-s { padding: 18px 20px 20px; } .pnD-her { padding: 18px 20px 16px; font-size: 23px; } .pnD-win .ps-mail header, .pnD-win .ps-body { padding-inline: 20px; } .pnD-win .ps-body { font-size: 17px; }
   .pnD-b { grid-template-columns: 1fr; margin-top: 40px; }
 }
+.k .pnD-win .pnD-her { padding: 0; background: none; font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -.01em; } .pnD-win .xe-msg:first-child { background: var(--k-paper); } .pnD-win .xe-body { font-size: 17px; line-height: 27px; }

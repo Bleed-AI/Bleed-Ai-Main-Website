@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { css, Scene } from "../kit/kit";
 import PennBody, { type PennHandle } from "./PennBody";
+import MailWin from "./Mail";
 import "./sec.css";
 import "./D.css";
 
@@ -31,13 +32,9 @@ export default function D() {
           <article className="k-win k-lay pnD-s is-job" {...sheet("job", 2)}><span className="k-cap">Job ad, posted 4 days ago</span><p className="is-mid">Night cleaner, <mark>12 positions</mark></p><p>Nine primary schools. Starts in January. Own transport a plus.</p></article>
           <div className="pnD-c">
             <div className="pnD-penn" data-penn-stage=""><PennBody ref={penn} mood="calm" follow={false} /></div>
-            <div className="k-win pnD-win">
-              <p className="pnD-her"><span>Ruth</span>Sure, what comes first?</p>
-              <div className="ps-mail"><header><b>Penn</b><span>to Ruth</span></header>
-                <div className="ps-body"><p>Hi Ruth, I&apos;d start with schools.</p>
-                  <p>Tom told us <F id="tom">you won the county contract.</F> Your site <F id="site">never says the word school,</F> and with <F id="job">twelve new people starting</F> this isn&apos;t a one-off.</p>
-                  <p>So I&apos;m writing the page a head teacher should land on. It&apos;s the next thing you get from me. <F id="note">No call needed.</F></p></div></div>
-            </div>
+            <MailWin className="pnD-win" label="Ruth's reply and Penn's answer" lines={[{ from: "Ruth Adeyemi", tone: "#8A4B2A", to: "taha", when: "7:42 PM", body: [<b key="r" className="pnD-her">Sure, what comes first?</b>] }, { to: "ruth", when: "Next morning", body: ["Hi Ruth, I'd start with schools.",
+                  <span key="a">Tom told us <F id="tom">you won the county contract.</F> Your site <F id="site">never says the word school,</F> and with <F id="job">twelve new people starting</F> this isn&apos;t a one-off.</span>,
+                  <span key="b">So I&apos;m writing the page a head teacher should land on. It&apos;s the next thing you get from me. <F id="note">No call needed.</F></span>] }]} />
           </div>
         </div>
         <div className="pnD-b"><p className="k-h3">In 234 of the 260 messages he wrote for us, he used something he had looked up.</p><p className="k-cap">Our own campaigns, 18 November to 30 December 2026. The emails and papers above are an example.</p></div>

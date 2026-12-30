@@ -28,30 +28,30 @@ async function fetchLive(text: string, past: Msg[]): Promise<{ answer: string; a
 
 export default function Chat({ first, onMood, onTalk, onClose, onHide }: { first?: string | null; onMood: (m: Mood) => void; onTalk: (on: boolean) => void; onClose: () => void; onHide: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([{ who: "penn", text: HELLO, next: FIRST, n: 0 }]), [busy, setBusy] = useState(false), [typing, setTyping] = useState(""), [text, setText] = useState("");
-  const list = useRef<HTMLDivElement>(null), field = useRef<HTMLTextAreaElement>(null), all = useRef(msgs), n = useRef(1), typed = useRef(0), gone = useRef(false), at = useRef(false); all.current = msgs;
+  const list = useRef<HTMLDivElement>(null), field = useRef<HTMLTextAreaElement>(null), all = useRef(msgs), n = useRef(1), typed = useRef(0), run = useRef(0), at = useRef(false); all.current = msgs;
   const still = typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const say = useCallback(async (m: Omit<Msg, "n" | "who">, mood: Mood) => {
-    onMood(mood); onTalk(true); const w = m.text.split(" ");
-    if (!still) for (let i = 1; i < w.length; i++) { if (gone.current) return; setTyping(w.slice(0, i).join(" ")); await wait(/[.?!,]$/.test(w[i - 1]) ? 95 : 32); }
-    setTyping(""); setMsgs((x) => [...x, { ...m, who: "penn", n: n.current++ }]); onTalk(false); setBusy(false);
+    const mine = run.current; onMood(mood); onTalk(true); const w = m.text.split(" "); // a closed panel, or React mounting twice, ends the old answer
+    if (!still) for (let i = 1; i < w.length; i++) { if (run.current !== mine) return; setTyping(w.slice(0, i).join(" ")); await wait(/[.?!,]$/.test(w[i - 1]) ? 95 : 32); }
+    if (run.current !== mine) return; setTyping(""); setMsgs((x) => [...x, { ...m, who: "penn", n: n.current++ }]); onTalk(false); setBusy(false);
   }, [onMood, onTalk, still]);
 
   const ask = useCallback(async (raw: string, id?: string) => {
-    const q = raw.replace(/\s+/g, " ").trim().slice(0, 400); if (q.length < 2 || at.current) return; at.current = true; setBusy(true); setText("");
+    const q = raw.replace(/\s+/g, " ").trim().slice(0, 400); if (q.length < 2 || at.current) return; const mine = run.current, over = () => run.current !== mine; at.current = true; setBusy(true); setText("");
     const past = all.current; setMsgs((x) => [...x, { who: "you", text: q, n: n.current++ }]); onMood("thinking");
     try {
       const w = id ? { answer: byId(id), score: 100 } : bestWritten(q);
-      if (w.score >= 100 && w.answer) { await wait(still ? 0 : 750); await say({ text: w.answer.a, act: w.answer.act as Act, next: w.answer.next }, w.answer.mood as Mood); return; }
+      if (w.score >= 100 && w.answer) { await wait(still ? 0 : 750); if (over()) return; await say({ text: w.answer.a, act: w.answer.act as Act, next: w.answer.next }, w.answer.mood as Mood); return; }
       if (++typed.current > 25) { await wait(500); await say({ text: ENOUGH, act: "call" }, "proud"); return; }
-      const [l] = await Promise.all([fetchLive(q, past), wait(still ? 0 : 900)]); const near = w.answer;
+      const [l] = await Promise.all([fetchLive(q, past), wait(still ? 0 : 900)]); if (over()) return; const near = w.answer;
       if (l) await say({ text: l.answer, act: l.act, next: (near && w.score >= 2 ? near.next : FIRST).slice(0, 2) }, l.mood);
       else if (near && w.score >= 2) await say({ text: near.a, act: near.act as Act, next: near.next }, near.mood as Mood);
       else await say({ text: PERSON, act: "call", next: ["price", "free", "different"] }, "concerned");
-    } finally { at.current = false; }
+    } finally { if (!over()) at.current = false; }
   }, [onMood, say, still]);
 
-  useEffect(() => { gone.current = false; onMood("waving"); const fine = matchMedia("(hover: hover) and (pointer: fine)").matches; if (fine) field.current?.focus({ preventScroll: true }); return () => { gone.current = true; at.current = false; onTalk(false); }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onMood("waving"); const fine = matchMedia("(hover: hover) and (pointer: fine)").matches; if (fine) field.current?.focus({ preventScroll: true }); return () => { run.current++; at.current = false; setMsgs((x) => x.slice(0, 1)); setTyping(""); onTalk(false); }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (first) { const a = byId(first); void ask(a ? a.q : first, a ? first : undefined); } }, [first, ask]);
   useEffect(() => { const e = list.current; if (!e) return; const q = [...e.querySelectorAll<HTMLElement>(".pmsg.is-you")].pop(); // keep the question in view above a long answer
     e.scrollTo({ top: Math.min(e.scrollHeight - e.clientHeight, q ? q.offsetTop - e.offsetTop - 14 : 0), behavior: still ? "auto" : "smooth" }); }, [msgs, typing, busy, still]);

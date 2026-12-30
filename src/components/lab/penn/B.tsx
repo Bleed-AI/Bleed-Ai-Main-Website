@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Scene } from "../kit/kit";
 import PennBody from "./PennBody";
+import MailWin from "./Mail";
 import type { Mood } from "./rig";
 import "./sec.css";
 import "./B.css";
@@ -35,11 +36,11 @@ export default function B() {
           <div className="k-red k-slide pnB-red" aria-hidden="true" />
           <div className="pnB-stack">
             <div className="pnB-penn" data-penn-stage=""><PennBody mood={h.mood} /></div>
-            {[1].map((d) => <div key={d} className={`k-win pnB-back b${d}`} aria-hidden="true"><div className="ps-mail"><header><b>Penn</b><span>to {HELD[(i + d) % n].to}</span></header></div></div>)}
-            <button type="button" className="k-win pnB-front k-lay" onClick={next} aria-label="Show the next one he kept back">
-              <span key={i} className="ps-mail k-swap pnB-mail"><header><b>Penn</b><span>to {h.to}</span><em>Not sent</em></header><span className="ps-body"><b className="pnB-s">{h.subject}</b><span>{h.draft}</span></span></span>
-              <span className="ps-foot"><u className="pnB-off">Send</u><span>{i + 1} of {n}</span><span className="pnB-nx">Next one<svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h21M16 1l6 6-6 6" /></svg></span></span>
-            </button>
+            {[1].map((d) => <div key={d} className={`k-win pnB-back b${d}`} aria-hidden="true"></div>)}
+            <div className="pnB-front k-lay" onClick={next}>
+              <MailWin key={i} className="pnB-win" label={`A draft to ${h.to} that was not sent`} lines={[{ to: h.to.toLowerCase(), when: "Not sent", body: [<b key="s" className="pnB-s">{h.subject}</b>, h.draft] }]}
+                foot={<div className="ps-foot"><u className="pnB-off">Send</u><span>{i + 1} of {n}</span><button type="button" className="pnB-nx">Next one<svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h21M16 1l6 6-6 6" /></svg></button></div>} />
+            </div>
           </div>
           <div className="pnB-why">
             <p key={i} className="k-swap" role="status">{h.why}</p>
