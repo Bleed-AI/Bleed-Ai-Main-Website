@@ -46,10 +46,10 @@ export default function B() {
           </div>
           <div className="pnB-why">
             <p key={i} className="k-swap" role="status">{h.why}</p>
+            <small className="k-cap">Real reasons, in shorter words. The people and the drafts are changed.</small>
           </div>
         </div>
       </div>
-      <p className="k-in k-cap pnB-ex">Real reasons, in shorter words. The people and the drafts are changed.</p>
     </Scene>
   );
 }

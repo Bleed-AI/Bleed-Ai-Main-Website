@@ -23,7 +23,7 @@ const PennBody = forwardRef<PennHandle, { mood?: Mood; follow?: boolean; talking
       if (dead) return; try { rig.current = new R(c, { still: calm }); } catch { return; } // no WebGL: the still picture stays
       const r = rig.current; r.size(c.clientWidth, c.clientHeight); r.set(moodRef.current); r.talk(talkRef.current); if (calm) r.settle(); else r.tick(0.016); setOn(true); ready.current?.(); go();
     }).catch(() => {}); const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }; if (eager || !w.requestIdleCallback) run(); else w.requestIdleCallback(run, { timeout: 2500 }); };
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { begin(); go(); } }, { rootMargin: "80px" }); io.observe(el);
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { begin(); go(); } }, { rootMargin: "80px" }); io.observe(el); if (eager) begin(); // drawn before he is shown
     const ro = new ResizeObserver(() => rig.current?.size(c.clientWidth, c.clientHeight)); ro.observe(el);
     const move = (e: PointerEvent) => { if (!rig.current || calm || e.pointerType === "touch") return; const b = el.getBoundingClientRect(), dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height * 0.45); rig.current.lookAt({ x: Math.max(-1, Math.min(1, dx / 420)), y: Math.max(-1, Math.min(1, -dy / 340)) }); };
     const gone = () => rig.current?.lookAt(null), vis = () => go();
