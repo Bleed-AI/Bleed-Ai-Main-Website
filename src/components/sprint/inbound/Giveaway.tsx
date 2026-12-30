@@ -14,7 +14,7 @@ export default function Giveaway() {
   useEffect(() => {
     if (!seen || calm()) return;
     setStep(0);
-    const a = setTimeout(() => setStep((s) => Math.max(s, 1)), 1500), b = setTimeout(() => setStep(2), 2700);
+    const a = setTimeout(() => setStep((s) => Math.max(s, 1)), 6000), b = setTimeout(() => setStep(2), 7200);
     return () => { clearTimeout(a); clearTimeout(b); };
   }, [seen]);
   const me = l.name || "You";
@@ -35,7 +35,7 @@ export default function Giveaway() {
         <div className="ib-li">
           <div className="ib-li-h">
             <span className="ib-li-a" aria-hidden="true">S</span>
-            <span><b>Sam, founder of Northline</b><small>Gets invoices paid in 30 days</small></span>
+            <span><b>Sam, founder of Northline</b><small>Example post, made-up founder</small></span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/brand/linkedin.png" alt="LinkedIn" width={26} height={26} />
           </div>
@@ -46,7 +46,7 @@ export default function Giveaway() {
           <div className="ib-li-pic" aria-hidden="true"><span>Paid after 52 days</span><b>$342,000</b><span>still out there</span></div>
           <div className="ib-li-c">
             {step === 0
-              ? <button type="button" onClick={() => setStep(1)}>Comment PAID</button>
+              ? <button type="button" onClick={() => { setStep(1); setTimeout(() => setStep(2), 700); }}>Comment PAID</button>
               : <><span className="ib-li-a is-me" aria-hidden="true">{me[0].toUpperCase()}</span><span><b>{me}</b>PAID</span></>}
           </div>
         </div>

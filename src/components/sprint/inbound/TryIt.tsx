@@ -6,7 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Section, SectionHead } from "@/components/paper";
-import { DOORS, TARGET, firstReply, money, parseMoney, short, useLead, type Bit } from "./lead";
+import { DOORS, TARGET, firstReply, madeUpEmail, money, parseMoney, short, useLead, type Bit } from "./lead";
 import { SlipEdge, calm, useSeen } from "./ui";
 
 const len = (b: Bit) => (typeof b === "string" ? b.length : b.mark.length);
@@ -45,12 +45,17 @@ export default function TryIt() {
   const inbox = useRef<HTMLDivElement>(null);
   const { ref, seen } = useSeen<HTMLDivElement>(0.3);
   const [landed, setLanded] = useState(false);
+  const back = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(back.current), []);
+  const email = madeUpEmail(l.name, l.company);
   const pctNow = !l.sales ? 0 : Math.min(100, (l.days / 120) * 100);
   const pctGoal = (TARGET / 120) * 100;
 
   const send = () => {
     l.send();
     setLanded(true);
+    clearTimeout(back.current);
+    back.current = setTimeout(() => setLanded(false), 5000);
     if (window.innerWidth < 960) inbox.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
   };
   const who = [l.name, l.company].filter(Boolean).join(", ") || "Somebody who left no name";
@@ -81,7 +86,7 @@ export default function TryIt() {
                 <span className="ib-f-row">What you invoice in a year</span>
                 <span className="ib-dollar"><i aria-hidden="true">$</i>
                   <input
-                    inputMode="decimal" autoComplete="off" spellCheck={false} maxLength={14} name="ib-a" value={l.salesText}
+                    inputMode="decimal" onFocus={(e) => e.target.select()} autoComplete="off" spellCheck={false} maxLength={14} name="ib-a" value={l.salesText}
                     onChange={(e) => l.set({ salesText: e.target.value })}
                     onBlur={(e) => { const n = parseMoney(e.target.value); if (n) l.set({ salesText: Math.round(n).toLocaleString("en-US") }); }}
                     onKeyDown={(e) => e.key === "Enter" && send()}
@@ -94,20 +99,21 @@ export default function TryIt() {
               </label>
               </div>
               <div className="ib-out" aria-live="polite">
-                <div><b>{l.sales ? money(l.held) : "$0"}</b><span>is out there right now</span></div>
+                <div><b>{l.sales ? money(l.held) : "$0"}</b><span>{l.sales ? "is out there right now" : "Type a yearly amount, like 2.4m"}</span></div>
                 <div><b>{l.sales ? money(l.back) : "$0"}</b><span>comes back if you&apos;re paid in {TARGET} days</span></div>
                 <div className="ib-bars" aria-hidden="true">
                   <i style={{ width: `${pctNow}%` }} /><i className="is-goal" style={{ width: `${Math.min(pctGoal, pctNow)}%` }} />
                 </div>
               </div>
               <div className="ib-two">
-                <label className="ib-f"><span>First name</span><input autoComplete="off" maxLength={40} name="ib-b" defaultValue={l.name} onChange={(e) => l.set({ name: e.target.value })} onKeyDown={(e) => e.key === "Enter" && send()} /></label>
-                <label className="ib-f"><span>Company</span><input autoComplete="off" maxLength={40} name="ib-c" defaultValue={l.company} onChange={(e) => l.set({ company: e.target.value })} onKeyDown={(e) => e.key === "Enter" && send()} /></label>
+                <label className="ib-f"><span>First name</span><input autoComplete="off" maxLength={40} onFocus={(e) => e.target.select()} name="ib-b" defaultValue={l.name} onChange={(e) => l.set({ name: e.target.value })} onKeyDown={(e) => e.key === "Enter" && send()} /></label>
+                <label className="ib-f"><span>Company</span><input autoComplete="off" maxLength={40} onFocus={(e) => e.target.select()} name="ib-c" defaultValue={l.company} onChange={(e) => l.set({ company: e.target.value })} onKeyDown={(e) => e.key === "Enter" && send()} /></label>
               </div>
-              <button type="button" className="ib-go" onClick={send}>{landed ? "Send it again" : "Send me the 30 day plan"}</button>
+              <label className="ib-f"><span>Work email, made up for you</span><input className="is-made" readOnly tabIndex={-1} value={email} /></label>
+              <button type="button" className="ib-go" onClick={send}>{landed ? "Sent. Look at the inbox" : l.sends ? "Send it again" : "Send me the 30 day plan"}</button>
               <p className="ib-safe">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10v8H5zM7 9V6.4a3 3 0 0 1 6 0V9" /></svg>
-                Make a name up if you like. Nothing you type leaves your browser.
+                Any name will do. Nothing you type leaves your browser.
               </p>
             </div>
           </div>
@@ -125,6 +131,7 @@ export default function TryIt() {
               <div className="ib-row is-new">
                 <b>{who}</b><span>{subject}</span><time>now</time>
               </div>
+              <p className="ib-from-mail">{email}</p>
               <dl className="ib-facts">
                 <div><dt>They typed</dt><dd>{l.sales ? `${short(l.sales)} a year` : "sales left blank"}, paid after {l.days} days</dd></div>
                 <div><dt>Works out to</dt><dd>{l.sales ? <><b>{money(l.held)}</b> out, {l.back ? <><b>{money(l.back)}</b> to win back</> : "nothing to win back"}</> : "can't say yet"}</dd></div>
@@ -136,7 +143,7 @@ export default function TryIt() {
               <div className={`ib-reply is-${reply.verdict}`}>
                 <div className="ib-reply-h"><b>First reply, written for you</b><em>{reply.label}</em></div>
                 <Reply bits={reply.bits} run={l.sends} />
-                <div className="ib-reply-b" aria-hidden="true"><span>Send</span><span>Change it</span></div>
+                <p className="ib-reply-n">You read it, change what you like and press send.</p>
               </div>
             </div>
           </div>

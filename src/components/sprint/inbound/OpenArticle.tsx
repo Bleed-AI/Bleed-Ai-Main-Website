@@ -49,7 +49,7 @@ export default function OpenArticle({ href, meta, children }: { href: string; me
               <b>{x.t}</b><span>{x.b}</span>
             </button>
           ))}
-          <p className="ib-art-p">We sent a health software company one finished article. It was live on their own blog the next day, and they paid for their first month the day after.</p>
+          <p className="ib-art-p">We sent a health software company one finished article. It was live on their own blog the next day, and they paid for their first month the day after. They saw the work, then hired us.</p>
         </div>
       </div>
     </Section>

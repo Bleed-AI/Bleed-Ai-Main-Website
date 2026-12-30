@@ -5,15 +5,15 @@ import { ASK } from "./words";
 const P = `$${PLAN_FROM.toLocaleString("en-US")}`;
 
 const MONTHS = [
-  { see: "Your page is live. So is the first article.", you: "One call, then a yes on each piece." },
-  { see: "The calculator is live, and leads arrive with their numbers.", you: "One call, and a yes on what goes out." },
+  { see: "Your page and the first article are live. The calculator is ready for you to test.", you: "One call, then a yes on each piece." },
+  { see: "The calculator is live. Whoever fills it in arrives with their numbers.", you: "One call, and a yes on what goes out." },
   { see: "Early articles start to show up in Google for narrow questions.", you: "Tell us which leads were any good." },
 ];
 const EVERY = [
-  ["One call a month", "What came in, and what we do next."],
+  ["One call a month", "Every lead that came in, which door it used, and what we do next."],
   ["Who AI names in your market", "20 buyer questions, asked to 4 assistants. You see who gets named."],
   ["Email replies answered", "If email is in your plan, Penn, our reply assistant, answers and follows up."],
-  ["Outside tools", "We pay for them."],
+  ["Outside tools", "We pay for them. Only sending domains for email are extra, about $13 each, once."],
 ];
 
 export default function Plan() {
@@ -31,10 +31,10 @@ export default function Plan() {
           <div className="ib-bl is-next is-tall"><b>LinkedIn requests and emails to buyers you pick</b><span>Up to 600 requests and 5,000 emails a month. Or posts, or a second page. You choose, any month.</span></div>
         </div>
         <div className="ib-lane"><div className="ib-bl is-on"><b>Unlimited articles, up to 1 new one a week</b><span>Two rounds of changes on each</span></div></div>
-        <div className="ib-price" role="group" aria-label={`${P} every month`}><b>{P}</b><b>{P}</b><b>{P}</b></div>
+        <p className="ib-price"><b>{P}</b> every month. The price stays, the work moves.</p>
         <div className="ib-see">
           {MONTHS.map((m, i) => (
-            <div key={i} data-m={i + 1}><p className="ib-see-m">{["Month one", "Month two", "Month three"][i]}, {P}</p><dl><dt>What you see{i === 0 ? " by the end of it" : ""}</dt><dd>{m.see}</dd><dt>What we need</dt><dd>{m.you}</dd></dl></div>
+            <div key={i} data-m={i + 1}><p className="ib-see-m">{["Month one", "Month two", "Month three"][i]}</p><dl><dt>What you see{i === 0 ? " by the end of it" : ""}</dt><dd>{m.see}</dd><dt>What we need</dt><dd>{m.you}</dd></dl></div>
           ))}
         </div>
       </div>

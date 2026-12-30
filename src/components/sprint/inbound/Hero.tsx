@@ -6,7 +6,7 @@ import { ASK } from "./words";
 import { Slip } from "./ui";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const BLANK = <span aria-label="left blank" />;
+const BLANK = <span className="sr-only">left blank</span>;
 
 export default function Hero() {
   const [t, setT] = useState(0);

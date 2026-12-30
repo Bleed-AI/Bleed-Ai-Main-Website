@@ -31,7 +31,7 @@ export default function Routes() {
   return (
     <Section id="visitors" tone="paper" seed={14} className="ib-routes">
       <div className="ib-routes-h">
-      <SectionHead title="And if almost nobody visits your site yet?" sub="Then a better page alone won't save you. We go and get the people first. Move it to where you are." />
+      <SectionHead title="And if almost nobody visits your site yet?" sub="Then a better page alone won't save you. We go and get the people too. Move it to where you are." />
       <div className="ib-visits">
         <label htmlFor="ib-visits"><b>{n}</b> visits a month</label>
         <input id="ib-visits" type="range" className="ib-range" min={0} max={100} step={0.5} value={toP(v)} style={{ "--v": `${toP(v)}%` } as React.CSSProperties} onChange={(e) => setV(toV(+e.target.value))} aria-valuetext={`${n} visits a month`} />
@@ -59,15 +59,15 @@ export default function Routes() {
             <span>and the calculator</span>
             <b>gives them a reason to</b>
           </div>
-          <p>If 1 visitor in 100 leaves a name, <b>{n} visits is {names} {names === 1 ? "name" : "names"} a month.</b> Only a sum, so you know what to expect.</p>
+          <p>If 1 visitor in 100 leaves a name, <b>{n} visits is {names} {names === 1 ? "name" : "names"} a month.</b> Only a sum. Yours could be lower.</p>
         </div>
       </div>
       <p className="ib-key"><span className="is-own">What you have</span><span>What we bring</span><em>Thicker means more of the early work goes there. Our rule of thumb.</em></p>
 
       <div className="ib-verdict" aria-live="polite">
-        <h3>{few ? `At ${n} visits, we bring people first.` : many ? `At ${n} visits, we start with the page they already read.` : `At ${n} visits, we do both at once.`}</h3>
+        <h3>{few ? `At ${n} visits, most of the work goes into bringing people.` : many ? `At ${n} visits, we start with the page they already read.` : `At ${n} visits, we do both at once.`}</h3>
         <p>{few
-          ? "The page and the calculator still get built in month one, because people need somewhere to land. Then that work turns into posts, LinkedIn requests and emails that point at them."
+          ? "The page and the calculator are built in month one, because people need somewhere to land. From month two, that work turns into posts, LinkedIn requests and emails that send them there."
           : many
             ? "Your busiest page gets rebuilt first, and the calculator goes on it. After that: the next page, or a quiz for a different buyer. Articles keep new readers coming."
             : "The page gets rebuilt for the people who come already. From month two, posts and articles bring more of the right ones."}</p>

@@ -31,6 +31,12 @@ export function short(n: number): string {
   return n >= 1e9 ? `$${f(n / 1e9)}B` : n >= 1e6 ? `$${f(n / 1e6)}M` : n >= 1e3 ? `$${Math.round(n / 1e3)}K` : `$${Math.round(n)}`;
 }
 
+/** The made-up address of the made-up lead. The reader never types an email on this page. */
+export function madeUpEmail(name: string, company: string): string {
+  const clean = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "").slice(0, 18);
+  return `${clean(name) || "hello"}@${clean(company) || "company"}.example`;
+}
+
 export const TARGET = 30;
 
 type Lead = {
