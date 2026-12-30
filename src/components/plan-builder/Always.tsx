@@ -6,7 +6,7 @@ import Ic from "./icons";
 import { ALWAYS, type Tier } from "./math";
 
 /** The tools we pay for, in one quiet row. Logos are the makers' own. */
-const TOOLS: [string, string][] = [["instantly", "Instantly"], ["zapmail", "Zapmail"], ["prospeo", "Prospeo"], ["blitz-api", "Blitz"], ["trykitt", "TryKit"], ["apify", "Apify"], ["serper", "Serper"], ["aimfox", "Aimfox"], ["openai", "OpenAI"]];
+export const TOOLS: [string, string][] = [["instantly", "Instantly"], ["zapmail", "Zapmail"], ["prospeo", "Prospeo"], ["blitz-api", "Blitz"], ["trykitt", "TryKit"], ["apify", "Apify"], ["serper", "Serper"], ["aimfox", "Aimfox"], ["openai", "OpenAI"]];
 
 /** What every plan holds: six tiles that explain themselves, no bar and no price. */
 export default function Always({ tier, onPoint, onAway, noteKey }: { tier: Tier; onPoint: (p: Pointed, quick?: boolean) => void; onAway: () => void; noteKey: string }) {
@@ -14,7 +14,7 @@ export default function Always({ tier, onPoint, onAway, noteKey }: { tier: Tier;
   return (
     <section id="in-every-plan" className="al" aria-labelledby="al-h">
       <h2 id="al-h">In every plan</h2>
-      <ul className="al-g">{ALWAYS.map((x) => {
+      <ul className="tr al-g">{ALWAYS.map((x) => {
         const note: Note = { key: x.id, title: x.name, lines: [["", x.note]] };
         return (
           <li key={x.id}>
@@ -22,16 +22,16 @@ export default function Always({ tier, onPoint, onAway, noteKey }: { tier: Tier;
               onPointerEnter={(e) => { if (e.pointerType === "mouse") onPoint({ note, el: e.currentTarget }); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") onAway(); }}
               onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) onPoint({ note, el: e.currentTarget }, true); }} onBlur={onAway} onClick={(e) => { if (finger.current) { setLink(x.link); setOpen(note); } else onPoint({ note, el: e.currentTarget }, true); }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {x.id === "replies" ? <img src="/images/paper/penn-flat.webp" alt="" width={44} height={44} loading="lazy" /> : <span className="al-i"><Ic id={x.id} /></span>}
+              {x.id === "replies" ? <img src="/images/paper/penn-flat.webp" alt="" width={30} height={30} loading="lazy" /> : <Ic id={x.id} />}
               <b>{x.id === "call" ? `${tier.calls} ${tier.calls === 1 ? "call" : "calls"} a month` : x.short}</b>
             </button>
             {x.link && <a className="pp-link" href={x.link.href} target="_blank" rel="noopener">{x.link.label}</a>}
           </li>
         );
       })}</ul>
-      <ul className="al-t" aria-label="Tools we pay for">{TOOLS.map(([f, n]) => <li key={f}>
+      <div className="al-t"><p>Tools we pay for</p><ul>{TOOLS.map(([f, n]) => <li key={f}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/images/plan/${f}.png`} alt={n} title={n} width={26} height={26} loading="lazy" /></li>)}</ul>
+        <img src={`/images/plan/${f}.png`} alt={n} title={n} width={26} height={26} loading="lazy" /></li>)}</ul></div>
       {open && <BottomSheet note={open} onClose={() => setOpen(null)}>{link && <a className="pp-link" href={link.href} target="_blank" rel="noopener">{link.label}</a>}</BottomSheet>}
     </section>
   );

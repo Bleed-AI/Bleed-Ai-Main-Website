@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { TOOLS } from "./Always";
 
 /** How we really run outbound email, in four pictures. Every line has a source: see pages/pricing.md, "Proof used". */
 const WARM = [6, 9, 13, 18, 24, 31, 39, 48, 58, 68, 78, 87, 94, 100];
@@ -34,6 +35,10 @@ export default function HowEmail({ onClose }: { onClose: () => void }) {
             <p>In our own test the 58 word email reached the inbox at 90% of Microsoft addresses. The 173 word one reached none.</p>
           </li>
         </ol>
+        <p className="he-n"><b>What it brings, on average.</b> Of about 120,000 people we emailed from April to December 2026, 1.9% wrote back and 0.5% were interested. Without our best campaign: 1.6% and 0.3%.</p>
+        <div className="al-t"><p>The tools behind it</p><ul>{TOOLS.map(([f, n]) => <li key={f}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/images/plan/${f}.png`} alt={n} title={n} width={26} height={26} loading="lazy" /></li>)}</ul></div>
         <p className="he-l"><a className="pp-btn is-plain" href="https://infra.bleedai.com/" target="_blank" rel="noopener">Walk through the whole set-up</a><a className="pp-link" href="https://penn.bleedai.com/" target="_blank" rel="noopener">See how Penn answers replies</a></p>
       </div>
     </dialog>

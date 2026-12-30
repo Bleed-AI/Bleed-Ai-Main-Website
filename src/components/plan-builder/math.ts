@@ -4,11 +4,11 @@ import model from "./model.json";
  *  THE BLOCK MODEL (30 Dec 2026): a goal is one or two blocks, five blocks are the base price, every block above adds the same amount.
  *  Blocks are internal: draw them, never print the word, their number, or a price beside one goal. */
 export type Hover = { what: string; get: string; need: string; when: string };
-export type Level = { pts: number; n: number; name: string; pace: string; tag: string; sub: string; mini: [string, string]; row: string; text: string; once?: boolean; hover: Hover };
+export type Level = { pts: number; n: number; name: string; pace: string; tag: string; sub: string; mini: [string, string]; row: string; text: string; once?: boolean; more?: string; hover: Hover };
 export type Kind = { id: string; name: string; short: string; line: string };
 export type Area = { id: string; name: string; levels: Level[]; kinds?: Kind[] };
 export type Bar = { id: string; name: string; short: string; areas: string[] };
-export type Goal = { id: string; tag: string; name: string; short: string; line: string; plan: Plan; strong: Plan };
+export type Goal = { id: string; bar?: string; tag: string; name: string; short: string; line: string; plan: Plan; strong: Plan };
 export type Tier = { id: "steady" | "strong" | "full"; name: string; blocks: number; calls: number; badge?: string; line: string };
 /** { area: level }. A level is one goal and holds the ones under it. */
 export type Plan = Record<string, number>;
@@ -43,6 +43,9 @@ export const room = (plan: Plan) => Math.max(0, model.basePoints - points(plan))
 export const FULL: Plan = Object.fromEntries(AREAS.map((a) => [a.id, a.levels.length - 1]));
 export const ALL_BLOCKS = points(FULL);
 export const tierOf = (plan: Plan): Tier => [...TIERS].reverse().find((t) => points(plan) >= t.blocks) ?? TIERS[0];
+
+/** The name on the plan: the level it stands on, or "Steady plus" on the way to the next one. */
+export const nameOf = (plan: Plan) => { const t = tierOf(plan); return points(plan) > t.blocks ? `${t.name} plus` : t.name; };
 
 /** The goals of a bar in the order plus adds them. */
 export const orderOf = (bar: Bar): Spot[] => bar.areas.flatMap((id) => areaOf(id).levels.slice(1).map((_, i) => ({ area: id, level: i + 1 })));
@@ -82,19 +85,18 @@ export const onceOf = (plan: Plan) => (total(plan) >= DOMAINS_IN_FROM ? 0 : doma
 /** Kept for the ROI calculator: nothing is paid monthly on top any more. */
 export const tools = (plan: Plan) => ({ monthly: 0, once: onceOf(plan) });
 
-const few = (n: number) => n.toLocaleString("en-US");
-/** What a bigger plan adds to this one, in words: "10,000 more emails", "unlimited posts". */
-export function adds(from: Plan, to: Plan): string[] {
-  const low = (s: string) => (/^(LinkedIn|AI)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+/** How many of the people we write to would be interested, at our own average with and without our best campaign. */
+export const interested = (plan: Plan): [number, number] | null => { const l = clean(plan).email; if (!l) return null; const p = areaOf("email").levels[l].n / 2, [a, b] = model.average.interested; return [Math.floor(p * a), Math.floor(p * b)]; };
+
+/** What a bigger plan adds to this one, one mark each: the icon of the work and a few words. */
+export function adds(from: Plan, to: Plan): { id: string; label: string }[] {
   return AREAS.filter((a) => (to[a.id] || 0) > (from[a.id] || 0)).map((a) => {
-    const now = from[a.id] || 0, l = a.levels[to[a.id]], was = a.levels[now].n;
-    if (a.id === "email") return now ? `${few(l.n - was)} more emails` : `${few(l.n)} emails`;
-    if (a.id === "video") return now ? `${l.n - was} more films` : `${l.n} films`;
-    if (a.id === "posts" || a.id === "articles") return /^Unlimited/.test(l.name) ? `${low(l.name)} (${l.sub})` : low(a.name);
-    if (a.id === "mentions") return now ? "more sites AI quotes" : "sites AI quotes";
-    if (a.id === "listings") return "a listing";
-    if (a.id === "automation") return "an automation";
-    return low(l.name);
+    const now = from[a.id] || 0, l = a.levels[to[a.id]], more = (l.n - a.levels[now].n).toLocaleString("en-US"), plus = now ? "+" : "";
+    const label: Record<string, string> = {
+      email: `${plus}${more} emails`, video: `${plus}${more} animated films`, mentions: `${plus}${more} sites asked`, linkedin: "LinkedIn outreach", listings: "Marketplace listing rewritten",
+      posts: `${l.name}, ${l.sub}`, articles: `${l.name}, ${l.sub}`, pages: "Landing page", tools: "Calculator or quiz", giveaway: "Giveaway posts", automation: "One job automated",
+    };
+    return { id: a.id, label: label[a.id] || l.name };
   });
 }
 

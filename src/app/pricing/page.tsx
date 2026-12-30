@@ -18,13 +18,13 @@ export const metadata: Metadata = buildMeta({
 });
 
 const QUESTIONS: QA[] = [
-  { q: "What does BleedAI cost?", text: `Plans start at ${FROM} a month and go up to ${money(MOST)} with every bar full. Add a goal and the page tells you the new total before you press. If you only want one thing, the plan still starts at ${FROM}, and we put the rest of the month into work that helps it.` },
+  { q: "What does BleedAI cost?", text: `Plans start at ${FROM} a month and go up to ${money(MOST)} with every bar full. Add a goal and the page tells you the new total before you press. If you only want one thing, the plan still starts at ${FROM}, and we put the rest of the month into work that helps it. It costs less than separate agencies because our own AI agents do much of the research and drafting, and the team decides who to go after and what to say. Your first piece of work is free, before any plan.` },
   { q: "What does unlimited mean?", text: "No monthly count, at a steady pace: up to 5 posts a week and up to 1 new article a week. The next batch is always ready. You say yes, it goes live, and we start the next one. You get two rounds of changes on each piece, and our own mistakes never count. Quiet weeks are not saved up." },
   { q: "What happens after a one-time build?", text: "A landing page, a calculator or an automation is built once and it is yours. After that, the same work goes into the next goal you pick, at the same price. If the page was all you wanted, stop after that month." },
-  { q: "We are in health, law or finance. Does this work for us?", text: "Yes, at a slower pace: up to 3 posts a week and 2 articles a month. Your own expert approves every piece, every claim has a source, and we never name a patient or promise an outcome." },
-  { q: "Is anything on top, and who keeps the domains?", text: `All tools are in the price. The one extra is your sending domains, about $${DOMAIN} each, paid once, if your plan has email and is under ${money(DOMAINS_IN_FROM)} a month. From there up they are included. The domains stay yours either way, and so does everything we make.` },
-  { q: "When do I see something?", text: "LinkedIn, posts and articles start in week one. New inboxes warm up for about two weeks, so email starts in week three. Being named by AI takes months, and nobody can honestly promise a date." },
-  { q: "Can I change it, or stop?", text: "Both. Swap one goal for another of the same size at any time and the price stays the same. More or less work starts with your next month. There is no contract: month to month, stop any time." },
+  { q: "We are in health, law or finance. Does this work for us?", text: "Yes, at a slower pace: up to 3 posts a week and 2 articles a month. The time saved on articles goes into listings. Your own expert approves every piece, every claim has a source, and we never name a patient or promise an outcome." },
+  { q: "Is anything on top, and who keeps the domains?", text: `All tools are in the price. The one extra is the sending domains, which we send from so that your main one stays safe. They are about $${DOMAIN} each, paid once, if your plan has email and is under ${money(DOMAINS_IN_FROM)} a month. From there up they are included. The domains stay yours either way, and so does everything we make.` },
+  { q: "What do you need from me, and when do I see something?", text: "About two hours a month, plus 10 minutes for each film: a 30 minute interview for posts, a yes before anything goes out, and a call. Emails go out in the name of someone on your team. LinkedIn, posts and articles start in week one. New inboxes warm up for about two weeks, so email starts in week three. Being named by AI takes months. Nobody can honestly promise a date, or a number of meetings. What we can show is our average: of about 120,000 people we emailed from April to December 2026, 1.9% wrote back and 0.5% were interested. Without our best campaign it is 1.6% and 0.3%." },
+  { q: "Can I change it, or stop?", text: "Both. Take one goal off and put another in at any time. The page shows it when the price changes. More or less work starts with your next month. There is no contract: month to month, stop any time." },
 ];
 
 const offer = {
@@ -42,8 +42,8 @@ export default function PricingPage() {
   return (
     <PaperShell>
       <div className="pp-in" style={{ paddingTop: "clamp(22px, 2.4vw, 32px)" }}>
-        <h1 className="pp-h1" style={{ fontSize: "clamp(31px, 4vw, 48px)" }}>A whole marketing team, for less than one hire.</h1>
-        <p className="pp-sub mt-2 mb-6"><b className="font-semibold text-[#0E0E10]">Plans start at {FROM} a month.</b> Month to month.</p>
+        <h1 className="pp-h1 pr-h1" style={{ fontSize: "clamp(28px, 4vw, 48px)" }}>A whole marketing team, for less than one hire.</h1>
+        <p className="pp-sub mt-2 mb-4 max-sm:text-[16px] sm:mb-6"><b className="font-semibold text-[#0E0E10]">Plans start at {FROM} a month.</b> <span className="whitespace-nowrap">Month to month.</span></p>
         <PlanBuilder />
       </div>
 
@@ -51,8 +51,8 @@ export default function PricingPage() {
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <Quote by="John Speights" role="JAMS Media, 2026">Great job on the emails boss. I have a letter of intent coming from a big player!</Quote>
           <div className="pp-sheet">
-            <p className="pp-h3">What each costs on its own, a month</p>
-            <Compare most={MOST} />
+            <h3 className="pp-h3">What each costs on its own, a month</h3>
+            <Compare strong={priceOf(TIERS[1].blocks)} />
           </div>
         </div>
       </Section>
