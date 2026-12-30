@@ -1,8 +1,10 @@
 "use client";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AiAnswer, EmailThread } from "../exhibits";
+import { useCompany } from "../kit/company";
 import { Scene } from "../kit/kit";
 import Calc from "./Calc";
+import { NamedAnswer, NamedEmail, NamedPost } from "./named";
 import { FilmPost, SUBJECT, THREAD } from "./own";
 import { WAYS, type WayId } from "./ways";
 import "./labels.css";
@@ -22,21 +24,26 @@ const LINK: Record<WayId, string> = { outbound: "How the emailing works", author
 const SHOW: Record<WayId, ReactNode> = { outbound: <EmailThread subject={SUBJECT} messages={THREAD.slice(0, 2)} tools={false} />, authority: <FilmPost />, ai: <AiAnswer short ask={false} />, inbound: <Calc /> };
 const NOTE: Partial<Record<WayId, string>> = { authority: "A real post by Taha, 28 December 2026.", ai: "A real ChatGPT answer, through OpenAI’s API, 20 December 2026.", inbound: "Go on, drag the sliders." };
 
+/** With a typed company name the same places carry it; the calculator stays as it is. */
+const named = (n: string): Partial<Record<WayId, ReactNode>> => ({ outbound: <NamedEmail n={n} />, authority: <NamedPost n={n} />, ai: <NamedAnswer n={n} /> });
+const NAMED_NOTE = "An example, with your name in it.";
+
 export default function WaysProblem() {
+  const name = useCompany(), mine = name ? named(name) : {};
   const [id, show] = useState<WayId>("outbound"), [moved, setMoved] = useState(false), tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const setId = (x: WayId) => { setMoved(true); show(x); };
   const key = (e: KeyboardEvent, i: number) => { const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0; if (!d) return; e.preventDefault(); const n = (i + d + 4) % 4; setId(WAYS[n].id); tabs.current[n]?.focus(); };
   const panel = (w: WayId, where: string) => (
     <div className="waysB-panel" id={`waysB-${where}-${w}`} role="tabpanel" aria-label={PLAIN[w]}>
-      <div className={`waysB-show is-${w} ${moved ? "k-swap" : ""}`} key={w}>{SHOW[w]}</div>
-      {NOTE[w] && <p className="k-cap waysB-note">{NOTE[w]}</p>}
+      <div className={`waysB-show is-${w} ${mine[w] ? "is-named" : ""} ${moved ? "k-swap" : ""}`} key={w}>{mine[w] ?? SHOW[w]}</div>
+      {w === "ai" && name ? null : (mine[w] || NOTE[w]) && <p className="k-cap waysB-note">{mine[w] ? NAMED_NOTE : NOTE[w]}</p>}
     </div>
   );
   return (
     <Scene className="waysB" label="What we do" at={0.2}>
       <div className="waysB-in">
         <div className="waysB-left">
-          <h2 className="k-h2">What’s true for you?</h2>
+          <h2 className="k-h2">What’s true for {name || "you"}?</h2>
           <div className="waysB-tabs" role="tablist" aria-orientation="vertical" aria-label="Pick your problem">
             {WAYS.map((w, i) => {
               const on = w.id === id;

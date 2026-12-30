@@ -24,7 +24,7 @@ export const ROWS: Row[] = [
   { from: "Wade Lindqvist", subject: "Re: pickers for peak", say: "We're set, thanks. Good email though.", when: "9:12 AM", label: "Thanked, stopped" },
 ];
 
-/* ---------------------------------------------------------------- LinkedIn (REAL: posted 24 Dec 2026 on Taha's profile; campaign-master content/posts/2026-12-24-who-ai-names-pt-software/post.md) */
+/* ---------------------------------------------------------------- LinkedIn (REAL: posted 23 Dec 2026, 14:30 UTC, on Taha's profile; campaign-master content/posts/2026-12-24-who-ai-names-pt-software/post.md) */
 export const PT_POST = ["ChatGPT's search pulled up one company's articles while answering buyers.", "Then it named other companies, and never that one.", "I asked ChatGPT, Claude, Perplexity and Google's AI the 4 questions a physical therapy clinic owner asks when picking software. Twice, three days apart. 32 answers."];
 /** The chart in that post. Counts: counts.json next to it. None of these companies paid us and none is a client. */
 export const PT_NAMES: [string, number][] = [["WebPT", 32], ["Prompt Health", 30], ["Jane", 28], ["Physitrack", 17], ["Raintree", 14], ["TheraOffice", 14], ["SimplePractice", 11], ["SPRY", 11]];

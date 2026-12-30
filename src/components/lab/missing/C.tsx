@@ -15,7 +15,7 @@ export default function MissingC() {
   return (
     <Scene label="When you should not hire us" className="misC">
       <div className="k-in misC-in">
-        <figure className="misC-pic"><img className="k-lay" src="/images/taha-anwar.png" alt="Taha Anwar, founder of BleedAI, at the desk" width={896} height={1195} /><figcaption className="k-cap"><b>Taha Anwar, founder.</b> An engineer who taught AI to more than a million students. If it&apos;s a no, you hear it on the first call.</figcaption></figure>
+        <figure className="misC-pic k-lay"><img src="/images/lab/taha-desk.webp" alt="Taha Anwar, founder of BleedAI, at the desk" width={896} height={1195} /><figcaption className="k-cap"><b>Taha Anwar, founder.</b> An engineer who taught AI to more than a million students. If it&apos;s a no, you hear it on the first call.</figcaption></figure>
         <div className="misC-r">
           <h2 className="k-h2">Four reasons not to hire us.</h2>
           <ol>{NOT.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol>

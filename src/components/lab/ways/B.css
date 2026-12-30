@@ -2,7 +2,7 @@
 .k.waysB { padding-block:0; overflow:clip; }
 .waysB-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); min-height:860px; }
 .waysB-left { padding:80px 56px 56px max(32px,calc((100vw - 1240px)/2)); display:flex; flex-direction:column; }
-.waysB-left .k-h2 { font-size:24px; line-height:32px; letter-spacing:-.022em; }
+.waysB-left .k-h2 { font-size:24px; line-height:32px; letter-spacing:-.022em; overflow-wrap:anywhere; }
 .waysB-tabs { margin-top:22px; }
 .waysB-one { border-top:1px solid var(--k-hair); }
 .waysB-one > button { width:100%; text-align:left; padding:20px 0 21px; display:grid; gap:5px; }
@@ -21,5 +21,5 @@
 @media (max-width:900px) {
   .waysB-in { grid-template-columns:1fr; min-height:0; } .waysB-right { display:none; } .waysB-phone { display:block; } .waysB-left { padding:64px 20px 24px; } .waysB-left .k-h2 { font-size:20px !important; line-height:28px !important; }
   .waysB-tabs { margin-top:14px; } .waysB-one > button { padding:16px 0 17px; } .waysB-one > button b { font-size:28px; } .waysB-more { padding-bottom:18px; } .waysB-more p { font-size:17px; line-height:25px; }
-  .waysB-panel { background:var(--k-paper); margin-inline:-20px; padding:20px 12px 18px; } .waysB-show { max-height:380px; } .waysB-show.is-authority { width:auto; max-height:430px; } .waysB-show.is-inbound { max-height:none; } .waysB-note { margin-top:12px; padding-inline:8px; }
+  .waysB-panel { background:var(--k-paper); margin-inline:-20px; padding:20px 12px 18px; } .waysB-show { max-height:none; } .waysB-show.is-authority { width:auto; max-height:470px; } .waysB-show.is-authority.is-named { max-height:none; } .waysB .ways-card { min-height:280px; padding:28px 24px 22px; } .waysB .xe-end, .waysB .xq-do { display:none; } .waysB-note { margin-top:12px; padding-inline:8px; }
 }

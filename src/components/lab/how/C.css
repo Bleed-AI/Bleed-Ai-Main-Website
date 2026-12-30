@@ -6,7 +6,7 @@
 .howC-tabs { display:none; }
 .howC-week { display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--k-hair); }
 .howC-week li { min-height:142px; padding:14px 16px 16px; border-left:1px solid var(--k-hair); } .howC-week li:first-child { border-left:0; padding-left:32px; } .howC-week li:last-child { padding-right:28px; }
-.howC-d { display:block; font-size:14px; line-height:20px; color:#8A8A93; font-variant-numeric:tabular-nums; } .howC-dm { display:none; }
+.howC-d { display:block; font-size:14px; line-height:20px; color:#6C6C75; font-variant-numeric:tabular-nums; } .howC-dm { display:none; }
 .howC-week p { margin-top:8px; font-size:15.5px; line-height:21px; font-weight:500; text-wrap:pretty; } .howC-week small { display:block; font-size:14px; line-height:18px; font-weight:400; color:var(--k-grey); }
 .howC-week p + p { margin:12px -8px 0; padding:9px 8px 10px; background:var(--k-paper); border-radius:2px; } .howC-week .is-page,.howC-week .is-call { background:var(--k-ink) !important; color:#fff; } .howC-week .is-page small,.howC-week .is-call small { color:#B9B9C0; }
 .howC-sum { display:grid; grid-template-columns:1.5fr 1.5fr 1fr 1fr 1fr 1fr; padding:26px 32px 30px; border-top:1px solid var(--k-ink); } .howC-sum b { display:block; font-size:48px; line-height:52px; font-weight:500; letter-spacing:-.045em; font-variant-numeric:tabular-nums; } .howC-sum span { font-size:15px; line-height:22px; color:var(--k-grey); }

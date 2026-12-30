@@ -2,7 +2,7 @@
 .howA-l > .k-p { margin-top:20px; }
 .howA-pick { margin-top:32px; border-top:1px solid var(--k-hair); }
 .howA-pick li { border-bottom:1px solid var(--k-hair); }
-.howA-pick button { display:block; width:100%; padding:14px 0 15px; text-align:left; color:#7A7A83; transition:color .28s var(--k-swap); }
+.howA-pick button { display:block; width:100%; padding:14px 0 15px; text-align:left; color:#6C6C75; transition:color .28s var(--k-swap); }
 .howA-pick b { display:block; font-size:28px; line-height:34px; font-weight:500; letter-spacing:-.025em; text-wrap:balance; }
 .howA-pick button[aria-pressed=true] { color:var(--k-ink); }
 .howA-fold { display:none; font-size:16px; line-height:24px; color:var(--k-grey); padding-top:4px; } .howA-fold[data-on] { display:block; animation:k-swap .28s var(--k-swap); }
@@ -11,7 +11,9 @@
 .howA-red { left:-56px; right:-120px; top:72px; bottom:-8px; --from:120px; }
 /* one height for all five, so pressing never moves the page; every piece is made to end inside it */
 .howA-win { position:relative; height:808px; } .howA-win > div { min-height:100%; display:grid; } .howA-win .xa-page { padding-bottom:0; }
-.howA-cap { position:relative; margin-top:18px; color:#fff; padding-bottom:28px; }
+.howA-l > .k-p { overflow-wrap:anywhere; }
+.howA-cap { position:relative; margin-top:18px; color:#fff; padding-bottom:28px; } .howA-cap > b { display:block; margin-top:4px; font-size:18px; line-height:26px; font-weight:600; overflow-wrap:anywhere; }
+.howA-spot { display:block; width:150px; height:150px; margin-top:24px; }
 .howA-go { grid-column:1; padding-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; } .howA-go .k-cap { flex:1 1 180px; }
 .howA-price { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px 88px; align-items:start; margin-top:112px; }
 .howA-get,.howA-hope { font-size:24px; line-height:34px; letter-spacing:-.015em; text-wrap:pretty; } .howA-hope { margin-top:14px; } .howA-hope b { font-weight:600; white-space:nowrap; }
@@ -25,5 +27,6 @@
   /* phones: each piece at its own height, shortened so nothing is cut through */
   .howA-win { height:auto; } .howA-win .xa-lead,.howA-win .smp-mail,.howA-win .smp-buy li:nth-child(n+5) { display:none; } .howA-win .xa figure { margin-bottom:0; } .howA-win .xq li + li,.howA-win .xq-ask { display:none; }
   .howA-go { padding-top:28px; } .howA-go .k-btn { width:100%; } .howA-go .k-cap { flex-basis:100%; }
+  .howA-spot { display:none; }
   .howA-price { grid-template-columns:1fr; margin-top:64px; gap:20px; } .howA-get,.howA-hope { font-size:19px; line-height:28px; }
 }

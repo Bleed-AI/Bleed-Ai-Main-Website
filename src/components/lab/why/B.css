@@ -1,6 +1,6 @@
 .whyB-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,600px); gap:0 96px; align-items:start; }
 .whyB-l ul { border-top:1px solid var(--k-ink); } .whyB-l li { border-bottom:1px solid var(--k-hair); }
-.whyB-l h2 button { width:100%; text-align:left; padding:26px 0; font-size:clamp(28px,3vw,44px); line-height:1.12; font-weight:500; letter-spacing:-.032em; color:#8A8A93; transition:color .28s var(--k-swap); text-wrap:balance; } .whyB-l h2 button[aria-expanded=true] { color:var(--k-ink); padding-bottom:14px; }
+.whyB-l h2 button { width:100%; text-align:left; padding:26px 0; font-size:clamp(28px,3vw,44px); line-height:1.12; font-weight:500; letter-spacing:-.032em; color:#6C6C75; transition:color .28s var(--k-swap); text-wrap:balance; } .whyB-l h2 button[aria-expanded=true] { color:var(--k-ink); padding-bottom:14px; }
 @media (hover:hover) and (pointer:fine) { .whyB-l h2 button:hover { color:var(--k-ink); } }
 .whyB-a { font-size:20px; line-height:30px; max-width:27em; text-wrap:pretty; } .whyB-l .k-cap { margin:12px 0 30px; font-size:16px; line-height:24px; max-width:32em; } .whyB-l .k-btn { margin-top:44px; }
 .whyB-r { position:relative; padding:56px 0 56px; } .whyB-red { left:-48px; right:-200px; top:0; bottom:0; --from:180px; } .whyB-win { position:relative; min-height:520px; display:grid; } .whyB-phone { display:none; }

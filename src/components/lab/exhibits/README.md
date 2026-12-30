@@ -8,7 +8,7 @@ Windows a daily user of Gmail, LinkedIn or ChatGPT would accept, as HTML. Each l
 |---|---|---|---|---|
 | `<EmailThread>` | one thread: the email, the reply, the answer with a plan and an agreed time | 640 to 800 | `subject`, `messages`, `fold` (oldest N as one line), `play`, `tools`, `end` | EXAMPLE |
 | `<Inbox>` | a day of replies, one open | 1,000 to 1,200; under 760 shows one pane | `rows`, `open`, `messages`, `side`, `play`, `narrow="open"/"list"` | EXAMPLE |
-| `<LinkedInPost>` | Taha's post of 24 Dec 2026 with its chart | 480 to 560 | `text`, `media` (node, or `null`), `name`, `line`, `photo`, `more` | REAL |
+| `<LinkedInPost>` | Taha's post of 23 Dec 2026 with its chart | 480 to 560 | `text`, `media` (node, or `null`), `name`, `line`, `photo`, `more` | REAL |
 | `<ArticlePage>` | our article on email length in a browser | 760 to 900 | `title`, `lead`, `figure`, `body`, `url`, `chrome` | REAL |
 | `<AiAnswer>` | what ChatGPT said on 20 Dec 2026 | 560 to 680 | `short`, `big` (names large), `play`, `bar`, `ask`, `q`, `named` | REAL |
 | `<NamesChart>`, `<LengthChart>` | the two charts alone | 350 to 760 | `title` | REAL |
