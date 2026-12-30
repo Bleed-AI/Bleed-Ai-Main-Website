@@ -12,6 +12,8 @@ export default function Stage({ section, version }: { section: string; version: 
   const View = MAP[`${section}/${version}`], { picks, choose, ready } = usePicks();
   const [bare, setBare] = useState(false), [phone, setPhone] = useState(false), [run, setRun] = useState(0);
   useEffect(() => { const q = new URLSearchParams(location.search); setBare(q.has("bare")); }, []);
+  // her version is shown as it is today: today's logo and letter
+  useEffect(() => { if (version === "hers") document.documentElement.removeAttribute("data-look"); }, [version]);
   const to = (sec: number, ver?: string) => { const x = SECTIONS[(sec + SECTIONS.length) % SECTIONS.length]; return `/lab/home/${x.id}/${ver ?? (picks[x.id] || x.versions[0].id)}/`; };
   const chosen = ready && picks[section] === version;
   return (
