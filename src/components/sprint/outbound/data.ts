@@ -5,7 +5,7 @@ import { freeBuildHref, buildById } from "@/lib/free-build";
 
 /** The free build form, opened on the outbound choice (lib/free-build.ts reads it). */
 export const ASK = { href: freeBuildHref(buildById("outbound").id), label: "Show me 25 buyers for my company" };
-export const CALL = { href: "/book-call/", label: "or book a call" };
+export const CALL = { href: "/book-call/", label: "or book a strategy call" };
 export const INFRA = "https://infra.bleedai.com/";
 export const PENN = "https://penn.bleedai.com/";
 export const ARTICLE = "/blog/what-people-reply-to-cold-emails/";

@@ -3,7 +3,7 @@ import { useSeen } from "./hooks";
 
 /**
  * The founder's time, drawn to scale: one month is 20 working days of 8 hours, so 160 squares of one hour. Two are his.
- * 30 minutes interview + 4 x 15 minutes reading + a 30 minute call = 120 minutes. Estimate, see the notes file.
+ * 30 minutes interview + 4 x 15 minutes reading + a 30 minute strategy call = 120 minutes. Estimate, see the notes file.
  */
 export default function Hours() {
   const [ref, seen] = useSeen<HTMLDivElement>(0.4);
@@ -16,7 +16,7 @@ export default function Hours() {
       <ul>
         <li><b>30 min</b><span>The interview. You talk, we listen.</span></li>
         <li><b>15 min</b><span>Once a week. Read what&apos;s waiting, press yes, or tell us what&apos;s off.</span></li>
-        <li><b>30 min</b><span>One call about what to make next.</span></li>
+        <li><b>30 min</b><span>A strategy call about what to make next.</span></li>
       </ul>
     </div>
   );

@@ -23,14 +23,14 @@ export function Bubble({ el, note, onStay, onLeave, onShut }: { el: HTMLElement 
     const place = () => {
       b.style.maxHeight = "";
       const r = el.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      const edge = Math.max(12, Math.min(el.closest(".tr")?.getBoundingClientRect().left ?? 12, vw - w - 12)), x = Math.max(edge, Math.min(vw - w - 12, r.left + r.width / 2 - w / 2)), tail = Math.max(16, Math.min(w - 16, r.left + r.width / 2 - x)), under = vh - r.bottom - 20, over = r.top - 76;
+      const edge = Math.max(12, Math.min(el.closest(".kd-g")?.getBoundingClientRect().left ?? 12, vw - w - 12)), x = Math.max(edge, Math.min(vw - w - 12, r.left + r.width / 2 - w / 2)), tail = Math.max(16, Math.min(w - 16, r.left + r.width / 2 - x)), under = vh - r.bottom - 20, over = r.top - 76;
       if (h <= under) return setPos({ x, y: r.bottom + 12, side: "below", tail });
       if (h <= over) return setPos({ x, y: r.top - h - 12, side: "above", tail });
       const below = under >= over, high = Math.max(120, below ? under : over);   // a low screen: the larger side, and the note scrolls. Never beside: that would cover the other goals of the same bar
       setPos({ x, y: below ? r.bottom + 12 : r.top - high - 12, side: below ? "below" : "above", tail, high });
     };
     // the page moved: under the keyboard the note follows its block, under a mouse it goes away at once, so it never waits on top of another button
-    const moved = () => (el.matches(":focus-visible") ? place() : onShut());
+    const moved = () => (el.querySelector(":focus-visible") ? place() : onShut());
     place();
     window.addEventListener("scroll", moved, { passive: true }); window.addEventListener("resize", place);
     return () => { window.removeEventListener("scroll", moved); window.removeEventListener("resize", place); };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AREAS, KINDS, encode, money, onceOf, nameOf, total, type Plan } from "./math";
+import { ALWAYS, AREAS, KINDS, encode, money, onceOf, nameOf, total, type Plan } from "./math";
 
 /** Where a plan is saved: the small functions on services.bleedai.com (campaign-master apps/services-page/api). */
 const API = process.env.NEXT_PUBLIC_PLAN_API || "https://services.bleedai.com/api";
@@ -57,7 +57,7 @@ export default function SendPlan({ site, call, goal, plan, who, was, form: f, se
             <h2 id="pb-send-h" className="pb-dh">{call ? "Save this plan" : "Your details, so Taha has this plan ready"}</h2>
             <div id="pb-send-d" className="pb-slip">
               <p><b>{nameOf(plan)}, {money(total(plan))} a month</b>{once > 0 && `, and ${money(once)} once for sending domains`}. Nothing is charged today.</p>
-              <ul>{AREAS.filter((a) => plan[a.id]).map((a) => <li key={a.id}>{a.levels[plan[a.id]].row}</li>)}{kind !== KINDS[0] && (plan.email || plan.linkedin) ? <li>Written to: {kind.name.toLowerCase()}</li> : null}</ul>
+              <ul>{AREAS.filter((a) => plan[a.id]).map((a) => <li key={a.id}>{a.levels[plan[a.id]].row}</li>)}{ALWAYS.slice(0, 2).map((x) => <li key={x.id}>{x.row}</li>)}{kind !== KINDS[0] && (plan.email || plan.linkedin) ? <li>Written to: {kind.name.toLowerCase()}</li> : null}</ul>
             </div>
             <label className="pp-field">Name<input ref={nameI} className="pp-input" autoComplete="name" required aria-invalid={err.f === "name"} aria-describedby={err.f === "name" ? "pb-err" : undefined} maxLength={120} value={f.name} onChange={up("name")} /></label>
             <label className="pp-field">Work email<input ref={emailI} className="pp-input" type="email" autoComplete="email" required aria-invalid={err.f === "email"} aria-describedby={err.f === "email" ? "pb-err" : undefined} maxLength={200} value={f.email} onChange={up("email")} /></label>
@@ -68,7 +68,7 @@ export default function SendPlan({ site, call, goal, plan, who, was, form: f, se
             {err.t && <p id="pb-err" className="pp-err" role="alert">{err.t}{!err.f && !call && <> <a className="pp-link" href={`${site}/book-call/`} onClick={toCalendar}>Pick a time without it</a></>}</p>}
             <button type="submit" className="pp-btn" aria-disabled={state === "busy"}>{state === "busy" ? "Sending" : call ? "Save it" : "Send and pick a time"}</button>
             </div>
-            {!call && <p className="pb-use">We use this to prepare your call. <a className="pp-link" href={`${site}/book-call/`} onClick={toCalendar}>See the times first</a></p>}
+            {!call && <p className="pb-use">We use this to prepare your strategy call. <a className="pp-link" href={`${site}/book-call/`} onClick={toCalendar}>See the times first</a></p>}
           </form>
         )}
       </div>

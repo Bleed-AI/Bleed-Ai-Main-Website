@@ -56,7 +56,7 @@ const addr = (f) => { const r = path.relative(DIR, f).split(path.sep).join("/");
 const attr = (s) => s.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
 const html = new Map(pages.map((f) => [addr(f), fs.readFileSync(f, "utf8")]));
 const ids = (h) => new Set([...h.matchAll(/\s(?:id|name)="([^"]+)"/g)].map((m) => m[1]));
-const OLD = [/\$683/, /\$495/, /\$1,485/, /cold email agency/i, /2[- ](?:free )?weeks? free|2[- ]week free trial/i, /join the outbound list/i, /night and day/i, /40% spam rate/i, /45 qualified leads/i, /Over 100 opportunities in December/i, /18 sales opportunities/i, /241 opportunities/i, /Capital Live Scan/i, /John Mumo/i, /JustGreatLawyers/i];
+const OLD = [/\bSteady (?:at|plan|plus|,)|\bon Steady\b|\bStrong (?:at \$|plus)|\bBest value\b/, /a call every month/i, /\b(?:2|two) (?:LinkedIn )?posts a week/i, /\$683/, /\$495/, /\$1,485/, /cold email agency/i, /2[- ](?:free )?weeks? free|2[- ]week free trial/i, /join the outbound list/i, /night and day/i, /40% spam rate/i, /45 qualified leads/i, /Over 100 opportunities in December/i, /18 sales opportunities/i, /241 opportunities/i, /Capital Live Scan/i, /John Mumo/i, /JustGreatLawyers/i];
 /** Articles compare agencies and quote prices of others; the old tools are hidden and untouched. */
 const OLD_EXEMPT = /^\/(?:blog|free-tools|privacy-policy|terms)\//;
 

@@ -7,6 +7,6 @@ export const FAQS = [
   { q: "Do I have to be on camera?", text: "No. The films are drawn and cut from paper. If you'd like one to speak in your own voice, we can copy it, with your written permission first." },
   { q: "When does it bring in work?", text: "Nobody can give you a date, and we won't. Likes come first, work comes later. If you need meetings this quarter, put more of the month into outbound and let the posts run next to it." },
   { q: "Who answers the comments and messages?", text: "You do. They're talking to you, and it's the part people remember." },
-  { q: "We're in health, legal or finance. Does this work for us?", text: "Yes, a bit slower. Up to 3 posts a week and 2 articles a month, and your own expert reads every piece. No patient, no client by name, no promised outcome." },
+  { q: "We're in health, legal or finance. Does this work for us?", text: "Yes, a bit slower. Up to 3 posts a week and up to 2 articles a month, and your own expert reads every piece. No patient, no client by name, no promised outcome." },
   { q: "What if I want to stop?", text: "It's month to month. Everything we made for you stays yours." },
 ];

@@ -1,7 +1,7 @@
 "use client";
 
 // One picture and one price. Tear off a month: the blocks turn into the next goal, the price does not move.
-// Contents: sprint-2027-01/PRICING-MODEL.md, ready plan "Turn visitors into leads", Steady (five blocks).
+// Contents: sprint-2027-01/PRICING-MODEL.md, ready plan "Turn visitors into leads", Launch (five blocks). Posts and articles are in every plan and cost no block.
 
 import { useEffect, useState } from "react";
 import { Section, SectionHead, TextLink } from "@/components/paper";
@@ -12,9 +12,9 @@ import { Written } from "./Pen";
 const P = `$${PLAN_FROM.toLocaleString("en-US")}`;
 type Block = [name: string, note: string, tone: "once" | "next" | "on"];
 const MONTHS: { you: string; blocks: [Block, Block, Block] }[] = [
-  { you: "The first article goes live too.", blocks: [["Landing page", "Live this month", "once"], ["Calculator, quiz or guide", "Ready for you to test", "once"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
-  { you: "The calculator goes live. The finished work turns into this.", blocks: [["Giveaway posts", "The page is done, so its share moves here", "next"], ["LinkedIn requests and emails", "Up to 600 and up to 5,000 a month", "next"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
-  { you: "First articles start to show in Google for narrow questions. That\u2019s our judgement, not a promise.", blocks: [["Giveaway posts", "They carry on", "next"], ["A second page and 2 posts a week", "Or keep the emails. You pick, any month", "next"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
+  { you: "The first posts and the first article go live too. Those are in every plan.", blocks: [["Landing page", "Live this month", "once"], ["Calculator, quiz or guide", "Ready for you to test", "once"], ["LinkedIn and giveaway posts", "Up to 600 requests, up to 2 giveaways", "on"]] },
+  { you: "The calculator goes live. The finished work turns into this.", blocks: [["A listing rewritten", "The page is done, so its share moves here", "next"], ["Outreach emails", "Up to 10,000 a month", "next"], ["LinkedIn and giveaway posts", "Up to 600 requests, up to 2 giveaways", "on"]] },
+  { you: "First articles start to show in Google for narrow questions. That\u2019s our judgement, not a promise.", blocks: [["4 animated films", "Or another listing. You pick, any month", "next"], ["Outreach emails", "They carry on", "next"], ["LinkedIn and giveaway posts", "Up to 600 requests, up to 2 giveaways", "on"]] },
 ];
 
 export default function Plan() {
@@ -53,7 +53,7 @@ export default function Plan() {
           <span>a month</span>
         </div>
       </div>
-      <p className="ib-every">Every plan also has one call a month, a check of who AI names in your market, and every outside tool paid by us. Sending domains are the one extra, about $13 each, once, and they stay yours. {TERMS_LINE} <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
+      <p className="ib-every">Every plan also has unlimited posts, up to 5 a week, unlimited articles, up to 1 new one a week, a strategy call, a check of who AI names in your market, and every outside tool paid by us. Sending domains are the one extra, about $13 each, once, and they stay yours. {TERMS_LINE} <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
     </Section>
   );
 }

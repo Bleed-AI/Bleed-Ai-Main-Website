@@ -9,11 +9,11 @@ const ROWS = [
   { what: "A content agency", lo: 5000, hi: 15000, href: "https://www.columnfivemedia.com/content-marketing-agency-pricing/", src: "Column Five, October 2026" },
 ];
 const at = (n: number) => `${(n / TOP) * 100}%`;
-export default function Compare({ strong }: { strong: number }) {
+export default function Compare({ ours, name }: { /** the plan we put beside them */ ours: number; name: string }) {
   return (
     <ul className="cp">
       {ROWS.map((r) => <li key={r.what}><span>{r.what}</span><i aria-hidden="true"><i style={{ width: at(r.hi) }} className={r.hi > r.lo ? "is-range" : ""} />{r.hi > r.lo && <i style={{ width: at(r.lo) }} />}</i><a className="pp-link" href={r.href} target="_blank" rel="noopener" title={r.src}>{r.hi > r.lo ? `${money(r.lo)} to ${money(r.hi)}` : `about ${money(r.lo)}`}</a></li>)}
-      <li className="is-us"><span>BleedAI Strong, both agencies in one</span><i aria-hidden="true"><i style={{ width: at(strong) }} /></i><b>{money(strong)}</b></li>
+      <li className="is-us"><span>BleedAI {name}, all of it in one</span><i aria-hidden="true"><i style={{ width: at(ours) }} /></i><b>{money(ours)}</b></li>
     </ul>
   );
 }

@@ -43,7 +43,7 @@ export default function StartModal() {
   return (
     <dialog
       ref={box}
-      aria-label="Book a call"
+      aria-label="Book a strategy call"
       className={`${jakarta.variable} pp st-dialog`}
       onClose={() => setOpen(null)}
       onMouseDown={(e) => e.target === box.current && box.current?.close()}

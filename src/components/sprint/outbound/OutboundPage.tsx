@@ -21,9 +21,11 @@ const usd = (x: number) => `$${n(x)}`;
 const HOLDS = [
   ["Up to 15,000 emails", "to about 7,500 people"],
   ["Up to 600 LinkedIn requests", "from your profile"],
-  ["2 LinkedIn posts a week", ""],
+  ["A landing page", "built once"],
+  ["Unlimited posts", "up to 5 a week"],
+  ["Unlimited articles", "up to 1 new one a week"],
   ["Every email reply answered", "by Penn"],
-  ["One call and a one page report", ""],
+  ["Strategy call and a one page report", ""],
 ];
 const SAMPLE = [
   ["Dana Whitlock", "Brindlewood Pet Food", "11 night shift ads in nine days"],
