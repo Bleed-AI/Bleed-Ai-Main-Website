@@ -214,8 +214,8 @@ export default function StartFlow({
         ) : (
           <>
             Not ready to commit?{" "}
-            <a href="https://app.bleedai.com/start" className="font-semibold text-[#ff6b67] underline decoration-[#ff6b67]/40 underline-offset-4">
-              Start a 2 week free trial first
+            <a href="/free-build/" className="font-semibold text-[#ff6b67] underline decoration-[#ff6b67]/40 underline-offset-4">
+              Get your first build free
             </a>
           </>
         )}
