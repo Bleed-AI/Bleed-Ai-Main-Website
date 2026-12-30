@@ -27,7 +27,7 @@ const Pages = () => (
         <li key={p.u} style={v({ "--d": `${i * 90}ms` })}>
           <p className="av-pg-h"><b>{host}</b><span>/{rest.join("/")}</span></p>
           <div aria-hidden="true">{LINES[i].map((w, k) => (w ? <u key={k} style={{ width: `${w}%` }} /> : <em key={k} />))}</div>
-          <p className="av-pg-n"><b>{p.c}</b> of {data.answersWithSources} answers had it</p>
+          <p className="av-pg-n"><b>{p.c}</b> of the {data.answersWithSources} answers with sources</p>
         </li>
       );
     })}
@@ -79,12 +79,12 @@ const MONTHS = [["Month 1", "First count, first article, pages rewritten. You ma
 /* ---- the one client. Every hole is a saved answer, recounted 30 Dec 2026: runs of 6, 13 and 21 Dec in the client's research folder, day 12 in quick-check-2026-12-22 there ---- */
 type Hole = "hit" | "miss" | "used";
 const Holes = ({ is, say, at = 0 }: { is: Hole[]; say: string; at?: number }) => (
-  <span className="av-holes" role="img" aria-label={say}>{is.map((h, i) => <i key={i} data-k={h} style={v({ "--d": `${at + i * 110}ms` })} />)}</span>
+  <span className="av-holes" role="img" aria-label={say}>{is.map((h, i) => <i key={i} data-k={h} style={v({ "--d": `${at + i * 50}ms` })} />)}</span>
 );
 const mix = (hit: number, of: number, at: number) => <Holes is={Array.from({ length: of }, (_, i) => (i < hit ? "hit" : "miss"))} say={`named in ${hit} of ${of}`} at={at} />;
 const Head = ({ who }: { who: Who }) => <th scope="row"><img src={LOGO[who]} alt="" width={28} height={28} /><span>{who}</span></th>;
 const FIRST: [Who, ReactNode][] = [
-  ["Perplexity", <Holes key="p" is={["used", "used", "used"]} say="read the article 3 times, named them 0 times" at={1500} />], ["Google", mix(0, 3, 1500)], ["ChatGPT", mix(0, 3, 1500)], ["Claude", <span key="c" className="av-none">not asked</span>],
+  ["Perplexity", <Holes key="p" is={["used", "used", "used"]} say="read the article 3 times, named them 0 times" at={420} />], ["Google", mix(0, 3, 420)], ["ChatGPT", mix(0, 3, 420)], ["Claude", <span key="c" className="av-none">not asked</span>],
 ];
 const COUNT: Record<Who, [number, number]> = { Perplexity: [3, 3], Google: [1, 2], ChatGPT: [0, 0], Claude: [0, 0] };
 const Field = ({ hit, of, label }: { hit: number; of: number; label: ReactNode }) => (
@@ -118,7 +118,7 @@ export default function AiPage() {
               </>
             }
           />
-          <p className="av-src">Real answers: four questions, asked 12 times each on 20 and 22 December 2026. None of these companies paid us, and none is a client. Your phone can show something else. <TextLink href={BOARD}>See the whole count</TextLink></p>
+          <p className="av-src">Real answers: four questions, asked 12 times each on 20 and 22 December 2026. None of these companies paid us, and none is a client. Your phone can show something else. An MSP is an outside IT company. <TextLink href={BOARD}>See the whole count</TextLink></p>
         </div>
         <TornEdge tone="ink" side="bottom" seed={8} />
       </section>
@@ -131,12 +131,12 @@ export default function AiPage() {
         <Pages />
         <details className="av-fold">
           <summary>How we counted</summary>
-          <p>{data.readAList} of the {data.answersWithSources} answers that showed sources had a best-of list or a directory among them. For ChatGPT we only see everything its search brought back, not what it used. Without ChatGPT it&apos;s {data.noChatgpt[1]} of {data.noChatgpt[0]}. Counts are for these single pages, not whole websites. The drawings are ours, not copies of the pages.</p>
+          <p>{data.readAList} of the {data.answersWithSources} answers that showed sources had a best-of list or a directory among them. For ChatGPT we only see everything its search brought back, not what it used. Without ChatGPT it&apos;s {data.noChatgpt[1]} of {data.noChatgpt[0]}. Counts are for these single pages, not whole websites. The first one is on the website of a company that AI also named. The drawings are ours, not copies of the pages.</p>
         </details>
       </Section>
 
       <Section id="month" tone="paper" torn={false}>
-        <SectionHead title="Four jobs a month. Then we count again." />
+        <SectionHead title="Four jobs. Then we count again." />
         <div className="av-bench">
           {JOBS.map(([n, line, show], i) => (
             <div key={n} className="rv" style={v({ "--d": `${(i % 2) * 90}ms` })}>
@@ -162,12 +162,12 @@ export default function AiPage() {
               <table>
                 <thead>
                   <tr>
-                    <th scope="col">First article</th><th scope="col">Before<small>asked once</small></th><th scope="col">Day 3<small>3 times</small></th><th scope="col">Day 11<small>reworded</small></th><th scope="col" className="is-back">Day 12<small>3 times</small></th>
+                    <th scope="col">First article<small>moved, then back</small></th><th scope="col">Before<small>asked once</small></th><th scope="col">Day 3<small>3 times</small></th><th scope="col">Day 11<small>reworded</small></th><th scope="col" className="is-back">Day 12<small>3 times</small></th>
                   </tr>
                 </thead>
                 <tbody>
                   {FIRST.map(([who, last], i) => (
-                    <tr key={who}><Head who={who} /><td>{mix(0, 1, 200)}</td><td>{mix(COUNT[who][0], 3, 500 + i * 90)}</td><td>{mix(COUNT[who][1], 3, 1000 + i * 90)}</td><td className="is-back">{last}</td></tr>
+                    <tr key={who}><Head who={who} /><td>{mix(0, 1, 200)}</td><td>{mix(COUNT[who][0], 3, 60)}</td><td>{mix(COUNT[who][1], 3, 240)}</td><td className="is-back">{last}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -176,11 +176,11 @@ export default function AiPage() {
           </Sheet>
           <Sheet className="av-reads is-two rv" tape="right">
             <table>
-              <thead><tr><th scope="col">Second article</th><th scope="col">Before<small>3 times</small></th><th scope="col">Next day<small>3 times</small></th></tr></thead>
+              <thead><tr><th scope="col">Second article<small>moved</small></th><th scope="col">Before<small>3 times</small></th><th scope="col">Next day<small>3 times</small></th></tr></thead>
               <tbody>
-                <tr><Head who="Perplexity" /><td>{mix(0, 3, 300)}</td><td>{mix(3, 3, 1700)}</td></tr>
-                <tr><Head who="Google" /><td>{mix(0, 3, 300)}</td><td>{mix(1, 2, 1900)}</td></tr>
-                <tr><Head who="ChatGPT" /><td>{mix(0, 3, 300)}</td><td>{mix(0, 3, 1900)}</td></tr>
+                <tr><Head who="Perplexity" /><td>{mix(0, 3, 300)}</td><td>{mix(3, 3, 240)}</td></tr>
+                <tr><Head who="Google" /><td>{mix(0, 3, 300)}</td><td>{mix(1, 2, 240)}</td></tr>
+                <tr><Head who="ChatGPT" /><td>{mix(0, 3, 300)}</td><td>{mix(0, 3, 240)}</td></tr>
               </tbody>
             </table>
             <p className="av-read2">One page can move one question, fast. And it can slip the next day. So we count every month, and we show you both.</p>
@@ -238,7 +238,7 @@ export default function AiPage() {
                 <li><span>Questions checked</span><b>20</b></li>
                 <li><span>Articles</span><b>Unlimited, up to 1 new a week</b></li>
                 <li><span>Pages on other sites</span><b>Rewritten</b></li>
-                <li><span>Sites asked and chased</span><b>20</b></li>
+                <li><span>Sites asked and chased</span><b>20, from month 2</b></li>
                 <li><span>Outside tools</span><b>Paid by us</b></li>
                 <li><span>Call and report</span><b>Every month</b></li>
               </ul>
@@ -261,7 +261,7 @@ export default function AiPage() {
         <TornEdge tone="ink" seed={17} />
         <div className="pp-in">
           <h2 className="pp-h1">Now ask yours.</h2>
-          <p className="av-why">We ask it for real, turn the names over for you, and write the article aimed at the biggest gap. Free.</p>
+          <p className="av-why">We ask it for real, show you who gets named, and write the article aimed at the biggest gap. Free.</p>
           <AskYours you={<You id="you-end" />} />
         </div>
       </section>

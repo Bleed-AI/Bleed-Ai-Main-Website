@@ -23,8 +23,8 @@ export default function AskYours({ you }: { you: ReactNode }) {
         <input type="hidden" name="build" value="ai" />
         <label htmlFor={ID}>Type a question your buyers ask</label>
         <div className="av-ask-r">
-          <input id={ID} name="q" className="pp-input" maxLength={160} autoComplete="off" value={v} placeholder="Who should run IT for a 60 person law firm?"
-            onChange={(e) => { setV(e.target.value); setBad(""); }} aria-invalid={!!bad} aria-describedby={`${ID}-n`} />
+          <textarea id={ID} name="q" className="pp-input" rows={2} maxLength={160} autoComplete="off" value={v} placeholder="Who should run IT for a 60 person law firm?"
+            onChange={(e) => { setV(e.target.value); setBad(""); }} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} aria-invalid={!!bad} aria-describedby={`${ID}-n`} />
           <button type="submit" className="pp-btn">Ask it for me</button>
         </div>
         <p id={`${ID}-n`} className="av-ask-n" role={bad ? "alert" : undefined}>{bad || "Next, your name and your site. No card."}</p>
