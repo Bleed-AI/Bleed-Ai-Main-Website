@@ -13,7 +13,10 @@ export const SECTIONS: Section[] = [
     { id: "C", name: "The answer", idea: "A buyer asks ChatGPT who to hire. Its own line: be the name they bring up." },
     { id: "D", name: "The poster", idea: "The line, huge, on red. Nothing else competes." },
     { id: "E", name: "The nameless", idea: "Anyone can build it now. Getting known is the hard part. The visitor types their name and stands out." },
-    { id: "F", name: "The one with a name", idea: "Taha's line on top. Under it a wall of nameless companies, and the visitor's own name, very large, in red.", pick: true } ] },
+    { id: "F", name: "The one with a name", idea: "Taha's line on top. Under it a wall of nameless companies, and the visitor's own name, very large, in red." },
+    { id: "G", name: "The shelf", idea: "A red shelf full of red books, and three white ones that come forward. Very few words. It is the picture of our own article: ChatGPT pulls up 36 pages and shows you 3.", pick: true },
+    { id: "H", name: "The yes", idea: "One short email, and the answer: sure, send it. Very few words." },
+    { id: "I", name: "The gallery", idea: "Our work framed on a wall, and Penn looking at it. Very few words." } ] },
   { id: "ways", name: "What we do", job: "The four ways buyers find a company, understood at once.", versions: [
     HERS("Six tiles, one for each kind of work."),
     { id: "A", name: "Four sheets", idea: "One full-width sheet per way, each with one large piece of work. They slide over each other." },

@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import SiteFooter from "@/components/SiteFooter";
 import { LOOK } from "@/components/lab/look/script";
 import HomeMotion from "@/components/home/HomeMotion";
-import Hero from "@/components/lab/hero/F";
+import Hero from "@/components/lab/hero/G";
 import Ways from "@/components/lab/ways/B";
 import Proof from "@/components/lab/proof/B";
 import Penn from "@/components/lab/penn/B";
