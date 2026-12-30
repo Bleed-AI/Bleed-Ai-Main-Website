@@ -12,7 +12,7 @@ const STEPS = [
   { n: TOTAL, tab: "All of it", big: "replies came back.", say: "A report that counts everything stops here." },
   { n: TOTAL, tab: "Sort it", big: "replies, sorted.", say: "Four in ten are away. One in five has left the company. Press a pile to read one." },
   { n: PEOPLE, tab: "People", big: "came from a person.", say: "The other 69% came from nobody you can sell to." },
-  { n: YES, tab: "Worth a call", big: "said yes, show me.", say: "Not sales yet: they asked to see what was on offer. These are the ones we stay on until there's a call." },
+  { n: YES, tab: "Worth a call", big: "said yes, show me.", say: "They asked to see what was on offer. These are the ones we stay on until there's a call." },
 ];
 const INK: Record<Kind, string> = { away: "#B9B2A2", gone: "#8F8878", machine: "#CDC6B5", no: "#17171A", stop: "#4A4A52", other: "#85858E", yes: "#C4161C" };
 const DEAD = new Set<Kind>(["away", "gone", "machine"]);
@@ -134,7 +134,7 @@ export default function ReplyPile() {
         {o.said && <p className="ox-said">&ldquo;{o.said}&rdquo;</p>}
         <p className="ox-notew">{o.note}</p>
       </div>
-      <p className="pp-small ox-src">Real first replies to cold emails, from our campaigns and our clients&rsquo; campaigns, 15 August to 22 December 2026. The quotes are real, the names stay out. <a className="pp-link" href={ARTICLE}>How we sorted them</a></p>
+      <p className="pp-small ox-src">Real first replies, our campaigns and our clients&rsquo; campaigns, 15 August to 22 December 2026. <a className="pp-link" href={ARTICLE}>How we sorted them</a></p>
     </div>
   );
 }
