@@ -12,6 +12,10 @@ export const PARTS: Record<string, Part> = {
   how: { mood: "happy", line: "You see finished work before you pay anything.", point: "a[href*='free-build']" },
   price: { mood: "thinking", line: "Launch is the best place to start. Ask me what's in it.", point: "a[href*='pricing']" },
   founder: { mood: "waving", line: "That's Taha. He takes the calls himself." },
+  team: { mood: "proud", line: "I'm not one of the three. I'm the one who doesn't sleep." },
+  part: { mood: "happy", line: "Go on, press Approve. Nothing here is real." },
+  films: { mood: "happy", quiet: true },
+  why: { mood: "thinking", line: "I'm AI too. Ask me what I can't do." },
   faq: { mood: "curious", line: "Or skip the list and ask me." },
   close: { mood: "celebrating", line: "One finished piece of work, free.", point: "a[href*='free-build']" },
 };

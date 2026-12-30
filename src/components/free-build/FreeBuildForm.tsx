@@ -40,6 +40,8 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
     if (early && early !== "any") setWant(early);
     else if (r.id) setWant(r.id);
     if (r.kind) setKind(r.kind);
+    // The homepage's last section asks for the website; it waits here so nobody types it twice.
+    try { const site = sessionStorage.getItem("fb-site"); if (site) { sessionStorage.removeItem("fb-site"); setF((p) => (p.website ? p : { ...p, website: site.slice(0, 200) })); } } catch {}
     if (!r.typed) return;
     setTyped(r.typed);
     setF((p) => (p.note ? p : { ...p, note: typedAsNote(r.id, r.typed).slice(0, 1200) }));

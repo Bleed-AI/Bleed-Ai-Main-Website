@@ -1,18 +1,74 @@
 /** Homepage lab: every section in page order, Sophiya's original first, then our versions. Words here are for Sophiya and Taha, not visitors.
- *  The component of a version is src/components/lab/<section>/<version id>.tsx, listed in map.tsx. Created 2026-12-30. */
+ *  The component of a version is src/components/lab/<section>/<version id>.tsx, listed in map.tsx. Created 2026-12-30.
+ *  off: the section is left out of Claude's own page unless somebody chooses it. */
 export type Version = { id: string; name: string; idea: string; hers?: boolean; pick?: boolean };
-export type Section = { id: string; name: string; job: string; fresh?: boolean; note?: string; versions: Version[] };
+export type Section = { id: string; name: string; job: string; fresh?: boolean; off?: boolean; note?: string; versions: Version[] };
 export const HERS = (idea: string): Version => ({ id: "hers", name: "Sophiya's", idea, hers: true });
 
 export const SECTIONS: Section[] = [
-  { id: "hero", name: "First screen", job: "Say who we are and make them stay.", versions: [HERS("The search line that changes, with the app icons around it")] },
-  { id: "ways", name: "What we do", job: "Show the four ways buyers find you.", versions: [HERS("Six tiles, one for each result")] },
-  { id: "proof", name: "Client videos", job: "Real clients, in their own words.", versions: [HERS("Three client videos and a quote")] },
-  { id: "how", name: "How it works and price", job: "Make starting feel easy.", versions: [HERS("The steps, then the free first build")] },
-  { id: "results", name: "Results", job: "Numbers and messages from real work.", versions: [HERS("Campaign results and Taha's notes")] },
-  { id: "founder", name: "Taha", job: "A person to trust.", versions: [HERS("Hi, I'm Taha")] },
-  { id: "faq", name: "Questions", job: "Answer the last doubts.", versions: [HERS("Sixteen questions")] },
-  { id: "ending", name: "Ending", job: "One last clear step.", versions: [HERS("The final ask")] },
+  { id: "hero", name: "First screen", job: "Say who we are, and make them stay.", versions: [
+    HERS("The word in the red strip changes, with app icons and questions around it."),
+    { id: "A", name: "The stack", idea: "Finished pieces of real work, large, changing places one at a time.", pick: true },
+    { id: "B", name: "The inbox", idea: "One big inbox with real answers in it." },
+    { id: "C", name: "The answer", idea: "A buyer asks ChatGPT who to hire. Its own line: be the name they bring up." },
+    { id: "D", name: "The poster", idea: "The line, huge, on red. Nothing else competes." },
+    { id: "E", name: "From nobody to somebody", idea: "Taha's point: anyone can build now, being known is the hard part." } ] },
+  { id: "ways", name: "What we do", job: "The four ways buyers find a company, understood at once.", versions: [
+    HERS("Six tiles, one for each kind of work."),
+    { id: "A", name: "Four sheets", idea: "One full-width sheet per way, each with one large piece of work. They slide over each other.", pick: true },
+    { id: "B", name: "Pick your problem", idea: "Press the sentence that is true for you and see the work that fixes it." },
+    { id: "C", name: "One buyer, one week", idea: "On Monday she has never heard of you. On Friday she leaves her email." },
+    { id: "D", name: "One question, four ways", idea: "We asked one question and used the answer in an email, a post, an article and a page." } ] },
+  { id: "proof", name: "Client proof", job: "People like me were glad they did it.", note: "Version A holds her videos, results and messages in one section.", versions: [
+    HERS("Three client videos and a moving row of quotes."),
+    { id: "A", name: "The witness", idea: "One client, very large, saying the line above him. Two messages and two results below.", pick: true },
+    { id: "B", name: "Three faces", idea: "Three clients as big portraits. Press a face and they talk." },
+    { id: "C", name: "Word for word", idea: "Four client messages set like posters in a dark room." } ] },
+  { id: "penn", name: "Penn", job: "How clever the part after the reply is.", fresh: true, versions: [
+    { id: "A", name: "The long thread", idea: "A four week thread, with what Penn thought beside every email." },
+    { id: "B", name: "184 held back", idea: "Emails Penn refused to send, each with his reason. No rival can copy this.", pick: true },
+    { id: "C", name: "Write back", idea: "The visitor types a reply and watches Penn read it and decide." },
+    { id: "D", name: "Four words", idea: "A four word reply, and the four things he read before answering." } ] },
+  { id: "team", name: "Small team, big output", job: "Three people that feel like thirty.", fresh: true, versions: [
+    { id: "A", name: "The wall", idea: "Every cover we made in two months, edge to edge, with films that play.", pick: true },
+    { id: "B", name: "Thirty jobs", idea: "Thirty job titles in one paragraph. Press one and see it done." },
+    { id: "C", name: "3 and 30", idea: "A poster: 3 people you can call, and a 30 with our films playing inside it." } ] },
+  { id: "part", name: "Your part", job: "It will not eat my week.", fresh: true, versions: [
+    { id: "A", name: "Yes or no", idea: "Our approval screen, working. Approve a post, or ask for a change.", pick: true },
+    { id: "B", name: "One press", idea: "A giant red Approve that slides off the finished post." },
+    { id: "C", name: "Two hours", idea: "A month in a calendar: our work in black, the client's two hours in red." } ] },
+  { id: "films", name: "Films", job: "I would watch that, and I want one.", fresh: true, versions: [
+    { id: "A", name: "The cinema", idea: "One film at a time, large, in a dark room.", pick: true },
+    { id: "B", name: "Script to screen", idea: "The script beside the film. The line being said turns black." },
+    { id: "C", name: "Twenty-two films", idea: "Every finished film on one wall." },
+    { id: "D", name: "Lines you know", idea: "Five things everybody has heard at work. Pick one and its film plays." } ] },
+  { id: "results", name: "Results", job: "Numbers you feel, not a dashboard.", off: true, note: "Left out of Claude's page, because The witness already carries two results. Choose one to put it back.", versions: [
+    HERS("Three campaign dashboards, reply examples and messages."),
+    { id: "A", name: "952 envelopes", idea: "One small envelope for every person who wrote back. They sort themselves." },
+    { id: "B", name: "We sent it, they paid", idea: "One article in three sheets: sent, published, paid." },
+    { id: "C", name: "Every twelfth", idea: "Twelve envelopes, and the twelfth has the answer in it." },
+    { id: "D", name: "What came back", idea: "Four big numbers, each with how many people we had to ask." } ] },
+  { id: "why", name: "Why not just ChatGPT", job: "The question in every founder's head.", fresh: true, versions: [
+    { id: "A", name: "Same brief, twice", idea: "ChatGPT wrote a good email and handed it back. Ours keeps going. We really ran it." },
+    { id: "B", name: "Three fair answers", idea: "ChatGPT, a hire or an agency: a fair answer to each, with proof." },
+    { id: "C", name: "Still on your desk", idea: "Press a choice and see how many of 14 jobs stay yours." },
+    { id: "D", name: "35 pages, 3 shown", idea: "Anyone can write the page now. Getting it picked is the job.", pick: true } ] },
+  { id: "how", name: "Start free, then the price", job: "Starting feels easy.", versions: [
+    HERS("Three steps with a phone, then the gift box."),
+    { id: "A", name: "Pick your free one", idea: "Press one of five free pieces and see a finished one. The three prices sit below.", pick: true },
+    { id: "B", name: "$0, then $2,500", idea: "Half red, half white: what is free, and everything Launch holds." },
+    { id: "C", name: "A month of Launch", idea: "One calendar with every post, article, page and call that $2,500 buys." },
+    { id: "D", name: "Four emails", idea: "The whole process as one short email thread." } ] },
+  { id: "founder", name: "Taha", job: "A person to trust.", versions: [
+    HERS("Hi, I'm Taha."),
+    { id: "A", name: "Four reasons not to hire us", idea: "We say no first, beside a large photo of Taha.", pick: true } ] },
+  { id: "faq", name: "Questions", job: "The last doubts.", note: "Hers is good as it is. We made no other version.", versions: [HERS("Sixteen questions.")] },
+  { id: "ending", name: "Ending", job: "One last clear step.", versions: [
+    HERS("The final ask with the answer card."),
+    { id: "A", name: "The empty sheet", idea: "A red room and one blank sheet: type your website, pick the first piece, go.", pick: true },
+    { id: "B", name: "Talk to me", idea: "Taha's photo fills half the screen. His words and two buttons." },
+    { id: "C", name: "Two doors", idea: "The page ends in two halves: the free build, or 15 minutes with Taha." },
+    { id: "D", name: "Yours is next", idea: "A finished post, a film, and a sheet that is still empty." } ] },
 ];
-export const pickOf = (s: Section) => (s.versions.find((v) => v.pick) ?? s.versions[0]).id;
+export const pickOf = (s: Section) => (s.off ? "" : (s.versions.find((v) => v.pick) ?? s.versions[0]).id);
 export const sectionOf = (id: string) => SECTIONS.find((s) => s.id === id);
