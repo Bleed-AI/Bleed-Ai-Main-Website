@@ -22,7 +22,7 @@ export const SECTIONS: Section[] = [
     { id: "D", name: "One question, four ways", idea: "We asked one question and used the answer in an email, a post, an article and a page." } ] },
   { id: "proof", name: "Client proof", job: "People like me were glad they did it.", versions: [
     HERS("Three client videos and a moving row of quotes."),
-    { id: "A", name: "The witness", idea: "One client, very large, saying the line above him. Two messages and two results below." },
+    { id: "A", name: "The witness", idea: "A client's best sentence, very large, then a second client on camera and the results." },
     { id: "B", name: "Three faces", idea: "Three clients as big portraits. Press a face and they talk.", pick: true },
     { id: "C", name: "Word for word", idea: "Four client messages set like posters in a dark room." } ] },
   { id: "penn", name: "Penn", job: "How clever the part after the reply is.", fresh: true, versions: [
@@ -63,13 +63,13 @@ export const SECTIONS: Section[] = [
     { id: "A", name: "The cinema", idea: "One film at a time, large, in a dark room.", pick: true },
     { id: "B", name: "Script to screen", idea: "The script beside the film. The line being said turns black." },
     { id: "C", name: "The film wall", idea: "Every finished film on one wall." },
-    { id: "D", name: "Lines you know", idea: "Five things everybody has heard at work. Pick one and its film plays." } ] },
+    { id: "D", name: "Lines you know", idea: "Three things everybody has heard at work. Pick one and its film plays." } ] },
   { id: "results", name: "Results", job: "Numbers you feel, not a dashboard.", off: true, note: "Not on Claude's page, to keep it short. The numbers stand under the client faces.", versions: [
     HERS("Three campaign dashboards, reply examples and messages."),
     { id: "A", name: "952 envelopes", idea: "One small envelope for every person who wrote back. They sort themselves." },
     { id: "B", name: "We sent it, they paid", idea: "One article in three sheets: sent, published, paid." },
     { id: "C", name: "Every twelfth", idea: "Twelve envelopes, and the twelfth has the answer in it." },
-    { id: "D", name: "What came back", idea: "Four big numbers, each with how many people we had to ask." } ] },
+    { id: "D", name: "What came back", idea: "Two big numbers, each with how many people we had to ask." } ] },
   { id: "logo", name: "The logo in the menu", job: "The one thing every page starts with.", fresh: true, off: true, alone: true, note: "A judge called the present logo the cheapest thing on the site. Only a proposal, for Taha and Sophiya together.", versions: [
     { id: "A", name: "The same drop, clean", idea: "The drop drawn flat, with the letter the whole site uses." },
     { id: "B", name: "The name alone", idea: "No drop, only the name." },
