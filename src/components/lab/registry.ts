@@ -73,7 +73,7 @@ export const SECTIONS: Section[] = [
   { id: "logo", name: "The logo in the menu", job: "The one thing every page starts with.", fresh: true, off: true, alone: true, note: "A judge called the present logo the cheapest thing on the site. Only a proposal, for Taha and Sophiya together.", versions: [
     { id: "A", name: "The same drop, clean", idea: "The drop drawn flat, with the letter the whole site uses." },
     { id: "B", name: "The name alone", idea: "No drop, only the name." },
-    { id: "C", name: "The third idea", idea: "Keeps the drop you can recognise." } ] },
+    { id: "C", name: "The drop is the b", idea: "The drop becomes the first letter of the name. Claude's favourite of the three." } ] },
 ];
 export const pickOf = (s: Section) => (s.off ? "" : (s.versions.find((v) => v.pick) ?? s.versions[0]).id);
 export const sectionOf = (id: string) => SECTIONS.find((s) => s.id === id);
