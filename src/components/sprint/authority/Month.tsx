@@ -37,13 +37,16 @@ export default function Month() {
       </div>
       <aside className="sa-price">
         <h3>$2,500<small>a month</small></h3>
-        <p>A plan to start with:</p>
+        <p>Launch, the plan to start with:</p>
         <ul>
           <li>Unlimited posts, up to 5 a week</li>
+          <li>Unlimited articles, up to 1 new one a week</li>
           <li>4 films{films > 4 && <small>{films} films raise the total. Set it on the pricing page.</small>}</li>
           <li>LinkedIn outreach, up to 600 connection requests</li>
-          <li>2 articles</li>
-          <li>A call with us each month</li>
+          <li>Up to 2 giveaway posts</li>
+          <li>Your LinkedIn profile rewritten, then a listing a month</li>
+          <li>Up to 20 sites asked to name you</li>
+          <li>A strategy call</li>
         </ul>
         <p>Month to month. Every outside tool is paid by us.</p>
         <Btn href="/pricing/" plain>Shape your own month</Btn>

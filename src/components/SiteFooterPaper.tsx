@@ -16,7 +16,7 @@ const COLS: { title: string; links: { label: string; href: string; external?: bo
     title: "Start here",
     links: [
       { label: FREE_BUILD.short, href: FREE_BUILD.href },
-      { label: "Book a call", href: "/book-call/" },
+      { label: "Book a strategy call", href: "/book-call/" },
       { label: "Pricing", href: "/pricing/" },
       { label: "About", href: "/about/" },
     ],

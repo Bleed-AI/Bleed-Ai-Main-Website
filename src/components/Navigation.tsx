@@ -21,7 +21,7 @@ const MORE = [
   { href: "/pricing/", name: "Pricing" },
   { href: "/about/", name: "About" },
   { href: "/blog/", name: "Articles" },
-  { href: "/book-call/", name: "Book a call" },
+  { href: "/book-call/", name: "Book a strategy call" },
 ];
 
 export default function Navigation({}: { light?: boolean } = {}) {
