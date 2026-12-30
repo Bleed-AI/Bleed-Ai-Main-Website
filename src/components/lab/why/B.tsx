@@ -21,12 +21,12 @@ const A: { q: string; a: string; show: () => ReactNode; when: string }[] = [
       <div className="whyB-cost"><p className="whyB-h">What one year costs</p>
         <div><span>One salesperson who finds buyers, in the US</span><b>$125,000 to $142,000</b><i style={{ width: "100%" }} /><p>About four months until they&apos;re up to speed.</p></div>
         <div className="is-us"><span>Launch, all twelve months</span><b>${(PLAN_FROM * 12).toLocaleString("en-US")}</b><i style={{ width: `${(PLAN_FROM * 12) / 1420}%` }} /><p>The first finished piece comes before you pay.</p></div>
-        <p className="k-cap">Pay, tax, tools and a share of a manager, from public sources. <a className="k-link" href={SDR}>See the sums</a></p></div>) },
-  { q: "Why not a normal agency?", a: "Fair to worry. We're an agency, and we published this poll ourselves. So don't trust us. Look at finished work first.", when: "If an agency already knows your trade and shows you its misses, keep it.",
+        <p className="k-cap">From public sources. <a className="k-link" href={SDR}>See the sums</a></p></div>) },
+  { q: "Why not a normal agency?", a: "Fair to worry. We're an agency, and we printed this poll in our own article. So don't take our word. Look at finished work first.", when: "If an agency already knows your trade and shows you its misses, keep it.",
     show: () => (
       <div className="whyB-poll"><p className="whyB-h">Did outsourced salespeople ever work for you?</p>
         {([["No", 67], ["Sort of", 26], ["Yes, closed a lot", 7]] as const).map(([t, n]) => <div key={t} className={n > 60 ? "is-no" : ""}><b>{n}%</b><i style={{ width: `${n}%` }} /><span>{t}</span></div>)}
-        <p className="k-cap">SaaStr, a community of software founders, asked on LinkedIn in May 2023. 1,209 votes. <a className="k-link" href={SDR}>Our article about it</a></p></div>) },
+        <p className="k-cap">Asked by SaaStr on LinkedIn, May 2023. 1,209 votes. <a className="k-link" href={SDR}>Our article</a></p></div>) },
 ];
 export default function WhyB() {
   const [at, setAt] = useState(0), S = A[at].show;
@@ -34,7 +34,7 @@ export default function WhyB() {
     <Scene label="Why not ChatGPT, a hire, or an agency" className="whyB">
       <div className="k-in whyB-in">
         <div className="whyB-l">
-          <ul>{A.map((x, i) => <li key={x.q}><h2><button type="button" aria-expanded={i === at} aria-controls="whyB-show" onClick={() => setAt(i)}>{x.q}</button></h2>{i === at && <div className="k-swap"><p className="whyB-a">{x.a}</p><p className="k-cap">{x.when}</p><div className="whyB-phone k-win"><S /></div></div>}</li>)}</ul>
+          <ul>{A.map((x, i) => <li key={x.q}><h2><button type="button" aria-expanded={i === at} aria-controls="whyB-show" onClick={() => setAt(i)}>{x.q.replace("'", "’")}</button></h2>{i === at && <div className="k-swap"><p className="whyB-a">{x.a}</p><p className="k-cap">{x.when}</p><div className="whyB-phone k-win"><S /></div></div>}</li>)}</ul>
           <a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a>
         </div>
         <div className="whyB-r" id="whyB-show"><span className="k-red k-slide whyB-red" aria-hidden="true" /><div className="k-win k-lay whyB-win"><div key={at} className="k-swap"><S /></div></div></div>

@@ -4,7 +4,7 @@ import { Scene } from "../kit/kit";
 import { freeBuildHref } from "@/lib/free-build";
 import { PRICING_LINK } from "@/lib/offer";
 import { PICKS } from "./samples";
-import { PLANS } from "./plans";
+import { BRINGS, PLANS } from "./plans";
 import "./A.css";
 
 /** Pick your free one. Five choices, the finished piece beside them at reading size, the price in one row below. */
@@ -32,9 +32,12 @@ export default function HowA() {
           </div>
         </div>
         <div className="howA-price">
-          <p className="k-h3">Liked it? <span className="k-soft">Then pick a month of us. Stop whenever you want.</span></p>
-          <ul>{PLANS.map((x, i) => <li key={x.name} className={i ? "" : "is-main"}><p><b>{x.name}</b>{!i && <i>Best place to start</i>}</p><strong>{x.price}<small> a month</small></strong><span>{x.line}</span></li>)}</ul>
-          <a className="k-link" href={PRICING_LINK.href}>See what&apos;s in each plan</a>
+          <div><h3 className="k-h2">Then it’s {PLANS[0].price} a month. Stop any time.</h3></div>
+          <div>
+            <p className="howA-get">Up to {BRINGS.mails} emails, 600 LinkedIn requests, posts, articles and a landing page.</p>
+            <p className="howA-hope">On our average, <b>{BRINGS.hope[0]} to {BRINGS.hope[1]} people a month</b> write back interested. Not a promise.</p>
+            <p className="howA-more"><span><b>{PLANS[0].name}</b> is the {PLANS[0].badge?.toLowerCase()}. {PLANS[1].name} is {PLANS[1].price}, {PLANS[2].name} {PLANS[2].price}. New sending domains cost {BRINGS.once}, once.</span> <a className="k-link" href={PRICING_LINK.href}>See all three</a></p>
+          </div>
         </div>
       </div>
     </Scene>
