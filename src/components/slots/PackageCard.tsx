@@ -1,9 +1,9 @@
-import { BOOK, customiseHref, itemsPassThroughMonthly, itemsSlotCount, money, monthlyFor, slotById, slotHref, TRIAL, type PackageItem } from "@/lib/slots";
+import { BOOK, customiseHref, itemsSlotCount, monthlyFor, slotById, slotHref, TRIAL, type PackageItem } from "@/lib/slots";
 import SlotMeter from "./SlotMeter";
 
 /**
  * A PLAN (a preset set of services inside a package) as a card: what arrives every month as line items,
- * the price, a trial CTA and a customise link into the builder. Public words: plan, service (2026-10-30).
+ * a book-a-call button, the free first build and a link to the price. Public words: plan, service (2026-10-30).
  */
 export default function PackageCard({
   id,
@@ -24,8 +24,6 @@ export default function PackageCard({
   showTrial?: boolean;
 }) {
   const count = itemsSlotCount(items);
-  const pass = itemsPassThroughMonthly(items);
-  const perTarget = items.some((it) => slotById(it.slot).passThrough?.unit === "target");
   const q = trialOutcome ? `?outcome=${trialOutcome}&package=${id}` : `?package=${id}`;
   const trialHref = `${TRIAL.href}${q}`;
   const bookHref = `${BOOK.href}${q}`;
@@ -75,12 +73,6 @@ export default function PackageCard({
 
       <div className="mt-6 border-t border-white/5 pt-5">
         <SlotMeter count={count} />
-        {(pass > 0 || perTarget) && (
-          <p className="mt-2 text-[11.5px] text-[#505570]">
-            {pass > 0 ? `Plus ${money(pass)} a month in software at cost.` : ""}
-            {perTarget ? " Postage at cost." : ""}
-          </p>
-        )}
       </div>
       <div className="mt-auto flex flex-col gap-2 pt-6">
         <a
@@ -99,7 +91,7 @@ export default function PackageCard({
             </a>
           )}
           <a href={customiseHref(id)} className="flex-1 py-2 text-center text-[13px] font-semibold text-[#9099b8] hover:text-white">
-            Customise
+            See the price
           </a>
         </div>
       </div>

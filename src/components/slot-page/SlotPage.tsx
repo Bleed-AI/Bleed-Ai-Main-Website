@@ -1,22 +1,18 @@
 import Reveal from "@/components/Reveal";
 import SlotChip from "@/components/slots/SlotChip";
-import SlotMeter from "@/components/slots/SlotMeter";
 import {
-  FREE_EVERY,
   HYBRID_PACKAGE,
-  MIN_SLOTS,
   OUTCOMES,
   PACKAGES,
   PRICE_LINE,
-  SLOT_PRICE,
   SLOTS,
   SWAP_LINE,
   THEMES,
   TRIAL,
   customiseHref,
+  pricingHref,
   itemsSlotCount,
   money,
-  priceFor,
   slotById,
   slotHref,
   type PackageItem,
@@ -34,14 +30,12 @@ function passThroughText(s: Slot): string | null {
   return p.unit === "month" ? `${money(p.amount)} a month` : `${money(p.amount)} a target`;
 }
 
-/** "LinkedIn posts from BleedAI: $495 a month, month to month." No verb, so plural names read right.
- *  Sticker price only (no trial, no free service). */
+/** "LinkedIn posts from BleedAI: part of one monthly plan, month to month." No verb, so plural names read right. No price here. */
 export function servicePriceSentence(s: Slot): string {
-  const price = money(SLOT_PRICE * s.weight);
   const pass = passThroughText(s);
   const extra = pass ? `, plus ${pass} passed through at cost` : "";
   const soon = s.status === "soon" ? " (coming soon)" : "";
-  return `${s.name} from BleedAI${soon}: ${price} a month${extra}, month to month.`;
+  return `${s.name} from BleedAI${soon}: part of one monthly plan${extra}, month to month.`;
 }
 
 function stripPro(t: string): string {
@@ -91,11 +85,11 @@ export default function SlotPage({ id }: { id: string }) {
   const pkgs = packagesWith(s.id);
   const soon = s.status === "soon";
   const pass = passThroughText(s);
-  const addHref = `/pricing/?slots=${s.id}:1#builder`;
+  const addHref = pricingHref({ linkedin: "linkedin-authority", website: "shortlisted", outbound: "outbound" }[s.theme]);
   // Outbound is waitlist only until its live switch is on (rulings #32 and #38): no free weeks promised on its pages.
   const waitlist = s.theme === "outbound";
   const trialHref = waitlist ? `${TRIAL.href}?outcome=outbound` : soon ? TRIAL.href : `${TRIAL.href}?services=${s.id}:1`;
-  // One plain, quotable sentence with the name and the sticker price, built as a single string so it is
+  // One plain, quotable sentence with the name and the terms, built as a single string so it is
   // one text node in the HTML (AI assistants quote provider pages; campaign-master Notion 41addcc6-efa6-812c).
   const priceSentence = servicePriceSentence(s);
 
@@ -151,7 +145,7 @@ export default function SlotPage({ id }: { id: string }) {
                 </a>
               )}
               {soon && (
-                <a href="/pricing/#builder" className="inline-flex items-center justify-center rounded-full border border-[#2a2a3e] px-7 py-3.5 text-[15px] font-semibold text-white/90 transition-colors hover:border-white/30">
+                <a href="/pricing/" className="inline-flex items-center justify-center rounded-full border border-[#2a2a3e] px-7 py-3.5 text-[15px] font-semibold text-white/90 transition-colors hover:border-white/30">
                   See the live services
                 </a>
               )}
@@ -196,7 +190,7 @@ export default function SlotPage({ id }: { id: string }) {
                 )}
               </p>
               <p>
-                Add it to any plan, on its own or next to other services. If it isn't pulling its weight, swap it for another service next month. Same team, same bill, no new agency to brief.
+                Add it to any plan, next to other services. If it isn't pulling its weight, swap it for another service next month. Same team, same bill, no new agency to brief.
               </p>
             </div>
 
@@ -221,7 +215,7 @@ export default function SlotPage({ id }: { id: string }) {
                 {s.pro && (
                   <div className="rounded-xl border border-[#2a2a3e] bg-[#0d0d16] p-4">
                     <div className="mb-1 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#ff9d99]">
-                      Pro <span className="rounded-full bg-[#B1130F]/20 px-2 py-[1px] text-[10px] text-[#ff9d99]">+1 service</span>
+                      Pro
                     </div>
                     <p className="text-[14px] leading-snug text-white/90">{stripPro(s.pro)}</p>
                   </div>
@@ -247,17 +241,17 @@ export default function SlotPage({ id }: { id: string }) {
           <Reveal delay={100} className="min-w-0 rounded-2xl border border-[#B1130F]/40 bg-[linear-gradient(165deg,#1a0d10,#0d0d16_60%)] p-6 sm:p-8">
             <div className="sec-label">What it costs</div>
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="font-display text-4xl font-bold text-white">{money(SLOT_PRICE * s.weight)}</span>
-              <span className="text-[14px] text-[#9099b8]">a month for this {s.weight === 1 ? "service" : `${s.weight} service set`}</span>
+              <span className="font-display text-4xl font-bold text-white">One plan</span>
+              <span className="text-[14px] text-[#9099b8]">with this in it</span>
             </div>
-            <p className="mt-1 text-[12.5px] text-[#9099b8]">{money(SLOT_PRICE)} a service. {PRICE_LINE}.</p>
+            <p className="mt-1 text-[12.5px] text-[#9099b8]">{PRICE_LINE}.</p>
             {pass && <p className="mt-1 text-[12.5px] text-[#9099b8]">Plus {pass} passed through at cost.</p>}
 
             <div className="mt-6 border-t border-white/5 pt-5">
               <p className="mb-3 text-[13.5px] leading-snug text-[#c3c8dc]">
-                Plans start at {unitLabel(MIN_SLOTS)} ({money(priceFor(MIN_SLOTS))} a month). Every {ordinal(FREE_EVERY)} service is free, so a plan with {unitLabel(FREE_EVERY)} looks like this:
+                You do not buy this on its own. You pick what the work goes into, and the pricing page shows what the plan costs as you add.
               </p>
-              <SlotMeter count={FREE_EVERY} />
+              <a href={addHref} className="text-[14px] font-semibold text-white underline decoration-[#B1130F] underline-offset-4 hover:text-[#ff9d99]">Build your plan and see the price</a>
             </div>
             <p className="mt-5 text-[13px] leading-snug text-white/80">{SWAP_LINE}</p>
           </Reveal>
@@ -303,10 +297,10 @@ export default function SlotPage({ id }: { id: string }) {
                       </div>
                       <div className="mt-auto flex items-center justify-between gap-3 pt-5">
                         <span className="text-[13px] text-white">
-                          <span className="font-display text-lg font-bold">{money(priceFor(n))}</span>
-                          <span className="text-[#9099b8]"> a month, {unitLabel(n)}</span>
+                          <span className="font-semibold">{unitLabel(n)}</span>
+                          <span className="text-[#9099b8]">, one plan</span>
                         </span>
-                        <a href={customiseHref(p.id)} className="text-[13px] font-semibold text-[#ff6b67] hover:text-[#ff9d99]">Customise &rarr;</a>
+                        <a href={customiseHref(p.id)} className="text-[13px] font-semibold text-[#ff6b67] hover:text-[#ff9d99]">See the price &rarr;</a>
                       </div>
                     </div>
                   );
@@ -357,7 +351,7 @@ export default function SlotPage({ id }: { id: string }) {
           <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-[#c3c8dc]">
             {waitlist
               ? "Join the list and we tell you when your inboxes are ready."
-              : `Your first build is free. If the service works for you, keep it at the founding price. If it doesn't, swap it for another.`}
+              : `Your first build is free. If the service works for you, keep it in your plan. If it doesn't, swap it for another.`}
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={trialHref} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">
@@ -372,11 +366,4 @@ export default function SlotPage({ id }: { id: string }) {
       </section>
     </>
   );
-}
-
-function ordinal(n: number): string {
-  if (n === 1) return "1st";
-  if (n === 2) return "2nd";
-  if (n === 3) return "3rd";
-  return `${n}th`;
 }

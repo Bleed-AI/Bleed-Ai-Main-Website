@@ -1,11 +1,11 @@
 "use client";
 
 import Reveal from "@/components/Reveal";
-import { money, OUTBOUND_SPECIALIST, SLOT_PRICE, slotById } from "@/lib/slots";
+import { slotById } from "@/lib/slots";
 
 /**
  * What email outbound actually delivers, line by line (Taha 2026-10-30, round 2).
- * Every number is read out of SLOTS / OUTBOUND_SPECIALIST in src/lib/slots.ts. Never type a number here.
+ * Every number is read out of SLOTS in src/lib/slots.ts. Never type a number here.
  */
 
 function grab(text: string, re: RegExp, fallback: string) {
@@ -16,13 +16,11 @@ function grab(text: string, re: RegExp, fallback: string) {
 export default function EmailLineItems() {
   const email = slotById("email-campaign");
   const list = slotById("buyer-list");
-  const top = OUTBOUND_SPECIALIST.monthly[OUTBOUND_SPECIALIST.monthly.length - 1];
 
   const emails = grab(email.monthly, /([\d,]+) emails a month/, "");
   const buyers = grab(email.monthly, /about ([\d,]+) buyers/, "");
   const each = grab(email.monthly, /(\d+) emails each/, "");
   const contacts = grab(list.monthly, /Up to ([\d,]+) contacts/, "");
-  const topEmails = grab(top.items[0] ?? "", /([\d,]+) emails/, "");
 
   const items = [
     { big: emails, unit: "emails a month", body: "One targeted campaign, written with you and sent for you." },
@@ -38,7 +36,7 @@ export default function EmailLineItems() {
       <Reveal className="rounded-2xl border border-[#1f1f30] bg-[linear-gradient(165deg,#141420,#0b0b14)] p-5 sm:p-6">
         <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#ff5a52]">What you get every month</div>
         <p className="mt-1.5 text-[14px] leading-snug text-[#9099b8]">
-          One {email.name.toLowerCase()} service and one {list.name.toLowerCase()} service, {money(SLOT_PRICE)} each.
+          One {email.name.toLowerCase()} service and one {list.name.toLowerCase()} service, working together.
         </p>
         <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5">
           {items.map((it) => (
@@ -50,7 +48,7 @@ export default function EmailLineItems() {
           ))}
         </ul>
         <div className="mt-5 border-t border-white/5 pt-4 text-[12.5px] leading-relaxed text-[#9099b8]">
-          {email.volume}.{topEmails && <> Running outbound at scale? The Outbound Specialist plan goes up to {topEmails} emails a month.</>}
+          {email.volume}.
         </div>
       </Reveal>
 

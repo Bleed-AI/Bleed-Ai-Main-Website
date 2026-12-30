@@ -78,8 +78,8 @@ export default function Navigation() {
                             <span className="text-[12.5px] text-[#9099b8] leading-snug">{o.name}: {o.summary}</span>
                           </a>
                         ))}
-                        <a href="/pricing/#builder" className="mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t border-white/5 hover:bg-white/[0.04]">
-                          <span className="text-[13px] font-semibold text-[#ff6b67]">Build your own from services</span>
+                        <a href="/pricing/" className="mt-1 flex items-center justify-between rounded-xl px-4 py-3 border-t border-white/5 hover:bg-white/[0.04]">
+                          <span className="text-[13px] font-semibold text-[#ff6b67]">Build your own plan</span>
                           <span className="text-[#ff6b67]">&rarr;</span>
                         </a>
                       </div>
@@ -154,7 +154,6 @@ export default function Navigation() {
                 <div className="my-4 h-px bg-white/5" />
                 {[
                   ["/pricing/", "Pricing"],
-                  ["/pricing/#builder", "Build your own from services"],
                   ["/#results-section", "Results"],
                 ].map(([href, label]) => (
                   <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="px-3 py-3 text-[16px] font-semibold text-white hover:text-[#ff6b67]">

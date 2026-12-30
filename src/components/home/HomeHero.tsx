@@ -1,4 +1,4 @@
-import { FREE_EVERY, MIN_SLOTS, money, priceFor, SLOT_PRICE, SLOTS } from "@/lib/slots";
+import { SLOTS } from "@/lib/slots";
 import { CallLink, FreeWeeksButton, SlugLine } from "@/components/print/Print";
 import HeroShader from "./HeroShader";
 import ProofSheet from "./ProofSheet";
@@ -12,12 +12,12 @@ const BADGES = [
 /**
  * Homepage hero (rebuilt 2026-11-12, print proof direction + the five second test). A first-time visitor must get,
  * in order: what this is (a done-for-you marketing team), who it is for (B2B companies), what they get (named
- * services in buyer words), how it is priced ($495 a service, every 4th free, from 2 services, month to month) and
+ * services in buyer words), how it is priced (one monthly plan; the number is on /pricing/ only since 30 Dec 2026) and
  * what to do next. The right side SHOWS an example month instead of describing it.
  * Previous version (the SlotBoard sparkline board) is in git history before this date.
  * Primary door since 2026-12-17: the free first build (/free-build/), with a call as the quiet second door (the 2 free weeks
  * are retired, campaign-master direction-2026-12 DECISIONS #18 #33 #75). The line under the headline names the problem and
- * the breadth (DECISIONS #39 #75); the minimum is 4 services, one free (#76). Do not flip this to book-first without the owner's word.
+ * the breadth (DECISIONS #39 #75). Do not flip this to book-first without the owner's word.
  */
 export default function HomeHero() {
   return (
@@ -43,21 +43,21 @@ export default function HomeHero() {
               three, and the <span className="font-semibold text-white">outreach</span> that books the meetings. {SLOTS.length} services, done for you every month.
             </p>
 
-            {/* the price, said plainly */}
+            {/* how it is priced, said plainly */}
             <div className="mb-8 flex max-w-xl flex-wrap items-baseline gap-x-4 gap-y-2 border-y border-white/10 py-4">
               <span className="whitespace-nowrap">
-                <span className="font-display text-[34px] font-semibold leading-none tracking-[-0.02em] text-white">{money(SLOT_PRICE)}</span>{" "}
-                <span className="font-serif-it text-[19px] text-[#ff5a52]">a month, per service</span>
+                <span className="font-display text-[34px] font-semibold leading-none tracking-[-0.02em] text-white">One plan</span>{" "}
+                <span className="font-serif-it text-[19px] text-[#ff5a52]">for all of it</span>
               </span>
               <span className="font-mono-bai text-[12px] uppercase leading-relaxed tracking-[0.08em] text-[#9a9fb8]">
-                Every {FREE_EVERY}th free &middot; From {MIN_SLOTS} services ({money(priceFor(MIN_SLOTS))}) &middot; No contract
+                Month to month &middot; Swap any service &middot; No contract
               </span>
             </div>
 
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <FreeWeeksButton className="text-base sm:px-8" />
               <a href="/pricing/" className="text-center text-[14.5px] font-semibold text-white/85 underline decoration-white/25 underline-offset-4 hover:text-white sm:text-left">
-                See all {SLOTS.length} services and prices
+                Build your plan and see the price
               </a>
             </div>
             <CallLink className="mb-8 max-w-xl" />

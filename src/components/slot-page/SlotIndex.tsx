@@ -1,15 +1,10 @@
 import Reveal from "@/components/Reveal";
 import {
-  FREE_EVERY,
-  MIN_SLOTS,
   PRICE_LINE,
-  SLOT_PRICE,
   SLOTS,
   SWAP_LINE,
   THEMES,
   TRIAL,
-  money,
-  priceFor,
   slotById,
   slotHref,
   unitLabel,
@@ -31,9 +26,9 @@ export default function SlotIndex() {
             Each service is a full service on its own, with a fixed amount of work that arrives every month. Add any of them to your plan. If one isn't pulling its weight, swap it for another next month.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-[13px]">
-            <span className="rounded-full border border-[#2a2a3e] bg-[#141420] px-3 py-1.5 text-white/90">{money(SLOT_PRICE)} a service</span>
-            <span className="rounded-full border border-[#10b981]/40 bg-[#10b981]/10 px-3 py-1.5 text-[#34d399]">Every {FREE_EVERY}th service free</span>
-            <span className="rounded-full border border-[#2a2a3e] bg-[#141420] px-3 py-1.5 text-white/90">From {unitLabel(MIN_SLOTS)}, {money(priceFor(MIN_SLOTS))} a month</span>
+            <span className="rounded-full border border-[#2a2a3e] bg-[#141420] px-3 py-1.5 text-white/90">One monthly plan</span>
+            <span className="rounded-full border border-[#10b981]/40 bg-[#10b981]/10 px-3 py-1.5 text-[#34d399]">All tools included</span>
+            <span className="rounded-full border border-[#2a2a3e] bg-[#141420] px-3 py-1.5 text-white/90">Month to month</span>
           </div>
           <p className="mt-3 text-[12px] text-[#9099b8]">{PRICE_LINE}. {unitLabel(live)} live today.</p>
           <nav className="mt-8 flex flex-wrap justify-center gap-2" aria-label="Themes">
@@ -72,9 +67,6 @@ export default function SlotIndex() {
                         {s.status === "soon" && (
                           <span className="rounded-full bg-[#f59e0b]/15 px-1.5 py-[1px] text-[10px] font-semibold uppercase tracking-wide text-[#f5b544]">Soon</span>
                         )}
-                        <span className="ml-auto text-[11.5px] text-[#9099b8]">
-                          {money(SLOT_PRICE * s.weight)}/mo
-                        </span>
                       </div>
                       <h3 className="font-display text-[19px] font-bold leading-snug text-white">{s.title}</h3>
                       <p className="mt-2 text-[13.5px] leading-snug text-[#9099b8]">{s.monthly}</p>
@@ -106,8 +98,8 @@ export default function SlotIndex() {
             <a href={TRIAL.href} className="inline-flex items-center justify-center rounded-full bg-[#B1130F] px-7 py-3.5 text-[15px] font-semibold text-white btn-glow">
               {TRIAL.label}
             </a>
-            <a href="/pricing/#builder" className="inline-flex items-center justify-center rounded-full border border-[#2a2a3e] px-7 py-3.5 text-[15px] font-semibold text-white/90 hover:border-white/30">
-              Build your own
+            <a href="/pricing/" className="inline-flex items-center justify-center rounded-full border border-[#2a2a3e] px-7 py-3.5 text-[15px] font-semibold text-white/90 hover:border-white/30">
+              Build your own plan
             </a>
           </div>
         </Reveal>

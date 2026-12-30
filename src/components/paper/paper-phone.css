@@ -1,0 +1,8 @@
+/* The few phone rules of the new site the pricing page needs. Loaded with the page, so no other page changes. */
+@media (max-width: 640px) {
+  .pp .pp-h2 { font-size: 28px; line-height: 1.18; }
+  .pp .pp-sub { font-size: 16px; }
+  .pp main .pp-sec { --g: 56px; }
+  .pp nav a[data-penn-cta] { font-size: 14px; padding-left: 14px; padding-right: 14px; }
+  .pp .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
+}

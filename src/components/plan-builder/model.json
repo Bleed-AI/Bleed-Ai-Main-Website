@@ -1,0 +1,149 @@
+{
+  "_about": "THE price list for new clients (Taha 2026-12-30, clients/bleedai/strategy/sprint-2027-01/PRICING-MODEL.md, rulings S3 and S7 to S16). THE BLOCK MODEL: a plan is a set of goals, a goal costs 1 or 2 blocks, 5 blocks are the base price and every block above that adds blockPrice. Change a number HERE, run `node scripts/pricing/model.cjs --self-test`, then `node scripts/pricing/model.cjs --sync`. The website, the call page, the client app and Penn all read a copy of this file. HOW TO READ IT: bars = the five bars a buyer sees. areas = one kind of work inside a bar; its levels are positions, `pts` is the blocks used up to that level (so 2 after 1 = one more block) and every level is one goal a buyer can press. Blocks are INTERNAL: never print the word, a number of blocks, or a price beside one goal. once = built one time, then the effort moves to the next goal at the same price. name + pace always stand together ('Unlimited posts, up to 5 a week'). tag + sub = the words on the block, mini = the same on a phone, more = what plus says when a goal adds to the one before it, row = the line on the plan card, text = the full sentence (app, mail, Penn), hover = the four lines behind a goal. kinds = who we write to, free to change.",
+  "version": 2,
+  "updated": "2026-12-30",
+  "base": 2500,
+  "basePoints": 5,
+  "pointPrice": 300,
+  "levels": [
+    {"id":"steady","name":"Steady","blocks":5,"calls":1,"line":"One goal, worked every week."},
+    {"id":"strong","name":"Strong","blocks":12,"calls":2,"badge":"Best value","line":"Your main goal pushed hard, with the others behind it."},
+    {"id":"full","name":"Full","blocks":25,"calls":3,"line":"Every bar full. The most we do for one company."}
+  ],
+  "bars": [
+    {"id":"outbound","name":"Outbound","short":"Outbound","areas":["linkedin","email"]},
+    {"id":"authority","name":"Authority and branding","short":"Authority","areas":["posts","video"]},
+    {"id":"visibility","name":"AI visibility","short":"AI visibility","areas":["articles","listings","mentions"]},
+    {"id":"inbound","name":"Inbound","short":"Inbound","areas":["pages","tools","giveaway"]},
+    {"id":"automation","name":"Automation","short":"Automation","areas":["automation"]}
+  ],
+  "always": [
+    {"id":"replies","name":"Every email reply answered","short":"Our AI answers email replies","note":"In every plan with email. Penn, our AI agent, answers people who write back, remembers what they said and follows up. Approve each answer first, or let it run.","link":{"href":"https://penn.bleedai.com/","label":"Meet Penn"}},
+    {"id":"check","name":"AI visibility report","short":"AI visibility report","svc":"ai-search","note":"Every month we put 20 of your buyers' questions to ChatGPT, Claude, Perplexity and Google AI. You see who they name."},
+    {"id":"gaps","name":"Gap report","short":"Rival gap report","note":"Where a rival is named and you are not, and what we do about it next."},
+    {"id":"call","name":"Calls with us","short":"A call every month","note":"What ran, what came back and what moves next. One a month on Steady, two on Strong, three on Full."},
+    {"id":"moves","name":"Move work any time","short":"Swap goals any time","note":"Take one goal off and put another in. The page shows it when the price changes. Work we have started gets finished first."},
+    {"id":"paid","name":"All tools paid by us","short":"All tools paid by us","note":"Inboxes, sending tools, contact data and the LinkedIn tool. The one extra is your sending domains, about $13 each, once, on plans with email under Strong. We send from those, so your main domain stays safe. You keep them."}
+  ],
+  "areas": [
+    { "id":"linkedin","name":"LinkedIn outreach","unit":"requests","depth":["Stays inside LinkedIn's weekly limits","One profile, the founder's or yours"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":600,"name":"LinkedIn outreach","pace":"up to 600 requests a month","more":"LinkedIn, up to 600 requests","tag":"LinkedIn","sub":"up to 600","mini":["600",""],"row":"Up to 600 LinkedIn requests","text":"Up to 600 LinkedIn connection requests a month from your profile, and the messages after","hover":{"what":"Invitations to the buyers you name, from your own profile, then messages to those who accept.","get":"Up to 600 requests a month, inside LinkedIn's own weekly limits.","need":"Your profile connected to our tool, and a yes on the wording.","when":"Invitations start in week one."}} ],
+      "parts": [
+        {"id":"invites","name":"Invites to your buyers","line":"Each with a short note, from your own profile","svc":"network-growth"},
+        {"id":"messages","name":"Messages once they accept","line":"You approve the wording first","svc":"linkedin-outreach"} ] },
+    { "id":"email","name":"Email outreach","unit":"emails","depth":["Each buyer gets about two emails, so it reaches about half that many people","Sent from separate domains, never your main one","New inboxes warm up for about two weeks, so sending starts in week three"],
+      "kinds": [
+        {"id":"broad","name":"Everyone who fits","short":"Everyone who fits","line":"The whole market you describe"},
+        {"id":"picked","name":"Accounts you name","short":"Accounts you name","line":"Your own list of companies, each researched before we write"},
+        {"id":"own","name":"Your old leads","short":"Your old leads","line":"People who once showed interest, cleaned up and written to again","svc":"reactivation"},
+        {"id":"hiring","name":"Companies that are hiring","short":"Companies hiring","line":"A job ad often shows they need what you sell","svc":"job-signals"} ],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":5000,"name":"5,000 emails","pace":"a month","tag":"5,000","sub":"emails","mini":["5k",""],"row":"Up to 5,000 emails","text":"Up to 5,000 emails a month to the buyers you want, about 2,500 people","hover":{"what":"Emails to people who would buy but do not know you yet.","get":"Up to 5,000 emails to about 2,500 people, two emails each. We find them, write to them and answer them.","need":"The kind of buyer you want, whose name on your team we send from, and a yes on the wording.","when":"New inboxes warm up for about two weeks. Sending starts in week three."}},
+        {"pts":2,"n":10000,"name":"10,000 emails","pace":"a month","tag":"+5,000","sub":"","mini":["+5k",""],"more":"5,000 more emails","row":"Up to 10,000 emails","text":"Up to 10,000 emails a month to the buyers you want, about 5,000 people","hover":{"what":"Emails to people who would buy but do not know you yet.","get":"Up to 10,000 emails to about 5,000 people, two emails each. We find them, write to them and answer them.","need":"The kind of buyer you want, whose name on your team we send from, and a yes on the wording.","when":"New inboxes warm up for about two weeks. Sending starts in week three."}},
+        {"pts":3,"n":15000,"name":"15,000 emails","pace":"a month","tag":"+5,000","sub":"","mini":["+5k",""],"more":"5,000 more emails","row":"Up to 15,000 emails","text":"Up to 15,000 emails a month to the buyers you want, about 7,500 people","hover":{"what":"Emails to people who would buy but do not know you yet.","get":"Up to 15,000 emails to about 7,500 people, two emails each. We find them, write to them and answer them.","need":"The kind of buyer you want, whose name on your team we send from, and a yes on the wording.","when":"New inboxes warm up for about two weeks. Sending starts in week three."}},
+        {"pts":4,"n":25000,"name":"25,000 emails","pace":"a month","tag":"+10,000","sub":"","mini":["+10k",""],"more":"10,000 more emails","row":"Up to 25,000 emails","text":"Up to 25,000 emails a month to the buyers you want, about 12,500 people","hover":{"what":"Emails to people who would buy but do not know you yet.","get":"Up to 25,000 emails to about 12,500 people, two emails each. We find them, write to them and answer them.","need":"The kind of buyer you want, whose name on your team we send from, and a yes on the wording.","when":"New inboxes warm up for about two weeks. Sending starts in week three."}},
+        {"pts":6,"n":40000,"name":"40,000 emails","pace":"a month","tag":"+15,000","sub":"","mini":["+15k",""],"more":"15,000 more emails","row":"Up to 40,000 emails","text":"Up to 40,000 emails a month to the buyers you want, about 20,000 people","hover":{"what":"Emails to people who would buy but do not know you yet.","get":"Up to 40,000 emails to about 20,000 people, two emails each. We find them, write to them and answer them.","need":"The kind of buyer you want, whose name on your team we send from, and a yes on the wording.","when":"New inboxes warm up for about two weeks. Sending starts in week three."}},
+        {"pts":8,"n":60000,"name":"60,000 emails","pace":"a month","tag":"+20,000","sub":"","mini":["+20k",""],"more":"20,000 more emails","row":"Up to 60,000 emails","text":"Up to 60,000 emails a month to the buyers you want, about 30,000 people","hover":{"what":"Emails to people who would buy but do not know you yet.","get":"Up to 60,000 emails to about 30,000 people, two emails each. We find them, write to them and answer them.","need":"The kind of buyer you want, whose name on your team we send from, and a yes on the wording.","when":"New inboxes warm up for about two weeks. Sending starts in week three."}} ],
+      "parts": [
+        {"id":"list","name":"Your buyer list, built","line":"The right companies, then the one person who would buy","svc":"buyer-list"},
+        {"id":"campaign","name":"Emails and follow-ups","line":"You read them before the first one goes out","svc":"email-campaign"} ] },
+    { "id":"posts","name":"LinkedIn posts","unit":"posts","depth":["Founder profile and company page are both included","You can change any post by just saying what is off"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":8,"name":"LinkedIn posts","pace":"2 a week","more":"2 LinkedIn posts a week","tag":"LinkedIn posts","sub":"2 a week","mini":["Posts","2 / week"],"row":"LinkedIn posts, 2 a week","text":"LinkedIn posts, 2 a week, for your founder and your company page","hover":{"what":"Posts and carousels for your founder's profile and your company page. Both are included.","get":"Two finished posts a week, written, designed and ready.","need":"A 30 minute founder interview, and a yes on each post.","when":"The first posts are ready to read in week one."}},
+        {"pts":2,"n":20,"name":"Unlimited posts","pace":"up to 5 a week","tag":"Unlimited posts","sub":"up to 5 a week","mini":["Posts","5 / week"],"row":"Unlimited posts, up to 5 a week","text":"Unlimited LinkedIn posts, up to 5 a week, for your founder and your company page","hover":{"what":"Posts with no monthly count, for your founder's profile and your company page.","get":"The next batch is always ready, up to 5 a week. You say yes, we post it, we start the next.","need":"A 30 minute founder interview, and a yes on each batch. Health, legal and finance go up to 3 a week and your own expert approves.","when":"The first batch is ready to read in week one."}} ],
+      "parts": [
+        {"id":"interview","name":"Founder interview","line":"30 minutes, so the posts are your own stories"},
+        {"id":"carousels","name":"Posts and carousels","line":"Founder and company page, written, designed and ready. You approve each one","svc":"linkedin-posts"} ] },
+    { "id":"video","name":"Animated films","unit":"films","depth":["Change the script as often as you like before we draw it","One round of notes on the finished film"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":4,"name":"4 animated films","pace":"a month","tag":"4 films","sub":"a month","mini":["Films","4"],"row":"4 animated films","text":"4 short animated films a month, up to 90 seconds each","hover":{"what":"Short animated films about your customers' world, funny or sharp, up to 90 seconds.","get":"4 finished films, each with its post and versions for LinkedIn, YouTube and your website.","need":"A yes on each script, about 10 minutes a film. One round of notes on the finished film.","when":"You read the first script in week one."}},
+        {"pts":2,"n":8,"name":"8 animated films","pace":"a month","tag":"+4 films","sub":"a month","mini":["Films","+4"],"more":"4 more films","row":"8 animated films","text":"8 short animated films a month, up to 90 seconds each","hover":{"what":"Short animated films about your customers' world, funny or sharp, up to 90 seconds.","get":"8 finished films, each with its post and versions for LinkedIn, YouTube and your website.","need":"A yes on each script, about 10 minutes a film. One round of notes on the finished film.","when":"You read the first script in week one."}},
+        {"pts":3,"n":12,"name":"12 animated films","pace":"a month","tag":"+4 films","sub":"a month","mini":["Films","+4"],"more":"4 more films","row":"12 animated films","text":"12 short animated films a month, up to 90 seconds each","hover":{"what":"Short animated films about your customers' world, funny or sharp, up to 90 seconds.","get":"12 finished films, each with its post and versions for LinkedIn, YouTube and your website.","need":"A yes on each script, about 10 minutes a film. One round of notes on the finished film.","when":"You read the first script in week one."}} ],
+      "parts": [
+        {"id":"film","name":"The film itself","line":"We write it, draw it, voice it and edit it","svc":"video"},
+        {"id":"cuts","name":"The post and the sizes","line":"LinkedIn, YouTube and your website"} ] },
+    { "id":"articles","name":"Articles on your site","unit":"articles","one_unit":"article","depth":["Each one is a finished page in your site's own design","You read it before it goes live"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":2,"name":"Articles","pace":"2 a month","more":"2 articles a month","tag":"Articles","sub":"2 a month","mini":["Articles","2 / month"],"row":"2 articles","text":"2 in-depth articles a month that answer what your buyers ask","hover":{"what":"Researched pages that answer what your buyers ask ChatGPT and Google.","get":"Two finished articles a month, in your site's own design, every source linked.","need":"A yes on each one, and a fact or two only you know.","when":"Work starts in week one. Being named by AI takes months, and nobody can promise a date."}},
+        {"pts":2,"n":4,"name":"Unlimited articles","pace":"up to 1 new one a week","tag":"Unlimited articles","sub":"up to 1 a week","mini":["Articles","1 / week"],"row":"Unlimited articles, up to 1 a week","text":"Unlimited in-depth articles, up to 1 new one a week, that answer what your buyers ask","hover":{"what":"Researched pages that answer what your buyers ask ChatGPT and Google, with no monthly count.","get":"Up to one new finished article a week. You say yes, it goes live, we start the next.","need":"A yes on each one, and a fact or two only you know. In health, legal and finance it is 2 a month, your own expert approves, and the rest of the work goes into listings.","when":"Work starts in week one. Being named by AI takes months, and nobody can promise a date."}} ],
+      "parts": [
+        {"id":"questions","name":"Questions buyers ask AI","line":"We start where it names someone else","svc":"articles"},
+        {"id":"charts","name":"Charts and small calculators","line":"Built into the article, with every source linked"},
+        {"id":"story","name":"A customer story","line":"One of your happy customers, written up as an article"} ] },
+    { "id":"listings","name":"Listings rewritten","unit":"listings","one_unit":"listing","depth":["We start with the listing your buyers see first"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":1,"name":"Listings rewritten","pace":"1 a month","more":"1 listing rewritten","tag":"Listings rewritten","sub":"1 a month","mini":["Listing","1 / month"],"row":"1 listing rewritten","text":"One listing a month rewritten: a marketplace, a directory or a profile, checked again after","hover":{"what":"Your page on a marketplace, a directory or a review site, rewritten so buyers and AI find it.","get":"One listing a month, then a look at where it ranks. We took one client from outside the top 72 to first place for a main search in a week.","need":"You paste it in, or give us access.","when":"The first rewrite is ready in week one."}} ],
+      "parts": [
+        {"id":"listing","name":"Marketplaces, directories, profiles","line":"Rewritten to be found, then checked again"} ] },
+    { "id":"mentions","name":"Sites asked to name you","unit":"sites asked","depth":["How many sites are worth asking depends on your market","You see every site and what it said"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":20,"name":"Sites asked to name you","pace":"up to 20 a month","tag":"Sites asked to name you","sub":"up to 20","mini":["Mentions","20 sites"],"row":"Up to 20 sites asked to name you","text":"Up to 20 sites that AI tools quote, each asked to name you and followed up","hover":{"what":"ChatGPT and the others lean on lists and reviews on other sites. We ask those sites to include you.","get":"Up to 20 sites a month asked, then followed up: the writer, the editor, their form.","need":"A yes on what we may say about you. If a site wants money, you decide.","when":"We start asking in month one. Nobody can promise how many say yes."}},
+        {"pts":2,"n":40,"name":"Sites asked to name you","pace":"up to 40 a month","tag":"+20 sites","sub":"asked","mini":["Mentions","+20 sites"],"more":"20 more sites asked","row":"Up to 40 sites asked to name you","text":"Up to 40 sites that AI tools quote, each asked to name you and followed up","hover":{"what":"ChatGPT and the others lean on lists and reviews on other sites. We ask those sites to include you.","get":"Up to 40 sites a month asked, then followed up: the writer, the editor, their form.","need":"A yes on what we may say about you. If a site wants money, you decide.","when":"We start asking in month one. Nobody can promise how many say yes."}} ],
+      "parts": [
+        {"id":"lists","name":"Best-of lists","line":"The roundups AI already quotes","svc":"citations"},
+        {"id":"chase","name":"Chased, not just asked","line":"Follow-ups, then the editor, LinkedIn or their form"} ] },
+    { "id":"pages","name":"Landing page","unit":"pages","one_unit":"page","depth":["You see a first version and change what you want"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":1,"once":true,"name":"A landing page","pace":"built once","tag":"Landing page","sub":"built once","mini":["Page","once"],"row":"A landing page","text":"One landing page, built once","hover":{"what":"One page with one job: a call, a sign-up or a sale.","get":"Built once and yours. After that the effort goes into the next goal you pick, at the same price.","need":"Your words, your logo and a yes on the first version.","when":"You see a first version in week one. Live in month one."}} ],
+      "parts": [
+        {"id":"page","name":"One page, one job","line":"On your site or a page we host","svc":"page-revamp"} ] },
+    { "id":"tools","name":"Calculator, quiz or guide","unit":"pieces","one_unit":"piece","depth":["We agree what it should do, you try a first version, then it goes live"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":2,"n":1,"once":true,"name":"A calculator, quiz or guide","pace":"built once","tag":"Calculator, quiz or guide","sub":"built once","mini":["Calculator","or quiz, once"],"row":"A calculator, quiz or guide","text":"One calculator, quiz or guide that collects emails, built once","hover":{"what":"Something useful your buyers use in exchange for their email.","get":"Built once, on a page we host. Each new lead is sent to you. Then the effort moves to the next goal.","need":"The question your buyers always ask, and your numbers.","when":"You try a first version in month one, before it goes live."}} ],
+      "parts": [
+        {"id":"calculator","name":"A calculator","line":"Your buyer puts in their numbers and sees what it is worth","svc":"lead-magnet-app"},
+        {"id":"quiz","name":"A quiz or scorecard","line":"Ten questions, and they see where they stand"},
+        {"id":"report","name":"A guide or report","line":"Something they would keep, in exchange for an email"} ] },
+    { "id":"giveaway","name":"Giveaway posts","unit":"posts","depth":["You see who asked for it"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":1,"n":2,"name":"Giveaway posts","pace":"up to 2 a month","more":"Up to 2 giveaway posts","tag":"Giveaway posts","sub":"up to 2 a month","mini":["Giveaway","2 / month"],"row":"Giveaway posts, up to 2","text":"Up to 2 LinkedIn posts a month that offer something useful, and send it to everyone who asks","hover":{"what":"A LinkedIn post that offers something useful, like a short guide. People comment, and we send it to them.","get":"Up to two a month, and a list of who asked.","need":"A yes on what we give away.","when":"The first one goes out in month one."}} ],
+      "parts": [
+        {"id":"offer","name":"The post and what it gives away","line":"Made from your articles or your calculator, sent to everyone who asks","svc":"lead-magnet-posts"} ] },
+    { "id":"automation","name":"Automation","unit":"workflows","one_unit":"workflow","depth":["We take on two new ones a month, so we can do them properly"],
+      "levels": [
+        {"pts":0,"n":0},
+        {"pts":2,"n":1,"once":true,"name":"One job automated","pace":"built once, then we run it","tag":"One job automated","sub":"built once, then we run it","mini":["One job","built once"],"row":"One job automated","text":"One workflow built and run for you, built once and then watched","hover":{"what":"One job your team does by hand, done by AI with a person saying yes. Pick one: new enquiries answered and put in your CRM, messages sorted with answers drafted, or a weekly report from your own tools.","get":"Built once, then we run it and watch it, and start the next thing you pick at the same price. We take two new ones a month, so we can do them properly.","need":"Access to up to three of your tools, and ten real cases to test it on.","when":"We agree it in week one. It goes live once it passes on your real cases."}} ],
+      "parts": [
+        {"id":"enquiries","name":"New enquiries answered","line":"And put in your CRM, with who they are"},
+        {"id":"sorter","name":"Messages sorted","line":"With answers drafted for your yes"},
+        {"id":"weekly","name":"A weekly report","line":"From your own tools, written for you"} ] }
+  ],
+  "goals": [
+    {"id":"meetings","bar":"outbound","tag":"Outbound","name":"Book meetings","short":"Meetings","line":"We write to people who would buy.","show":["linkedin","email","posts","articles"],"plan":{"linkedin":1,"email":3,"posts":1},"strong":{"linkedin":1,"email":4,"posts":2,"video":1,"articles":2,"listings":1,"pages":1}},
+    {"id":"inbound","bar":"inbound","tag":"Inbound","name":"Turn visitors into leads","short":"Inbound","line":"Pages and tools that collect leads.","show":["pages","tools","articles","giveaway","posts"],"plan":{"pages":1,"tools":1,"articles":2},"strong":{"pages":1,"tools":1,"giveaway":1,"articles":2,"listings":1,"posts":2,"video":1,"linkedin":1,"email":1}},
+    {"id":"known","bar":"authority","tag":"Authority","name":"Become the known name","short":"Known name","line":"Posts and films in your own voice.","show":["posts","video","linkedin","articles"],"plan":{"posts":2,"video":1,"linkedin":1,"articles":1},"strong":{"posts":2,"video":3,"articles":2,"listings":1,"linkedin":1,"email":2,"pages":1}},
+    {"id":"found","bar":"visibility","tag":"AI visibility","name":"Get named by AI","short":"Named by AI","line":"So ChatGPT brings you up.","show":["articles","listings","mentions","posts"],"plan":{"articles":2,"listings":1,"mentions":1,"posts":1},"strong":{"articles":2,"listings":1,"mentions":2,"posts":2,"video":1,"pages":1,"giveaway":1,"linkedin":1,"email":1}},
+    {"id":"mix","tag":"A bit of each","name":"A mix","short":"A mix","line":"Some of each, one team.","show":["linkedin","email","articles","pages","posts"],"plan":{"linkedin":1,"email":2,"articles":1,"pages":1},"strong":{"linkedin":1,"email":3,"posts":2,"video":1,"articles":2,"listings":1,"pages":1,"giveaway":1}}
+  ],
+  "onTop": {"_about":"All outside tools are in the price at every total (S12). Only the sending domains are on top, once, while the plan is under includedFrom. Never more than `most` domains are charged; we pay any beyond that.","domains":{"each":13,"most":20,"includedFrom":4600},"inboxes":{"perDay":30,"sendDays":22,"perDomain":2}},
+  "offPage": [
+    {"svc":"post-engagers","why":"first real run is on ourselves, 4 January 2027"},
+    {"svc":"competitor-engagers","why":"same run as post engagers"},
+    {"svc":"smart-engagement","why":"on Taha's profile only, read on 8 January 2027"},
+    {"svc":"video-repurpose","why":"folded into the films, which come in every size"},
+    {"svc":"website-visitors","why":"nothing for a client yet"},
+    {"svc":"direct-mail","why":"dropped by Taha, 30 December 2026"}
+  ],
+  "old": {"_about":"The price list of 24 December 2026 (levels per bar), only so that plan links shared before 30 December still open. Each old amount goes to the nearest goal here that is not smaller, so nobody finds less in their plan than they were shown. n = the old steps, to = the level here. price = what that plan cost then.","pointPrice":250,"basePoints":10,"areas":{"email":{"to":[["email",[0,1,1,2,3,4,5,6,6]]],"pts":[0,1,2,4,6,8,10,12,14]},"linkedin":{"to":[["linkedin",[0,1,1]]],"pts":[0,1,2]},"posts":{"to":[["posts",[0,1,1,2,2,2]]],"pts":[0,1,2,3,4,5]},"articles":{"to":[["articles",[0,1,1,2,2,2,2]]],"pts":[0,1,2,3,4,5,6]},"mentions":{"to":[["mentions",[0,1,2,2]]],"pts":[0,1,2,3]},"tools":{"to":[["tools",[0,1,1]]],"pts":[0,2,4]},"pages":{"to":[["pages",[0,1,1]]],"pts":[0,2,4]},"video":{"to":[["video",[0,1,1]]],"pts":[0,2,4]}}},
+  "average": {"_about":"What our own campaigns brought, per person emailed: 599 interested of 119,967 people, 17 April to 22 December 2026 (0.5%), and 0.3% without the best campaign (PROOF-AND-CREDIBILITY.md section 1c). Always both, always called our average, never a promise. The page turns it into people beside the outbound number.","interested":[0.003,0.005]},
+  "examples": [
+    {"name":"Steady, book meetings","plan":{"linkedin":1,"email":3,"posts":1},"points":5,"total":2500,"inboxes":28,"once":182},
+    {"name":"one goal more","plan":{"linkedin":1,"email":4,"posts":1},"points":6,"total":2800,"inboxes":44,"once":260},
+    {"name":"60,000 emails with LinkedIn and posts","plan":{"linkedin":1,"email":6,"posts":1},"points":10,"total":4000,"inboxes":106,"once":260},
+    {"name":"Strong, book meetings: domains included","plan":{"linkedin":1,"email":4,"posts":2,"video":1,"articles":2,"listings":1,"pages":1},"points":12,"total":4600,"inboxes":44,"once":0},
+    {"name":"no email, nothing on top","plan":{"articles":2,"listings":1,"mentions":1,"posts":1},"points":5,"total":2500,"inboxes":0,"once":0},
+    {"name":"one small thing still costs the base","plan":{"pages":1},"points":1,"total":2500,"inboxes":0,"once":0},
+    {"name":"Full, every bar full","plan":{"linkedin":1,"email":6,"posts":2,"video":3,"articles":2,"listings":1,"mentions":2,"pages":1,"tools":1,"giveaway":1,"automation":1},"points":25,"total":8500,"inboxes":106,"once":0}
+  ]
+}

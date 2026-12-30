@@ -1,16 +1,11 @@
 import {
   HYBRID_PACKAGE,
-  OUTBOUND_SPECIALIST,
   OUTCOMES,
-  itemsSlotCount,
-  money,
   monthlyFor,
   packageById,
   packagesFor,
-  priceFor,
   slotById,
   SLOTS,
-  unitLabel,
   type OutcomeId,
   type PackageItem,
 } from "@/lib/slots";
@@ -18,7 +13,7 @@ import { cleanPicks } from "@/components/trial/trialData";
 
 /**
  * What the visitor picked, read from a /book-call/ or /trial/ link (Taha 2026-10-30, the start popup).
- * Links carry ?services=id:qty[:pro],... (builder), ?package=<plan id>, ?package=specialist-<level>,
+ * Links carry ?services=id:qty[:pro],... (builder), ?package=<plan id>, an old ?package=specialist-<level>,
  * or ?outcome=<package id>. Every button keeps working as a plain link if the popup never loads.
  */
 
@@ -34,6 +29,7 @@ export interface StartSelection {
   pkg: string;
   label: string;
   lines: StartLine[];
+  /** Always empty since 30 Dec 2026: a plan's price comes from /pricing/ only. */
   priceLabel: string;
   /** Services that can go into the trial (1 to 2), preselected from the pick. */
   trialPicks: string[];
@@ -57,11 +53,6 @@ function fromItems(items: PackageItem[]): StartLine[] {
   });
 }
 
-function planPrice(items: PackageItem[]): string {
-  const n = itemsSlotCount(items);
-  return `${money(priceFor(n))} a month for ${unitLabel(n)}`;
-}
-
 export function readStartSelection(search: string): StartSelection {
   const q = new URLSearchParams(search);
   const outcome = q.get("outcome") ?? "";
@@ -81,21 +72,15 @@ export function readStartSelection(search: string): StartSelection {
         ...empty,
         label: items.length === 1 ? slotById(items[0].slot).name : "Your own plan",
         lines: fromItems(items),
-        priceLabel: items.length > 1 ? planPrice(items) : "",
+        priceLabel: "",
         trialPicks: cleanPicks(items.map((i) => i.slot)),
       };
     }
   }
 
   if (pkg.startsWith("specialist")) {
-    const level = OUTBOUND_SPECIALIST.monthly.find((m) => `specialist-${m.id}` === pkg) ?? OUTBOUND_SPECIALIST.monthly[0];
-    return {
-      ...empty,
-      label: `${OUTBOUND_SPECIALIST.name}, ${level.label}`,
-      lines: level.items.map((t) => ({ name: t })),
-      priceLabel: `${money(level.price)} a month, after a ${money(OUTBOUND_SPECIALIST.launch.price)} launch month`,
-      trialPicks: cleanPicks(["email-campaign"]),
-    };
+    // a link from the retired specialist card: they want more outbound than one plan card shows
+    return { ...empty, label: "Outbound at higher volume", trialPicks: cleanPicks(["email-campaign"]) };
   }
 
   const plan = pkg === HYBRID_PACKAGE.id ? HYBRID_PACKAGE : packageById(pkg);
@@ -104,7 +89,7 @@ export function readStartSelection(search: string): StartSelection {
       ...empty,
       label: `${plan.name} plan`,
       lines: fromItems(plan.items),
-      priceLabel: planPrice(plan.items),
+      priceLabel: "",
       trialPicks: cleanPicks(plan.items.map((i) => i.slot)),
     };
   }

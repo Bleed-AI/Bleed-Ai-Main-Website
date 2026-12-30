@@ -1,5 +1,4 @@
 import Reveal from "@/components/Reveal";
-import { FREE_EVERY, MIN_SLOTS, unitLabel } from "@/lib/slots";
 
 /** Three steps: a free first build, pick a plan, swap monthly. Text only (round 2: fewer, cleaner visuals on the homepage). */
 const STEPS = [
@@ -11,7 +10,7 @@ const STEPS = [
   {
     n: "2",
     title: "Pick a plan",
-    body: `Start with a ready-made plan or build your own from ${unitLabel(MIN_SLOTS)} up. Every ${FREE_EVERY}th service is free. Month to month, no contract.`,
+    body: "Start with a ready-made plan or build your own, and see the price change as you add. Month to month, no contract.",
   },
   {
     n: "3",

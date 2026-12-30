@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MIN_SLOTS, money, priceFor, slotById, unitLabel } from "@/lib/slots";
+import { slotById } from "@/lib/slots";
 
 // Webhook that records the lead in our CRM and posts to the
 // #trial-applications Slack channel.
@@ -9,7 +9,7 @@ const WEBHOOK_URL = "https://bleedai.app.n8n.cloud/webhook/bleedai-trial";
 
 const CALENDLY = "https://calendly.com/bleedai/vip-invite-only?hide_gdpr_banner=1";
 // Not a fit for a free trial yet: a paid start on the smallest board.
-const PAID_START_URL = "/pricing/#builder";
+const PAID_START_URL = "/pricing/";
 
 // All routing thresholds live here so they are easy to change (slot model, 2026-10-30).
 // Free trial = B2B, already selling to real customers, a customer worth $2K+ a year,
@@ -154,8 +154,8 @@ export default function TrialApply({
             </p>
             <div className="ta-cards">
               <a href={PAID_START_URL} className="ta-card primary">
-                <span className="ta-card-k">Start with {unitLabel(MIN_SLOTS)}</span>
-                <span className="ta-card-v">{money(priceFor(MIN_SLOTS))} a month. Pick any {unitLabel(MIN_SLOTS)} and swap them as you learn what works.</span>
+                <span className="ta-card-k">Start with a monthly plan</span>
+                <span className="ta-card-v">Pick what the work goes into, and move it around as you learn what works.</span>
                 <span className="ta-card-cta">Build your own plan &rarr;</span>
               </a>
               <a href="/services/" className="ta-card">

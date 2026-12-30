@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import { DEFINING_SENTENCE, FACT_SENTENCE } from "@/lib/brand";
-import { FREE_EVERY, freeSlots, MIN_SLOTS, money, PRICE_LINE, priceFor, PROCESSING_FEE_PCT, SLOT_PRICE, slotById, TRIAL, unitLabel } from "@/lib/slots";
+import { PROCESSING_FEE_PCT, slotById, TRIAL } from "@/lib/slots";
 
 /** The first clause of a slot's monthly line, e.g. "8 high quality LinkedIn posts a month". */
 const first = (id: string) => slotById(id).monthly.split(/[,:]/)[0].trim();
@@ -39,9 +39,9 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: (
       <>
         <strong>
-          {money(SLOT_PRICE)} a service a month, and every {FREE_EVERY}th service is free.
+          You pay for one monthly plan, not for each service.
         </strong>{" "}
-        The minimum is {unitLabel(MIN_SLOTS)}, one of them free ({money(priceFor(MIN_SLOTS))} a month). Most companies start with six ({money(priceFor(6))}) or eight, which cost {money(priceFor(8))} with {freeSlots(8)} free. A few services need software we pass through at cost, and we show it before you start. {PRICE_LINE}.
+        You choose what the work goes into, and you can move it around any month at the same price. All tools are in it. Build yours on the <a href="/pricing/" className="font-semibold text-white underline decoration-[#B1130F]/70 underline-offset-4 hover:decoration-[#B1130F]">pricing page</a> and see what it costs as you add.
       </>
     ),
   },

@@ -7,6 +7,10 @@
 // reads the word slot. One unit = one service ($495). An outcome page = a PACKAGE (Shortlisted, Outbound...).
 // The presets inside a package = PLANS (Starter, Full...). Use unitLabel() for counts in copy.
 //
+// PRICES (30 Dec 2026): what BleedAI costs is printed on /pricing/ and nowhere else (components/plan-builder/model.json). The per-service
+// price, the free 4th service and the minimum number of services are retired: no page may print SLOT_PRICE, priceFor or freeSlots.
+// They stay below only so parked components keep compiling. Checked on the built site by scripts/check-old-prices.mjs.
+//
 // PUBLIC FILE (it ships to the browser). Disclosure rule (#32): slot names, outcomes, monthly units,
 // slot counts, prices and the swap only. Never write a vendor or tool name, our costs, inbox counts,
 // pools, playbooks or prompts here. A pass-through cost is described by what it is, never by brand.
@@ -20,7 +24,7 @@ export const FREE_EVERY = 4;
 /** Paying outside the card subscription adds this fee. Suggested by Claude, Taha to confirm. */
 export const PROCESSING_FEE_PCT = 5;
 
-export const PRICE_LINE = "Founding price, locked while you stay";
+export const PRICE_LINE = "The price stays the same when you move the work around";
 export const SWAP_LINE = "Pick your services. Swap any service, any month, to what's working.";
 
 /** Public word for one unit. */
@@ -122,7 +126,6 @@ export const SLOTS: Slot[] = [
     weight: 1,
     status: "live",
     months: {1: "Your profile connected and the seat set up; the target list approved by you; requests rise to the weekly number while the account warms.",2: "150 to 200 requests a week to your buyers.",3: "The same, with the list refreshed on who accepted."},
-    passThrough: { label: "LinkedIn automation seat, at cost", amount: 50, unit: "month" },
   },
   {
     id: "competitor-engagers",
@@ -146,7 +149,7 @@ export const SLOTS: Slot[] = [
     weight: 1,
     status: "live",
     months: {1: "The topic and script approved by you (about 10 minutes of your time); one finished video.",2: "The second video, on the next topic.",3: "The third video, in the format that did best."},
-    volume: "Each extra video is one more service",
+    volume: "You can add more videos any month",
   },
   {
     id: "video-repurpose",
@@ -184,7 +187,7 @@ export const SLOTS: Slot[] = [
     weight: 1,
     status: "live",
     months: {1: "Your buyers' questions agreed; your site checked so search engines and AI crawlers can read it; 2 articles as finished pages, each source linked; published by you or by us once we have access.",2: "2 more articles; month 1's articles checked for being indexed and submitted where they are not.",3: "2 more articles; a first read of how the articles show in Google for long, specific questions (needs your Search Console). No AI mention is promised by a date."},
-    volume: "Each 2 more articles is one more service",
+    volume: "You can raise it any month, up to one a week",
   },
   {
     id: "ai-search",
@@ -202,12 +205,12 @@ export const SLOTS: Slot[] = [
     theme: "website",
     name: "Get cited",
     title: "Get named on the sites AI reads",
-    monthly: "Outreach to the lists, roundups and publications AI assistants quote, up to about 40 outlets a month",
+    monthly: "Outreach to the lists, roundups and publications AI assistants quote, up to 20 sites a month",
     tooltip: "AI recommends the companies other sites mention. We get you onto the pages it reads.",
     weight: 1,
     status: "live",
-    months: {1: "The pages AI cites for your category and who writes them; pitches approved by you and sent to about 40 outlets.",2: "Follow-ups and new outlets; replies handled; any listing that asks for money is put to you first.",3: "Placements won so far, what each one cost, and the next list. No number of placements is promised."},
-    pro: "Pro: about 80 outlets a month",
+    months: {1: "The pages AI cites for your category and who writes them; pitches approved by you and sent to up to 20 sites.",2: "Follow-ups and new outlets; replies handled; any listing that asks for money is put to you first.",3: "Placements won so far, what each one cost, and the next list. No number of placements is promised."},
+    pro: "Pro: up to 40 sites a month",
   },
   {
     id: "lead-magnet-app",
@@ -240,12 +243,12 @@ export const SLOTS: Slot[] = [
     theme: "outbound",
     name: "Email campaign",
     title: "Put your offer in front of a new market",
-    monthly: "One targeted campaign: 1,500 emails a month to about 750 buyers you pick, 2 emails each, every reply handled and followed up",
+    monthly: "Up to 5,000 emails a month to about 2,500 buyers you pick, 2 emails each, every reply handled and followed up",
     tooltip: "We pick the buyers, write the emails with you, send them and handle every reply. You get the conversations.",
     weight: 1,
     status: "live",
-    months: {1: "Your buyer and offer agreed; the list built and approved by you; the emails approved by you; sending set up (new inboxes warm up about 2 weeks first); the first emails out and every reply handled.",2: "1,500 emails; the angle that got replies kept, the weak one replaced; replies and follow-ups handled.",3: "1,500 emails; a new segment or angle tested beside the winner; calls booked counted against what was sent."},
-    volume: "Each 1,500 more emails is one more service",
+    months: {1: "Your buyer and offer agreed; the list built and approved by you; the emails approved by you; sending set up (new inboxes warm up about 2 weeks first); the first emails out and every reply handled.",2: "Up to 5,000 emails; the angle that got replies kept, the weak one replaced; replies and follow-ups handled.",3: "Up to 5,000 emails; a new segment or angle tested beside the winner; calls booked counted against what was sent."},
+    volume: "You can raise it any month, up to 60,000 emails",
   },
   {
     id: "buyer-list",
@@ -264,12 +267,11 @@ export const SLOTS: Slot[] = [
     theme: "outbound",
     name: "LinkedIn outreach",
     title: "Start conversations on LinkedIn",
-    monthly: "Outreach to 500 to 800 target contacts a month from your LinkedIn",
+    monthly: "Up to 600 connection requests a month to the buyers you pick, from your LinkedIn",
     tooltip: "Connection requests and messages to the buyers you pick, written for each one, with replies handed to you.",
     weight: 1,
     status: "live",
     months: {1: "Your profile connected and the seat set up; the target list and the messages approved by you; requests start slowly while the account warms, then rise.",2: "Up to about 600 requests; the sequence running; replies handled or passed to you.",3: "The same volume, with targeting tightened on who accepted and replied."},
-    passThrough: { label: "LinkedIn automation seat, at cost", amount: 50, unit: "month" },
   },
   {
     id: "direct-mail",
@@ -292,7 +294,6 @@ export const SLOTS: Slot[] = [
     tooltip: "Most visitors leave without a word. We find out which companies they are and start a conversation.",
     weight: 1,
     status: "soon",
-    passThrough: { label: "Visitor identification software, at cost", amount: 200, unit: "month" },
   },
   {
     id: "job-signals",
@@ -525,7 +526,7 @@ export function monthlyFor(id: string, qty = 1): string {
   const s = slotById(id);
   if (qty <= 1) return s.monthly;
   const n = (x: number) => (x * qty).toLocaleString("en-US");
-  if (id === "email-campaign") return `${qty} targeted campaigns: ${n(1500)} emails a month to about ${n(750)} buyers you pick, 2 emails each, every reply handled and followed up`;
+  if (id === "email-campaign") return `Up to ${n(5000)} emails a month to about ${n(2500)} buyers you pick, 2 emails each, every reply handled and followed up`;
   if (id === "articles") return `${n(2)} in-depth articles a month on your site, with interactive elements, custom images and GIFs, built on keyword research`;
   if (id === "video") return `${qty} videos a month, 10 to 12 minutes each: idea, script, editing and screen recording handled`;
   return `${s.monthly} (x${qty})`;
@@ -559,9 +560,14 @@ export function outcomeById(id: OutcomeId): Outcome {
   return OUTCOMES.find((o) => o.id === id)!;
 }
 
-/** Deep link into the builder with a package preloaded. */
+const START_OF: Record<OutcomeId, string> = { shortlisted: "found", "linkedin-authority": "known", outbound: "meetings", "inbound-engine": "inbound" };
+/** The pricing page, opened on the start that fits this outcome (goal ids: components/plan-builder/model.json). */
+export function pricingHref(outcome?: string): string {
+  return outcome && outcome in START_OF ? `/pricing/?goal=${START_OF[outcome as OutcomeId]}` : "/pricing/";
+}
+/** The pricing page for a ready-made plan card. */
 export function customiseHref(packageId: string): string {
-  return `/pricing/?package=${packageId}#builder`;
+  return pricingHref(PACKAGES.find((p) => p.id === packageId)?.outcome);
 }
 
 export function slotHref(slotId: string): string {

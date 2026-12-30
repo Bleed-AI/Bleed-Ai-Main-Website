@@ -15,7 +15,7 @@ const NOTES: Record<string, { mood: string; line: string }> = {
   outcomes: { mood: "thinking", line: "Pick the problem you want gone first." },
   demos: { mood: "reading", line: "This is what the work looks like." },
   how: { mood: "happy", line: "Step one is free. Really." },
-  plan: { mood: "proud", line: "Four services, and the fourth one is on us." },
+  plan: { mood: "proud", line: "Four services that work together, in one plan." },
   replies: { mood: "happy", line: "Real replies from real buyers." },
   testimonials: { mood: "proud", line: "Our clients, in their own words." },
   results: { mood: "reading", line: "Results from client campaigns." },

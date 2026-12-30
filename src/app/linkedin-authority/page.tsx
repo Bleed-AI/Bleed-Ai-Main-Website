@@ -7,7 +7,7 @@ import LinkedInShowcase from "@/components/linkedin/LinkedInShowcase";
 import NetworkInvites from "@/components/linkedin/NetworkInvites";
 import SwapInServices from "@/components/linkedin/SwapInServices";
 import { OutcomeHero, PageCta, PageFaq, SectionHead } from "@/components/outbound/OutcomeKit";
-import { MIN_SLOTS, outcomeById, PRICE_LINE, unitLabel } from "@/lib/slots";
+import { outcomeById, PRICE_LINE } from "@/lib/slots";
 
 // Round 2 (2026-10-30): visitor words are package, plan and service, never slot. The examples are a real
 // looking LinkedIn feed post, a LinkedIn message thread and the invitations page, not diagrams.
@@ -98,7 +98,7 @@ export default function LinkedinAuthorityPage() {
                 Pick a plan. <em className="hd-em">Swap any service.</em>
               </>
             }
-            sub={`Start with ${unitLabel(MIN_SLOTS)}, and the fourth is free. ${PRICE_LINE}.`}
+            sub={`Four services that work together. ${PRICE_LINE}.`}
           />
           <OutcomePackages outcome={OUTCOME} />
           <SwapInServices

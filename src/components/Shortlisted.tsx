@@ -14,14 +14,10 @@ import ArticleSample from "@/components/shortlisted/ArticleSample";
 import LinkedInFeedPost, { DocCarousel } from "@/components/shortlisted/LinkedInFeedPost";
 import ReportDemo from "@/components/shortlisted/ReportDemo";
 import { ExampleTag, Eyebrow, GhostButton, H2, TrialButton } from "@/components/shortlisted/ui";
-import { itemsSlotCount, money, packageById, PRICE_LINE, priceFor, SLOT_PRICE, slotById, SWAP_LINE, TRIAL, unitLabel } from "@/lib/slots";
+import { packageById, PRICE_LINE, slotById, SWAP_LINE, TRIAL } from "@/lib/slots";
 import { CallLink, FreeWeeksButton, SlugLine } from "@/components/print/Print";
 
 const OUTCOME = "shortlisted";
-
-const starter = packageById("shortlisted-starter")!;
-const STARTER_COUNT = itemsSlotCount(starter.items);
-const FROM_PRICE = money(priceFor(STARTER_COUNT));
 
 const reasons = [
   {
@@ -76,7 +72,7 @@ const compare = [
   { option: "Content marketing agency", cost: "$5,000 to $15,000 a month", us: false },
   { option: "AI search (GEO) agency retainer", cost: "about $6,850 a month (median)", us: false },
   { option: "LinkedIn ghostwriting agency", cost: "from $2,950 a month, LinkedIn only", us: false },
-  { option: "Shortlisted", cost: `from ${FROM_PRICE} a month, all of it`, us: true },
+  { option: "Shortlisted", cost: "one monthly plan, all of it", us: true },
 ];
 
 const faqs = [
@@ -215,7 +211,7 @@ export default function Shortlisted() {
             ))}
           </Reveal>
           <Reveal className="mx-auto mb-8 max-w-2xl font-mono-bai text-[12px] uppercase leading-relaxed tracking-[0.08em] text-[#9a9fb8]" delay={170}>
-            From <span className="text-white">{FROM_PRICE} a month</span> for {unitLabel(STARTER_COUNT)} at {money(SLOT_PRICE)}, the 4th free &middot; Month to month
+            <span className="text-white">One monthly plan</span> &middot; Swap any service, any month &middot; Month to month
           </Reveal>
           <Reveal className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5" delay={200}>
             <FreeWeeksButton outcome={OUTCOME} />
@@ -356,7 +352,7 @@ export default function Shortlisted() {
               </H2>
             </Reveal>
             <Reveal as="p" delay={100} className="mt-4 text-[16px] leading-relaxed text-[#9099b8]">
-              {SWAP_LINE} Every 4th service is free. Month to month. {PRICE_LINE}.
+              {SWAP_LINE} {PRICE_LINE}. Month to month.
             </Reveal>
           </div>
           <Reveal>
@@ -477,7 +473,7 @@ export default function Shortlisted() {
             <TrialButton outcome={OUTCOME} />
             <GhostButton href="/pricing/">See pricing</GhostButton>
           </div>
-          <p className="mt-6 font-mono text-[12px] text-white/45">From {FROM_PRICE} a month · Month to month · You own everything we make</p>
+          <p className="mt-6 font-mono text-[12px] text-white/45">One monthly plan · Month to month · You own everything we make</p>
         </Reveal>
       </section>
     </div>

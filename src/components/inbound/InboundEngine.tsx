@@ -13,13 +13,12 @@ import SiteTransform from "./SiteTransform";
 import CalcApp from "./CalcApp";
 import ArticleSample from "@/components/shortlisted/ArticleSample";
 import { ExampleTag, Eyebrow, GhostButton, H2, TrialButton } from "@/components/shortlisted/ui";
-import { freeSlots, itemsSlotCount, money, outcomeById, packageById, PRICE_LINE, priceFor, SLOT_PRICE, slotById, SWAP_LINE, TRIAL, unitLabel } from "@/lib/slots";
+import { itemsSlotCount, outcomeById, packageById, PRICE_LINE, pricingHref, slotById, SWAP_LINE, TRIAL, unitLabel } from "@/lib/slots";
 import { CallLink, FreeWeeksButton, SlugLine } from "@/components/print/Print";
 
 const OUTCOME = "inbound-engine";
 const pkg = packageById("inbound")!;
 const SLOT_COUNT = itemsSlotCount(pkg.items);
-const PRICE = money(priceFor(SLOT_COUNT));
 const RELATED = ["ai-search", "citations", "website-visitors"];
 
 const faqs = [
@@ -82,7 +81,7 @@ export default function InboundEngine() {
             ))}
           </Reveal>
           <Reveal className="mx-auto mb-8 max-w-2xl font-mono-bai text-[12px] uppercase leading-relaxed tracking-[0.08em] text-[#9a9fb8]" delay={170}>
-            <span className="text-white">{PRICE} a month</span> for {unitLabel(SLOT_COUNT)} at {money(SLOT_PRICE)}, the 4th free &middot; Month to month
+            <span className="text-white">One monthly plan</span> &middot; {unitLabel(SLOT_COUNT)} &middot; Month to month
           </Reveal>
           <Reveal className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5" delay={200}>
             <FreeWeeksButton outcome={OUTCOME} />
@@ -184,11 +183,11 @@ export default function InboundEngine() {
             <Reveal><Eyebrow>The plan</Eyebrow></Reveal>
             <Reveal delay={60}>
               <H2>
-                {unitLabel(SLOT_COUNT)}. <em className="hd-em">{freeSlots(SLOT_COUNT) > 0 ? "The 4th one is free." : "Swap any of them."}</em>
+                {unitLabel(SLOT_COUNT)}. <em className="hd-em">Swap any of them.</em>
               </H2>
             </Reveal>
             <Reveal as="p" delay={100} className="mt-4 text-[16px] leading-relaxed text-[#9099b8]">
-              {SWAP_LINE} Month to month. {PRICE_LINE}.
+              {SWAP_LINE} {PRICE_LINE}. Month to month.
             </Reveal>
           </div>
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -210,8 +209,8 @@ export default function InboundEngine() {
                   );
                 })}
               </ul>
-              <a href="/pricing/#builder" className="mt-6 inline-flex text-[13.5px] font-semibold text-white/80 underline underline-offset-4 hover:text-white">
-                Build your own from services
+              <a href={pricingHref("inbound-engine")} className="mt-6 inline-flex text-[13.5px] font-semibold text-white/80 underline underline-offset-4 hover:text-white">
+                Build your own plan
               </a>
             </Reveal>
           </div>
@@ -265,7 +264,7 @@ export default function InboundEngine() {
             <TrialButton outcome={OUTCOME} />
             <GhostButton href="/pricing/">See pricing</GhostButton>
           </div>
-          <p className="mt-6 font-mono text-[12px] text-white/45">{PRICE} a month · Month to month · You own everything we make</p>
+          <p className="mt-6 font-mono text-[12px] text-white/45">One monthly plan · Month to month · You own everything we make</p>
         </Reveal>
       </section>
     </div>

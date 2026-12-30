@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import SlotChip from "@/components/slots/SlotChip";
-import { MIN_SLOTS, money, priceFor, SLOT_PRICE, SWAP_LINE, TRIAL } from "@/lib/slots";
+import { SWAP_LINE, TRIAL } from "@/lib/slots";
 import { CallLink, FreeWeeksButton, SlugLine } from "@/components/print/Print";
 
 /**
@@ -110,7 +110,7 @@ export function OutcomeHero({
           {sub}
         </Reveal>
         <Reveal delay={120} className="mx-auto mt-6 max-w-2xl font-mono-bai text-[12px] uppercase leading-relaxed tracking-[0.08em] text-[#9a9fb8]">
-          From <span className="text-white">{money(priceFor(MIN_SLOTS))} a month</span> ({MIN_SLOTS} services at {money(SLOT_PRICE)}) &middot; Every 4th free &middot; Month to month
+          <span className="text-white">One monthly plan</span> &middot; Swap any service, any month &middot; Month to month
         </Reveal>
         <Reveal delay={160} className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-5">
           <FreeWeeksButton outcome={outcome} label={buttonLabel} />
@@ -224,7 +224,7 @@ export function PageCta({
         </div>
         {footnote && (
           <p className="relative mt-5 text-[12.5px] text-[#9099b8]">
-            Your first build is free. Then month to month, from {money(priceFor(MIN_SLOTS))}.
+            Your first build is free. Then month to month.
           </p>
         )}
       </Reveal>

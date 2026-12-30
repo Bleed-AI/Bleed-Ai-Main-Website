@@ -8,7 +8,6 @@ import OutcomePackages from "@/components/slots/OutcomePackages";
 import { RoiBand } from "@/components/home/HomeFinalCta";
 import InboxExample from "@/components/outbound/InboxExample";
 import EmailLineItems from "@/components/outbound/EmailLineItems";
-import CostCalcBand from "@/components/outbound/CostCalcBand";
 import OutboundQuotes from "@/components/outbound/OutboundQuotes";
 import OutboundProof from "@/components/outbound/OutboundProof";
 import { OutcomeHero, PageCta, PageFaq, SectionHead, SwapIns } from "@/components/outbound/OutcomeKit";
@@ -109,15 +108,15 @@ export default function OutboundPage() {
                 Start with a test. <em className="hd-em">Keep what works.</em>
               </>
             }
-            sub={`Test one market on two services, or run email and LinkedIn on the same buyers with four, where the fourth is free. ${PRICE_LINE}.`}
+            sub={`Test one market, or run email and LinkedIn on the same buyers every month. ${PRICE_LINE}.`}
           />
           <OutcomePackages outcome={OUTCOME} showTrial={false} />
           <p className="mx-auto mt-8 max-w-3xl text-center text-[14px] leading-relaxed text-[#9099b8]">
-            Most clients start on a plan, find the market that bites, then step up to the{" "}
-            <a href="#specialist" className="font-semibold text-white underline decoration-[#B1130F] underline-offset-4 hover:text-[#ff5a52]">
-              Outbound Specialist
+            Most clients start on a plan, find the market that bites, then{" "}
+            <a href="/pricing/?goal=meetings" className="font-semibold text-white underline decoration-[#B1130F] underline-offset-4 hover:text-[#ff5a52]">
+              add more emails
             </a>{" "}
-            plan for several markets and constant tests.
+            to it, up to 60,000 a month.
           </p>
           <div className="mx-auto max-w-5xl">
             <SwapIns ids={["direct-mail", "website-visitors", "job-signals", "reactivation"]} />
@@ -125,7 +124,7 @@ export default function OutboundPage() {
         </div>
       </section>
 
-      {/* Calculators: the ROI calculator moved here from the nav, plus the one-off campaign cost calculator */}
+      {/* Calculators: the ROI calculator moved here from the nav */}
       <section className="pt-16 sm:pt-24">
         <div className="px-5 sm:px-8">
           <SectionHead
@@ -135,12 +134,11 @@ export default function OutboundPage() {
                 What could outbound <em className="hd-em">return for you?</em>
               </>
             }
-            sub="Put in your deal size and close rate and see what a campaign could bring back. Or price one campaign on its own."
+            sub="Put in your deal size and close rate and see what a campaign could bring back."
           />
         </div>
         <div className="mx-auto -mt-10 max-w-5xl [&>section]:pb-4">
           <RoiBand />
-          <CostCalcBand />
         </div>
       </section>
 

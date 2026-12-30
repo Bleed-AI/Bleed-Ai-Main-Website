@@ -1,5 +1,5 @@
 /** The last card in every plan grid: open the builder and pick any services (2026-10-30). */
-export default function BuildYourOwnCard({ href = "/pricing/#builder" }: { href?: string }) {
+export default function BuildYourOwnCard({ href = "/pricing/" }: { href?: string }) {
   return (
     <a
       href={href}
@@ -11,10 +11,10 @@ export default function BuildYourOwnCard({ href = "/pricing/#builder" }: { href?
         </span>
         <h3 className="mt-4 font-display text-xl font-bold text-white">Build your own</h3>
         <p className="mt-1.5 text-[14px] leading-snug text-[#9099b8]">
-          Pick any services from the full menu. Mix LinkedIn, your website and outbound in one plan, and swap any service any month.
+          Mix LinkedIn, your website and outbound in one plan, and see the price change as you add. Move the work around any month.
         </p>
       </div>
-      <span className="mt-6 block rounded-full border border-[#2a2a3e] px-5 py-3 text-center text-[14px] font-semibold text-white transition-colors group-hover:border-[#B1130F]/60">Open the builder &rarr;</span>
+      <span className="mt-6 block rounded-full border border-[#2a2a3e] px-5 py-3 text-center text-[14px] font-semibold text-white transition-colors group-hover:border-[#B1130F]/60">See the price &rarr;</span>
     </a>
   );
 }

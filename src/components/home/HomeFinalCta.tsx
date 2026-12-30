@@ -1,4 +1,4 @@
-import { FREE_EVERY, TRIAL } from "@/lib/slots";
+import { TRIAL } from "@/lib/slots";
 
 const ROI = "/free-tools/cold-email-roi-calculator/";
 
@@ -65,7 +65,7 @@ export default function HomeFinalCta() {
         <div className="cta-trust">
           <span>Month to month</span>
           <span>Swap any service, any month</span>
-          <span>Every {FREE_EVERY}th service free</span>
+          <span>All tools included</span>
           <span>5.0★ across 3 platforms</span>
         </div>
       </div>

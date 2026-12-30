@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { BOOK, money, MIN_SLOTS, priceFor, SLOT_PRICE, TRIAL } from "@/lib/slots";
+import { BOOK, TRIAL } from "@/lib/slots";
 
 /**
  * "Print proof" building blocks (2026-11-12). In print, bleed is the ink past the trim and crop marks show where the
@@ -93,9 +93,4 @@ export function FreeWeeksLink({ outcome, lead = "Not ready to commit?", classNam
       . {TRIAL.sub}
     </p>
   );
-}
-
-/** One plain price sentence, built from the config so it never drifts from the pricing page. */
-export function priceSentence(): string {
-  return `${money(SLOT_PRICE)} a month per service. Every 4th service free. From ${MIN_SLOTS} services (${money(priceFor(MIN_SLOTS))} a month), month to month.`;
 }
