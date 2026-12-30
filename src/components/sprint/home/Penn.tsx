@@ -21,7 +21,7 @@ const CASES: Case[] = [
 export default function PennReplies() {
   const ref = useRef<HTMLDivElement>(null);
   const [c, setC] = useState(0);
-  const { step, setStep, still } = useScene(ref, [500, 900, 900, 1000], { threshold: 0.35 });
+  const { step, setStep, still } = useScene(ref, [300, 600, 500, 700], { threshold: 0.35 });
   const k = CASES[c];
   const choose = (n: number) => { setC(n); if (!still) setStep(1); };
   const mood: Mood = step < 1 ? "calm" : step < 2 ? "reading" : step < 3 ? "thinking" : k.mood === "sleeping" ? "waving" : k.mood;

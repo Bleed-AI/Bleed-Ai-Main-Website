@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FREE_BUILD } from "@/lib/offer";
 import { Arrow } from "@/components/paper/Pieces";
-import { css, NameField, Person, Say, useName, useScene } from "./kit";
+import { css, NameField, Person, Say, useName, useScene, wide } from "./kit";
 
 const IMG = "/images/sprint-home";
 /** The two ways out are the same on every top: one red button, one quiet link. */
@@ -11,7 +11,7 @@ function Go({ left }: { left?: boolean }) {
   return (
     <div className={`sh-go ${left ? "is-left" : ""}`}>
       <a href={FREE_BUILD.href} data-penn-cta="" className="pp-btn">{FREE_BUILD.label}<Arrow /></a>
-      <p className="sh-quiet"><a href="/pricing/" className="pp-link">Plans from $2,500 a month</a><span> or </span><a href="/book-call/" className="pp-link">talk to Taha for 15 minutes</a></p>
+      <p className="sh-quiet"><a href="/pricing/" className="pp-link">Plans from $2,500 a month</a>{" "}<a href="/book-call/" className="pp-link">or talk to Taha for 15 minutes</a></p>
       <small>25 buyers by name, a page, an article, a LinkedIn post, or who ChatGPT names. No card, no call.</small>
     </div>
   );
@@ -26,7 +26,7 @@ const ADS = [
   { job: "Sales assistant", kind: "Full time", done: "Reply, answered" },
   { job: "Web designer", kind: "Contract", done: "Page, built" },
 ];
-const AD_WAITS = [900, ...ADS.flatMap(() => [560, 420])];
+const AD_WAITS = [600, ...ADS.flatMap(() => [420, 260])];
 
 function Piece({ i }: { i: number }) {
   if (i === 0) return <div className="sh-w sh-w-mail"><b>The quote I asked for on Tuesday</b><p>Hi Ruth, I asked for a quote on Tuesday and heard back on Friday. How many people wait that long?</p></div>;
@@ -113,7 +113,7 @@ function Top3() {
   const you = useName("");
   const { step, done } = useScene(ref, [700, 620, 620, 620, 500], { threshold: 0.2 });
   const pull = Math.min(step, 4);
-  const size = Math.max(9, you.length || 9);
+  const size = wide(you || "Big name.");
   return (
     <div ref={ref} className="sh-top sh-t3" style={css({ "--p": pull, "--n": size })}>
       <h1 className="sh-t3-h">
@@ -130,8 +130,11 @@ function Top3() {
         </span>
       </h1>
       <div className="sh-t3-foot">
+        <div>
         <p className="sh-sub"><b>The last marketing team you&rsquo;ll ever hire.</b>For founder-led companies of about 10 to 50 people with nobody in marketing.</p>
-        <div><Go left /><NameField id="sh-name-top" label="Put your name up there" /></div>
+        <Go left />
+        </div>
+        <NameField id="sh-name-top" label="Put your name up there" />
       </div>
     </div>
   );

@@ -75,6 +75,9 @@ export function useScene<T extends HTMLElement>(ref: RefObject<T | null>, waits:
   return { step, setStep, still, on, done: step >= last };
 }
 
+/** How wide a name is, in ems of our bold face, so a sign can shrink its letters to fit. Measured by eye, a little generous. */
+export const wide = (s: string) => Math.max(5, Array.from(s).reduce((a, c) => a + (/[mwMW@&%]/.test(c) ? 0.92 : /[A-Z0-9]/.test(c) ? 0.7 : /[ilj.,'| ]/.test(c) ? 0.3 : /[frt]/.test(c) ? 0.42 : 0.58), 0));
+
 export const css = (o: Record<string, string | number>) => o as CSSProperties;
 
 /* ---------- paper people: the same cream paper as the hand, clothes in ink, red or grey ---------- */

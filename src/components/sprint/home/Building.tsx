@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { TornEdge } from "@/components/paper/Pieces";
 import Glyph from "./Glyph";
 import { JOBS } from "./jobs";
-import { css, NameField, Person, Say, useName, useScene } from "./kit";
+import { css, wide, NameField, Person, Say, useName, useScene } from "./kit";
 
 /**
  * The showpiece. A company of three at night. The other thirty windows light up one by one, each with an empty chair
@@ -56,7 +56,7 @@ export default function Building() {
           <i className="sh-back a" aria-hidden="true" /><i className="sh-back b" aria-hidden="true" />
           <div className="sh-tower-w">
           {/* every job that gets done pulls the name a little higher */}
-          <div className="sh-gantry" aria-hidden="true" style={css({ "--up": (done ? 30 : lit) / 30, "--n": roof.length })}><u /><u /><s /><div className={`sh-roof ${done ? "is-on" : ""}`}><i /><i /><span>{roof}</span></div></div>
+          <div className="sh-gantry" aria-hidden="true" style={css({ "--up": (done ? 30 : lit) / 30, "--n": wide(roof) })}><u /><u /><s /><div className={`sh-roof ${done ? "is-on" : ""}`}><i /><i /><span>{roof}</span></div></div>
           <div className="sh-tower">
             <ul className="sh-wins" aria-label="The thirty jobs">
               {JOBS.map((j, i) => {

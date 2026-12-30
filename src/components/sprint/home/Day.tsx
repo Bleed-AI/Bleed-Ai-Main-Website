@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { css, useName, useScene, You } from "./kit";
+import { css, Person, useName, useScene, You, type Look } from "./kit";
 
 /**
  * The four ways, as one buyer's Tuesday: one stage, one clock. On a laptop the stage stands still and the scroll moves the clock.
@@ -41,7 +41,7 @@ const JUNK = [["Growth Team", "10x your pipeline this quarter"], ["Mark S.", "Qu
 const row = (r: string[], i: number) => <div key={i} className="sh-row junk" style={css({ "--i": i })}><b>{r[0]}</b><span>{r[1]}</span></div>;
 function Inbox() {
   const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScene(ref, [700, 450, 760, 1000]);
+  const { step } = useScene(ref, [300, 220, 520, 420]);
   return (
     <div ref={ref} className={`sh-inbox s${step}`} role="img" aria-label="An inbox. The junk slides off and one short, personal email stays open.">
       <div className="pp-win-bar"><i /><i /><i /><b>Ruth&apos;s inbox</b><span className="pp-ex">Example</span></div>
@@ -60,7 +60,7 @@ function Inbox() {
 
 function Feed() {
   const ref = useRef<HTMLDivElement>(null), vid = useRef<HTMLVideoElement>(null);
-  const { step, on, still } = useScene(ref, [300, 480, 480, 900]);
+  const { step, on, still } = useScene(ref, [150, 260, 260, 500]);
   useEffect(() => {
     const v = vid.current;
     if (!v || still) return;
@@ -90,7 +90,7 @@ const Mark = ({ s, a = "" }: { s: string; a?: string }) => (
 );
 function Ask() {
   const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScene(ref, [100, 900, 150, 150, 500, 1000]);
+  const { step } = useScene(ref, [50, 500, 80, 80, 250, 500]);
   return (
     <div ref={ref} className={`sh-ask s${step}`} role="img" aria-label="Ruth asks ChatGPT who to use. It lists three names, and the last one is yours.">
       <div className="sh-q"><span>What should a cleaning company use to answer quote requests faster?</span></div>
@@ -108,7 +108,7 @@ function Ask() {
 
 function Site() {
   const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScene(ref, [500, 380, 380, 380, 800, 800]);
+  const { step } = useScene(ref, [250, 200, 200, 200, 350, 350]);
   const n = [3, 5, 8, 11, 14][Math.min(step, 4)];
   return (
     <div ref={ref} className={`sh-site s${step}`} role="img" aria-label="Your page. Ruth moves a slider, sees what slow quotes cost her, and leaves her email.">
@@ -117,14 +117,33 @@ function Site() {
         <h4>What does a slow quote cost you?</h4>
         <label><span>Quotes lost a month</span><b>{n}</b></label>
         <div className="sh-range"><i style={{ width: `${(n / 18) * 100}%` }} /><u style={{ left: `${(n / 18) * 100}%` }} /></div>
-        <div className="sh-cost"><span>If each one was a $600 contract</span><b>${(n * 600).toLocaleString("en-US")}</b></div>
+        <div className="sh-cost"><span>At $600 a contract</span><b>${(n * 600).toLocaleString("en-US")}</b></div>
         <div className="sh-mail"><span>{step >= 5 ? "ruth@brightfloors.example" : "Send me the full sheet"}</span><em>{step >= 6 ? "Sent" : "Send"}</em></div>
       </div>
-      <div className="sh-lead"><b>New lead</b>Ruth, a cleaning company, 14 quotes lost a month</div>
+      <div className="sh-lead"><b>New lead</b>Ruth, 14 quotes lost a month</div>
     </div>
   );
 }
 const SCENES = [Inbox, Feed, Ask, Site];
+
+/** Ruth, cut from the same paper. She watches over the edge of whatever she is looking at, and it gets to her a moment later. */
+const MOOD: { before: Look; after: Look }[] = [
+  { before: { face: "flat" }, after: { face: "smile" } },
+  { before: { face: "flat" }, after: { face: "wow" } },
+  { before: { face: "calm" }, after: { face: "smile", arms: "point" } },
+  { before: { face: "wow" }, after: { face: "smile", arms: "up" } },
+];
+function Ruth({ i, still }: { i: number; still: boolean }) {
+  const [late, setLate] = useState(still);
+  useEffect(() => {
+    setLate(still);
+    if (still) return;
+    const t = setTimeout(() => setLate(true), 1500);
+    return () => clearTimeout(t);
+  }, [i, still]);
+  const look = late ? MOOD[i].after : MOOD[i].before;
+  return <span className={`sh-ruth ${late ? "is-late" : ""}`} aria-hidden="true"><Person hair="bob" hairTone="#3A2A22" tone="#C99F78" top="#C4161C" {...look} /></span>;
+}
 
 export default function Day() {
   const wrap = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null);
@@ -189,6 +208,7 @@ export default function Day() {
         <div className="sh-pin-in pp-in">
           <div className="sh-day-w">
             <Clock to={STOPS[i].m} still={still} />
+            <div className="sh-ruth-phone"><Ruth i={i} still={still} /></div>
             <div className="sh-stack">
               {STOPS.map((s, k) => (
                 <div key={s.way} className={k === i ? "is-on" : ""} aria-hidden={k !== i} inert={k !== i}>
@@ -203,7 +223,7 @@ export default function Day() {
               {STOPS.map((s, k) => <button key={s.m} type="button" aria-pressed={k === i} aria-label={`${say(s.m)}, ${s.way}`} className={k < i ? "is-past" : ""} onClick={() => go(k)}>{say(s.m)}</button>)}
             </div>
           </div>
-          <div ref={stage} className="sh-stage"><div key={i} className="sh-stage-in"><Scene /></div></div>
+          <div ref={stage} className="sh-stage"><div className={`sh-ruth-desk d${i}`}><Ruth i={i} still={still} /></div><div key={i} className="sh-stage-in"><Scene /></div></div>
         </div>
       </div>
     </section>
