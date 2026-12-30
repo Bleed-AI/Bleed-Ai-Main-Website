@@ -1,0 +1,2 @@
+// node run.cjs <key> <scale> <samples> <out.png> [frames]
+const o=require("./opts.cjs"),{spawnSync}=require("child_process");const [,,k,s,n,out,fr]=process.argv,[f,w,h,opt]=o[k];if(fr)opt.frames=+fr;const r=spawnSync("node",["shoot.cjs",f,out,Math.round(w*s/2)*2,Math.round(h*s/2)*2,n,JSON.stringify(opt)],{cwd:__dirname,encoding:"utf8"});console.log(k,r.stdout.split("\n")[0],r.stderr.slice(0,300))

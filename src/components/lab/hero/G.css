@@ -1,0 +1,6 @@
+.heroG { background:#c50b10; color:#fff; }
+.heroG-words { padding-top:min(8.4svh,76px); display:grid; grid-template-columns:auto minmax(0,390px); justify-content:space-between; align-items:start; column-gap:48px; }
+.heroG .pl-line { margin:6px 0 24px; }
+.heroG-cap { position:absolute; z-index:1; left:0; right:0; bottom:2.6%; text-align:center; font-size:16px; line-height:24px; color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); text-underline-offset:5px; } .heroG-cap span { display:inline-block; margin-right:8px; } .heroG-cap { text-decoration:none; } .heroG-cap span { text-decoration:underline; text-decoration-color:rgba(255,255,255,.5); text-underline-offset:5px; }
+@media (max-width:1100px) and (min-width:761px) { .heroG-words { grid-template-columns:auto minmax(0,320px); } }
+@media (max-width:760px) { .heroG br { display:none; } .heroG-words { display:block; padding-top:36px; } .heroG .pl-line { margin:14px 0 22px; } .heroG-cap { bottom:16px; font-size:14px; line-height:20px; padding-inline:20px; } .heroG-cap span { display:block; margin:0; } }

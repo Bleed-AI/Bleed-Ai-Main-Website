@@ -1,7 +1,7 @@
 /* A page cut in two: four large sentences on white, and the work that answers them on paper, out to the edge of the screen. */
 .k.waysB { padding-block:0; overflow:clip; }
 .waysB-in { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); min-height:860px; }
-.waysB-left { padding:80px 56px 56px max(32px,calc((100vw - 1240px)/2)); display:flex; flex-direction:column; }
+.waysB-left { padding:48px 56px 56px max(32px,calc((100vw - 1240px)/2)); display:flex; flex-direction:column; }
 .waysB-left .k-h2 { font-size:24px; line-height:32px; letter-spacing:-.022em; overflow-wrap:anywhere; }
 .waysB-tabs { margin-top:22px; }
 .waysB-one { border-top:1px solid var(--k-hair); }
@@ -19,10 +19,11 @@
 .waysB-note { margin-top:18px; } .waysB-show.is-authority + .waysB-note { width:min(520px,100%); margin-inline:auto; }
 @media (max-width:1100px) { .waysB-left { padding-right:32px; } .waysB-right { padding-left:28px; } }
 @media (max-width:900px) {
-  .waysB-in { display:none; } .waysB-mob { display:block; padding:60px 20px 0; } .waysB-mob .k-h2 { font-size:20px !important; line-height:28px !important; overflow-wrap:anywhere; }
+  .waysB-in { display:none; } .waysB-mob { display:block; padding:44px 20px 0; } .waysB-mob .nf { margin-bottom:6px; } .waysB-mob .k-h2 { font-size:20px !important; line-height:28px !important; overflow-wrap:anywhere; }
   .waysB-chips { position:sticky; top:56px; z-index:3; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin-inline:-20px; padding:12px 20px; background:#fff; } .waysB-chips::-webkit-scrollbar { display:none; }
   .waysB-chips button { flex:none; min-height:46px; padding:0 16px; border-radius:8px; font-size:16px; font-weight:600; color:#4E4E57; background:#F1EDE4; } .waysB-chips button[aria-pressed=true] { background:var(--k-ink); color:#fff; }
   .waysB-now { padding-top:14px; } .waysB-now h3 { font-size:32px; line-height:35px; letter-spacing:-.036em; font-weight:500; text-wrap:balance; } .waysB-now p { margin-top:8px; font-size:17px; line-height:25px; font-weight:600; color:var(--k-red); }
   .waysB-more { padding:10px 0 22px; } .waysB-more p { font-size:17px; line-height:25px; }
   .waysB-panel { background:var(--k-paper); margin-inline:-20px; padding:20px 12px 28px; } .waysB-show { max-height:none; } .waysB-show.is-authority { width:auto; max-height:470px; } .waysB-show.is-authority.is-named { max-height:none; } .waysB .ways-card { min-height:260px; padding:28px 24px 22px; } .waysB .xe-end, .waysB .xq-do { display:none; } .waysB-note { margin-top:12px; padding-inline:8px; }
 }
+.waysB-left .nf { margin-bottom:10px; }

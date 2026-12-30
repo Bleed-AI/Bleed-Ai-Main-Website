@@ -1,0 +1,15 @@
+/* First screens G, H and I: one picture, one sentence, one button. Created 2026-12-30.
+   --t: the headline, 68px at 1440 (80 in the narrow face of the second look), 42 on a phone. */
+.pl { position:relative; padding-block:0 !important; overflow:clip; --t:min(4.75vw,9.2svh,76px); }
+.pl .pl-h { font-size:var(--t); line-height:1.02; letter-spacing:-.036em; }
+html[data-look="2"] .k.pl .pl-h { font-size:calc(var(--t)*1.17) !important; line-height:.95 !important; }
+.pl .pl-line { font-size:clamp(18px,1.45vw,21px); line-height:1.45; text-wrap:balance; }
+.pl .k-btn { white-space:nowrap; }
+.pl-pic, .pl-pic :is(img,video) { position:absolute; inset:0; width:100%; height:100%; } .pl-pic :is(img,video) { object-fit:cover; object-position:50% 100%; max-width:none; }
+.pl-words { position:relative; z-index:1; }
+@media (min-width:761px) { .pl { height:calc(100svh - 58px); min-height:600px; max-height:980px; } }
+@media (max-width:760px) {
+  .pl { margin-top:-56px; height:calc(100svh - 58px); min-height:700px; max-height:860px; }
+  .k.pl .pl-h { font-size:42px !important; line-height:44px !important; text-wrap:balance; } html[data-look="2"] .k.pl .pl-h { font-size:44px !important; line-height:44px !important; }
+  .pl .pl-line { font-size:17px; line-height:25px; } .pl .k-btn { min-height:56px !important; }
+}

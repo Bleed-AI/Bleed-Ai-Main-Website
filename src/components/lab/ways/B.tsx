@@ -1,4 +1,5 @@
 "use client";
+import NameField from "../kit/NameField";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { AiAnswer, EmailThread } from "../exhibits";
 import { useCompany, useKind, type Kind } from "../kit/company";
@@ -50,6 +51,7 @@ export default function WaysProblem() {
     <Scene className="waysB" label="What we do" at={0.2}>
       <div className="waysB-in">
         <div className="waysB-left">
+          <NameField />
           <h2 className="k-h2">What’s true for {name || "you"}?</h2>
           <div className="waysB-tabs" role="tablist" aria-orientation="vertical" aria-label="Pick your problem">
             {WAYS.map((x, i) => {
@@ -66,6 +68,7 @@ export default function WaysProblem() {
         <div className="waysB-right">{panel("wide")}</div>
       </div>
       <div className="waysB-mob" ref={mob}>
+        <NameField id="your-company-phone" />
         <h2 className="k-h2">What’s true for {name || "you"}?</h2>
         <div className="waysB-chips" role="group" aria-label="Pick your problem">{WAYS.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={(e) => chip(x.id, e.currentTarget)}>{SHORT[x.id]}</button>)}</div>
         <div className={`waysB-now ${moved ? "k-swap" : ""}`} key={`now-${id}`}><h3>{TRUE[id]}</h3><p>{PLAIN[id]}</p></div>

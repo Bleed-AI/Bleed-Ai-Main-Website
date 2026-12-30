@@ -1,0 +1,5 @@
+.nf { font-size:16px; line-height:24px; color:var(--k-grey); }
+.nf input { display:block; width:min(100%,420px); height:40px; padding:0 1px; border:0; border-bottom:1.5px solid #B9B4A8; border-radius:0; background:transparent; color:var(--k-ink); font:inherit; font-weight:600; text-overflow:ellipsis; } .nf input::placeholder { color:#6E6A62; font-weight:400; opacity:1; } .nf input:focus { outline:0; border-color:var(--k-red); box-shadow:0 1.5px 0 var(--k-red); }
+.nf-low { display:flex; align-items:center; gap:14px; height:44px; white-space:nowrap; } .nf-low button { height:44px; font:inherit; color:var(--k-ink); text-decoration:underline; text-decoration-color:#B9B4A8; text-underline-offset:5px; } .nf-low button[aria-pressed="true"] { font-weight:600; text-decoration-color:var(--k-red); text-decoration-thickness:2px; } .nf-low button:focus-visible { outline:2px solid var(--k-red); outline-offset:2px; }
+@media (hover:hover) { .nf-low button:hover { text-decoration-color:var(--k-ink); } }
+@media (max-width:760px) { .nf input { width:100%; font-size:16px; } .nf-low { font-size:14.5px; gap:min(3vw,12px); } }

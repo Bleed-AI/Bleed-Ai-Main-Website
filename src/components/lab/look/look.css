@@ -13,6 +13,6 @@ html[data-look="2"] .whyC-ways b { font-size:clamp(120px,17vw,290px); line-heigh
 html[data-look="2"] .heroF-one .hn { --b:min(15.5vw,24svh,216px); min-height:calc(var(--b)*1.12); } html[data-look="2"] .hn-in { line-height:1.12; } html[data-look="2"] .hn-caret { height:calc(var(--b)*.76); margin-bottom:calc(var(--b)*.18); }
 @media (max-width:760px) {
   html[data-look="2"] .bai-jakarta { --h1:64px; --h2:48px; } html[data-look="2"] .k .k-num { font-size:150px !important; } html[data-look="2"] .whyC-ways b { font-size:min(27vw,124px); }
-  html[data-look="2"] .k.waysB .waysB-left .k-h2 { font-size:20px !important; line-height:28px !important; }
+  html[data-look="2"] .k.waysB .waysB-mob .k-h2 { font-family:inherit !important; font-weight:500 !important; letter-spacing:-.022em !important; font-size:20px !important; line-height:28px !important; }
   html[data-look="2"] .heroF-one .hn { --b:clamp(68px,23vw,92px); } html[data-look="2"] .hn-in { line-height:1.1; }
 }

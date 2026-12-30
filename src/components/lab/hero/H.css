@@ -1,0 +1,12 @@
+.heroH { color:#fff; background:#160405 radial-gradient(75% 95% at 72% 46%,#8f1015 0%,#5a090d 38%,#2a0507 72%,#160405 100%); }
+.heroH-in { height:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.34fr); align-items:center; column-gap:clamp(36px,4.4vw,72px); }
+.heroH .pl-line { max-width:25em; margin:22px 0 30px; color:rgba(255,255,255,.86); }
+.heroH-mail { position:relative; margin:0; color:var(--k-ink); padding-bottom:26px; }
+.heroH-mail > div { border-radius:14px; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,.2),0 40px 80px -20px rgba(0,0,0,.6); }
+.heroH-one { padding:clamp(24px,2.5vw,38px) clamp(24px,2.8vw,42px) clamp(66px,5.4vw,82px); margin-right:7%; font-size:clamp(20px,min(2.2vw,3.9svh),33px); line-height:1.4; letter-spacing:-.018em; } .heroH-one > p + p { margin-top:.75em; }
+.heroH-yes { position:relative; margin:clamp(-58px,-3.6vw,-40px) 0 0 22%; padding:clamp(20px,2vw,30px) clamp(24px,2.6vw,38px) clamp(24px,2.4vw,36px); font-size:clamp(34px,min(5vw,8.6svh),76px); line-height:1.08; letter-spacing:-.035em; font-weight:500; }
+.heroH-who { display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:16px; line-height:24px; letter-spacing:0; font-weight:400; } .heroH-who i { width:36px; height:36px; flex:none; border-radius:50%; display:grid; place-items:center; color:#fff; font-style:normal; font-size:16px; } .heroH-who b { font-weight:600; } .heroH-who span { margin-left:auto; color:var(--k-grey); font-size:14px; }
+.heroH-mail figcaption { position:absolute; left:4px; bottom:0; font-size:14px; line-height:20px; color:rgba(255,255,255,.7); }
+@media (prefers-reduced-motion:no-preference) { .heroH-yes { animation:heroH-yes .9s var(--k-land) .9s both; } @keyframes heroH-yes { from { transform:translateY(46px); opacity:0; } } }
+@media (max-width:1100px) and (min-width:761px) { .heroH-in { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); column-gap:32px; } }
+@media (max-width:760px) { .heroH { background-position:50% 100%; height:auto; max-height:none; } .heroH-in { display:block; padding-block:36px 40px; } .heroH .pl-line { margin:14px 0 22px; } .heroH-mail { margin-top:36px; } .heroH-one { font-size:18px; line-height:26px; padding:20px 20px 62px; margin-right:4%; } .heroH-yes { font-size:36px; margin:-42px 0 0 14%; padding:18px 20px 24px; } .heroH-who { margin-bottom:12px; } }

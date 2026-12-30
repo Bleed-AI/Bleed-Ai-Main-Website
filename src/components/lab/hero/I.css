@@ -1,0 +1,6 @@
+.heroI { background:#efeeec; }
+.heroI { --t:min(4.45vw,8.8svh,72px); } .heroI-words { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-bottom:5svh; } .heroI-words > * { max-width:min(35vw,500px); } html[data-look="2"] .heroI-words > h1 { max-width:min(30vw,430px); }
+.heroI .pl-line { margin:22px 0 30px; color:#46464F; max-width:min(30vw,360px); }
+/* narrow windows: the section takes the shape of the picture, so Penn is never cut off */
+@media (max-width:1100px) and (min-width:761px) { .heroI { height:58.4vw; min-height:0; } .heroI-words { padding-bottom:0; } .heroI .pl-line { margin:14px 0 18px; } }
+@media (max-width:760px) { .heroI-words { display:block; height:auto; padding-top:36px; padding-bottom:0; } .heroI-words > *, html[data-look="2"] .heroI-words > h1 { max-width:none; } .heroI .pl-line { margin:14px 0 22px; max-width:none; } }
