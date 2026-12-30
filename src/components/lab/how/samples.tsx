@@ -55,7 +55,7 @@ export type Pick = { id: Exclude<BuildId, "any">; build: string; name: string; l
 export const PICKS: Pick[] = [
   { id: "article", build: "article", name: "An article", line: "One question your buyers keep asking, answered with real numbers.", real: "Real. Ours, live on this site.", href: "/blog/cold-email-length-microsoft-spam/", open: "Read it", View: () => <ArticlePage body={<></>} /> },
   { id: "outbound", build: "outbound", name: "25 buyers", line: "By name, why each one now, and three emails to send them.", real: "Example, for a made-up seller of shift planning software.", View: () => <Buyers /> },
-  { id: "linkedin", build: "linkedin", name: "A LinkedIn post", line: "Written and designed, ready to publish.", real: "Real. Taha's post of 24 December 2026.", href: POST.href, open: "See it on LinkedIn", View: () => <LinkedInPost /> },
+  { id: "linkedin", build: "linkedin", name: "A LinkedIn post", line: "Written and designed, ready to publish.", real: "Real. Taha's post of 23 December 2026.", href: POST.href, open: "See it on LinkedIn", View: () => <LinkedInPost /> },
   { id: "inbound", build: "calculator", name: "A page or a tool", line: "That collects leads for you. This one works, move it.", real: "A small tool, made for this page.", href: TOOL.href, open: "See a bigger one of ours", View: Tool },
   { id: "ai", build: "ai", name: "Who ChatGPT recommends in your market", line: "And an article for the biggest gap.", real: "A real answer from ChatGPT, 20 December 2026. We ask four assistants and count.", href: BOARD.href, open: "See a whole count", View: () => <AiAnswer /> },
 ];
