@@ -3,7 +3,7 @@
 // Data: askAgain.json, made by build-data.cjs, which refuses to write if a total differs from the published page.
 // Without JavaScript or with reduced motion the board shows the finished count of the first question.
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import data from "./askAgain.json";
 
 const WHO: Record<string, [string, string]> = {
@@ -24,7 +24,7 @@ const STAYS = 10; // named in 10 or more of the 12: gets the red strip in the co
 const day = (d: string) => `${Number(d.slice(8))} December`;
 const wait = 1050;
 
-export default function AskAgain() {
+export default function AskAgain({ head, you }: { head: ReactNode; you: ReactNode }) {
   const [i, setI] = useState(PER - 1);
   const [rest, setRest] = useState(true); // the count after 12 asks
   const [playing, setPlaying] = useState(false);
@@ -32,7 +32,7 @@ export default function AskAgain() {
   const [seenNow, setSeenNow] = useState(false); // on screen: it waits when it is not
   const [said, setSaid] = useState("");
   const root = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
+  const started = useRef(false), taken = useRef(false); // taken: the visitor is driving
 
   const ask = data.asks[i], q = ask.q, Q = data.questions[q], first = q * PER, n = i - first + 1;
 
@@ -48,7 +48,7 @@ export default function AskAgain() {
     const el = root.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) { started.current = true; setPlaying(true); setRest(false); setI(0); }
+      if (e.isIntersecting && !started.current) { started.current = true; window.setTimeout(() => { if (taken.current) return; setPlaying(true); setRest(false); setI(0); }, 2300); }
       setSeenNow(e.isIntersecting);
     }, { threshold: 0.3 });
     io.observe(el);
@@ -67,14 +67,14 @@ export default function AskAgain() {
     const a = data.asks[k];
     setSaid(`Answer ${k + 1} of ${ALL}, ${WHO[a.e][0]}, ${day(a.day)}. Named: ${a.names.map((x) => data.questions[a.q].names[x].n).join(", ")}.`);
   };
-  const take = (k: number, quick?: boolean) => { started.current = true; setPlaying(false); go(k, quick); speak(k); };
+  const take = (k: number, quick?: boolean) => { started.current = taken.current = true; setPlaying(false); go(k, quick); speak(k); };
   const again = () => {
-    started.current = true;
+    started.current = taken.current = true;
     if (!rest && n === PER) { setPlaying(false); setRest(true); setSaid(`${VERDICT[q]} ${Q.names.length} names in 12 answers, ${Q.once} of them once.`); return; }
     take(rest ? (first + PER) % ALL : i + 1);
   };
   const toggle = () => {
-    started.current = true;
+    started.current = taken.current = true;
     if (playing) { setPlaying(false); return; }
     if (rest) go(first, true);
     setPlaying(true);
@@ -89,12 +89,15 @@ export default function AskAgain() {
 
   return (
     <div ref={root} className="av-board" data-rest={rest} data-gap={gap}>
+      <div className="av-open-top">
+        <div>{head}</div>
+        <div className="av-ctl">
+          <button type="button" className="pp-btn" onClick={again}>{label}</button>
+          <button type="button" className="av-quiet" onClick={toggle}>{playing ? "Pause" : rest ? "Watch it again" : "Play"}</button>
+        </div>
+      </div>
       <div className="av-top">
-        <p className="av-q">
-          <span className="sr-only">The question: </span>
-          {Q.text}
-          {q > 1 && <small> (an MSP is an outside IT company)</small>}
-        </p>
+        <p className="av-q"><span className="sr-only">The question: </span>{Q.text}</p>
         <p className="av-by" aria-hidden="true">
           {rest ? (
             <>12 answers, 4 assistants</>
@@ -106,55 +109,42 @@ export default function AskAgain() {
             </>
           )}
         </p>
+        {q > 1 && <p className="av-msp">An MSP is an outside IT company.</p>}
       </div>
 
-      <div className="av-walls" aria-hidden="true">
-        {data.questions.map((w, k) => (
-          <p key={k} className="av-wall" data-on={k === q} data-q={k}>
-            {w.names.map((x, m) => {
-              const on = k === q && lit.has(m);
-              const met = k === q && !rest ? seen.filter((a) => a.names.includes(m)).length : x.c;
-              return (
-                <span key={x.n} className="av-name" data-lit={on || undefined} data-once={x.c === 1 || undefined} data-stays={(rest && x.c >= STAYS) || undefined}
-                  style={{ "--heat": Math.min(met, 10) / 10, "--t": `${(m % 7) * 22}ms`, "--r": `${((m * 37) % 5) - 2}deg` } as CSSProperties}>
-                  {x.n}
-                  {rest && x.c > 2 && <b>{x.c}</b>}
-                </span>
-              );
-            })}
+      <div className="av-stagein">
+        <div>
+          <div className="av-walls" aria-hidden="true">
+            {data.questions.map((w, k) => (
+              <p key={k} className="av-wall" data-on={k === q} data-q={k}>
+                {w.names.map((x, m) => {
+                  const on = k === q && lit.has(m);
+                  const met = k === q && !rest ? seen.filter((a) => a.names.includes(m)).length : x.c;
+                  return (
+                    <span key={x.n} className="av-name" data-lit={on || undefined} data-once={x.c === 1 || undefined} data-stays={(rest && x.c >= STAYS) || undefined}
+                      style={{ "--heat": Math.min(met, 10) / 10, "--t": `${(m % 7) * 22}ms`, "--r": `${((m * 37) % 5) - 2}deg` } as CSSProperties}>
+                      {x.n}
+                      {rest && x.c > 2 && <b>{x.c}</b>}
+                    </span>
+                  );
+                })}
+              </p>
+            ))}
+          </div>
+          <p className="av-more" aria-hidden="true">
+            {rest ? `and ${Q.once} names that came up only once` : onceNow ? `and ${onceNow} ${onceNow === 1 ? "name" : "names"} we never saw again` : "\u00a0"}
           </p>
-        ))}
-      </div>
-      <p className="av-more" aria-hidden="true">
-        {rest ? `and ${Q.once} names that came up only once` : onceNow ? `and ${onceNow} ${onceNow === 1 ? "name" : "names"} we never saw again` : "\u00a0"}
-      </p>
-
-      <div className="av-shelf" aria-hidden="true">
-        <span className="av-shelf-l">{rest ? "Best-of lists behind the answers" : !ask.src ? "It showed no sources this time" : ask.list ? "Best-of lists behind this answer" : "No best-of list behind this one"}</span>
-        <span className="av-sites">
-          {Q.sites.map((s, k) => (
-            <span key={s.d} className="av-site" data-lit={(!rest && !gap && ask.sites.includes(k)) || undefined} data-count={rest || undefined}>
-              {s.d}
-              {rest && <b>{s.c}</b>}
-            </span>
-          ))}
-        </span>
-      </div>
-
-      <div className="av-foot">
-        <p className="av-tally">
-          {rest ? (
-            <><b>{VERDICT[q]}</b> {Q.lists === PER ? "12 answers, no two the same." : `12 answers, ${Q.lists} of them different.`} {Q.names.length} names, {Q.once} of them once.</>
-          ) : (
-            <><b>Answer {n} of 12.</b> {n === 1 ? `${soFar} names. Now ask again.` : `${lists === n ? `${n} answers, no two the same.` : `${n} answers, ${lists} of them different.`} ${soFar} names so far.`}</>
-          )}
-        </p>
-        <div className="av-ctl">
-          <button type="button" className="av-quiet" onClick={toggle}>{playing ? "Pause" : rest ? "Watch it again" : "Play"}</button>
-          <button type="button" className="pp-btn" onClick={again}>{label}</button>
         </div>
+        {you}
       </div>
 
+      <p className="av-tally">
+        {rest ? (
+          <><b>{VERDICT[q]}</b> {Q.lists === PER ? "12 answers, no two the same." : `12 answers, ${Q.lists} of them different.`} {Q.once} names came up once.</>
+        ) : (
+          <><b>Answer {n} of 12.</b> {n === 1 ? `${soFar} names. Now ask again.` : `${lists === n ? "No two the same." : `${lists} of them different.`} ${soFar} names so far.`}</>
+        )}
+      </p>
       <div className="av-line">
         <div className="av-bars" aria-hidden="true">
           {data.asks.map((a, k) => (
@@ -167,6 +157,17 @@ export default function AskAgain() {
             <button key={s} type="button" aria-pressed={k === q} onClick={() => take(k * PER)}>{s}</button>
           ))}
         </div>
+      </div>
+      <div className="av-shelf" aria-hidden="true">
+        <span className="av-shelf-l">{rest ? "Best-of lists it read" : !ask.src ? "It showed no sources this time" : ask.list ? "Best-of lists it read this time" : "No best-of list this time"}</span>
+        <span className="av-sites">
+          {Q.sites.map((s, k) => (
+            <span key={s.d} className="av-site" data-lit={(!rest && !gap && ask.sites.includes(k)) || undefined} data-count={rest || undefined}>
+              {s.d}
+              {rest && <b>{s.c}</b>}
+            </span>
+          ))}
+        </span>
       </div>
       <p className="sr-only" aria-live="polite">{said}</p>
     </div>
