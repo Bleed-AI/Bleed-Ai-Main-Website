@@ -21,7 +21,7 @@ import "@/components/lab/look/look.css";
 // All other versions, Sophiya's own first, stand on /lab/home/. Sophiya decides; when she has chosen, change the imports here and leave
 // /lab/ out of the build. The earlier homepages: branch sprint-home-2026-12-30 (morning), origin/paper-preview (Sophiya's).
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
-// The second look, a proposal: /?look=2 (components/lab/look/). The browser fetches this face only when that look is on.
+// The headline letter of look 2 (components/lab/look/); /?look=1 shows today's letter and logo.
 const look = Special_Gothic_Condensed_One({ subsets: ["latin"], variable: "--font-look", display: "swap", weight: "400", preload: false });
 const PAGE = [["hero", Hero], ["ways", Ways], ["proof", Proof], ["penn", Penn], ["why", Why], ["how", How], ["founder", Founder], ["faq", Faq], ["ending", Ending]] as const;
 

@@ -13,7 +13,8 @@ export default function Board() {
       <header className="lo-top">
         <h1>Homepage options</h1>
         <p>Each section in page order. Sophiya&apos;s version comes first, then ours. Open one to see it move, choose the one you like, then look at them together. Nothing here is live.</p>
-        <div className="lo-do"><a className="lo-main" href="/lab/home/together/">See my choices as one page</a><a href="/lab/home/together/?pick=hers">Sophiya&apos;s page as it is</a><button type="button" onClick={copy}>Copy a link to my choices</button><button type="button" onClick={reset}>Back to Claude&apos;s picks</button></div>
+        <div className="lo-do"><a className="lo-main" href="/lab/home/together/">See my choices as one page</a><a href="/lab/home/together/?pick=hers&look=1&penn=0">Sophiya&apos;s page as it is</a><button type="button" onClick={copy}>Copy a link to my choices</button><button type="button" onClick={reset}>Back to Claude&apos;s picks</button></div>
+        <p className="lo-look">Headline letter and logo for our versions: <a href="?look=2">new</a> or <a href="?look=1">today&apos;s</a>. Press one, then open any version.</p>
         <p className="lo-say" role="status">{copied}</p>
         <nav className="lo-jump" aria-label="Sections">{SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`}>{s.name}</a>)}</nav>
       </header>
