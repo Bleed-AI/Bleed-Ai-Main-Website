@@ -27,20 +27,21 @@ export function Buyers({ rows = 7, mail = true }: { rows?: number; mail?: boolea
 }
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
-/** A small tool that works. Starts on the 7,500 people a month of Launch, so its 37 is the 37 in the price line below it.
- *  Interested = our own average, 0.5% (model.average.interested). Of those, 2.5% buy: fewer than 1 in 10 of our own yeses booked a call
+/** A small tool that works. Starts on the 7,500 people a month of Launch, so its 22 to 37 is the one in the price line below it.
+ *  Interested = our own average as the range it is, 0.3% to 0.5% (model.average.interested); the lower end is the large number. Of those, 2.5% buy: fewer than 1 in 10 of our own yeses booked a call
  *  (PROOF-COMMENT-FACTS yes-is-cheap), and 1 in 4 calls won is the default of /free-tools/cold-email-roi-calculator/. Whole customers only. */
 export function Tool() {
   const name = useCompany(), [people, setPeople] = useState(AVERAGE.people), [deal, setDeal] = useState(10000), [win, setWin] = useState(2.5);
-  const yes = Math.floor(people * AVERAGE.rate), won = Math.floor(people * AVERAGE.rate * (win / 100) * 12);
+  const yes = (rate: number) => Math.floor(people * rate), won = (rate: number) => Math.floor(people * rate * (win / 100) * 12);
+  const range = (a: number, b: number) => (a === b ? `${a}` : `${a} to ${b}`), low = won(AVERAGE.low), high = won(AVERAGE.high);
   const f = (label: string, v: number, show: string, min: number, max: number, step: number, set: (n: number) => void) => (
     <label><span>{label}<b>{show}</b></span><input type="range" min={min} max={max} step={step} value={v} onChange={(e) => set(+e.target.value)} style={{ "--f": `${((v - min) / (max - min)) * 100}%` } as React.CSSProperties} /></label>
   );
   return (
     <div className="smp smp-tool">
       <Bar>What could email bring in?</Bar>
-      <div className="smp-tool-top"><p>New sales in a year{name && <> for {name}</>}</p><b>{usd(won * deal)}</b>
-        <ol><li><b>{people.toLocaleString("en-US")}</b>people a month</li><li><b>{yes}</b>interested, at our average</li><li><b>{won}</b>{won === 1 ? "customer" : "customers"} in a year</li></ol></div>
+      <div className="smp-tool-top"><p>New sales in a year{name && <> for {name}</>}</p><b>{usd(low * deal)}</b>{high > low && <p className="smp-up">up to {usd(high * deal)}</p>}
+        <ol><li><b>{people.toLocaleString("en-US")}</b>people a month</li><li><b>{range(yes(AVERAGE.low), yes(AVERAGE.high))}</b>interested, at our average</li><li><b>{range(low, high)}</b>{high === 1 ? "customer" : "customers"} in a year</li></ol></div>
       <div className="smp-tool-in">
         {f("People you write to in a month", people, people.toLocaleString("en-US"), 1000, 30000, 500, setPeople)}
         {f("What one customer is worth", deal, usd(deal), 1000, 50000, 1000, setDeal)}

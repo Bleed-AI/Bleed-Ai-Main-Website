@@ -37,13 +37,10 @@ export default function HowA() {
           </div>
         </div>
         <div className="howA-price">
+          <h3><span>From</span> <span className="k-num howA-num">{PLANS[0].price}</span> <span>a month. Stop any time.</span></h3>
           <div>
-            <h3 className="k-h2">{PLANS[0].name}, {PLANS[0].price} a month. Stop any time.</h3>
+            <p className="howA-get"><b>That’s {PLANS[0].name}:</b> up to {BRINGS.mails} emails, 600 LinkedIn requests, posts, articles and a landing page. On our average, <b>{BRINGS.hope[0]} to {BRINGS.hope[1]} people a month</b> write back interested. Not a promise.</p>
             <p className="howA-do"><a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a><a className="k-link" href={PRICING_LINK.href}>See all three plans</a></p>
-          </div>
-          <div>
-            <p className="howA-get">Up to {BRINGS.mails} emails, 600 LinkedIn requests, posts, articles and a landing page.</p>
-            <p className="howA-hope">On our average, <b>{BRINGS.hope[0]} to {BRINGS.hope[1]} people a month</b> write back interested. Not a promise.</p>
             <p className="k-cap howA-once">New sending domains cost {BRINGS.once}, once.</p>
           </div>
         </div>

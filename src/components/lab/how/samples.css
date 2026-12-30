@@ -11,10 +11,11 @@
 .smp-tool-top { padding:30px 34px 26px; } .smp-tool-top > p { font-size:16px; color:#5B5B66; } .smp-tool-top > b { display:block; margin-top:4px; font-size:92px; line-height:1; font-weight:500; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
 .smp-tool-top ol { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:28px; padding-top:18px; border-top:1px solid #E7E4DD; } .smp-tool-top li { font-size:14px; line-height:20px; color:#5B5B66; } .smp-tool-top li b { display:block; font-size:26px; line-height:32px; font-weight:500; color:#17171A; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
 .smp-tool { display:flex; flex-direction:column; } .smp-tool-in { flex:1; align-content:space-evenly; display:grid; gap:20px; padding:26px 34px 34px; background:#F4F1EA; } .smp-tool-in label span { display:flex; justify-content:space-between; gap:12px; font-size:16px; } .smp-tool-in b { font-variant-numeric:tabular-nums; }
+.smp-tool-top > .smp-up { margin-top:10px; font-size:20px; line-height:28px; letter-spacing:-.015em; }
 .smp-tool-in > p { font-size:14px; line-height:20px; color:#5B5B66; } .smp-tool-top > p { overflow-wrap:anywhere; }
 .smp-tool-in input { appearance:none; -webkit-appearance:none; width:100%; height:32px; background:linear-gradient(90deg,#17171A var(--f),#D3CDBE var(--f)) center/100% 4px no-repeat; cursor:grab; display:block; }
 .smp-tool-in input::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; border:2px solid #17171A; box-shadow:0 2px 6px rgb(20 16 10/.25); } .smp-tool-in input::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid #17171A; }
 @media (max-width:760px) {
   .smp-buy ol { padding:4px 16px 0; } .smp-buy li { grid-template-columns:20px 1fr; gap:2px 10px; } .smp-buy li .smp-why,.smp-buy li .smp-who { grid-column:2; } .smp-mail { margin:14px 14px 18px; padding:16px; }
-  .smp-tool-top { padding:22px 20px 20px; } .smp-tool-top > b { font-size:62px; } .smp-tool-top ol { gap:8px; } .smp-tool-top li b { font-size:22px; } .smp-tool-in { padding:20px; }
+  .smp-tool-top { padding:22px 20px 20px; } .smp-tool-top > b { font-size:62px; } .smp-tool-top ol { gap:8px; } .smp-tool-top li b { font-size:20px; white-space:nowrap; } .smp-tool-in { padding:20px; }
 }
