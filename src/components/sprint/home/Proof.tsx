@@ -42,7 +42,7 @@ export function Story() {
             <li><b>Day 2</b><p>It was live on their own site, with their edits.</p></li>
             <li><b>Day 3</b><p>They paid for their first month.</p></li>
             <li className="is-last"><b>Day 13</b><p>We asked four AI assistants the question it answers. Before, none named them.</p>
-              <div className="sh-tally" aria-label="Perplexity named them 3 times out of 3, Google AI 2 out of 3, ChatGPT and Claude 0">
+              <div className="sh-tally" role="img" aria-label="Perplexity named them 3 times out of 3, Google AI 2 out of 3, ChatGPT and Claude 0">
                 {[["perplexity.png", 3], ["google.png", 2], ["chatgpt.png", 0], ["claude.png", 0]].map(([s, n]) => (
                   // eslint-disable-next-line @next/next/no-img-element
                   <span key={s}><img src={`/images/brand/${s}`} alt="" width={22} height={22} />{[0, 1, 2].map((k) => <i key={k} className={k < Number(n) ? "is-hit" : ""} />)}</span>
