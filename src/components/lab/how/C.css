@@ -1,0 +1,21 @@
+.howC-page { margin-top:56px; }
+.howC-free { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 24px; margin:0 40px; padding:22px 32px 46px; background:var(--k-red); color:#fff; border-radius:2px; font-size:17px; line-height:26px; transition:transform .4s var(--k-land); } .howC-free b { font-size:22px; line-height:30px; font-weight:600; letter-spacing:-.018em; } .howC-free span { color:#FBE0DE; }
+@media (hover:hover) and (pointer:fine) { .howC-free:hover { transform:translateY(-8px); } }
+.howC-sheet { position:relative; margin-top:-24px; }
+.howC-bar { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:26px 32px; } .howC-bar b { font-size:28px; line-height:34px; font-weight:500; letter-spacing:-.025em; } .howC-bar i { font-style:normal; font-size:14px; color:var(--k-red); font-weight:600; margin-left:14px; } .howC-every { font-size:16px; line-height:24px; color:var(--k-grey); text-align:right; max-width:36em; text-wrap:balance; }
+.howC-tabs { display:none; }
+.howC-week { display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--k-hair); }
+.howC-week li { min-height:142px; padding:14px 16px 16px; border-left:1px solid var(--k-hair); } .howC-week li:first-child { border-left:0; padding-left:32px; } .howC-week li:last-child { padding-right:28px; }
+.howC-d { display:block; font-size:14px; line-height:20px; color:#8A8A93; font-variant-numeric:tabular-nums; } .howC-dm { display:none; }
+.howC-week p { margin-top:8px; font-size:15.5px; line-height:21px; font-weight:500; text-wrap:pretty; } .howC-week small { display:block; font-size:14px; line-height:18px; font-weight:400; color:var(--k-grey); }
+.howC-week p + p { margin:12px -8px 0; padding:9px 8px 10px; background:var(--k-paper); border-radius:2px; } .howC-week .is-page,.howC-week .is-call { background:var(--k-ink) !important; color:#fff; } .howC-week .is-page small,.howC-week .is-call small { color:#B9B9C0; }
+.howC-sum { display:grid; grid-template-columns:1.5fr 1.5fr 1fr 1fr 1fr 1fr; padding:26px 32px 30px; border-top:1px solid var(--k-ink); } .howC-sum b { display:block; font-size:48px; line-height:52px; font-weight:500; letter-spacing:-.045em; font-variant-numeric:tabular-nums; } .howC-sum span { font-size:15px; line-height:22px; color:var(--k-grey); }
+.howC-foot { display:grid; grid-template-columns:1fr auto; gap:24px 64px; align-items:center; margin-top:36px; } .howC-foot .k-cap { max-width:46em; } .howC-foot > div { display:flex; align-items:center; gap:28px; }
+@media (max-width:1100px) { .howC-sum b { font-size:36px; line-height:42px; } .howC-week p { font-size:14px; line-height:19px; } .howC-week li { padding-inline:11px; } .howC-foot { grid-template-columns:1fr; } .howC-week li:first-child { padding-left:18px; } }
+@media (max-width:860px) {
+  .howC-page { margin-top:36px; } .howC-free { margin:0 12px; padding:18px 20px 40px; } .howC-bar { display:block; padding:22px 20px 18px; } .howC-every { text-align:left; margin-top:8px; }
+  .howC-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:0 14px 14px; } .howC-tabs button { min-height:44px; border-radius:8px; background:var(--k-paper); font-size:15px; font-weight:600; } .howC-tabs button[aria-pressed=true] { background:var(--k-ink); color:#fff; }
+  .howC-week { display:none; } .howC-week[data-on] { display:block; animation:k-swap .28s var(--k-swap); } .howC-week li,.howC-week li:first-child,.howC-week li:last-child { display:grid; grid-template-columns:44px 1fr; min-height:0; padding:12px 20px; border-left:0; border-top:1px solid var(--k-hair); } .howC-week li:first-child { border-top:0; } .howC-d { display:none; } .howC-dm { display:block; font-size:15px; line-height:21px; color:var(--k-grey); } .howC-week p { margin:0; font-size:16px; line-height:22px; grid-column:2; } .howC-week p + p { margin:10px 0 4px; padding:10px 12px; }
+  .howC-week p:not(:last-child) small, .howC-week p:only-of-type small { display:none; }
+  .howC-sum { grid-template-columns:1fr 1fr; gap:18px 12px; padding:22px 20px 26px; } .howC-foot > div { flex-direction:column; align-items:stretch; text-align:center; gap:18px; }
+}
