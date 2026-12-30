@@ -4,33 +4,31 @@ import { useState } from "react";
 import Reveal from "@/components/Reveal";
 import { useMounted } from "@/components/useMounted";
 
-const MARTIJN_PHOTO = "https://groupeffort.nl/wp-content/uploads/2026/01/MartijnSquigle.jpeg";
-
 /**
  * Proof rule (2026-12-30): a line in quotation marks beside a video is a line the person says or wrote, with a row in
  * campaign-master clients/bleedai/PROOF-AND-CREDIBILITY.md. Where we hold none, `about` says what the video is, without quotes.
  * Taken out that day: "Over 100 opportunities in December alone..." (Taha says it in the video, not Martijn), "Night and day
  * difference" (not in Alberto's video), "From a 40% spam rate to near-zero" (no source), Capital Live Scan, "sold out, 150
- * attendees" (may be the year before us), and the five stars on chat messages that never had stars.
+ * attendees" (may be the year before us), the YouTube cover pictures ("100+ opportunities generated in 2 weeks!"), and the five stars on chat messages that never had stars.
  */
 const videos: { videoId: string; photo: string; name: string; role: string; quote?: string; about?: string }[] = [
   {
     videoId: "ze3G9OwQcUg",
-    photo: MARTIJN_PHOTO,
+    photo: "/images/outbound/client-martijn.webp",
     name: "Martijn Versteeg",
     role: "Group Effort",
     quote: "I think communication and speed is super relevant and those are really good with Bleed.",
   },
   {
     videoId: "8sIZ_i7SsRk",
-    photo: "/alberto-castiel-client.jfif",
+    photo: "/images/outbound/client-alberto.webp",
     name: "Alberto Castiel",
     role: "Minute Call",
     about: "One minute on the advice he got from us, in his own words.",
   },
   {
     videoId: "zYmFS6kOFsY",
-    photo: "/ahmedprofile.jpg",
+    photo: "/images/outbound/client-ahmad.webp",
     name: "Ahmad Jabbir",
     role: "TEDx Speaker & Coach",
     quote: "Clear step-by-step guidance, practical tips, and real hands-on help. My spam rate dropped and I finally started seeing results.",
@@ -75,8 +73,9 @@ function TestiCard({ v, delay }: { v: (typeof videos)[0]; delay: number }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="testi-photo"
-              src={`https://img.youtube.com/vi/${v.videoId}/maxresdefault.jpg`}
-              alt={`${v.name} testimonial`}
+              src={v.photo}
+              alt={v.name}
+              style={{ objectPosition: "center 22%" }}
               loading="lazy"
             />
             <div className="testi-thumb-shade" />
