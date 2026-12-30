@@ -1,0 +1,25 @@
+/* The options board and the bar around a version. Quiet on purpose: the designs are what you look at. */
+.lo,.lb,.lb-foot,.lb-back{font-family:var(--font-jakarta),system-ui,sans-serif;color:#17171a}
+.lo{background:#f3f3f1;min-height:100vh;padding:56px max(5vw,16px) 96px}
+.lo-top{max-width:760px}.lo h1{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.05}.lo-top p{margin-top:14px;font-size:17px;line-height:1.55;color:#4a4a50}
+.lo-do{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.lo-do>*{min-height:44px;padding:0 18px;border-radius:10px;background:#fff;font-size:15px;font-weight:600;display:inline-flex;align-items:center;box-shadow:0 1px 2px rgb(0 0 0/.1)}.lo-do .lo-main{background:#17171a;color:#fff}
+.lo-top .lo-say{font-size:14px;margin-top:8px;min-height:20px;overflow-wrap:anywhere}
+.lo-jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px}.lo-jump a{padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b9b9b4}
+.lo-sec{padding-top:64px;scroll-margin-top:0}.lo-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:18px}.lo h2{font-size:26px;font-weight:700;letter-spacing:-.02em}.lo i{font-style:normal;font-size:12px;font-weight:700;background:#c4161c;color:#fff;border-radius:6px;padding:3px 8px;margin-left:8px;vertical-align:middle;letter-spacing:0;white-space:nowrap}
+.lo-head p{font-size:16px;color:#4a4a50}.lo-note{flex-basis:100%}
+.lo-sec ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;list-style:none;padding:0;margin:0}
+.lo-sec li{background:#fff;border-radius:14px;padding:10px 10px 14px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgb(0 0 0/.08)}.lo-sec li[data-on]{box-shadow:0 0 0 3px #17171a}
+.lo-sec li a{display:block;flex:1}.lo-sec img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:top;border-radius:8px;background:#e9e9e5}
+.lo-sec b{display:block;margin:12px 4px 0;font-size:17px}.lo-sec span{display:block;margin:4px 4px 12px;font-size:14.5px;line-height:1.45;color:#4a4a50}
+.lo-sec button{min-height:44px;border-radius:9px;background:#f0f0ed;font-size:15px;font-weight:600;width:100%}.lo-sec button[aria-pressed=true]{background:#17171a;color:#fff}
+.lo-none{justify-content:center;background:none!important;box-shadow:none!important}.lo-none button{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.lb{position:relative;z-index:60;background:#17171a;color:#fff;padding:10px 20px 12px}.lb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.lb a,.lb button{color:#fff}.lb-all{font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:40px;display:inline-flex;align-items:center}.lb-name b{font-size:16px}.lb-name span{margin-left:8px;font-size:13px;color:#b8b8bd}
+.lb-tabs{display:flex;gap:6px;overflow-x:auto;margin-inline:auto}.lb-tabs a{flex:none;min-height:40px;min-width:44px;justify-content:center;padding:0 14px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:#2b2b30}.lb-tabs a[aria-current]{background:#fff;color:#17171a}.lb-tabs i{font-style:normal;font-size:12px;opacity:.7}
+.lb-do{display:flex;gap:6px}.lb-do button{min-height:40px;padding:0 14px;border-radius:9px;background:#2b2b30;font-size:14px;font-weight:600}.lb-do button[aria-pressed=true]{background:#fff;color:#17171a}.lb-do .is-main{background:#c4161c}
+.lb-idea{font-size:14px;color:#d6d6da;margin-top:6px}.lb-idea b{color:#fff}
+.lb-main{background:#fff;min-height:60vh}.lb-phone{display:grid;place-items:center;background:#e4e4e0;padding:32px 0}.lb-phone iframe{border:0;border-radius:36px;box-shadow:0 0 0 10px #17171a,0 30px 60px rgb(0 0 0/.25);background:#fff}
+.lb-foot{display:flex;justify-content:space-between;gap:16px;padding:18px 20px;background:#f3f3f1;font-size:15px;font-weight:600}.lb-back{position:fixed;left:16px;bottom:16px;z-index:70;background:#17171a;color:#fff;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:600}
+.lo a:focus-visible,.lo button:focus-visible,.lb a:focus-visible,.lb button:focus-visible{outline:3px solid #c4161c;outline-offset:2px}
+
+body{background:#fff}
