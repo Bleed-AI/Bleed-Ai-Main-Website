@@ -40,3 +40,5 @@
 @keyframes k-line { from { opacity:0; transform:translateY(8px); } }
 @keyframes k-swap { from { opacity:0; transform:translateY(6px); } }
 @media (max-width:760px) { .k { padding-block:88px; } .k-in { padding-inline:20px; } .k-p { font-size:17px; line-height:26px; } }
+/* phone-global.css forces every h1 to 36px and h2 to 28px on phones; the lab keeps its own sizes */
+@media (max-width:760px) { .k .k-h1 { font-size:44px !important; line-height:46px !important; } .k .k-h2 { font-size:34px !important; line-height:38px !important; } }
