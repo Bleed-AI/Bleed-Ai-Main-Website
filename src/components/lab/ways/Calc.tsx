@@ -4,7 +4,8 @@ import Icon from "../exhibits/Icon";
 import "./Calc.css";
 
 /** A small tool on a client's site, working. EXAMPLE: the made-up staffing firm of the exhibits. Lays itself out by its own width (480 to 900).
- *  The sum: open spots x weeks x 40 hours x the extra half of time and a half on $23.50 an hour. */
+ *  The sum: open spots x weeks x 40 hours x the extra half of time and a half on $23.50 an hour.
+ *  It shows an email being left and nothing after that: the path from here to a client's inbox is not built (sprint-2027-01/pages/judge-truth.md, row 8). */
 export default function Calc({ chrome = true, className = "" }: { chrome?: boolean; className?: string }) {
   const [spots, setSpots] = useState(12), [weeks, setWeeks] = useState(6), [sent, setSent] = useState(false);
   const cost = Math.round((spots * weeks * 40 * 11.75) / 100) * 100;
@@ -24,7 +25,7 @@ export default function Calc({ chrome = true, className = "" }: { chrome?: boole
           <p>Overtime so far</p>
           <output>${cost.toLocaleString("en-US")}</output>
           <p>The crew you have, at time and a half, covering {spots} {spots === 1 ? "person" : "people"}.</p>
-          <div className="wc-send"><span>{sent ? "On its way to Dana" : "dana@brindlewoodpet.com"}</span><button type="button" onClick={() => setSent(true)}>{sent ? <Icon n="check" s={18} /> : null}{sent ? "Sent" : "Send me the plan"}</button></div>
+          <div className="wc-send"><span>dana@brindlewoodpet.com</span><button type="button" onClick={() => setSent(true)}>{sent ? <Icon n="check" s={18} /> : null}{sent ? "Thanks, Dana" : "Leave my email"}</button></div>
         </div>
       </div>
     </div>

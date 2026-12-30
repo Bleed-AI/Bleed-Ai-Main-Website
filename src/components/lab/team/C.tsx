@@ -6,7 +6,7 @@ import "./C.css";
 
 /** 3 AND 30. A poster: a red sheet with a white 3, and a 30 cut out of the white page, our real films playing through it.
  *  How the window works: the white layer carries black figures and is blended with "screen", so white stays white and black shows what is under it. */
-const CELLS: Piece[] = [f[1], f[5], f[4], f[16], f[3], f[8], f[12], f[7], f[13], f[10], f[2], f[14], f[9], f[17], f[6], p[0], f[11], f[20], f[21], f[15], f[19], p[2], f[18], f[22]];
+const CELLS: Piece[] = [f[1], f[5], f[4], f[16], f[3], f[8], f[12], f[7], f[13], f[10], f[2], f[14], f[9], f[17], f[6], p[0], f[11], f[20], f[21], f[15], f[19], p[1], f[18], f[22]];
 const PLAY = new Set([1, 3, 4, 8, 11, 13, 17, 20]);
 export default function TeamNumbers() {
   const { ref, seen } = useSeen<HTMLDivElement>("-5%");

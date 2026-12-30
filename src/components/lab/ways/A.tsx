@@ -5,6 +5,7 @@ import { DANA_THREAD } from "../exhibits/data";
 import { css, Scene } from "../kit/kit";
 import Calc from "./Calc";
 import { WAYS, type WayId } from "./ways";
+import "./labels.css";
 import "./A.css";
 
 /** FOUR SHEETS. Four full-width sheets; each one slides over the last as you scroll. The row of names stays put and the lit one changes. */

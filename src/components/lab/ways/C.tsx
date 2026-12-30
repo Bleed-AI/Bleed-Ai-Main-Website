@@ -6,6 +6,7 @@ import { css, reduced, Scene } from "../kit/kit";
 import { WAITING } from "../part/pieces";
 import Calc from "./Calc";
 import "../part/pieces.css";
+import "./labels.css";
 import "./C.css";
 
 /** ONE BUYER, ONE WEEK. What Dana sees from Monday to Friday, on one line you can drag. EXAMPLE people and companies all through (exhibits/data.ts). */
