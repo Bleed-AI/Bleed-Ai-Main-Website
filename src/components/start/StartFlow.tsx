@@ -48,7 +48,7 @@ export default function StartFlow({ selection, page = "" }: { selection: StartSe
     };
     if (LIVE_HOSTS.includes(window.location.hostname)) {
       const post = (url: string, data: unknown) =>
-        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), signal: AbortSignal.timeout(12000), keepalive: true });
+        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), signal: AbortSignal.timeout(12000) });
       post(START_WEBHOOK, { ...body, sells_to: "", route: "book", source: `bleedai.com${page}`, outcome: selection.outcome, package: selection.pkg, trial_slots: [], slots: "" }).catch(() => {});
       try {
         setCopySent((await post(START_API, body)).ok);

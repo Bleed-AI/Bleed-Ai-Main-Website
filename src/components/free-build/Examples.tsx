@@ -120,13 +120,13 @@ function Fan({ onPick }: { onPick: (id: BuildId) => void }) {
       <p className="fb-label"><span>We read your website, pick the one that helps you most, and tell you why before we start. It&apos;ll be one of these.</span></p>
       <div className="fb-fan">
         {BUILDS.filter((b) => b.id !== "any").map((b, i) => (
-          <button key={b.id} type="button" className="fb-card fb-in" style={{ ...d(i * 90), "--r": `${[-1.4, 0.9, -0.7, 1.3][i]}deg` } as CSSProperties} onClick={() => onPick(b.id)} aria-label={`See a finished example: ${b.name}`}>
+          <button key={b.id} type="button" className="fb-card fb-in" style={{ ...d(i * 90), "--r": `${[-1.4, 0.9, -0.7, 1.3][i]}deg` } as CSSProperties} onClick={() => onPick(b.id)}>
             <span className="fb-card-pic" aria-hidden="true">
               {THUMB[b.id] ? <img src={THUMB[b.id]} alt="" loading="lazy" /> : (
                 <span className="fb-mini">{BUYERS.slice(0, 7).map(([co, why], k) => <span key={co}><em>{k + 1}</em>{co.split(",")[0]}<u>{why}</u></span>)}</span>
               )}
             </span>
-            <span className="fb-card-t"><b>{b.name}</b>{b.line}</span>
+            <span className="fb-card-t"><b>{b.name}</b> {b.line}<span className="sr-only">. See a finished one</span></span>
           </button>
         ))}
       </div>
