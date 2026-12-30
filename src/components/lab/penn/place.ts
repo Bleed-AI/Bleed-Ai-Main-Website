@@ -33,12 +33,22 @@ export function look(vw = document.documentElement.clientWidth, vh = innerHeight
   return { busy, cards };
 }
 
+/** Does this lie on a card, a window or a coloured panel, instead of on the open page? */
+function onCard(e: Element): boolean {
+  const vw = document.documentElement.clientWidth;
+  for (let n: Element | null = e; n && n !== document.body; n = n.parentElement) { const w = n.getBoundingClientRect().width, cs = getComputedStyle(n), solid = !/^(rgba\(.*, 0\)|transparent)$/.test(cs.backgroundColor); if (w < vw * 0.97 && (solid || cs.boxShadow !== "none")) return true; if (solid) return false; }
+  return false;
+}
+/** A plus sign or anything else that opens, close beside him: he would look like part of it. */
+export const besideControl = (b: Box) => [...document.querySelectorAll("summary, [aria-expanded]")].some((e) => { const r = boxOf(e); return !e.closest("header, nav, [data-penn-root]") && r.w > 1 && hit(b, r, 34); });
+/** Is a piece of work or the list of questions on screen? On narrow screens there is no margin for him then. */
+export const workShowing = () => [...document.querySelectorAll(".k-win, .k-sheet, .x, main form, main details")].some((e) => { const r = e.getBoundingClientRect(); return r.width > 90 && r.height > 30 && r.top < innerHeight - 24 && r.bottom > 110 && !e.closest("[data-penn-root]"); });
 /** Quick look while the page moves: are words, a picture or a button under this box right now? */
 export function covers(b: Box): boolean {
   const g = document.createRange(), done = new Set<Element>();
   for (const fx of [0.08, 0.5, 0.92]) for (const fy of [0.08, 0.5, 0.92]) {
     const e = document.elementsFromPoint(b.x + b.w * fx, b.y + b.h * fy).find((n) => !n.closest("[data-penn-root]")); if (!e || done.has(e)) continue; done.add(e);
-    if (THINGS.has(e.tagName) || e.closest("a, button, svg, label")) return true;
+    if (THINGS.has(e.tagName) || e.closest("a, button, svg, label") || onCard(e)) return true;
     for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue?.trim()) { g.selectNodeContents(n); for (const q of g.getClientRects()) if (hit(b, { x: q.left, y: q.top, w: q.width, h: q.height }, 4)) return true; }
   }
   return false;

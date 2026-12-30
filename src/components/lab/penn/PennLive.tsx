@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PennBody, { type PennHandle } from "./PennBody";
 import { readCompany } from "../kit/company";
-import { beside, boxOf, bubbleAt, covers, free, look, onRed, type Box } from "./place";
+import { beside, besideControl, boxOf, bubbleAt, covers, free, look, onRed, workShowing, type Box } from "./place";
 import { anchorOf, partOf, type Part } from "./lines";
 import type { Mood } from "./rig";
 import Chat from "./Chat";
@@ -80,28 +80,41 @@ export default function PennLive() {
   const staged = () => Array.from(document.querySelectorAll("[data-penn-stage]")).some((e) => { const r = e.getBoundingClientRect(), v = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); return v > Math.min(r.height, innerHeight) * 0.25; });
 
   /** Home: bottom right, whole. x, y = his body; ring = what must be free of words. */
-  const homeAt = () => { const i = inner(), vw = document.documentElement.clientWidth, d = s.phone ? 56 : i.w, e = s.phone ? 56 : i.h, m = s.phone ? 14 : 20, x = vw - m - d, y = innerHeight - m - e; return { x: x + (d - i.w) / 2, y: y + (e - i.h) / 2, ring: { x, y, w: d, h: e } }; };
-  const goHome = useCallback(async (busy: Box[]) => { const h = homeAt(); if (!free(h.ring, busy, 4)) { if (s.up) { s.busyMove = true; await duck(); s.busyMove = false; } return; } if (s.home && s.up) { const i = inner(); put(h.x - i.dx, h.y - i.dy); back(); return; } await go(h.x, h.y, busy.length ? busy : [{ x: -9, y: -9, w: 1, h: 1 }], true, true); }, [duck, go]); // eslint-disable-line react-hooks/exhaustive-deps
+  const homeAt = () => { const i = inner(), vw = document.documentElement.clientWidth, d = s.phone ? 56 : i.w, e = s.phone ? 56 : i.h, m = s.phone ? 14 : 16, x = vw - m - d, y = innerHeight - m - e; return { x: x + (d - i.w) / 2, y: y + (e - i.h) / 2, ring: { x, y, w: d, h: e } }; };
+  /** Wide screens have a margin beside the 1,240 px column, and that is where he lives. Without it he stays out of the way of the work. */
+  const narrow = () => (document.documentElement.clientWidth - 1240) / 2 < inner().w + 17;
+  const goHome = useCallback(async (busy: Box[], cards: Box[]) => { const h = homeAt(); if (!free(h.ring, busy, 4) || !free(h.ring, cards, 2) || besideControl(h.ring) || (narrow() && workShowing())) { if (s.up) { s.busyMove = true; await duck(); s.busyMove = false; } return; } if (s.home && s.up) { const i = inner(); put(h.x - i.dx, h.y - i.dy); back(); return; } await go(h.x, h.y, busy.length ? busy : [{ x: -9, y: -9, w: 1, h: 1 }], true, true); }, [duck, go]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** The page has come to rest: is there an empty place for him here, or does he stay home? */
   const settle = useCallback(async () => {
     if (s.busyMove || s.open || s.away || s.dead || !root.current || document.hidden) return;
     if (staged()) { if (s.up) { s.busyMove = true; await duck(); s.home = false; s.busyMove = false; } return; }
     const el = partNow(), p = partOf(el), key = p?.key ?? "", part: Part = p?.part ?? { mood: "calm" }, fresh = key !== s.key, all = look(), solid = [...all.busy, ...all.cards], i = inner(), b = bodyBox(); s.key = key;
-    if (s.up && !s.dock && !fresh && b.y > 84 && b.y + b.h < innerHeight - 8 && free(b, solid, 1)) return;
-    const mark = el?.querySelector("[data-penn-spot]"), a = el && !s.phone ? anchorOf(el, part) : null; let to = a && !mark ? beside(a, i.w, i.h, solid) : null;
-    if (mark && !s.phone) { const m = boxOf(mark), me = { x: m.x + m.w / 2 - i.w / 2, y: m.y + m.h - i.h, w: i.w, h: i.h }; if (me.y > 84 && me.y + i.h < innerHeight - 8 && free(me, all.busy, 2)) to = me; }
-    setBubble(null); if (to) await go(to.x, to.y, solid); else await goHome(all.busy); if (s.open || s.away || s.dead) return; s.idle = performance.now();
+    if (s.up && !s.dock && !fresh && b.y > 84 && b.y + b.h < innerHeight - 8 && free(b, solid, 1) && !(narrow() && workShowing())) return;
+    const mark = el?.querySelector("[data-penn-spot]"), a = el && !s.phone ? anchorOf(el, part) : null, still = narrow() && workShowing(); let to = a && !mark && !still ? beside(a, i.w, i.h, solid) : null;
+    if (mark && !s.phone && !still) { const m = boxOf(mark), me = { x: m.x + m.w / 2 - i.w / 2, y: m.y + m.h - i.h, w: i.w, h: i.h }; if (me.y > 84 && me.y + i.h < innerHeight - 8 && free(me, all.busy, 2)) to = me; }
+    setBubble(null); if (to) await go(to.x, to.y, solid); else await goHome(all.busy, all.cards); if (s.open || s.away || s.dead) return; s.idle = performance.now();
     if (!to) { if (fresh) { const m: Mood = part.mood === "thinking" || part.mood === "curious" ? "curious" : "calm"; setMood(m); setTimeout(() => { if (!s.open && s.key === key && s.mood === m) setMood("calm"); }, 2600); } return; }
     const now = bodyBox(), wide = free({ x: now.x - now.w * 0.34, y: now.y, w: now.w * 1.68, h: now.h }, look().busy, 0), m: Mood = wide || (part.mood !== "waving" && part.mood !== "celebrating") ? part.mood : "happy"; setMood(m);
     if (part.line && !s.said.has(key)) { await wait(450); if (s.key === key && !s.open && s.up && sayIt(part.line)) s.said.add(key); }
     if (part.point && el) pointAt(el.querySelector(part.point)); setTimeout(() => { if (!s.open && s.key === key && s.mood === m) setMood("calm"); }, 3200);
   }, [bodyBox, duck, go, goHome, pointAt, s, sayIt, setMood]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const leave = useCallback(async () => { s.away = true; setOpen(false); s.open = false; setMood("concerned"); try { sessionStorage.setItem(HIDE, "1"); } catch {} await wait(s.calm ? 0 : 320); await duck(); setHere(false); }, [duck, s, setMood]);
-  const dock = useCallback(async () => { const p = root.current?.querySelector(".pchat")?.getBoundingClientRect(); if (!p) return; const i = inner(); await go(p.left + (s.phone ? 14 : 16), p.top - i.h + 5, [], true); }, [go, s]); // eslint-disable-line react-hooks/exhaustive-deps
-  const openChat = useCallback((q: string | null = null) => { setFirst(q); setBubble(null); s.open = true; setGreet(nameOnce()); setOpen(true); }, [s]); // eslint-disable-line react-hooks/exhaustive-deps
-  const closeChat = useCallback(async () => { setOpen(false); s.open = false; s.key = ""; setMood("calm"); const i = inner(), b = bodyBox(), o = root.current!.getBoundingClientRect(); s.busyMove = true; await duck(); s.dock = s.home = false; mover.current!.dataset.back = "0"; mover.current!.dataset.dock = "0"; put(b.x - i.dx - o.left, b.y - i.dy - o.top); s.busyMove = false; s.refocus = true; setTimeout(() => void settle(), 250); }, [bodyBox, duck, s, setMood, settle]); // eslint-disable-line react-hooks/exhaustive-deps
+  const leave = useCallback(async () => { hold(false); s.away = true; setOpen(false); s.open = false; setMood("concerned"); try { sessionStorage.setItem(HIDE, "1"); } catch {} await wait(s.calm ? 0 : 320); await duck(); setHere(false); }, [duck, s, setMood]);
+  const mainButtons = () => [...document.querySelectorAll("main .k-btn, main .hl-btn, main button[type=submit], main [data-penn-cta]")].filter((e) => !e.closest("[data-penn-root]")).map(boxOf).filter((b) => b.w > 1 && b.y < innerHeight && b.y + b.h > 60);
+  /** On a phone the chat is a sheet over the lower half: the page moves up first if its button is down there, and rests while the sheet is open. */
+  const hold = (on: boolean) => { if (on && innerWidth <= 640) { const low = Math.max(0, ...mainButtons().map((b) => b.y + b.h)), over = low + inner().h + 14 - (innerHeight - 380); if (over > 0) window.scrollBy({ top: over, behavior: "instant" }); document.documentElement.style.overflow = "hidden"; } else if (!on) document.documentElement.style.overflow = ""; };
+  /** The chat opens at the right. If a main button is under it there, it opens at the left, or stops short below the button. */
+  const clearButtons = () => {
+    const c = root.current?.querySelector<HTMLElement>(".pchat"); if (!c) return; const vw = document.documentElement.clientWidth, vh = innerHeight, tall = s.phone ? Math.min(600, vh - 130) : Math.min(560, vh - 190), w = Math.min(400, vw), gap = innerWidth <= 640 ? 0 : 24;
+    const btn = mainButtons();
+    const top = (x: number) => Math.max(0, ...btn.filter((b) => b.x < x + w + 12 && b.x + b.w > x - 12).map((b) => b.y + b.h)); // the lowest button in that column; Penn stands on the panel, so he needs room too
+    const room = (x: number) => Math.min(tall, vh - gap - top(x) - inner().h - 10), right = vw - gap - w, atR = room(right), atL = gap ? room(gap) : 0, left = atR < tall && atL > atR && atR < 420, h = Math.max(left ? atL : atR, s.phone ? 330 : 360);
+    c.dataset.side = left ? "l" : "r"; c.style.setProperty("--ph", `${Math.round(h)}px`);
+  };
+  const dock = useCallback(async () => { clearButtons(); const p = root.current?.querySelector<HTMLElement>(".pchat"); if (!p) return; const i = inner(); await go(p.offsetLeft + (s.phone ? 14 : 16), p.offsetTop - i.h + 5, [], true); }, [go, s]); // eslint-disable-line react-hooks/exhaustive-deps
+  const openChat = useCallback((q: string | null = null) => { setFirst(q); setBubble(null); s.open = true; setGreet(nameOnce()); hold(true); setOpen(true); }, [s]); // eslint-disable-line react-hooks/exhaustive-deps
+  const closeChat = useCallback(async () => { hold(false); setOpen(false); s.open = false; s.key = ""; setMood("calm"); const i = inner(), b = bodyBox(), o = root.current!.getBoundingClientRect(); s.busyMove = true; await duck(); s.dock = s.home = false; mover.current!.dataset.back = "0"; mover.current!.dataset.dock = "0"; put(b.x - i.dx - o.left, b.y - i.dy - o.top); s.busyMove = false; s.refocus = true; setTimeout(() => void settle(), 250); }, [bodyBox, duck, s, setMood, settle]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // he arrives when the page is idle, unless he was sent away. A button that asks for him brings him back.
   useEffect(() => {
@@ -112,9 +125,9 @@ export default function PennLive() {
 
   useEffect(() => {
     if (!here) return; s.dead = false; s.up = false; s.key = ""; s.calm = matchMedia("(prefers-reduced-motion: reduce)").matches; rise(0.86);
-    const sizeUp = () => { s.phone = innerWidth < 900; s.w = s.phone ? 62 : 110; root.current?.style.setProperty("--pw", `${s.w}px`); }; sizeUp();
+    const sizeUp = () => { s.phone = innerWidth < 900; s.w = s.phone ? 62 : 104; root.current?.style.setProperty("--pw", `${s.w}px`); }; sizeUp();
     let rest = 0, last = scrollY, gap = 0, peek = 0, hello = 0; const later = (ms: number) => { clearTimeout(rest); rest = window.setTimeout(() => settle(), ms); };
-    const onScroll = () => { const d = scrollY - last; last = scrollY; s.idle = performance.now(); if (s.mood === "sleeping" || s.mood === "sleepy") setMood("calm"); if (!s.open && !s.calm) { lean(Math.max(-0.16, Math.min(0.16, d * 0.004))); clearTimeout(gap); gap = window.setTimeout(() => lean(0), 120); } if (!s.open && s.home && s.up && !s.busyMove && performance.now() - peek > 90) { peek = performance.now(); if (covers(homeAt().ring)) void duck(); else back(); } later(s.phone ? 620 : 240); };
+    const onScroll = () => { const d = scrollY - last; last = scrollY; s.idle = performance.now(); if (s.mood === "sleeping" || s.mood === "sleepy") setMood("calm"); if (!s.open && !s.calm) { lean(Math.max(-0.16, Math.min(0.16, d * 0.004))); clearTimeout(gap); gap = window.setTimeout(() => lean(0), 120); } if (!s.open && s.home && s.up && !s.busyMove && performance.now() - peek > 90) { peek = performance.now(); const r = homeAt().ring; if (covers(r) || besideControl(r) || (narrow() && workShowing())) void duck(); else back(); } if (s.open) { clearTimeout(gap); gap = window.setTimeout(() => { if (s.open && !s.busyMove) void dock(); }, 260); } later(s.phone ? 620 : 240); };
     const onSize = () => { sizeUp(); s.key = ""; if (s.open) void dock(); else later(200); }; const onClick = () => { if (!s.open) later(480); };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch" || !root.current) return; const b = bodyBox(), dx = e.clientX - (b.x + b.w / 2), dy = e.clientY - (b.y + b.h * 0.42), far = Math.hypot(dx, dy), now = performance.now();
@@ -127,7 +140,7 @@ export default function PennLive() {
     s.idle = performance.now(); const doze = window.setInterval(() => { if (s.open || !s.up || s.calm) return; const q = performance.now() - s.idle; if (q > 46000) { if (s.mood !== "sleeping") { setBubble(null); setMood("sleeping"); rig()?.lookAt(null); } } else if (q > 34000) { if (s.mood === "calm") setMood("sleepy"); } }, 1500);
     const ro = new ResizeObserver(() => { if (!s.open) later(500); }); ro.observe(document.body);
     addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onSize); addEventListener("pointermove", onMove, { passive: true }); document.addEventListener("pointerover", onOver, { passive: true }); document.addEventListener("click", onClick); addEventListener("lab-name", onName); later(700);
-    return () => { s.dead = true; removeEventListener("lab-name", onName); clearTimeout(hello); clearTimeout(rest); clearTimeout(gap); clearInterval(doze); ro.disconnect(); removeEventListener("scroll", onScroll); removeEventListener("resize", onSize); removeEventListener("pointermove", onMove); document.removeEventListener("pointerover", onOver); document.removeEventListener("click", onClick); };
+    return () => { s.dead = true; document.documentElement.style.overflow = ""; removeEventListener("lab-name", onName); clearTimeout(hello); clearTimeout(rest); clearTimeout(gap); clearInterval(doze); ro.disconnect(); removeEventListener("scroll", onScroll); removeEventListener("resize", onSize); removeEventListener("pointermove", onMove); document.removeEventListener("pointerover", onOver); document.removeEventListener("click", onClick); };
   }, [here]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (open) { const id = setTimeout(() => void dock(), 40); return () => clearTimeout(id); } }, [open, dock]);
