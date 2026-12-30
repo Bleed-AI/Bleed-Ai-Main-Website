@@ -177,7 +177,7 @@ export default function FreeBuildForm({ page = "" }: { page?: string }) {
           <div className="fb-stage" style={place(3 + at * 2)}>
             <ForYou site={f.website} />
             <div className="fb-piece" key={want} aria-live="off">
-              <Example id={want} typed={typed} kind={kind} onKind={setKind} onPick={setWant} />
+              <Example id={want} typed={typed} hold={!!f.website} kind={kind} onKind={setKind} onPick={setWant} />
             </div>
           </div>
         </>

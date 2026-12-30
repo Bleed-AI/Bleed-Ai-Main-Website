@@ -134,14 +134,14 @@ const DECK: { id: BuildId; img?: string; real: string }[] = [
   { id: "inbound", img: TOOL.img, real: "A calculator on this site" },
   { id: "article", img: ARTICLE.img, real: "An article on this site" },
 ];
-function Deck({ onPick }: { onPick: (id: BuildId) => void }) {
+function Deck({ onPick, hold }: { onPick: (id: BuildId) => void; hold: boolean }) {
   const [at, setAt] = useState(0);
   const [free, setFree] = useState(true);
   useEffect(() => {
-    if (!free || at >= DECK.length - 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!free || hold || at >= DECK.length - 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => setAt((n) => n + 1), 3200);
     return () => clearTimeout(t);
-  }, [at, free]);
+  }, [at, free, hold]);
   const c = DECK[at], b = BUILDS.find((x) => x.id === c.id)!;
   return (
     <div className="fb-deck">
@@ -163,11 +163,11 @@ function Deck({ onPick }: { onPick: (id: BuildId) => void }) {
   );
 }
 
-export default function Example({ id, typed, kind, onKind, onPick }: { id: BuildId; typed: string; kind: InboundKind | null; onKind: (k: InboundKind) => void; onPick: (id: BuildId) => void }) {
+export default function Example({ id, typed, kind, hold, onKind, onPick }: { id: BuildId; typed: string; hold: boolean; kind: InboundKind | null; onKind: (k: InboundKind) => void; onPick: (id: BuildId) => void }) {
   if (id === "outbound") return <Outbound />;
   if (id === "inbound") return <Inbound kind={kind} onKind={onKind} />;
   if (id === "linkedin") return <LinkedIn typed={typed} />;
   if (id === "ai") return <Ai typed={typed} />;
   if (id === "article") return <Article />;
-  return <Deck onPick={onPick} />;
+  return <Deck onPick={onPick} hold={hold} />;
 }

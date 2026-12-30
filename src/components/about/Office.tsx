@@ -29,6 +29,12 @@ export default function Office() {
   const [marks, setMarks] = useState<boolean[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
+  // The button that was pressed goes away, so the keyboard moves on to the next one. Never on arrival.
+  const touched = useRef(false);
+  useEffect(() => {
+    if (!touched.current) return;
+    (mine ? next.current : room.current?.querySelector<HTMLElement>("[data-first]"))?.focus({ preventScroll: true });
+  }, [mine, at]);
   const s = SLIPS[at], over = at >= SLIPS.length;
   const same = !over && mine === s.fate;
   const good = marks.filter(Boolean).length;
@@ -36,11 +42,11 @@ export default function Office() {
 
   const decide = (f: Fate) => {
     if (fly || mine || over) return;
+    touched.current = true;
     const done = () => {
       setFly(null);
       setMine(f);
       setMarks((m) => [...m, f === SLIPS[at].fate]);
-      requestAnimationFrame(() => next.current?.focus({ preventScroll: true }));
     };
     const a = slip.current?.getBoundingClientRect(), b = (f === "bin" ? bin : out).current?.getBoundingClientRect();
     if (!a || !b || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
@@ -52,9 +58,9 @@ export default function Office() {
   const go = () => {
     setMine(null);
     setAt((n) => n + 1);
-    requestAnimationFrame(() => room.current?.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true }));
   };
   const again = () => {
+    touched.current = true;
     setMarks([]);
     setMine(null);
     setAt(0);

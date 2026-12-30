@@ -20,7 +20,7 @@
 
 /* the finished piece, and the label the hand writes on */
 .fb > .fb-stage { grid-column: 2; grid-row: 1 / span 40; position: sticky; top: 82px; min-width: 0; }
-.fb-piece { position: relative; background: var(--p-paper) var(--p-grain); border-radius: 5px 9px 6px 8px; padding: 34px 20px 20px; max-height: calc(100vh - 150px); overflow: auto; overscroll-behavior: auto; min-height: 520px; }
+.fb-piece { position: relative; scrollbar-width: thin; background: var(--p-paper) var(--p-grain); border-radius: 5px 9px 6px 8px; padding: 34px 20px 20px; max-height: calc(100vh - 150px); overflow: auto; overscroll-behavior: auto; min-height: 520px; }
 .fb-for { position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; width: fit-content; max-width: calc(100% - 40px); min-height: 56px; margin: 0 0 -20px 20px; padding: 8px 20px; background: #fff; border-radius: var(--p-cut); box-shadow: var(--p-sh2); rotate: -1.2deg; font-size: 16px; font-weight: 600; } .fb-for > span:first-child { flex: none; }
 .fb-for-n { display: block; height: 40px; max-width: 330px; min-width: 0; } .fb-for-n svg { display: block; width: 100%; height: 100%; }
 .fb-hand { position: absolute; left: 0; top: 0; width: 230px; max-width: none; height: auto; pointer-events: none; opacity: 0; transform-origin: 2% 2%; filter: drop-shadow(-6px 14px 10px rgba(40,32,20,.24)); transition: opacity .25s .1s; } .fb-hand[data-on="1"] { opacity: 1; transition-delay: 0s; }
@@ -86,5 +86,5 @@
   .fb-card { animation: fb-drop .5s cubic-bezier(.2, .9, .3, 1.1) backwards; }
   .fb-tab.is-on::after { animation: fb-tick .22s steps(4, end) backwards; }
   @keyframes fb-in { from { opacity: 0; transform: translateY(14px); } } @keyframes fb-grow { from { transform: scaleX(0); } }
-  @keyframes fb-drop { from { opacity: 0; transform: translate(60px, -70px) rotate(7deg); } } @keyframes fb-tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes fb-drop { from { opacity: 0; transform: translate(60px, -70px) rotate(7deg); } 12% { opacity: 1; } } @keyframes fb-tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 }
