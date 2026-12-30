@@ -1,3 +1,4 @@
+.k.howA { padding-bottom:88px; }
 .howA-top { display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:88px; }
 .howA-l > .k-p { margin-top:20px; }
 .howA-pick { margin-top:32px; border-top:1px solid var(--k-hair); }
@@ -13,11 +14,10 @@
 .howA-win { position:relative; height:808px; } .howA-win > div { min-height:100%; display:grid; } .howA-win .xa-page { padding-bottom:0; }
 .howA-l > .k-p { overflow-wrap:anywhere; }
 .howA-cap { position:relative; margin-top:18px; color:#fff; padding-bottom:28px; } .howA-cap > b { display:block; margin-top:4px; font-size:18px; line-height:26px; font-weight:600; overflow-wrap:anywhere; }
-.howA-spot { display:block; width:150px; height:150px; margin-top:24px; }
-.howA-go { grid-column:1; padding-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; } .howA-go .k-cap { flex:1 1 180px; }
-.howA-price { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px 88px; align-items:start; margin-top:112px; }
+.howA-go { grid-column:1; padding-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
+.howA-price { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px 88px; align-items:start; margin-top:72px; }
 .howA-get,.howA-hope { font-size:24px; line-height:34px; letter-spacing:-.015em; text-wrap:pretty; } .howA-hope { margin-top:14px; } .howA-hope b { font-weight:600; white-space:nowrap; }
-.howA-more { margin-top:26px; padding-top:20px; border-top:1px solid var(--k-hair); font-size:16px; line-height:26px; color:var(--k-grey); } .howA-more b,.howA-more a { color:var(--k-ink); font-weight:600; }
+.howA-do { display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; margin-top:28px; } .howA-once { margin-top:16px; }
 @media (max-width:1100px) { .howA-top { grid-template-columns:minmax(0,340px) minmax(0,1fr); column-gap:56px; } .howA-red { left:-32px; right:-60px; } .howA-price { column-gap:56px; } .howA-get,.howA-hope { font-size:20px; line-height:30px; } }
 @media (min-width:861px) and (max-width:1100px) { .howA-win .smp-buy li { grid-template-columns:20px 1fr 1.2fr; } .howA-win .smp-who,.howA-win .xq-ask { display:none; } }
 @media (max-width:860px) {
@@ -26,7 +26,7 @@
   .howA-r { margin-top:28px; } .howA-red { left:-20px; right:-20px; top:48px; }
   /* phones: each piece at its own height, shortened so nothing is cut through */
   .howA-win { height:auto; } .howA-win .xa-lead,.howA-win .smp-mail,.howA-win .smp-buy li:nth-child(n+5) { display:none; } .howA-win .xa figure { margin-bottom:0; } .howA-win .xq li + li,.howA-win .xq-ask { display:none; }
-  .howA-go { padding-top:28px; } .howA-go .k-btn { width:100%; } .howA-go .k-cap { flex-basis:100%; }
-  .howA-spot { display:none; }
-  .howA-price { grid-template-columns:1fr; margin-top:64px; gap:20px; } .howA-get,.howA-hope { font-size:19px; line-height:28px; }
+  .howA-go { padding-top:28px; } .howA-go .k-btn { width:100%; }
+  .howA-price { grid-template-columns:1fr; margin-top:52px; gap:24px; } .howA-do .k-btn { width:100%; } .howA-get,.howA-hope { font-size:19px; line-height:28px; }
 }
+@media (max-width:760px) { .k.howA { padding-bottom:64px; } }
