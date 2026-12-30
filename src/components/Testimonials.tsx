@@ -6,30 +6,34 @@ import { useMounted } from "@/components/useMounted";
 
 const MARTIJN_PHOTO = "https://groupeffort.nl/wp-content/uploads/2026/01/MartijnSquigle.jpeg";
 
-const videos = [
+/**
+ * Proof rule (2026-12-30): a line in quotation marks beside a video is a line the person says or wrote, with a row in
+ * campaign-master clients/bleedai/PROOF-AND-CREDIBILITY.md. Where we hold none, `about` says what the video is, without quotes.
+ * Taken out that day: "Over 100 opportunities in December alone..." (Taha says it in the video, not Martijn), "Night and day
+ * difference" (not in Alberto's video), "From a 40% spam rate to near-zero" (no source), Capital Live Scan, "sold out, 150
+ * attendees" (may be the year before us), and the five stars on chat messages that never had stars.
+ */
+const videos: { videoId: string; photo: string; name: string; role: string; quote?: string; about?: string }[] = [
   {
     videoId: "ze3G9OwQcUg",
     photo: MARTIJN_PHOTO,
     name: "Martijn Versteeg",
     role: "Group Effort",
-    quote: "Over 100 opportunities in December alone. The targeting was precise - these were real companies that matched our ICP exactly.",
-    metric: "100+ opps · December",
+    quote: "I think communication and speed is super relevant and those are really good with Bleed.",
   },
   {
     videoId: "8sIZ_i7SsRk",
     photo: "/alberto-castiel-client.jfif",
     name: "Alberto Castiel",
     role: "Minute Call",
-    quote: "The email deliverability setup alone was worth it - we were hitting spam before Bleed AI rebuilt our infrastructure. Night and day difference.",
-    metric: "98%+ inbox placement",
+    about: "One minute on the advice he got from us, in his own words.",
   },
   {
     videoId: "zYmFS6kOFsY",
     photo: "/ahmedprofile.jpg",
     name: "Ahmad Jabbir",
     role: "TEDx Speaker & Coach",
-    quote: "From a 40% spam rate to near-zero. The technical understanding Taha brings to cold email is genuinely unlike any other agency I've used.",
-    metric: "Spam rate → near zero",
+    quote: "Clear step-by-step guidance, practical tips, and real hands-on help. My spam rate dropped and I finally started seeing results.",
   },
 ];
 
@@ -47,9 +51,8 @@ const wall: Wall[] = [
   { pre: "Great job on the emails boss. I have a ", hl: "letter of intent coming from a big player!", post: "", name: "John Speights", co: "JAMS Media", av: { type: "initials", val: "JS" } },
   { pre: "Love to hear it, thank you again. ", hl: "First leads starting to come in", post: " after the rebuild.", name: "Hunter Owens", co: "Umbrella", av: { type: "photo", val: "/hunter-owens.jpg" } },
   { pre: "Whatever you think is best. ", hl: "I will pay the next invoice", post: " to start on the new campaign.", name: "Jay", co: "More Conversions", av: { type: "logo", val: "/images/co-moreconversions.png" } },
-  { pre: "", hl: "1st confirmed ticket sale through you!", post: " The conference sold out, 150 attendees from 10+ countries.", name: "Martijn Versteeg", co: "Group Effort", av: { type: "initials", val: "MV" } },
+  { pre: "", hl: "1st confirmed ticket sale through you!", post: "", name: "Martijn Versteeg", co: "Group Effort", av: { type: "initials", val: "MV" } },
   { pre: "", hl: "I just paid the invoice", post: ", Taha. Excited to get started with you.", name: "Peter", co: "SupporterHub", av: { type: "initials", val: "P" } },
-  { pre: "", hl: "WOOT, we just got our first lead!", post: " Sent an immediate follow-up right away.", name: "Kevin Nakao", co: "Capital Live Scan", av: { type: "none", val: "" } },
   { pre: "", hl: "Excited about the stats!", post: " Now it's about converting them to paid users.", name: "Jayanthi Raja", co: "Rebus AI", av: { type: "logo", val: "/images/co-rebusai.png" } },
   { pre: "", hl: "Exciting!", post: " Thank you for the update.", name: "Michael Leum", co: "FindHealthcareUSA", av: { type: "none", val: "" } },
 ];
@@ -85,7 +88,7 @@ function TestiCard({ v, delay }: { v: (typeof videos)[0]; delay: number }) {
         )}
       </div>
       <div className="testi-body">
-        <div className="testi-quote">&ldquo;{v.quote}&rdquo;</div>
+        <div className="testi-quote">{v.quote ? <>&ldquo;{v.quote}&rdquo;</> : v.about}</div>
         <div className="testi-name">{v.name}</div>
         <div className="testi-role">{v.role}</div>
       </div>
@@ -104,8 +107,8 @@ function Avatar({ av, name }: { av: Wall["av"]; name: string }) {
 
 export default function Testimonials({ compact = false }: { compact?: boolean } = {}) {
   const mounted = useMounted();
-  // Homepage (compact): six cards, one per person, Martijn is already in the video row (round 7).
-  const WALL6 = ["John Mumo", "Jayanthi Raja", "John Speights", "Hunter Owens", "Jay", "Peter"];
+  // Homepage (compact): six cards, one per person.
+  const WALL6 = ["Martijn Versteeg", "Jayanthi Raja", "John Speights", "Hunter Owens", "Jay", "Peter"];
   const list = compact ? wall.filter((w, i, a) => WALL6.includes(w.name) && a.findIndex((x) => x.name === w.name) === i) : wall;
   return (
     <section id="testimonials">
@@ -115,12 +118,10 @@ export default function Testimonials({ compact = false }: { compact?: boolean } 
             <>
               <Reveal className="sec-label">What Clients Say</Reveal>
               <Reveal as="h2" className="sec-h2">
-                100+ Opportunities in a Single Month.
-                <br />
                 <em>Hear it directly from them.</em>
               </Reveal>
               <Reveal as="p" className="sec-sub" delay={80}>
-                Not stock testimonials. Video proof from real clients who let us show the actual campaign data.
+                Three videos, and messages clients sent us.
               </Reveal>
             </>
           )}
@@ -137,7 +138,6 @@ export default function Testimonials({ compact = false }: { compact?: boolean } 
               {[...list, ...(mounted ? list : [])].map((w, i) => (
                 <div className="wall-card" key={i} aria-hidden={i >= list.length}>
                   <div>
-                    <div className="wall-stars">★★★★★</div>
                     <div className="wall-quote">
                       &ldquo;{w.pre}
                       <span className={/^[,.!?]/.test(w.post) ? "hl hl-tight" : "hl"}>{w.hl}</span>

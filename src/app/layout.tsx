@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import Preloader from "@/components/Preloader";
 import NavigationProgress from "@/components/NavigationProgress";
 import CursorGlow from "@/components/CursorGlow";
 import StartModal from "@/components/start/StartModal";
@@ -19,16 +18,13 @@ export const metadata: Metadata = generateMetadata({
   description: BRAND_DESCRIPTION,
   path: "/",
   keywords: [
-    "AI outbound marketing",
-    "lead generation",
-    "outbound campaigns",
-    "B2B marketing",
-    "email campaigns",
-    "sales automation",
-    "AI marketing",
     "done-for-you marketing team",
-    "AI search visibility",
-    "LinkedIn posts"
+    "B2B marketing",
+    "B2B outbound",
+    "inbound marketing",
+    "LinkedIn authority",
+    "AI visibility",
+    "get recommended by ChatGPT"
   ],
 });
 
@@ -95,7 +91,7 @@ export default function RootLayout({
             <div className="bai-orb3" />
           </div>
           <CursorGlow />
-          <Preloader />
+          {/* The black loading screen (Preloader) is off since 2026-12-30: it covered every page for a full second, and for good without JavaScript. */}
           <NavigationProgress />
           {children}
           <StartModal />

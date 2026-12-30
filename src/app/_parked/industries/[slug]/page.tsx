@@ -5,9 +5,9 @@ import { notFound } from "next/navigation";
 import { generateMetadata as buildMeta } from "@/lib/seo";
 import Navigation from "@/components/Navigation";
 import FooterCompact from "@/components/FooterCompact";
-import { jakarta } from "../../blog/_paper/font";
-import "../../home-light.css";
-import "../../blog/_paper/paper-sub.css";
+import { jakarta } from "@/app/blog/_paper/font";
+import "@/app/home-light.css";
+import "@/app/blog/_paper/paper-sub.css";
 
 type Segment = {
   name: string;

@@ -488,7 +488,7 @@ export const TRIAL = {
   href: "/free-build/",
   label: "Get your first build free",
   /** Nav button, where the full label does not fit. */
-  short: "First piece of work free",
+  short: "Free build",
   sub: "Tell us your site and what you want built. We make it and send it to you. No card.",
 };
 
@@ -564,8 +564,21 @@ export function customiseHref(_packageId?: string): string {
   return "/pricing/";
 }
 
+/**
+ * The main page each service lives on now. The 20 service pages are parked (Taha 2026-12-30, sprint-2027-01 S11): their
+ * addresses forward with vercel.json, which scripts/check-site.cjs compares with this list. How to bring one back:
+ * src/app/_parked/README.md.
+ */
+export const SERVICE_HOME: Record<string, string> = {
+  "linkedin-posts": "/linkedin-authority/", "post-engagers": "/linkedin-authority/", "network-growth": "/linkedin-authority/", "competitor-engagers": "/linkedin-authority/",
+  video: "/linkedin-authority/", "video-repurpose": "/linkedin-authority/", "smart-engagement": "/linkedin-authority/",
+  articles: "/get-recommended-by-ai/", "ai-search": "/get-recommended-by-ai/", citations: "/get-recommended-by-ai/",
+  "lead-magnet-app": "/inbound-engine/", "page-revamp": "/inbound-engine/", "website-visitors": "/inbound-engine/", "lead-magnet-posts": "/inbound-engine/",
+  "email-campaign": "/outbound/", "buyer-list": "/outbound/", "linkedin-outreach": "/outbound/", "direct-mail": "/outbound/", "job-signals": "/outbound/", reactivation: "/outbound/",
+};
+
 export function slotHref(slotId: string): string {
-  return `/services/${slotId}/`;
+  return SERVICE_HOME[slotId] ?? "/pricing/";
 }
 
 export function money(n: number): string {
