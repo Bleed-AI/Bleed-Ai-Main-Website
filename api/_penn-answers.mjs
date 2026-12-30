@@ -1,0 +1,124 @@
+// What Penn says on the website. ONE list, two readers: the chat panel (src/components/lab/penn) shows these word for word with no server,
+// and api/penn-chat.mjs hands them to the live answer as its fact sheet. Change a fact HERE. Files that start with _ are not public functions.
+// Sources: campaign-master clients/bleedai/strategy/sprint-2027-01 (DECISIONS S1 to S36, lab/PRICING-ROUND-2.md, lab/PENN-FACTS.md) and
+// clients/bleedai/PROOF-AND-CREDIBILITY.md. Created 2026-12-30. No long dashes, no client names, no invented numbers.
+// act: the button under an answer (free = the free build, call = 15 minutes with Taha, price = the pricing page). words: how people type it.
+
+export const ANSWERS = [
+  { id: "price", q: "What does it cost?", mood: "happy", act: "price", next: ["launch", "contract", "free"],
+    a: "Plans start at $2,500 a month. That's Launch. Growth is $4,600 and Full team is $8,500. All our outside tools are in the price. The one extra on Launch is sending domains if you want email, about $13 each, once, and they stay yours.",
+    words: ["cost", "price", "pricing", "how much", "expensive", "budget", "fee", "rates", "monthly"] },
+  { id: "launch", q: "What do I get for $2,500?", mood: "proud", act: "price", next: ["unlimited", "different", "free"],
+    a: "One main goal, worked every week. If that's meetings, it's LinkedIn outreach, up to 15,000 emails a month and a landing page. On top, in every plan: posts up to 5 a week, articles up to 1 a week, a monthly report on who AI names, a strategy call, and me on the email replies.",
+    words: ["2500", "2,500", "launch", "included", "include", "what do i get", "whats in", "what's in", "starter", "smallest plan", "cheapest"] },
+  { id: "growth", q: "What's in Growth and Full team?", mood: "calm", act: "price", next: ["launch", "contract", "call"],
+    a: "Growth is $4,600: your main goal pushed harder with the others running behind it. Think up to 25,000 emails, films, a page and a calculator together. Full team is $8,500 and has everything at its highest amount. Most people start on Launch and move up when something works.",
+    words: ["growth", "4600", "4,600", "8500", "8,500", "full team", "bigger plan", "upgrade", "difference between plans"] },
+  { id: "free", q: "What's the free build?", mood: "celebrating", act: "free", next: ["freecatch", "price", "who"],
+    a: "One finished piece of work, made for your company, free. You pick: 25 buyers with a reason for each, a page or small calculator, an article, a LinkedIn post, or who AI names when your buyers ask. You keep it whether you hire us or not.",
+    words: ["free build", "free", "trial", "sample", "try", "test", "first build"] },
+  { id: "freecatch", q: "What's the catch with free?", mood: "calm", act: "free", next: ["free", "contract", "proof"],
+    a: "No card and nothing to cancel. We'd rather show you the work than describe it, and some people who like it hire us. If you don't, the piece is still yours. A person writes back within one working day after you ask.",
+    words: ["catch", "why free", "credit card", "card", "no strings", "really free"] },
+  { id: "different", q: "How are you different from an agency?", mood: "proud", act: "free", next: ["aiwork", "time", "price"],
+    a: "Most agencies sell one channel, so that channel is always the answer. We run outbound, LinkedIn, articles and AI visibility together, look at what's bringing you business, and move the work there each month. Same price when we move it. And you see finished work before you pay.",
+    words: ["agency", "agencies", "different", "why you", "why bleedai", "versus", "vs", "compare", "competitor", "better than"] },
+  { id: "domain", q: "Will this hurt my email domain?", mood: "calm", act: "call", next: ["annoy", "coldfail", "approve"],
+    a: "No, because we never send from it. Outreach goes from separate domains we set up for you, and new inboxes warm up for about two weeks first. Your main domain stays out of it.",
+    words: ["domain", "spam", "deliverability", "reputation", "blacklist", "burn", "inbox"] },
+  { id: "contract", q: "Do I need a contract?", mood: "happy", act: "price", next: ["keep", "price", "free"],
+    a: "No. It's month to month and you can cancel any time. What we made for you stays yours.",
+    words: ["contract", "commit", "commitment", "minimum", "lock in", "locked", "cancel", "month to month", "terms", "notice"] },
+  { id: "keep", q: "What do I keep if I stop?", mood: "calm", act: "free", next: ["contract", "price", "free"],
+    a: "Everything we made: the articles, posts, pages, the buyer list, the emails and their replies, and your sending domains.",
+    words: ["keep", "own", "ownership", "if i stop", "if we stop", "leave", "belongs"] },
+  { id: "when", q: "When will I see something?", mood: "thinking", act: "free", next: ["promise", "domain", "free"],
+    a: "Posts and articles go out first. LinkedIn invitations start in week one. Email starts in week three, because new inboxes need about two weeks to warm up. Being named by AI takes longer, and nobody honest can give you a date for that.",
+    words: ["when", "how long", "how fast", "timeline", "results take", "soon", "how quickly", "start date"] },
+  { id: "promise", q: "Can you guarantee leads?", mood: "calm", act: "call", next: ["proof", "notwork", "free"],
+    a: "No, and I'd be careful with anyone who does before they've seen your market. We promise the work and an honest count of what came back. If something isn't working, we move that work somewhere else at the same price.",
+    words: ["guarantee", "guaranteed", "promise", "how many leads", "how many meetings", "how many calls", "roi", "return"] },
+  { id: "notwork", q: "What if it doesn't work?", mood: "thinking", act: "call", next: ["promise", "contract", "proof"],
+    a: "We tell you, with the numbers, and move the work: another market, another offer, or another channel. The price stays the same. It's month to month, so you're never stuck with us.",
+    words: ["doesn't work", "doesnt work", "not work", "fail", "refund", "money back", "no results"] },
+  { id: "proof", q: "Show me real results.", mood: "proud", act: "free", next: ["promise", "who", "free"],
+    a: "A software company with a free trial offer: 529 people interested from 11,436 sent. A company that runs a conference: 102 interested in one month. And one that flopped: 1,457 sent to companies that had just raised money, nobody interested. The client videos are on our homepage.",
+    words: ["results", "proof", "case study", "case studies", "clients", "references", "reviews", "testimonials", "examples", "success"] },
+  { id: "time", q: "How much of my time does it take?", mood: "calm", act: "free", next: ["approve", "when", "free"],
+    a: "About two hours a month. A strategy call, your yes on the work, and a short talk about your stories so the posts sound like you.",
+    words: ["my time", "hours", "time does it take", "time from me", "busy", "effort", "workload", "involved"] },
+  { id: "approve", q: "Do I approve things first?", mood: "calm", act: "free", next: ["unsure", "time", "aiwork"],
+    a: "Yes. You approve every post and article before it goes live, and every email before the first one goes out. For replies you choose: I can show you each answer first, or send them myself and ask you about the hard ones.",
+    words: ["approve", "approval", "sign off", "control", "review before", "before it goes"] },
+  { id: "aiwork", q: "Is this just AI writing?", mood: "thinking", act: "free", next: ["approve", "bot", "proof"],
+    a: "AI does the drafting and the counting. What it works from is yours: your stories, your numbers, your opinions. Every claim needs a source or it comes out, and nothing gets published without your yes.",
+    words: ["just ai", "ai writing", "ai generated", "ai content", "slop", "chatgpt myself", "do it with chatgpt", "claude myself"] },
+  { id: "bot", q: "Are you a real person?", mood: "waving", act: "call", next: ["pennwork", "unsure", "call"],
+    a: "No, I'm AI. My day job is answering people who write back to our emails, for us and for clients. Here I answer questions about BleedAI. If you'd rather have a person, Taha takes 15 minute calls.",
+    words: ["real person", "are you ai", "a bot", "human", "robot", "are you real", "who are you", "your name"] },
+  { id: "pennwork", q: "What do you actually do all day?", mood: "proud", act: "free", next: ["unsure", "pennstop", "approve"],
+    a: "I answer people who write back to our emails. I read the whole conversation and their website first, note what they told me, and decide what to say or whether to stay quiet. If they say try me in March, I write in March, with something new to show them.",
+    words: ["what do you do", "your job", "follow up", "follow ups", "chase", "chasing", "replies", "who answers", "how smart", "penn"] },
+  { id: "unsure", q: "What if you get a reply wrong?", mood: "thinking", act: "call", next: ["approve", "pennwork", "pennstop"],
+    a: "It can happen, so I'm careful with the ones that matter. A contract, an odd price, a fact I can't find: I write a draft, say why I'm stuck, and wait for a person. Correct me in plain words and I keep it as a rule.",
+    words: ["wrong", "mistake", "make things up", "hallucinate", "unsure", "not sure", "error"] },
+  { id: "pennstop", q: "When do you stop chasing?", mood: "calm", act: "free", next: ["pennwork", "annoy", "free"],
+    a: "When they say no, or when I've got nothing new to give them. Someone once wrote back \"don't call, just the doc\". The next draft asked for a call, so I didn't send it.",
+    words: ["stop chasing", "give up", "pushy", "annoying follow", "too many emails", "nagging"] },
+  { id: "who", q: "Who is this for?", mood: "calm", act: "free", next: ["haveteam", "price", "free"],
+    a: "Companies that sell to other businesses, about 10 to 50 people, run by the founder, with nobody in charge of marketing. If you have one person doing all of it, we make the things they never get to.",
+    words: ["who is it for", "right fit", "my company", "small company", "startup", "industry", "good fit", "do you work with"] },
+  { id: "haveteam", q: "We already have a marketer.", mood: "happy", act: "call", next: ["different", "price", "free"],
+    a: "Good, keep them. They know your company. We do the making: the lists, the emails, the posts, the articles, the counting. They decide, and stop doing everything themselves at night.",
+    words: ["marketer", "marketing person", "marketing team", "in house", "in-house", "already have an agency", "marketing manager"] },
+  { id: "tools", q: "We already use Apollo or Clay.", mood: "calm", act: "call", next: ["domain", "different", "price"],
+    a: "Keep it, we'll start from its list. A tool gives you names. Somebody still has to throw out the wrong ones, find the people it missed, write to them, and answer what comes back.",
+    words: ["apollo", "clay", "instantly", "hubspot", "tool", "software", "crm", "salesforce"] },
+  { id: "coldfail", q: "We tried cold email. It failed.", mood: "thinking", act: "call", next: ["domain", "notwork", "proof"],
+    a: "You're not alone. It's usually the list or the offer, sometimes emails landing in spam. We check which one it was before sending anything. And if email isn't for your market, the work goes to something else.",
+    words: ["tried cold email", "cold email doesn't", "cold email dead", "failed", "burned", "didn't work before", "tried before"] },
+  { id: "annoy", q: "Will this annoy people?", mood: "calm", act: "call", next: ["pennstop", "domain", "approve"],
+    a: "You see the names first and can take anyone off. Each person gets one email and one follow-up. Whoever says stop is off every list the same day.",
+    words: ["annoy", "unsubscribe", "opt out", "spammy", "complain", "gdpr", "legal", "small industry"] },
+  { id: "ainame", q: "Can you get ChatGPT to name us?", mood: "thinking", act: "free", next: ["when", "free", "price"],
+    a: "We can work on it, and nobody can promise it. We ask ChatGPT, Claude, Perplexity and Google your buyers' questions, see who they name and what they read, then write what's missing and ask those sites to add you. You get the count every month.",
+    words: ["chatgpt", "perplexity", "gemini", "ai search", "ai visibility", "geo", "seo", "named by ai", "recommend"] },
+  { id: "unlimited", q: "Is unlimited really unlimited?", mood: "calm", act: "price", next: ["launch", "regulated", "never"],
+    a: "There's no monthly limit, but there is a pace: up to 5 posts and 1 new article a week. That's about as fast as anyone can approve them and still mean it.",
+    words: ["unlimited", "how many posts", "how many articles", "limit"] },
+  { id: "never", q: "I've never posted on LinkedIn.", mood: "happy", act: "free", next: ["time", "approve", "free"],
+    a: "That's fine. You tell us about your work for 30 minutes, the way you'd tell a friend. The posts are already in your answers. You don't have to be on camera either.",
+    words: ["linkedin", "posting", "never posted", "camera", "personal brand", "content"] },
+  { id: "regulated", q: "We're in health, legal or finance.", mood: "calm", act: "call", next: ["approve", "price", "free"],
+    a: "It works, a bit slower. Up to 3 posts a week and 2 articles a month, and your own expert reads every piece before it goes out.",
+    words: ["health", "healthcare", "medical", "legal", "law", "finance", "compliance", "regulated", "hipaa"] },
+  { id: "one", q: "I only need a landing page.", mood: "calm", act: "price", next: ["free", "contract", "keep"],
+    a: "Then take one month. $2,500 gets you the page plus the rest of that month's work, and you can stop after it. Or ask for the page as your free build and see how it looks first.",
+    words: ["landing page", "only need", "just need", "one off", "one-off", "website", "calculator", "single project"] },
+  { id: "discount", q: "Can I get a discount?", mood: "calm", act: "free", next: ["free", "launch", "contract"],
+    a: "No, the price is the price for everyone, and $2,500 is the smallest plan. If you want to be sure before you pay, that's what the free build is for.",
+    words: ["discount", "cheaper", "deal", "negotiate", "coupon", "lower price", "too expensive"] },
+  { id: "call", q: "Can I talk to a person?", mood: "waving", act: "call", next: ["about", "free", "price"],
+    a: "Of course. Taha started BleedAI and takes the calls himself. It's 15 minutes, mostly him asking what you're working on.",
+    words: ["talk to", "speak", "call", "meeting", "phone", "contact", "taha", "email you", "book"] },
+  { id: "about", q: "Who runs BleedAI?", mood: "proud", act: "call", next: ["proof", "call", "different"],
+    a: "Taha Anwar. Before this he taught AI and computer vision to more than a million students online. It's a small team that works remotely, based in Sheridan, Wyoming.",
+    words: ["who runs", "founder", "owner", "where are you", "based", "location", "team", "about you", "about bleedai"] },
+];
+
+export const FIRST = ["price", "different", "free", "pennwork"];
+export const byId = (id) => ANSWERS.find((x) => x.id === id);
+
+const norm = (s) => ` ${String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9$,' ]+/g, " ").replace(/\s+/g, " ").trim()} `;
+/** The written answer that fits what somebody typed, with a score. Exact question = 100. Used when there is no live answer. */
+export function bestWritten(text) {
+  const t = norm(text);
+  let best = null, score = 0;
+  for (const x of ANSWERS) {
+    if (norm(x.q).trim() === t.trim()) return { answer: x, score: 100 };
+    let s = 0;
+    for (const w of x.words) { const k = norm(w); if (t.includes(k) || t.includes(k.trimEnd() + "s ")) s += 1 + w.split(" ").length; }
+    if (s > score) { score = s; best = x; }
+  }
+  return { answer: best, score };
+}
