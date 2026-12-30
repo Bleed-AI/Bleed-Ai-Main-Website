@@ -62,11 +62,11 @@ export default function TryIt() {
   const subject = l.sales ? `${money(l.held)} with customers, paid after ${l.days} days` : "Sales left blank";
 
   return (
-    <Section id="try" tone="paper" seed={4} className="ib-try">
+    <Section id="try" tone="paper" torn={false} className="ib-try">
       <SectionHead
         align="center"
         title="Be the visitor for a minute, then read what the company gets."
-        sub="Northline is a made-up firm that gets invoices paid faster. This is the kind of calculator we'd build for its site. Put your own numbers in."
+        sub="Northline is made up, a firm that gets invoices paid faster. The calculator works. It is an example of what we would build for you."
       />
       <div ref={ref} className={`ib-desk ${seen ? "is-seen" : ""}`}>
         {/* ---------- the company's website ---------- */}
@@ -78,7 +78,7 @@ export default function TryIt() {
             </span>
           </div>
           <div className="pp-win ib-site">
-            <div className="pp-win-bar"><i /><i /><i /><b>northline.example/late-payments</b><span className="pp-ex">Example, and it works</span></div>
+            <div className="pp-win-bar"><i /><i /><i /><b>northline.example/late-payments</b><span className="pp-ex">Example, use your own numbers</span></div>
             <div className="ib-site-in">
               <p className="ib-site-h">How much of your money is sitting with your customers?</p>
               <div className="ib-two">
@@ -95,12 +95,12 @@ export default function TryIt() {
               </label>
               <label className="ib-f">
                 <span className="ib-f-row"><span>Days until you&apos;re paid</span><output>{l.days} days</output></span>
-                <input type="range" className="ib-range" min={10} max={120} value={l.days} style={{ "--v": `${((l.days - 10) / 110) * 100}%` } as React.CSSProperties} onChange={(e) => l.set({ days: +e.target.value })} aria-valuetext={`${l.days} days`} />
+                <input type="range" className="ib-range" data-press="the days" min={10} max={120} value={l.days} style={{ "--v": `${((l.days - 10) / 110) * 100}%` } as React.CSSProperties} onChange={(e) => l.set({ days: +e.target.value })} aria-valuetext={`${l.days} days`} />
               </label>
               </div>
               <div className="ib-out" aria-live="polite">
                 <div><b>{l.sales ? money(l.held) : "$0"}</b><span>{l.sales ? "is out there right now" : "Type a yearly amount, like 2.4m"}</span></div>
-                <div><b>{l.sales ? money(l.back) : "$0"}</b><span>comes back if you&apos;re paid in {TARGET} days</span></div>
+                <div><b>{l.sales ? money(l.back) : "$0"}</b><span>{l.sales && !l.back ? `to win back, you're under ${TARGET} days` : `comes back if you're paid in ${TARGET} days`}</span></div>
                 <div className="ib-bars" aria-hidden="true">
                   <i style={{ width: `${pctNow}%` }} /><i className="is-goal" style={{ width: `${Math.min(pctGoal, pctNow)}%` }} />
                 </div>
@@ -110,7 +110,7 @@ export default function TryIt() {
                 <label className="ib-f"><span>Company</span><input autoComplete="off" maxLength={40} onFocus={(e) => e.target.select()} name="ib-c" defaultValue={l.company} onChange={(e) => l.set({ company: e.target.value })} onKeyDown={(e) => e.key === "Enter" && send()} /></label>
               </div>
               <label className="ib-f"><span>Work email, made up for you</span><input className="is-made" readOnly tabIndex={-1} value={email} /></label>
-              <button type="button" className="ib-go" onClick={send}>{landed ? "Sent. Look at the inbox" : l.sends ? "Send it again" : "Send me the 30 day plan"}</button>
+              <button type="button" className="ib-go" onClick={send} data-press="send">{landed ? "Sent. Look at the inbox" : l.sends ? "Send it again" : "Send me the 30 day plan"}</button>
               <p className="ib-safe">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10v8H5zM7 9V6.4a3 3 0 0 1 6 0V9" /></svg>
                 Any name will do. Nothing you type leaves your browser.
@@ -121,7 +121,7 @@ export default function TryIt() {
 
         {/* ---------- the company's inbox ---------- */}
         <div className="ib-side" ref={inbox} id="inbox">
-          <div className="ib-side-h"><b>Their inbox</b><span className="pp-ex">Changes as you type</span></div>
+          <div className="ib-side-h"><b>Their inbox</b><span className="pp-ex">Example, changes as you type</span></div>
           <div className="pp-win ib-mail">
             <div className="ib-row is-old">
               <b>Contact form</b><span>&ldquo;Hi, please send more info&rdquo;</span><time>Tue</time>
@@ -141,13 +141,13 @@ export default function TryIt() {
                 </div>
               </dl>
               <div className={`ib-reply is-${reply.verdict}`}>
-                <div className="ib-reply-h"><b>First reply, written for you</b><em>{reply.label}</em></div>
+                <div className="ib-reply-h"><b>First reply, written for them</b><em>{reply.label}</em></div>
                 <Reply bits={reply.bits} run={l.sends} />
                 <p className="ib-reply-n">You read it, change what you like and press send.</p>
               </div>
             </div>
           </div>
-          <p className="ib-hint">Drag the days under 30 and read the reply again. A good tool also tells you who <em>not</em> to call.</p>
+          <p className="ib-hint">Drag the days under 30 and read the reply again.</p>
         </div>
       </div>
       <span className="sr-only" role="status">{l.sends > 0 ? `The lead landed in the example inbox: ${who}, ${subject}.` : ""}</span>

@@ -1,53 +1,59 @@
-import { Btn, Section, SectionHead, TextLink } from "@/components/paper";
+"use client";
+
+// One picture and one price. Tear off a month: the blocks turn into the next goal, the price does not move.
+// Contents: sprint-2027-01/PRICING-MODEL.md, ready plan "Turn visitors into leads", Steady (five blocks).
+
+import { useEffect, useState } from "react";
+import { Section, SectionHead, TextLink } from "@/components/paper";
 import { PLAN_FROM, PRICING_LINK, TERMS_LINE } from "@/lib/offer";
-import { ASK } from "./words";
+import { calm, useSeen } from "./ui";
+import { Written } from "./Pen";
 
 const P = `$${PLAN_FROM.toLocaleString("en-US")}`;
-
-const MONTHS = [
-  { see: "Your page and the first article are live. The calculator is ready for you to test.", you: "One call, then a yes on each piece." },
-  { see: "The calculator is live. Whoever fills it in arrives with their numbers.", you: "One call, and a yes on what goes out." },
-  { see: "Early articles start to show up in Google for narrow questions.", you: "Tell us which leads were any good." },
-];
-const EVERY = [
-  ["One call a month", "Every lead that came in, which door it used, and what we do next."],
-  ["Who AI names in your market", "20 buyer questions, asked to 4 assistants. You see who gets named."],
-  ["Email replies answered", "If email is in your plan, Penn, our reply assistant, answers and follows up."],
-  ["Outside tools", "We pay for them. Only sending domains for email are extra, about $13 each, once."],
+type Block = [name: string, note: string, tone: "once" | "next" | "on"];
+const MONTHS: { you: string; blocks: [Block, Block, Block] }[] = [
+  { you: "Your page and the first article go live. The calculator is ready for you to test.", blocks: [["Landing page", "Built once", "once"], ["Calculator, quiz or guide", "Built once", "once"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
+  { you: "The calculator goes live. The finished work turns into this.", blocks: [["Giveaway posts", "The page is done, so its share moves here", "next"], ["LinkedIn requests and emails", "Up to 600 and up to 5,000 a month", "next"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
+  { you: "First articles start to show in Google for narrow questions. That\u2019s our judgement, not a promise.", blocks: [["Giveaway posts", "They carry on", "next"], ["A second page and 2 posts a week", "Or keep the emails. You pick, any month", "next"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
 ];
 
 export default function Plan() {
+  const { ref, seen } = useSeen<HTMLDivElement>(0.6);
+  const [m, setM] = useState(0);
+  const [off, setOff] = useState<number | null>(null); // the page just torn off
+  const [mine, setMine] = useState(false);
+  const go = (k: number) => { if (k === m) return; setOff(k > m ? m : null); setM(k); };
+  useEffect(() => {
+    if (!seen || mine || m > 1 || calm()) return;
+    const t = setTimeout(() => go(m + 1), m ? 3600 : 2600);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seen, mine, m]);
+  const pick = (k: number) => { setMine(true); go(k); };
+  const M = MONTHS[m];
   return (
-    <Section id="plan" className="ib-plan">
-      <SectionHead title="The page and the calculator are built once. After that, the same money goes into your next goal." />
-      <div className="ib-board rv">
-        <div className="ib-cols" aria-hidden="true"><b>Month one</b><b>Month two</b><b>Month three</b></div>
-        <div className="ib-lane">
-          <div className="ib-bl is-once"><b>Landing page</b><span>Built once</span></div>
-          <div className="ib-bl is-next"><b>Giveaway posts</b><span>The page work moves here</span></div>
+    <Section id="plan">
+      <SectionHead title="Built once. Then the work moves on, and the price stays." />
+      <div ref={ref} className="ib-plan">
+        <div className="ib-cal">
+          <button type="button" className="ib-cal-b" onClick={() => pick((m + 1) % 3)} aria-label={`Month ${m + 1}. Show the next one`} data-press="the months">
+            <span className="ib-leaf"><small>Month</small>{" "}{m + 1}</span>
+            {off !== null && <span key={`${off}-${m}`} className="ib-leaf is-off" aria-hidden="true"><small>Month</small>{off + 1}</span>}
+          </button>
+          <div className="ib-cal-n" role="group" aria-label="Choose a month">{MONTHS.map((_, k) => <button key={k} type="button" aria-pressed={k === m} onClick={() => pick(k)} data-press="the months">{k + 1}</button>)}</div>
         </div>
-        <div className="ib-lane">
-          <div className="ib-bl is-once is-tall"><b>Calculator, quiz or guide</b><span>Built once</span></div>
-          <div className="ib-bl is-next is-tall"><b>LinkedIn requests and emails to buyers you pick</b><span>Up to 600 requests and 5,000 emails a month. Or posts, or a second page. You choose, any month.</span></div>
+        <div className="ib-stack" aria-live="polite">
+          {M.blocks.map(([t, s, tone], i) => <div key={`${i}${t}`} className={`ib-block s${i} is-${tone}`}><b>{t}</b><span>{s}</span></div>)}
+          <p className="ib-stack-n">{M.you}</p>
         </div>
-        <div className="ib-lane"><div className="ib-bl is-on"><b>Unlimited articles, up to 1 new one a week</b><span>Two rounds of changes on each</span></div></div>
-        <p className="ib-price"><b>{P}</b> every month. The price stays, the work moves.</p>
-        <div className="ib-see">
-          {MONTHS.map((m, i) => (
-            <div key={i} data-m={i + 1}><p className="ib-see-m">{["Month one", "Month two", "Month three"][i]}</p><dl><dt>What you see{i === 0 ? " by the end of it" : ""}</dt><dd>{m.see}</dd><dt>What we need</dt><dd>{m.you}</dd></dl></div>
-          ))}
-        </div>
-      </div>
-      <p className="ib-honest">The Google line is our judgement from our own site. We won&apos;t promise a number of leads, because nobody honest can.</p>
-      <div className="ib-every">
-        <ul>{EVERY.map(([t, b]) => <li key={t}><b>{t}</b><span>{b}</span></li>)}</ul>
-        <div className="ib-buy">
-          <p><b>{P}</b> a month</p>
-          <span>{TERMS_LINE} The page, the articles and the calculator are yours to keep.</span>
-          <Btn href={ASK.href()}>{ASK.label}</Btn>
-          <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink>
+        <div className="ib-tag">
+          <i aria-hidden="true" />
+          <span className="ib-tag-s">{m > 0 && <Written key={m} text="Still" />}</span>
+          <b>{P}</b>
+          <span>a month</span>
         </div>
       </div>
+      <p className="ib-every">Every plan also has one call a month, a check of who AI names in your market, and every outside tool paid by us. Sending domains are the one extra, about $13 each, once, and they stay yours. {TERMS_LINE} <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
     </Section>
   );
 }
