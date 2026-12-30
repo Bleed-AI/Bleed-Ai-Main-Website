@@ -1,0 +1,32 @@
+/* Our client app's approval page at nearly real size, on the red sheet. */
+.partA-top { display:flex; justify-content:space-between; align-items:flex-end; gap:20px 64px; margin-bottom:64px; } .partA-top .k-p { width:384px; }
+.partA-table { position:relative; padding-bottom:56px; } .partA-table .k-red { left:46%; right:calc((100vw - 100%)/-2); top:72px; bottom:0; --from:120px; transform-origin:100% 50%; }
+.partA-win { position:relative; width:min(1120px,100%); height:760px; display:grid; grid-template:minmax(0,1fr)/236px minmax(0,1fr); background:#FAF8F4; }
+.partA-side { background:#F1EDE4; padding:20px 12px 14px; display:flex; flex-direction:column; gap:18px; font-size:15px; line-height:20px; }
+.partA-side small { font-size:14px; color:#5B5B66; } .partA-side > div { display:grid; gap:2px; } .partA-side > div > small { padding:0 10px 6px; }
+.partA-side > div > span { min-height:38px; padding:0 10px; display:flex; align-items:center; border-radius:7px; color:#3A3A42; font-weight:500; } .partA-side .is-on { background:#fff; color:#17171A; font-weight:600; box-shadow:0 1px 2px rgba(20,16,10,.12); }
+.partA-side em { margin-left:auto; font-style:normal; font-weight:600; font-size:14px; min-width:22px; height:22px; border-radius:11px; background:#C4161C; color:#fff; display:grid; place-items:center; }
+.partA-co, .partA-penn { display:flex; gap:10px; align-items:center; padding:0 8px; } .partA-co i { width:36px; height:36px; border-radius:7px; background:#1F4E5F; color:#fff; font-style:normal; font-weight:600; display:grid; place-items:center; flex:none; } .partA-co span, .partA-penn span { display:grid; } .partA-co b, .partA-penn b { font-weight:600; }
+.partA-penn { margin-top:auto; background:#fff; border-radius:9px; padding:8px 10px; box-shadow:0 1px 2px rgba(20,16,10,.12); }
+.partA-main { display:grid; grid-template-rows:minmax(0,1fr) auto; min-width:0; }
+.partA-scroll { overflow:hidden; padding:30px 36px 0; position:relative; }
+.partA-meta { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; line-height:20px; color:#5B5B66; } .partA-meta .is-you, .partA-meta .is-ok { font-weight:600; color:#8A5A00; } .partA-meta .is-ok { color:#2C6A4D; }
+.partA-page h3, .partA-done h3 { font-size:32px; line-height:38px; letter-spacing:-.03em; font-weight:600; margin:6px 0 20px; outline:none; }
+.partA-cols { display:grid; grid-template-columns:minmax(0,520px) minmax(0,1fr); gap:36px; }
+.partA-notes { font-size:15px; line-height:22px; } .partA-notes > b { font-weight:600; } .partA-notes ul { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px; } .partA-notes li { display:flex; gap:8px; color:#3A3A42; } .partA-notes svg { color:#2C6A4D; flex:none; margin-top:2px; }
+.partA-ex { display:none; }
+.partA-next { border-top:1px solid #E4E0D7; margin-top:24px; padding-top:20px; } .partA-next > b { font-weight:600; } .partA-next p { margin-top:10px; display:grid; line-height:21px; } .partA-next small { color:#5B5B66; font-size:14px; }
+.partA-v2 { background:#fff; box-shadow:inset 0 0 0 1px #E4E0D7; border-radius:9px; padding:12px 14px; margin-bottom:20px; } .partA-v2 b { display:block; }
+.partA-bar { min-height:88px; background:#fff; border-top:1px solid #E4E0D7; padding:14px 36px; display:grid; position:relative; } .partA-bar, .partA-ask { align-items:center; } .partA-bar { display:flex; justify-content:space-between; gap:12px 20px; }
+.partA-bar > p { font-size:15px; color:#5B5B66; } .partA-bar > div { display:flex; gap:10px; }
+.partA-ask { flex:1; justify-content:space-between; } .partA-ask p { display:grid; font-size:15px; line-height:21px; color:#5B5B66; } .partA-ask b { color:#17171A; font-size:16px; } .partA-ask > div { display:flex; gap:10px; }
+.partA-btn, .partA-chip { min-height:48px; padding:0 20px; border-radius:8px; font-size:16px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:9px; background:#fff; color:#17171A; box-shadow:inset 0 0 0 1px #CFC8B9; transition:background .2s var(--k-swap),transform .2s var(--k-swap); white-space:nowrap; }
+.partA-btn:active, .partA-chip:active { transform:scale(.98); } .partA-btn:disabled { opacity:.45; } .partA-btn.is-yes { background:#2C6A4D; color:#fff; box-shadow:none; min-width:150px; } .partA-btn.is-plain { box-shadow:none; } .partA-chip { border-radius:24px; box-shadow:inset 0 0 0 1.5px #17171A; }
+@media (hover:hover) and (pointer:fine) { .partA-btn:not(:disabled):hover, .partA-chip:hover { background:#F4F1EA; } .partA-btn.is-yes:hover { background:#235640; } }
+.partA-done { display:grid; justify-items:center; align-content:center; text-align:center; min-height:640px; } .partA-done > svg { color:#2C6A4D; } .partA-done h3 { margin:14px 0 6px; } .partA-done > p { color:#5B5B66; font-size:17px; } .partA-done ul { list-style:none; padding:0; margin:30px 0; width:min(520px,100%); } .partA-done li { display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-top:1px solid #E4E0D7; font-size:16px; line-height:22px; text-align:left; } .partA-done li b { font-weight:600; } .partA-done li span { color:#5B5B66; flex:none; }
+@media (max-width:1100px) { .partA-win { grid-template-columns:minmax(0,1fr); } .partA-ex { display:inline !important; } .partA-side { display:none; } .partA-top { flex-direction:column; align-items:flex-start; } }
+@media (max-width:760px) {
+  .partA-top { margin-bottom:36px; } .partA-top .k-p { width:auto; } .partA-win { height:auto; } .partA-scroll { padding:20px 16px 20px; } .partA-page h3, .partA-done h3 { font-size:25px; line-height:30px; margin-bottom:16px; } .partA-cols { grid-template-columns:1fr; gap:20px; }
+  .partA-page { min-height:700px; } .partA-next { display:none; } .partA-bar { position:sticky; bottom:0; padding:12px 16px 14px; flex-direction:column; align-items:stretch; min-height:122px; } .partA-bar > div { display:grid; grid-template-columns:1fr 1fr; } .partA-bar .partA-btn { padding:0 8px; font-size:15px; min-width:0; } .partA-bar > .partA-ask { grid-template-columns:1fr; gap:12px; } .partA-table .k-red { left:30%; top:40px; } .partA-table { padding-bottom:36px; margin-inline:-8px; } .partA-win { overflow:clip; }
+  .partA-done li { flex-direction:column; gap:2px; }
+}
