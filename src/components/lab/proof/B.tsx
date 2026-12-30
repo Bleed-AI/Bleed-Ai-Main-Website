@@ -25,7 +25,7 @@ export default function ProofB() {
         <li key={p.photo}>
           <button type="button" className="k-lay" style={css({ "--i": i })} onClick={() => watch(p.clip)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/lab-media/people/${p.photo}.webp`} alt="" width={840} height={1050} loading="lazy" />
+            <img src={`/images/lab-media/people/${p.photo}.webp`} alt="" width={840} height={1050} loading="eager" />
             <span className="proofB-play"><Play />Hear {p.first}</span>
           </button>
           <div className="proofB-say">
