@@ -8,7 +8,7 @@ const QA_LIST: QA[] = [
   { q: "The person who built our website left. Who puts it up?", text: "We do, if somebody can let us in. If nobody can, it goes on a page we host for you, in your colours. The page, the articles and the calculator are yours to keep." },
   { q: "Who answers the leads?", text: "You do. Each one comes with a first reply written from what they typed. Read it, change it, press send. Putting leads into your CRM is one of the automations you can pick, and it takes the place of other work that month." },
   { q: "Can I buy only a landing page?", text: `Yes. One month at ${P} gets you the page and the rest of that month's work, usually the calculator, posts and articles. You can stop after that.` },
-  { q: "How many articles is unlimited?", text: "As many as you want in total, up to 1 new one a week, in every plan. The next one starts when you've answered on the last. In health, legal and finance it's up to 2 a month, because your own expert has to approve each one." },
+  { q: "How many articles is unlimited?", text: "As many as you want in total, a new one every week, in every plan. The next one starts when you've answered on the last. In health, legal and finance it's up to 2 a month, because your own expert has to approve each one." },
   { q: "How much of my time does it take, and who writes it?", text: "One strategy call a month, the questions your buyers ask you, and your yes. AI does the drafting and the counting. You approve every piece of content." },
 ];
 

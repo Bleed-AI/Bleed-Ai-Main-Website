@@ -179,11 +179,11 @@ export const SLOTS: Slot[] = [
     theme: "website",
     name: "Articles",
     title: "Rank on Google and get quoted by AI",
-    monthly: "Up to 1 new in-depth article a week on your site, with interactive elements, custom images and GIFs, built on keyword research",
+    monthly: "A new in-depth article every week on your site, with interactive elements, custom images and GIFs, built on keyword research",
     tooltip: "Articles that answer the exact questions your buyers ask Google, ChatGPT and Claude, with calculators, charts and sources AI likes to quote.",
     weight: 1,
     status: "live",
-    months: {1: "Your buyers' questions agreed; your site checked so search engines and AI crawlers can read it; the first articles as finished pages, each source linked; published by you or by us once we have access.",2: "More articles, up to 1 a week; month 1's articles checked for being indexed and submitted where they are not.",3: "More articles, up to 1 a week; a first read of how the articles show in Google for long, specific questions (needs your Search Console). No AI mention is promised by a date."},
+    months: {1: "Your buyers' questions agreed; your site checked so search engines and AI crawlers can read it; the first articles as finished pages, each source linked; published by you or by us once we have access.",2: "More articles, a new one every week; month 1's articles checked for being indexed and submitted where they are not.",3: "More articles, a new one every week; a first read of how the articles show in Google for long, specific questions (needs your Search Console). No AI mention is promised by a date."},
     volume: "Each 2 more articles is one more service",
   },
   {
@@ -526,7 +526,7 @@ export function monthlyFor(id: string, qty = 1): string {
   if (qty <= 1) return s.monthly;
   const n = (x: number) => (x * qty).toLocaleString("en-US");
   if (id === "email-campaign") return `${qty} targeted campaigns: ${n(1500)} emails a month to about ${n(750)} buyers you pick, 2 emails each, every reply handled and followed up`;
-  if (id === "articles") return `Up to 1 new in-depth article a week on your site, with interactive elements, custom images and GIFs, built on keyword research`;
+  if (id === "articles") return `A new in-depth article every week on your site, with interactive elements, custom images and GIFs, built on keyword research`;
   if (id === "video") return `${qty} videos a month, 10 to 12 minutes each: idea, script, editing and screen recording handled`;
   return `${s.monthly} (x${qty})`;
 }

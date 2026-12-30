@@ -5,12 +5,12 @@ import { TextLink } from "@/components/paper/Pieces";
 
 /** What the starting plan holds, per thing you want first. Source: sprint-2027-01/PRICING-MODEL.md, "Ready plans", Launch. Change both together. */
 const PLANS = [
-  { id: "out", want: "Booked meetings", head: "One month of booking meetings", items: ["Up to 15,000 emails a month", "Up to 600 LinkedIn requests a month", "A landing page"], foot: "Sending domains are the one extra, about $13 each, once, and they stay yours." },
-  { id: "aut", want: "A known name", head: "One month of getting known", items: ["4 animated films a month", "Up to 600 LinkedIn requests a month", "Up to 2 giveaway posts a month", "Your LinkedIn profile rewritten, then a listing a month", "Up to 20 sites asked to mention you"] },
-  { id: "ai", want: "Named by AI", head: "One month of getting named by AI", items: ["Up to 40 sites that AI quotes, asked to mention you", "2 listings or profiles rewritten a month", "A landing page"] },
-  { id: "in", want: "Leads from your site", head: "One month of leads from your site", items: ["A landing page", "A calculator, quiz or guide", "Up to 2 giveaway posts a month", "Up to 600 LinkedIn requests a month"] },
+  { id: "out", want: "Booked meetings", head: "One month of booking meetings", items: ["Up to 15,000 emails a month", "Up to 600 LinkedIn invitations a month", "A landing page"], foot: "Sending domains are the one extra, about $13 each, once, and they stay yours." },
+  { id: "aut", want: "A known name", head: "One month of getting known", items: ["4 animated films a month", "Up to 600 LinkedIn invitations a month", "Up to 2 posts a month that give away a guide", "Your LinkedIn profile rewritten, then a marketplace or directory page a month", "Up to 20 websites a month asked to recommend you"] },
+  { id: "ai", want: "Named by AI", head: "One month of getting named by AI", items: ["Up to 40 websites a month that AI quotes, asked to recommend you", "2 marketplace or directory pages rewritten a month", "A landing page"] },
+  { id: "in", want: "Leads from your site", head: "One month of leads from your site", items: ["A landing page", "A calculator, quiz or guide", "Up to 2 posts a month that give away a guide", "Up to 600 LinkedIn invitations a month"] },
 ];
-const ALWAYS = ["Unlimited posts, up to 5 a week", "Unlimited articles, up to 1 new one a week", "Penn, our AI, on every email reply", "ChatGPT, Claude, Perplexity and Google, asked 20 questions", "A strategy call and a one page report", "All outside tools, paid by us"];
+const ALWAYS = ["Unlimited posts, up to 5 a week", "Unlimited articles, a new one every week", "Penn, our AI, on every email reply", "ChatGPT, Claude, Perplexity and Google, asked 20 questions", "A strategy call and a one page report", "All outside tools, paid by us"];
 
 export default function Price() {
   const [i, setI] = useState(1);

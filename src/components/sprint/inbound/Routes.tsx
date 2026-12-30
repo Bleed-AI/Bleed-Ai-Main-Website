@@ -20,8 +20,8 @@ export default function Routes() {
   const roads = [
     { k: "own", s: "Yours", label: "Visits you have", w: 3 + 64 * t * t },
     { k: "art", s: "Articles", label: "Articles", w: 15 },
-    { k: "post", s: "Posts", label: "Giveaway posts", w: 7 + 30 * (1 - t) },
-    { k: "li", s: "LinkedIn", label: "LinkedIn requests", w: 4 + 27 * (1 - t) },
+    { k: "post", s: "Posts", label: "Posts that give away a guide", w: 7 + 30 * (1 - t) },
+    { k: "li", s: "LinkedIn", label: "LinkedIn invitations", w: 4 + 27 * (1 - t) },
     { k: "mail", s: "Emails", label: "Emails", w: 3 + 22 * (1 - t) },
   ];
   const GAP = 5, H = 380, step = H / roads.length;

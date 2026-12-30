@@ -11,9 +11,9 @@ import { calm, useSeen } from "./ui";
 const P = `$${PLAN_FROM.toLocaleString("en-US")}`;
 type Block = [name: string, note: string, tone: "once" | "next" | "on"];
 const MONTHS: { you: string; blocks: [Block, Block, Block] }[] = [
-  { you: "The first posts and the first article go live too. Those are in every plan.", blocks: [["Landing page", "Live this month", "once"], ["Calculator, quiz or guide", "Ready for you to test", "once"], ["LinkedIn and giveaway posts", "Up to 600 requests, up to 2 giveaways", "on"]] },
-  { you: "The calculator goes live. The finished work turns into this.", blocks: [["A listing rewritten", "The page is done, so its share moves here", "next"], ["Outreach emails", "Up to 10,000 a month", "next"], ["LinkedIn and giveaway posts", "Up to 600 requests, up to 2 giveaways", "on"]] },
-  { you: "First articles start to show in Google for narrow questions. That\u2019s our judgement, not a promise.", blocks: [["4 animated films", "Or another listing. You pick, any month", "next"], ["Outreach emails", "They carry on", "next"], ["LinkedIn and giveaway posts", "Up to 600 requests, up to 2 giveaways", "on"]] },
+  { you: "The first posts and the first article go live too. Those are in every plan.", blocks: [["Landing page", "Live this month", "once"], ["Calculator, quiz or guide", "Ready for you to test", "once"], ["LinkedIn invitations, and posts that give away a guide", "Up to 600 and up to 2 a month", "on"]] },
+  { you: "The calculator goes live. The finished work turns into this.", blocks: [["A marketplace or directory page, rewritten", "The page is done, so its share moves here", "next"], ["Outreach emails", "Up to 10,000 a month", "next"], ["LinkedIn invitations, and posts that give away a guide", "Up to 600 and up to 2 a month", "on"]] },
+  { you: "First articles start to show in Google for narrow questions. That\u2019s our judgement, not a promise.", blocks: [["4 animated films", "Or another page rewritten. You pick, any month", "next"], ["Outreach emails", "They carry on", "next"], ["LinkedIn invitations, and posts that give away a guide", "Up to 600 and up to 2 a month", "on"]] },
 ];
 
 export default function Plan() {
@@ -52,7 +52,7 @@ export default function Plan() {
           <span>a month</span>
         </div>
       </div>
-      <p className="ib-every">Every plan also has unlimited posts, up to 5 a week, unlimited articles, up to 1 new one a week, a strategy call, a check of who AI names in your market, and every outside tool paid by us. Sending domains are the one extra, about $13 each, once, and they stay yours. {TERMS_LINE} <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
+      <p className="ib-every">Every plan also has unlimited posts, up to 5 a week, unlimited articles, a new one every week, a strategy call, a check of who AI names in your market, and every outside tool paid by us. Sending domains are the one extra, about $13 each, once, and they stay yours. {TERMS_LINE} <TextLink href={PRICING_LINK.href}>{PRICING_LINK.label}</TextLink></p>
     </Section>
   );
 }

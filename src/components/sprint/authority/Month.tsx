@@ -40,13 +40,13 @@ export default function Month() {
         <p>Launch, the plan to start with:</p>
         <ul>
           <li>Unlimited posts, up to 5 a week</li>
-          <li>Unlimited articles, up to 1 new one a week</li>
+          <li>Unlimited articles, a new one every week</li>
           <li>4 films{films > 4 && <small>{films} films raise the total. Set it on the pricing page.</small>}</li>
-          <li>LinkedIn outreach, up to 600 connection requests</li>
-          <li>Up to 2 giveaway posts</li>
-          <li>Your LinkedIn profile rewritten, then a listing a month</li>
-          <li>Up to 20 sites asked to name you</li>
-          <li>A strategy call</li>
+          <li>Up to 600 LinkedIn invitations</li>
+          <li>Up to 2 posts that give away a guide</li>
+          <li>Your LinkedIn profile rewritten, then a marketplace or directory page a month</li>
+          <li>Up to 20 websites asked to recommend you</li>
+          <li>1 strategy call</li>
         </ul>
         <p>Month to month. Every outside tool is paid by us.</p>
         <Btn href="/pricing/" plain>Shape your own month</Btn>
