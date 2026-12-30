@@ -1,5 +1,5 @@
 /* Four real windows on one table; the one you point at comes to the front. */
-.waysD { padding-bottom:0; overflow:clip; }
+.k.waysD { padding-bottom:0; overflow:clip; }
 .waysD-head { display:grid; grid-template-columns:minmax(0,760px) minmax(0,384px); justify-content:space-between; gap:20px 60px; align-items:end; }
 .waysD-names { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 24px; margin-top:52px; }
 .waysD-names button { text-align:left; border-top:2px solid var(--k-hair); padding:16px 0 20px; font-size:16px; line-height:23px; color:var(--k-grey); transition:border-color .2s var(--k-swap); display:grid; align-content:start; gap:2px; } .waysD-names b { font-weight:600; font-size:18px; line-height:26px; color:var(--k-ink); } .waysD-names button[aria-pressed=true] { border-color:var(--k-red); }

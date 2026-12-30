@@ -1,8 +1,9 @@
 "use client";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { AiAnswer, EmailThread, LinkedInPost } from "../exhibits";
+import { AiAnswer, EmailThread } from "../exhibits";
 import { css, Scene } from "../kit/kit";
 import Calc from "./Calc";
+import { FilmPost, SUBJECT, THREAD } from "./own";
 import { WAYS, type WayId } from "./ways";
 import "./labels.css";
 import "./B.css";
@@ -11,9 +12,9 @@ import "./B.css";
 const TRUE: Record<WayId, string> = { outbound: "Nobody knows we exist.", authority: "They know us, but they don't write.", ai: "ChatGPT names someone else.", inbound: "People visit the site and leave." };
 const FIX: Record<WayId, string> = { outbound: "We go to them.", authority: "We put your founder in front of them.", ai: "We work on what it reads.", inbound: "We give them something to use." };
 const SHOW: Record<WayId, ReactNode> = {
-  outbound: <EmailThread fold={1} tools={false} end={false} />, authority: <LinkedInPost />, ai: <AiAnswer play short ask={false} />, inbound: <Calc />,
+  outbound: <EmailThread subject={SUBJECT} messages={THREAD} tools={false} end={false} />, authority: <FilmPost />, ai: <AiAnswer play short ask={false} />, inbound: <Calc />,
 };
-const NOTE: Record<WayId, string> = { outbound: "Penn, our AI, wrote the last answer.", authority: "A real post by Taha, 24 December 2026.", ai: "A real answer from ChatGPT, 20 December 2026. None of these companies paid us.", inbound: "Try it. Drag the sliders." };
+const NOTE: Record<WayId, string> = { outbound: "Penn, our AI, wrote the last answer.", authority: "A real post by Taha, 28 December 2026.", ai: "A real answer from ChatGPT, 20 December 2026. None of these companies paid us.", inbound: "Try it. Drag the sliders." };
 export default function WaysProblem() {
   const [id, show] = useState<WayId>("outbound"), [moved, setMoved] = useState(false), tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const setId = (x: WayId) => { setMoved(true); show(x); };

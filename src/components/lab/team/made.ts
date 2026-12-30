@@ -3,8 +3,8 @@
  *  FILMS 23: table content_pieces in campaign-master (client bleedai, kind video): 22 with status "approved" (21 for Taha's profile, 1 for the
  *    company page) plus "let's circle back after Easter", published 28 Dec. Finished films, not yet all posted. Same 22 as jobs.ts, plus the live one.
  *  POSTS 32: the same table, status "published" with a LinkedIn link, published_at from 31 Oct: 34 rows, minus the film above (counted as a film)
- *    and minus one repost on the company page. 29 of the 32 carry a picture, slides or a clip we made. 22 covers are shown (left out: text only, prices we no longer charge, one early cover whose small line we have since corrected);
- *    the picture of a held email stays off the wall too, because its circled line is the one we held it for. It is only in B, where that is the point.
+ *    and minus one repost on the company page. 29 of the 32 carry a picture, slides or a clip we made. 21 covers are shown (left out: text only, prices we no longer charge, one early cover whose small line we have since corrected);
+ *    The cover that says we were not on the list stays off too (brand decision C12: never print our own count). The picture of a held email stays off the wall too, because its circled line is the one we held it for. It is only in B, where that is the point.
  *  Count again on the day this goes live. */
 export const SPAN = "31 October to 30 December 2026";
 export const COUNT = { articles: 10, films: 23, posts: 32 } as const;
