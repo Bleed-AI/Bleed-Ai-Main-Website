@@ -12,7 +12,7 @@ export default function Month() {
       <div className="sa-rows">
         <div className="sa-row">
           <h3>Unlimited posts</h3>
-          <div><p><b>Up to 5 a week, across both pages.</b> Text, pictures, and carousels people swipe through. Each page gets its own words.</p>
+          <div><p><b>Up to 5 a week, across both pages.</b> Text, pictures, and carousels people swipe through.</p>
             <div className="sa-week" aria-hidden="true">{["M", "T", "W", "T", "F"].map((d, i) => <i key={i} className={i % 2 ? "is-co" : "is-you"}>{d}</i>)}</div>
           </div>
         </div>
@@ -22,13 +22,13 @@ export default function Month() {
               {PICK.map((n) => <button key={n} type="button" aria-pressed={films === n} onClick={() => setFilms(n)}>{n}</button>)}
             </span> films
           </h3>
-          <div><p><b>4, 8 or 12 a month, up to 90 seconds each.</b> Any style, mixed as you like. Each comes with its post and a wide cut for your website.</p>
+          <div><p><b>4, 8 or 12 a month, up to 90 seconds each.</b> Any style. Each comes with its post and a wide cut for your website.</p>
             <div className="sa-frames" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} className={i < films ? "is-on" : ""} />)}</div>
           </div>
         </div>
         <div className="sa-row">
           <h3>The founder interview</h3>
-          <div><p><b>30 minutes, once a month.</b> We come with questions only you can answer. Your stories go into a bank we write from.</p></div>
+          <div><p><b>30 minutes, once a month.</b> We ask what only you can answer, and write from that.</p></div>
         </div>
         <div className="sa-row">
           <h3>Your articles, twice</h3>
@@ -40,12 +40,12 @@ export default function Month() {
         <p>A plan to start with:</p>
         <ul>
           <li>Unlimited posts, up to 5 a week</li>
-          <li>4 films</li>
+          <li>4 films{films > 4 && <small>{films} films raise the total. Set it on the pricing page.</small>}</li>
           <li>LinkedIn outreach, up to 600 connection requests</li>
           <li>2 articles</li>
           <li>A call with us each month</li>
         </ul>
-        <p>Month to month. We pay for the outside tools.</p>
+        <p>Month to month. Every outside tool is paid by us.</p>
         <Btn href="/pricing/" plain>Shape your own month</Btn>
       </aside>
     </div>

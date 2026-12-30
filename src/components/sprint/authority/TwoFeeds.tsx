@@ -9,13 +9,13 @@ import { calm } from "./hooks";
  * and one finished piece lands. The whole week stays readable without scripts and with reduced motion.
  */
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-const STEP = 1500;
+const STEP = 950;
 
 const SLIDES = [
   { bg: "#C4161C", ink: "#fff", big: "Your cold email is probably too long for Outlook.", small: "" },
-  { bg: "#F0D978", ink: "#0E0E10", big: "58 words", small: "89.8% reached the Outlook inbox." },
-  { bg: "#17171D", ink: "#fff", big: "173 words", small: "None of them did." },
-  { bg: "#8FB0BF", ink: "#0E0E10", big: "Google?", small: "It didn't mind at any length." },
+  { bg: "#F0D978", ink: "#0E0E10", big: "54 words", small: "85% reached the Microsoft inbox." },
+  { bg: "#17171D", ink: "#fff", big: "84 words", small: "9.5% did. Same pitch." },
+  { bg: "#8FB0BF", ink: "#0E0E10", big: "Gmail?", small: "No pattern with length." },
 ];
 
 const LinkedIn = () => (
@@ -56,7 +56,7 @@ function Carousel({ run }: { run: boolean }) {
   return (
     <div className="sa-car" role="group" aria-label="Carousel, four pages">
       <div className="sa-car-win">
-        <div className="sa-car-row" style={{ transform: `translateX(calc(${-i} * (var(--cw) + 8px)))` }}>
+        <div className="sa-car-row" style={{ transform: i === SLIDES.length - 1 ? `translateX(min(0px, calc(100% - ${SLIDES.length} * (var(--cw) + 8px) - 8px)))` : `translateX(calc(${-i} * (var(--cw) + 8px)))` }}>
           {SLIDES.map((s, n) => (
             <div key={s.big} className="sa-slide" style={{ background: s.bg, color: s.ink }} aria-hidden={n !== i}>
               <b>{s.big}</b>{s.small && <span>{s.small}</span>}
@@ -71,7 +71,7 @@ function Carousel({ run }: { run: boolean }) {
 }
 
 export default function TwoFeeds() {
-  const [now, setNow] = useState(0);
+  const [now, setNow] = useState(1); // Monday and Tuesday are there on arrival
   const [run, setRun] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
 
@@ -85,7 +85,7 @@ export default function TwoFeeds() {
   }, []);
   useEffect(() => {
     if (!run || now >= 4) return;
-    const t = setTimeout(() => setNow((n) => n + 1), now ? STEP : STEP + 900);
+    const t = setTimeout(() => setNow((n) => n + 1), STEP);
     return () => clearTimeout(t);
   }, [run, now]);
 
@@ -119,7 +119,7 @@ export default function TwoFeeds() {
         <ul>
           <Slot day={0} now={now} kind="a post">
             <p><strong>I&apos;m sad to say it: Upwork is dead for my company.</strong></p>
-            <p className="sa-more">It made us $400K+. We still hold a 100% Job Success score there.</p>
+            <p className="sa-more">The score is still 100%. It&apos;s just not where our clients come from anymore.</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="sa-shot" src="/images/sprint-authority/upwork-post.webp" alt="Our public Upwork page: 100% Job Success, $400K+ earned" width={900} height={328} />
           </Slot>
@@ -139,12 +139,12 @@ export default function TwoFeeds() {
             <div className="sa-re"><Who /><span>I&apos;m sad to say it: Upwork is dead for my company.</span></div>
           </Slot>
           <Slot day={2} now={now} kind="a carousel" page>
-            <p><strong>Same pitch, same mailboxes. Only the length changed.</strong></p>
+            <p><strong>We sent our own pitch at two lengths, from the same mailboxes.</strong></p>
             <Carousel run={now >= 2} />
           </Slot>
           <Slot day={4} now={now} kind="a post" page>
             <p><strong>If a sentence is only mostly true, the email doesn&apos;t go out.</strong></p>
-            <p className="sa-more">This month that rule held back 68 emails.</p>
+            <p className="sa-more">In December that rule held back 68 emails.</p>
           </Slot>
         </ul>
       </section>
