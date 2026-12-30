@@ -79,7 +79,7 @@
     { "id":"listings","name":"Listings rewritten","unit":"listings","one_unit":"listing","depth":["We start with the listing your buyers see first"],
       "levels": [
         {"pts":0,"n":0},
-        {"pts":1,"n":1,"name":"Listings rewritten","pace":"1 a month","more":"1 listing rewritten","tag":"Listings rewritten","sub":"1 a month","mini":["Listing","1 / month"],"row":"1 listing rewritten","text":"One listing a month rewritten: a marketplace, a directory or a profile, checked again after","hover":{"what":"Your page on a marketplace, a directory or a review site, rewritten so buyers and AI find it.","get":"One listing a month, then a look at where it ranks. We took one client from outside the top 72 to first place for a main search in a week.","need":"You paste it in, or give us access.","when":"The first rewrite is ready in week one."}} ],
+        {"pts":1,"n":1,"name":"Listings rewritten","pace":"1 a month","more":"1 listing rewritten","tag":"Listings rewritten","sub":"1 a month","mini":["Listing","1 / month"],"row":"1 listing rewritten","text":"One listing a month rewritten: a marketplace, a directory or a profile, checked again after","hover":{"what":"Your page on a marketplace, a directory or a review site, rewritten so buyers and AI find it.","get":"One listing a month, then a look at where it ranks.","need":"You paste it in, or give us access.","when":"The first rewrite is ready in week one."}} ],
       "parts": [
         {"id":"listing","name":"Marketplaces, directories, profiles","line":"Rewritten to be found, then checked again"} ] },
     { "id":"mentions","name":"Sites asked to name you","unit":"sites asked","depth":["How many sites are worth asking depends on your market","You see every site and what it said"],
@@ -99,7 +99,7 @@
     { "id":"tools","name":"Calculator, quiz or guide","unit":"pieces","one_unit":"piece","depth":["We agree what it should do, you try a first version, then it goes live"],
       "levels": [
         {"pts":0,"n":0},
-        {"pts":2,"n":1,"once":true,"name":"A calculator, quiz or guide","pace":"built once","tag":"Calculator, quiz or guide","sub":"built once","mini":["Calculator","or quiz, once"],"row":"A calculator, quiz or guide","text":"One calculator, quiz or guide that collects emails, built once","hover":{"what":"Something useful your buyers use in exchange for their email.","get":"Built once, on a page we host. Each new lead is sent to you. Then the effort moves to the next goal.","need":"The question your buyers always ask, and your numbers.","when":"You try a first version in month one, before it goes live."}} ],
+        {"pts":2,"n":1,"once":true,"name":"A calculator, quiz or guide","pace":"built once","tag":"Calculator, quiz or guide","sub":"built once","mini":["Calculator","or quiz, once"],"row":"A calculator, quiz or guide","text":"One calculator, quiz or guide that collects emails, built once","hover":{"what":"Something useful your buyers use in exchange for their email.","get":"Built once, on a page we host. Then the effort moves to the next goal.","need":"The question your buyers always ask, and your numbers.","when":"You try a first version in month one, before it goes live."}} ],
       "parts": [
         {"id":"calculator","name":"A calculator","line":"Your buyer puts in their numbers and sees what it is worth","svc":"lead-magnet-app"},
         {"id":"quiz","name":"A quiz or scorecard","line":"Ten questions, and they see where they stand"},
