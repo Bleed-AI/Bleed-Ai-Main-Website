@@ -19,7 +19,7 @@ const DEAD = new Set<Kind>(["away", "gone", "machine"]);
 type Lab = { k: Kind; x: number; y: number; w: number };
 
 export default function ReplyPile() {
-  const box = useRef<HTMLDivElement | null>(null), cv = useRef<HTMLCanvasElement | null>(null);
+  const box = useRef<HTMLDivElement | null>(null), cv = useRef<HTMLCanvasElement | null>(null), note = useRef<HTMLDivElement | null>(null);
   const [step, setStep] = useState(3), [labs, setLabs] = useState<Lab[]>([]), [shown, setShown] = useState(YES), [open, setOpen] = useState<Kind>("yes");
   const S = useRef<{ kinds: Uint8Array; order: Uint16Array; from: Float32Array; to: Float32Array; now: Float32Array; delay: Float32Array; w: number; h: number; raf: number; t0: number; calm: boolean } | null>(null);
   const stepRef = useRef(3), timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -125,11 +125,11 @@ export default function ReplyPile() {
         <canvas ref={cv} aria-hidden="true" />
         <noscript><ul>{PILE.map((p) => <li key={p.k}>{p.label}: {p.n.toLocaleString("en-US")}</li>)}</ul></noscript>
         {labs.map((l) => { const p = PILE.find((x) => x.k === l.k)!; return (
-          <button key={`${step}${l.k}`} type="button" className={`ox-lab ${open === l.k ? "is-on" : ""}`} style={{ left: l.x, top: l.y, width: Math.max(l.w, 1) }} onClick={() => setOpen(l.k)} aria-label={`${p.label}: ${p.n}`}>
+          <button key={`${step}${l.k}`} type="button" className={`ox-lab ${open === l.k ? "is-on" : ""}`} style={{ left: l.x, top: l.y, width: Math.max(l.w, 1) }} onClick={() => { setOpen(l.k); note.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }} aria-label={`${p.label}: ${p.n}`}>
             <b>{p.n.toLocaleString("en-US")}</b> <span>{p.short}</span>
           </button>); })}
       </div>
-      <div className="ox-note" aria-live="polite">
+      <div ref={note} className="ox-note" aria-live="polite">
         <p className="ox-notek"><i style={{ background: INK[o.k] }} />{o.label}, {o.n.toLocaleString("en-US")} ({pct(o.n)})</p>
         {o.said && <p className="ox-said">&ldquo;{o.said}&rdquo;</p>}
         <p className="ox-notew">{o.note}</p>

@@ -33,7 +33,7 @@ export const COMPANIES: Company[] = [
       { tag: "Why now", fact: "11 night shift ads in nine days, all for a second site.", from: "Their careers page", line: "Eleven night shift jobs went up for Grove City in nine days.", dull: DULL[1] },
       { tag: "The pain", fact: "The first site's ads stayed up for four months.", from: "Old copies of the same page", line: "Your first site took about four months to fill, going by the old ads, and peak season is closer than that.", dull: DULL[2] },
       { tag: "Why you", fact: "You staffed two pet food warehouses in Ohio.", from: "Your own client list", line: "We staffed two pet food warehouses in Ohio last year, nights included.", dull: DULL[3] },
-      { tag: "The easy yes", fact: "You have a week by week plan, ready to send.", from: "Your own files", line: "Want the plan we used for the second one?", dull: DULL[4] },
+      { tag: "The easy yes", fact: "You have a week by week plan, ready to send.", from: "Your own files", line: "Want the plan we used there? I can walk you through it on Thursday.", dull: DULL[4] },
     ],
   },
   {

@@ -12,7 +12,14 @@ export default function Burned() {
   const { ref, seen } = useSeen<HTMLDivElement>(0.35);
   return (
     <div ref={ref} className={`ox-burned ${seen ? "on" : ""}`}>
-      <h2 className="pp-h2">Burned by an agency before?</h2>
+      <div>
+        <h2 className="pp-h2">Burned by an agency before?</h2>
+        <figure className="ox-taha">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/home/taha-face.webp" width={104} height={104} alt="Taha Anwar" loading="lazy" />
+          <figcaption><b>Taha, founder</b>The person you talk to on the call.</figcaption>
+        </figure>
+      </div>
       <ul>
         {PAIRS.map((p, i) => (
           <li key={p.was} style={{ "--i": i } as React.CSSProperties}>

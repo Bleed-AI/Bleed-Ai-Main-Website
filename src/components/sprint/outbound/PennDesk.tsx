@@ -8,7 +8,7 @@ type Did = null | "send" | "adjust" | "yes3" | "no" | "dont";
 export default function PennDesk() {
   const { ref, seen } = useSeen<HTMLDivElement>(0.3);
   const [did, setDid] = useState<Did>(null);
-  const draft = did === "yes3" ? "Yes, for your first three months. After that it goes back to the normal rate. Does that work for you?" : did === "no" ? "I'd rather say it straight: we can't match that. What you get for the difference is a full crew on night one. Worth a quick call?" : "Let me check that and come back to you this afternoon with a straight answer.";
+  const draft = did === "yes3" ? "Yes, for your first three months. After that it goes back to the normal rate. Does that work for you?" : did === "no" ? "We can't match that one. What you get for the difference is a full crew on night one. Worth a quick call?" : "Let me check that and come back to you this afternoon with a straight answer.";
   return (
     <div ref={ref} className={`ox-penn ${seen ? "on" : ""}`}>
       <div className="ox-desk">
@@ -16,7 +16,7 @@ export default function PennDesk() {
           <p className="ox-kind">The easy one</p>
           <div className="ox-them"><small>Dana, Brindlewood Pet Food</small>Sure, send it. Thursday after 2 works.</div>
           <div className="ox-us"><small>Penn, in your voice</small>Here it is, two pages. 2:30 on Thursday, fifteen minutes?</div>
-          <p className="ox-done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 10.8C5 12.2 6.4 13.9 7.7 15.8 10 10.9 12.8 7.2 16.8 4" /></svg>Answered, and the time is agreed</p>
+          <p className="ox-done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 10.8C5 12.2 6.4 13.9 7.7 15.8 10 10.9 12.8 7.2 16.8 4" /></svg>Answered, time offered</p>
         </article>
         <article className="ox-talk is-held">
           <p className="ox-kind">The hard one</p>

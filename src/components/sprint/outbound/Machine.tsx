@@ -15,7 +15,7 @@ function Finder() {
   return (
     <div ref={ref} className="ox-scene">
       <div className="ox-scenehead">
-        <h3>60 companies. Three tools. 13 with nobody to write to.</h3>
+        <h2>60 companies. Three tools. 13 with nobody to write to.</h2>
         <p>Those 13 stay on the list, and we look for them by hand.</p>
       </div>
       <div className="ox-crowd" aria-hidden="true">{spots.map((id, i) => <svg key={i} viewBox="0 0 20 24" className={id < TOOLS[k].n ? "in" : ""} style={{ transitionDelay: `${(i % 20) * 18}ms` }}><path d="M10 11.5a4.6 4.6 0 1 0-.1-9.2 4.6 4.6 0 0 0 .1 9.2ZM1.8 22.4c.4-5.6 3.6-8.4 8.2-8.4s7.8 2.8 8.2 8.4Z" /></svg>)}</div>
@@ -40,7 +40,7 @@ function Doors() {
   return (
     <div ref={ref} className="ox-scene is-doors">
       <div className="ox-scenehead">
-        <h3>30 more words, and Microsoft shuts the door.</h3>
+        <h2>30 more words, and Microsoft shuts the door.</h2>
         <p>The same pitch at two lengths, and how much of it reached the inbox in our own test. <a className="pp-link" href={LENGTH_ARTICLE}>Read the test</a></p>
         <div className="ox-chips" role="group" aria-label="Length of the email">{LEN.map((l, k) => <button key={l.w} type="button" aria-pressed={i === k} onClick={() => setI(k)}>{l.w} words</button>)}</div>
       </div>

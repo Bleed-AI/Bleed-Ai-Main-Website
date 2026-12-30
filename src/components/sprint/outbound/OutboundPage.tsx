@@ -2,6 +2,7 @@ import { Btn, Faq, PaperShell, Section, SectionHead, TextLink } from "@/componen
 import { PLAN_FROM } from "@/lib/offer";
 import { ASK, CALL, QUESTIONS, RESULTS } from "./data";
 import HeroStory from "./HeroStory";
+import PenMark from "./PenMark";
 import Burned from "./Burned";
 import FollowOne from "./FollowOne";
 import ReplyPile from "./ReplyPile";
@@ -36,7 +37,7 @@ export default function OutboundPage() {
         <div className="pp-in ox-top">
           <h1 className="pp-h1">Book meetings with buyers you picked.</h1>
           <div>
-            <p className="pp-sub">We find the companies that fit, write to the person who decides, and answer every email reply until there&rsquo;s a call. <b>From {usd(PLAN_FROM)} a month.</b></p>
+            <p className="pp-sub">You say who fits. We find them, write to the person who decides, and answer every email reply until there&rsquo;s a call. <b>From {usd(PLAN_FROM)} a month.</b></p>
             <div className="ox-acts"><Btn href={ASK.href}>{ASK.label}</Btn><p className="pp-small">Free, no card. By name, with the reason for each one and three finished emails.</p><TextLink href={CALL.href}>{CALL.label}</TextLink></div>
           </div>
         </div>
@@ -64,7 +65,6 @@ export default function OutboundPage() {
       </Section>
 
       <Section id="how-we-run-it" tone="ink" seed={27}>
-        <h2 className="pp-h2 rv">Getting seen is its own job.</h2>
         <Machine />
       </Section>
 
@@ -88,15 +88,16 @@ export default function OutboundPage() {
         <p className="ox-day30"><b>Day 30.</b> Most people who say yes do it within a day, so by now we know. If your market didn&rsquo;t bite, we change the market or the offer, or move the work to something else at the same price.</p>
       </Section>
 
-      <Section id="results">
+      <Section id="results" tone="paper" seed={47}>
         <SectionHead title="120,000 people written to since April. This is what came back." sub="Our campaigns and our clients' campaigns, 17 April to 22 December 2026, automatic replies not counted." />
-        <div className="ox-total rv"><i aria-hidden="true"><u style={{ width: "0.5%" }} /><u style={{ width: "1.4%" }} /></i><p><span>0.5% were interested</span><span>1.9% wrote back at all</span></p></div>
-        <p className="ox-inter">Interested means they wrote back and wanted to know more. It is not a call yet. Without our best campaign it&rsquo;s 0.3% and 1.6%.</p>
+        <p className="ox-rates rv"><b>1.9%</b> wrote back. <b>0.5%</b> were interested.</p>
+        <p className="ox-inter">Interested means they wrote back and wanted to know more. It is not a call yet. Without our best campaign it&rsquo;s 1.6% and 0.3%.</p>
         <h3 className="ox-four">Four campaigns, the flop included.</h3>
+        <p className="ox-inter">The first two are not in the count above.</p>
         <div className="ox-results">
           {RESULTS.map((r) => (
             <article key={r.who} className={r.bad ? "is-bad" : ""}>
-              <p className="ox-rnum"><b>{r.big}</b> {r.unit}</p>
+              <p className="ox-rnum"><b>{r.big}{(r.bad || r.hit === 529) && <PenMark strike={r.bad} />}</b> {r.unit}</p>
               <div className="ox-rbody">
                 <h3>{r.who}</h3>
                 <div className="ox-scale" aria-hidden="true"><i style={{ width: `${(r.sent / MAX) * 100}%` }}><u style={{ width: `${(r.hit / r.sent) * 100}%` }} /></i></div>
