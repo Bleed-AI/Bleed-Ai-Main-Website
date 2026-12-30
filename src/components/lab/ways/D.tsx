@@ -12,8 +12,8 @@ import "./D.css";
  *    himself: the answers are saved in campaign-master, leads/gitex-dubai-2026/gap-2026-12-11/answers.jsonl.
  *  post: Taha, 24 Dec 2026. article: bleedai.com/blog/ai-search-citation-study-2026, live since 23 Nov 2026, 400 answers. page: bleedai.com/who-ai-names/managed-it-providers, live, 48 answers (content/boards). */
 const Bar = ({ w }: { w: number }) => <span className="waysD-bar" style={{ width: w }}><span>name removed</span></span>;
-const MAIL = [{ from: "Taha Anwar", to: "an exhibitor", photo: "/images/taha-headshot.jpg", when: "December 2026", body: [
-  <>Hey <Bar w={64} />,</>, <>Hope GITEX went well for <Bar w={110} />. I asked ChatGPT something your buyers might ask:</>,
+const MAIL = [{ from: "Taha Anwar", to: "a founder", photo: "/images/taha-headshot.jpg", when: "December 2026", body: [
+  <>Hey <Bar w={64} />,</>, <>I asked ChatGPT something your buyers might ask:</>,
   <>&ldquo;Which tool should a company like ours use for this?&rdquo;</>,
   <>It named two others. <Bar w={110} /> didn’t come up.</>, "Can I send you the full answer, and what I’d change first?", "Best,", "Taha"] }];
 const IT: [string, number][] = [["Dataprise", 28], ["Ntiva", 28], ["Thrive", 25], ["Corsica", 19], ["Magna5", 14], ["Electric", 13]];
