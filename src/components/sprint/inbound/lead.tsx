@@ -12,7 +12,7 @@ export const DOORS: { id: Door; label: string; from: string }[] = [
   { id: "google", label: "Google", from: "Google, straight to the calculator" },
 ];
 
-export const EXAMPLE = { name: "Dana", company: "Harbor Supply", sales: "2,400,000", days: 52 };
+export const EXAMPLE = { name: "Omar", company: "Harbor Supply", sales: "2,400,000", days: 52 };
 
 /** "2.4m", "$2,400,000", "850k" all work. */
 export function parseMoney(s: string): number {

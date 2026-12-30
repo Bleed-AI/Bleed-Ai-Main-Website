@@ -1,38 +1,34 @@
 import { PaperShell } from "@/components/paper";
-import FinalAsk from "@/components/home/FinalAsk";
-import { ARTICLE, openArticle } from "./article";
 import { LeadProvider } from "./lead";
 import Hero from "./Hero";
 import TryIt from "./TryIt";
 import PageEdits from "./PageEdits";
-import OpenArticle from "./OpenArticle";
-import Giveaway from "./Giveaway";
+import Doors from "./Doors";
 import Routes from "./Routes";
 import Plan from "./Plan";
-import Ask from "./Ask";
 import Questions from "./Questions";
+import End from "./End";
+import Tag from "./Tag";
 import "./inbound.css";
 
-/** /inbound-engine/. The page is the demonstration: the reader is the visitor, and their own numbers land in the inbox. */
-export default async function InboundPage() {
-  const a = await openArticle();
-  const day = new Date(a.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+/**
+ * /inbound-engine/. One trick, told all the way down: the reader is the visitor. A slip that knows almost nothing about them,
+ * a calculator that asks, their numbers in every scene after it, and the same slip at the end, filled in or still blank.
+ */
+export default function InboundPage() {
   return (
     <PaperShell className="ib">
       <LeadProvider>
         <Hero />
         <TryIt />
         <PageEdits />
-        <OpenArticle href={ARTICLE.href} meta={<div className="ib-paper-h"><p>{day}, by {a.author}</p><h3>{a.title}</h3><p className="is-l">{a.excerpt}</p></div>}>
-          <div className="ib-prose" dangerouslySetInnerHTML={{ __html: a.html }} />
-        </OpenArticle>
-        <Giveaway />
+        <Doors />
         <Routes />
         <Plan />
-        <Ask />
         <Questions />
+        <End />
+        <Tag />
       </LeadProvider>
-      <FinalAsk />
     </PaperShell>
   );
 }

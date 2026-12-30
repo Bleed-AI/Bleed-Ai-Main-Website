@@ -27,6 +27,7 @@ Created: 2026-12-30 · Last updated: 2026-12-30 · Author: Claude for Taha
 
 **Tokens:** the paper kit only (`paper.css`): ink #0E0E10, paper #F4F1EA, red #C4161C, white. Northline, the made-up firm, wears its own green #1C4A3A so its page never looks like ours. Plus Jakarta Sans. Radius `--p-cut`. Shadows `--p-sh1/2`. Space on the 8px step.
 **Signature:** the slip, and paper pieces taped over an old page.
-**Order of tones:** white, paper, white, ink, white, paper, white, red, white. One red thing per screen.
+**Round 2 (after three judges):** the slip is written by the paper hand, stays in the margin on wide screens and comes back at the end. The numbers typed in the calculator run through every later scene. The article exhibit moved to the AI page, the plan became a calendar you tear, the page got its own ending.
+**Order of tones:** white, paper, white, white, ink, white, white, red. Torn edges only at ink and red.
 
 **Slop risks and the answer:** fake dashboard (one inbox, one lead, real arithmetic) · three equal cards (only at the ask, where they are three real choices) · eyebrows (none) · endless loops (each scene plays once and ends finished) · invented results (every made-up piece is labelled Example).

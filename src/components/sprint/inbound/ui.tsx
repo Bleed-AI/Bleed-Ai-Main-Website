@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from "react";
 
 /** The torn top of a slip, as if pulled off a pad. */
 export const SlipEdge = () => (
@@ -9,29 +9,29 @@ export const SlipEdge = () => (
   </svg>
 );
 
-/** A paper slip from the enquiry pad: blank in the first screen, filled in further down. */
-export function Slip({ title, rows, foot, className = "", style, stamp }: {
-  title: ReactNode; rows: { k: string; v: ReactNode; blank?: boolean }[]; foot?: ReactNode; className?: string; style?: CSSProperties; stamp?: ReactNode;
+/** The one paper slip of this page: nearly blank at the top, filled in at the bottom. */
+export function Slip({ title, rows, className = "", style, ref }: {
+  title: ReactNode; rows: { k: string; v: ReactNode }[]; className?: string; style?: CSSProperties; ref?: Ref<HTMLDivElement>;
 }) {
   return (
-    <div className={`ib-slip ${className}`} style={style}>
+    <div ref={ref} className={`ib-slip ${className}`} style={style}>
       <SlipEdge />
       <div className="ib-slip-t">{title}</div>
       <dl>
-        {rows.map((r) => (
-          <div key={r.k}>
-            <dt>{r.k}</dt>
-            <dd className={r.blank ? "is-blank" : ""}>{r.v}</dd>
-          </div>
-        ))}
+        {rows.map((r) => <div key={r.k}><dt>{r.k}</dt><dd>{r.v}</dd></div>)}
       </dl>
-      {foot}
-      {stamp}
     </div>
   );
 }
 
-/** Two states: seen once, and whether it is on screen now. */
+/** The loop the pen draws round a blank. */
+export const Loop = ({ className = "" }: { className?: string }) => (
+  <svg className={`ib-loop ${className}`} viewBox="0 0 300 92" aria-hidden="true" focusable="false">
+    <path d="M262 22C214 4 92 0 38 20C-4 36 0 70 52 82C122 98 246 90 282 62C306 40 270 16 196 10" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" pathLength={1} strokeDasharray="1 2" />
+  </svg>
+);
+
+/** True once the thing has been on screen. */
 export function useSeen<T extends HTMLElement>(threshold = 0.35) {
   const ref = useRef<T | null>(null);
   const [seen, setSeen] = useState(false);
