@@ -14,7 +14,7 @@ export default function FreeDoor() {
         <h2 id="fd-h">Start free.</h2>
         <p>We make you a list of buyers, an article or a LinkedIn post. No card, no call. You keep it.</p>
         <a className="pp-btn is-ink" href={FREE_BUILD.href}>{FREE_BUILD.label}</a>
-        <a className="pp-link" href="#your-plan">or book a strategy call</a>
+        <a className="pp-link" href="/book-call/" data-book-plan="">or book a strategy call</a>
       </div>
     </section>
   );
