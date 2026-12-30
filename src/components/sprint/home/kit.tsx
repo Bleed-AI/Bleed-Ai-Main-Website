@@ -5,6 +5,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 /* ---------- the visitor's own company name, typed once, used in every picture on the page. Stays in this browser tab. ---------- */
 const Ctx = createContext<{ name: string; set: (s: string) => void }>({ name: "", set: () => {} });
 const KEY = "sh-name";
+/** Longest name we take. Every sign shrinks its letters to fit, see --n in home.css. */
+const MAX = 32;
 export function NameProvider({ children }: { children: ReactNode }) {
   const [name, setName] = useState("");
   useEffect(() => {
@@ -13,7 +15,7 @@ export function NameProvider({ children }: { children: ReactNode }) {
     } catch {}
   }, []);
   const set = useCallback((s: string) => {
-    const v = s.replace(/\s+/g, " ").slice(0, 22);
+    const v = s.replace(/\s+/g, " ").slice(0, MAX);
     setName(v);
     try {
       sessionStorage.setItem(KEY, v);
@@ -28,12 +30,14 @@ export function useName(fallback = "Your company") {
 export function You({ fallback = "Your company" }: { fallback?: string }) {
   return <>{useName(fallback)}</>;
 }
-export function NameField({ id, label, dark }: { id: string; label: string; dark?: boolean }) {
+/** Says out loud what it does: the name shows up in every picture down the page. */
+export function NameField({ id, label, dark, after = "Now scroll. It's you all the way down." }: { id: string; label: string; dark?: boolean; after?: string }) {
   const { name, set } = useContext(Ctx);
   return (
     <div className={`sh-name ${dark ? "is-dark" : ""}`}>
       <label htmlFor={id}>{label}</label>
-      <input id={id} type="text" value={name} maxLength={22} placeholder="Your company" autoComplete="off" spellCheck={false} onChange={(e) => set(e.target.value)} />
+      <input id={id} type="text" value={name} maxLength={MAX} placeholder="Your company" autoComplete="off" spellCheck={false} onChange={(e) => set(e.target.value)} />
+      <p aria-live="polite">{name.length >= MAX ? `${MAX} letters is all we can fit.` : name.trim().length > 1 ? after : "It follows you down the page. Nothing is sent."}</p>
     </div>
   );
 }
@@ -71,6 +75,9 @@ export function useScene<T extends HTMLElement>(ref: RefObject<T | null>, waits:
   return { step, setStep, still, on, done: step >= last };
 }
 
+/** How wide a name is, in ems of our bold face, so a sign can shrink its letters to fit. Measured by eye, a little generous. */
+export const wide = (s: string) => Math.max(5, Array.from(s).reduce((a, c) => a + (/[mwMW@&%]/.test(c) ? 0.92 : /[A-Z0-9]/.test(c) ? 0.7 : /[ilj.,'| ]/.test(c) ? 0.3 : /[frt]/.test(c) ? 0.42 : 0.58), 0));
+
 export const css = (o: Record<string, string | number>) => o as CSSProperties;
 
 /* ---------- paper people: the same cream paper as the hand, clothes in ink, red or grey ---------- */
@@ -97,10 +104,10 @@ export function Person({ hair = "short", tone = SKIN, hairTone = "#17171A", top 
       {hair === "curl" && <path d="M27 27C22 24 25 16 30 16C28 9 36 6 40 9C43 3 52 4 53 9C59 7 64 13 61 18C67 20 65 27 62 28C60 22 56 19 50 20C44 17 37 21 32 20C30 22 29 25 27 27Z" fill={hairTone} />}
       {hair === "cap" && <path d="M28 23C28 11 36 6 45 6S62 11 62 21L73 23C73 26 71 27 68 27L28 25Z" fill={hairTone} />}
       {face === "wow" ? (
-        <g fill="#0E0E10"><g fill="#fff"><circle cx="39" cy="28" r="5.4" /><circle cx="52" cy="28" r="5.4" /></g><circle cx="40" cy="28" r="2.2" /><circle cx="53" cy="28" r="2.2" /><path d="M34.5 19.5q4.5-3 9 0M47.5 19.5q4.5-3 9 0" fill="none" stroke="#17171A" strokeWidth="1.7" strokeLinecap="round" /><ellipse cx="46" cy="38.4" rx="2.8" ry="3.2" /></g>
+        <g fill="#0E0E10"><g fill="#fff" stroke="#17171A" strokeWidth=".9"><circle cx="39" cy="27.5" r="6.6" /><circle cx="52.4" cy="27.5" r="6.6" /></g><circle cx="40.6" cy="27.5" r="2.5" /><circle cx="54" cy="27.5" r="2.5" /><ellipse cx="46" cy="39.4" rx="3.2" ry="3.6" /></g>
       ) : (
-        <g fill="#0E0E10"><g fill="#fff"><circle cx="39" cy="28.5" r="4.8" /><circle cx="52" cy="28.5" r="4.8" /></g><circle cx="40" cy="28.7" r="2.1" /><circle cx="53" cy="28.7" r="2.1" /><path d="M35 21.6q4-2.5 8 0M48 21.6q4-2.5 8 0" fill="none" stroke="#17171A" strokeWidth="1.6" strokeLinecap="round" />
-          <path d={face === "smile" ? "M40 35.5C43 39 48 39 51 35.5" : face === "flat" ? "M41 37H50" : "M42 36.6C44.5 38 47 38 49 36.6"} stroke="#0E0E10" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+        <g fill="#0E0E10"><g fill="#fff" stroke="#17171A" strokeWidth=".9"><circle cx="39" cy="27.8" r="6" /><circle cx="51.6" cy="27.8" r="6" /></g><circle cx="40.4" cy="28.4" r="2.5" /><circle cx="53" cy="28.4" r="2.5" />{face === "flat" && <path d="M32.6 24.8h12.6M45.4 24.8h12.6" stroke="#17171A" strokeWidth="2.6" />}
+          <path d={face === "smile" ? "M38 36H53C52 43 39 43 38 36Z" : face === "flat" ? "M41 39H50" : "M41 37.6C44 40 47.4 40 50 37.6"} stroke="#0E0E10" strokeWidth={face === "smile" ? 1.3 : 1.8} fill={face === "smile" ? "#fff" : "none"} strokeLinecap="round" strokeLinejoin="round" />
         </g>
       )}
       {arms === "down" && <><path d="M31 60C27 70 27 80 28 88" {...sleeve} /><path d="M59 60C63 70 63 80 62 88" {...sleeve} />{hand(28, 92)}{hand(62, 92)}</>}

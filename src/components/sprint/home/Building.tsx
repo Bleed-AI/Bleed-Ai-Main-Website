@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { TornEdge } from "@/components/paper/Pieces";
 import Glyph from "./Glyph";
 import { JOBS } from "./jobs";
-import { NameField, Person, Say, useName, useScene } from "./kit";
+import { css, wide, NameField, Person, Say, useName, useScene } from "./kit";
 
 /**
  * The showpiece. A company of three at night. The other thirty windows light up one by one, each with an empty chair
@@ -40,7 +40,7 @@ export default function Building() {
       <div className="pp-in sh-night-in" ref={box}>
         <div className="sh-night-words">
           <h2 className="pp-h2 sh-big2">Three people work here.<span className={done ? "is-on" : ""}> From the street, nobody can tell.</span></h2>
-          <p className="pp-sub">Yours might be forty. Either way nobody has to own marketing. We light the other windows, and the chairs stay empty because you hire nobody.</p>
+          <p className="pp-sub">Yours may be forty. Either way we do these thirty jobs, the chairs stay empty, and you hire nobody.</p>
           <div className="sh-count" aria-hidden="true"><b>3</b><span>people</span><b className="is-red">{lit}</b><span>{lit === 1 ? "job" : "jobs"} done</span></div>
           <div className="sh-card" aria-live="off">
             {job ? (
@@ -50,12 +50,14 @@ export default function Building() {
               </div>
             ) : <div className="is-empty"><p>Five past six. Everybody&apos;s job is done except the marketing.</p></div>}
           </div>
-          <NameField id="sh-name-roof" label="Put your name on the roof" dark />
         </div>
+        <NameField id="sh-name-roof" label="Put your name on the roof" dark after="That's you. Keep scrolling, you're everywhere." />
         <div className="sh-town">
           <i className="sh-back a" aria-hidden="true" /><i className="sh-back b" aria-hidden="true" />
+          <div className="sh-tower-w">
+          {/* every job that gets done pulls the name a little higher */}
+          <div className="sh-gantry" aria-hidden="true" style={css({ "--up": (done ? 30 : lit) / 30, "--n": wide(roof) })}><u /><u /><s /><div className={`sh-roof ${done ? "is-on" : ""}`}><i /><i /><span>{roof}</span></div></div>
           <div className="sh-tower">
-            <div className={`sh-roof ${done ? "is-on" : ""}`} aria-hidden="true"><span>{roof}</span><i /><i /></div>
             <ul className="sh-wins" aria-label="The thirty jobs">
               {JOBS.map((j, i) => {
                 const isLit = ORDER.indexOf(i) < lit;
@@ -75,6 +77,7 @@ export default function Building() {
               <div className="sh-door" />
             </div>
           </div>
+          </div>
           <div className="sh-street" aria-hidden="true">
             <div className="sh-pass">
               <Say key={done ? "b" : "a"} tail="right" red={done}>{done ? "Oh, them. They're everywhere lately." : "Who's that?"}</Say>
@@ -84,8 +87,7 @@ export default function Building() {
           </div>
         </div>
       </div>
-      <p className="sh-we pp-in">We know it can be done. Bleed AI is three people too. AI agents do most of the production, and you approve every piece of content.</p>
-      <TornEdge tone="ink" side="bottom" seed={34} />
+      <p className="sh-we pp-in">Bleed AI is three people too. AI does the drafting and the counting. You approve every piece of content.</p>
     </section>
   );
 }
