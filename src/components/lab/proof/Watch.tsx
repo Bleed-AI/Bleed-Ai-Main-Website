@@ -2,10 +2,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./watch.css";
 
-/** The three client videos (our own YouTube channel, unlisted). `at` = the second where the printed quote is said. */
+/** The three client videos (our own YouTube channel, unlisted). `at` = where a sentence starts: Martijn's "but I've quite some experience working with remote partners" runs into the quote we print (captions read 30 Dec 2026). */
 export type Clip = { id: string; name: string; co: string; at?: number; tall?: boolean };
 export const CLIPS = {
-  martijn: { id: "ze3G9OwQcUg", name: "Martijn Versteeg", co: "Group Effort", at: 129 },
+  martijn: { id: "ze3G9OwQcUg", name: "Martijn Versteeg", co: "Group Effort", at: 131 },
   alberto: { id: "8sIZ_i7SsRk", name: "Alberto Castiel", co: "Minute Call" },
   ahmad: { id: "zYmFS6kOFsY", name: "Ahmad Jabbir", co: "TEDx speaker and coach" },
 } satisfies Record<string, Clip>;
