@@ -19,5 +19,5 @@
   .pnA-l > li { padding: 30px 0; } .pnA-l > li:first-child { padding-top: 14px; } .pnA-m { margin-inline: 0; } .ps-mail header { padding-inline: 18px; } .ps-mail .ps-body { padding-inline: 18px; }
 }
 @media (max-width: 760px) { /* shorter on a phone: the emails keep their words, the frames around them go */
-  .pnA-l > li { padding: 26px 0; gap: 16px; } .pnA-l > li:nth-child(4) .xe-msg:nth-child(2) { display: none; } .pnA-n { margin-top: 8px; font-size: 16px; line-height: 24px; } .pnA-f { margin-top: 20px; } .ps-mail .ps-body { padding-block: 15px 17px; font-size: 16px; }
+  .pnA-l > li { padding: 26px 0; gap: 16px; } .pnA-n { margin-top: 8px; font-size: 16px; line-height: 24px; } .pnA-f { margin-top: 20px; } .ps-mail .ps-body { padding-block: 15px 17px; font-size: 16px; }
 }

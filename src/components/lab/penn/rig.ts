@@ -13,16 +13,16 @@ export type Mood = "calm" | "curious" | "happy" | "thinking" | "reading" | "prou
 
 /** Every number a face is made of. up = upper lid (0 open, 1 shut), low = lower lid, bt = brow tilt (+ worried), mo = mouth open, mr = round mouth. */
 type Face = { up: number; low: number; by: number; bt: number; bs: number; mw: number; mc: number; mo: number; mr: number; sk: number; lx: number; ly: number; roll: number; pitch: number; glow: number; armL: number; armR: number; paper: number; iris: number };
-const F: Face = { up: 0.07, low: 0, by: 0, bt: 0, bs: 0, mw: 0.5, mc: 0.5, mo: 0, mr: 0, sk: 0, lx: 0, ly: 0, roll: 0, pitch: 0, glow: 0, armL: 0, armR: 0, paper: 0, iris: 1 };
+const F: Face = { up: 0.17, low: 0, by: 0, bt: 0, bs: 0, mw: 0.42, mc: 0.3, mo: 0, mr: 0, sk: 0.12, lx: 0, ly: 0, roll: 0, pitch: 0, glow: 0, armL: 0, armR: 0, paper: 0, iris: 1 };
 export const FACES: Record<Mood, Face> = {
   calm: F,
   curious: { ...F, up: 0, by: 0.5, bs: 1, bt: -0.1, mw: 0.3, mc: 0.35, roll: 0.13, pitch: 0.04, iris: 1.08 },
-  happy: { ...F, up: 0.1, low: 0.4, mw: 0.72, mc: 0.9, mo: 0.62, pitch: -0.05 },
+  happy: { ...F, up: 0.16, low: 0.36, mw: 0.62, mc: 0.75, mo: 0.4, sk: 0, pitch: -0.05 },
   thinking: { ...F, up: 0.1, by: 0.55, bs: 1, bt: 0.12, mw: 0.2, mc: 0, sk: 0.5, lx: 0.55, ly: 0.75, roll: -0.09, pitch: -0.06, glow: 1 },
   reading: { ...F, up: 0.36, mw: 0.32, mc: 0.3, ly: -0.8, pitch: 0, glow: 0.35, armL: 1, armR: 1, paper: 1 },
   proud: { ...F, up: 0.44, low: 0.26, mw: 0.66, mc: 0.75, sk: 0.35, pitch: -0.13, roll: -0.05 },
-  waving: { ...F, up: 0.06, low: 0.12, mw: 0.7, mc: 0.85, mo: 0.55, roll: 0.08, armR: 1 },
-  celebrating: { ...F, up: 0.29, low: 1, mw: 0.8, mc: 1, mo: 0.9, pitch: -0.1, armL: 1, armR: 1, glow: 0.5 },
+  waving: { ...F, up: 0.12, low: 0.1, mw: 0.58, mc: 0.7, mo: 0.3, sk: 0, roll: 0.08, armR: 1 },
+  celebrating: { ...F, up: 0.29, low: 1, sk: 0, mw: 0.66, mc: 0.9, mo: 0.6, pitch: -0.1, armL: 1, armR: 1, glow: 0.5 },
   sleepy: { ...F, up: 0.56, by: -0.1, mw: 0.3, mc: 0.15, pitch: 0.09, roll: 0.05, ly: -0.3 },
   sleeping: { ...F, up: 0.86, low: 0.33, mw: 0.26, mc: 0.35, pitch: 0.17, roll: 0.09 },
   startled: { ...F, up: -0.22, by: 1, bs: 1, mw: 0.22, mc: 0, mo: 0.8, mr: 1, iris: 0.74, pitch: -0.08, armL: 0.8, armR: 0.8 },
@@ -37,7 +37,7 @@ class Spring {
   step(dt: number) { const w = this.f * 6.2832; this.v += ((this.to - this.x) * w * w - 2 * this.z * w * this.v) * dt; this.x += this.v * dt; return this.x; }
 }
 
-const RED = "#8f0d18", CORAL = "#dd5a4c", PINK = "#e86a78", INK = "#3a060b", CREAM = "#ffe9d6", NAVY = "#1c2740";
+const RED = "#8f0d18", CORAL = "#dd5a4c", PINK = "#b83440", INK = "#3a060b", CREAM = "#ffe9d6", NAVY = "#1c2740";
 const rad = MathUtils.degToRad;
 /** The outline of his body: a pomegranate that has eaten well. Wider low down, a little flat where he sits. */
 function body(v: Vector3) {
@@ -131,7 +131,7 @@ export class PennRig {
     this.scene.add(key, rim, fill, new HemisphereLight("#fff6ee", "#4a0a12", 0.5), this.all);
 
     const bump = felt(); const circ = circuits(); this.u.tCirc.value = circ; this.dead.push(bump, circ);
-    const skin = (c: string, sheen = "#ff8d7c") => new MeshPhysicalMaterial({ color: c, roughness: 0.86, sheen: 0.32, sheenRoughness: 0.42, sheenColor: new Color(sheen), bumpMap: bump, bumpScale: 5 });
+    const skin = (c: string, sheen = "#ff8d7c") => new MeshPhysicalMaterial({ color: c, roughness: 0.96, sheen: 0.16, sheenRoughness: 0.42, sheenColor: new Color(sheen), bumpMap: bump, bumpScale: 5 });
     const red = skin(RED), plain = skin(RED), coral = skin(CORAL, "#ffd0c0"), pink = skin(PINK, "#fff0ee"); pink.bumpScale = 2; plain.bumpScale = 2; coral.bumpScale = 2.4;
     red.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, this.u);
@@ -147,16 +147,16 @@ export class PennRig {
     const head = this.all; add(shaped(new SphereGeometry(1, 96, 72)), red, head);
 
     // eyes: a socket ring, a glossy ball that turns, and two felt lids
-    const eyeMat = new MeshPhysicalMaterial({ map: iris(), roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.1 });
+    const eyeMat = new MeshPhysicalMaterial({ map: iris(), roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.35, envMapIntensity: 0.55 });
     const shine = new MeshBasicMaterial({ color: "#fff", transparent: true, opacity: 0.96, toneMapped: false });
     for (const side of [-1, 1]) {
       const g = new Group(), R = 0.272; g.position.copy(onBody(side * 24, 10, 0.885)); g.rotation.y = side * 0.2; g.rotation.x = -0.1; head.add(g);
       const ball = new Group(); g.add(ball); add(new SphereGeometry(R, 48, 32), eyeMat, ball, false);
-      const h1 = new Mesh(new SphereGeometry(0.036, 16, 12), shine), h2 = new Mesh(new SphereGeometry(0.016, 12, 8), shine); h1.position.set(-0.075, 0.095, R * 0.9); h1.scale.z = 0.35; h2.position.set(0.062, -0.07, R * 0.955); h2.scale.z = 0.35; g.add(h1, h2);
+      const h1 = new Mesh(new SphereGeometry(0.021, 16, 12), shine), h2 = new Mesh(new SphereGeometry(0.0001, 6, 4), shine); h1.position.set(-0.075, 0.095, R * 0.9); h1.scale.z = 0.35; h2.position.set(0.062, -0.07, R * 0.955); h2.scale.z = 0.35; g.add(h1, h2);
       const lid = (flip: number) => { const l = new Group(); add(new SphereGeometry(R * 1.085, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), plain, l); const edge = add(new TorusGeometry(R * 1.088, 0.0145, 10, 64), new MeshStandardMaterial({ color: "#5f070d", roughness: 0.95 }), l); edge.rotation.x = Math.PI / 2; if (flip < 0) l.scale.y = -1; g.add(l); return l; };
       this.eyes.push({ ball, up: lid(1), low: lid(-1) });
       const brow = add(new CapsuleGeometry(0.042, 0.2, 8, 16), coral, head); brow.rotation.z = Math.PI / 2; this.brows.push(brow);
-      const cheek = add(new SphereGeometry(0.165, 32, 20), pink, head, false); cheek.position.copy(onBody(side * 40, -13.5, 0.965)); cheek.scale.set(1.12, 0.74, 0.36); cheek.lookAt(onBody(side * 40, -13.5, 3));
+      const cheek = add(new SphereGeometry(0.165, 32, 20), pink, head, false); cheek.position.copy(onBody(side * 40, -13.5, 0.965)); cheek.scale.set(0.92, 0.56, 0.24); cheek.lookAt(onBody(side * 40, -13.5, 3));
     }
     // the crown of a pomegranate
     ([[-0.2, 0.95, -0.02, 0.92], [0.2, -0.95, -0.02, 0.92], [-0.11, 0.42, 0.09, 1.02], [0.11, -0.42, 0.09, 1.02], [0, 0, -0.05, 1.3]] as const).forEach(([x, rz, z, k], i) => {

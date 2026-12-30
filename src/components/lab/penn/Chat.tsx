@@ -11,7 +11,7 @@ const BTN: Record<Exclude<Act, "none">, { href: string; label: string }> = {
 };
 const HELLO = "Hi, I'm Penn, BleedAI's AI agent. Most days I answer people who write back to our emails. Right now I'm all yours.";
 const PERSON = "That one deserves a person. Taha takes 15 minute calls. Or ask me about the price, the free build or how we work, I know those by heart.";
-const ENOUGH = "You've asked me more than most people ask on the call. Take the last step and talk to Taha.";
+const ENOUGH = "You’ve asked good questions. Take the last step and talk to Taha.";
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let live = true; // false once the function says it is switched off, so nobody waits for it twice
 

@@ -13,17 +13,17 @@ import "./C.css";
  */
 type Out = { mood: Mood; saw: string; does: string; kind: "sent" | "wait" | "held" | "none"; head: string; mail?: string };
 const OUT: Record<string, Out> = {
-  price: { mood: "happy", saw: "A straight question. Give the number first.", does: "Answer now.", kind: "sent", head: "Sent", mail: "Hi, plans start at $2,500 a month, month to month. If you tell me what you're trying to get more of, I'll say what I'd put in yours." },
-  later: { mood: "calm", saw: "They named a time. Believe them.", does: "Write nothing until then.", kind: "wait", head: "Monday 1 March 2027", mail: "Write again, with something new to show them. \"Just checking in\" doesn't count." },
-  bot: { mood: "waving", saw: "They asked. Don't dodge it.", does: "Tell the truth.", kind: "sent", head: "Sent", mail: "Hi, largely, yes. Our own AI does a lot of the reading and the writing here. Taha decides what we build, and if you'd like a call, it's with him." },
-  other: { mood: "curious", saw: "Not the right person. They told me who is.", does: "Write to Priya. Leave this one alone.", kind: "sent", head: "Sent to Priya", mail: "Hi Priya, your colleague said you're the one to ask. The short version: we'd like to make you one finished piece of marketing, free. Want to see it?" },
-  sign: { mood: "concerned", saw: "A signature is a promise. That's not mine to give.", does: "Ask a person.", kind: "held", head: "Draft, waiting for a person", mail: "Hi, thanks for sending the form. I've passed it to the person who can sign it." },
-  away: { mood: "sleepy", saw: "That's the inbox talking, not a person.", does: "Wait until they're back.", kind: "wait", head: "The first morning they're back", mail: "One short email. Never two." },
-  stop: { mood: "concerned", saw: "That's a no. No clever last line.", does: "Stop.", kind: "none", head: "Nothing sent", mail: "Off every list, the same day." },
+  price: { mood: "happy", saw: "A straight question. Give the number first.", does: "Answer now.", kind: "sent", head: "Sent", mail: "Hi, plans start at $2,500 a month, month to month. If you tell me what you’re trying to get more of, I’ll say what I’d put in yours." },
+  later: { mood: "calm", saw: "They named a time. Believe them.", does: "Write nothing until then.", kind: "wait", head: "Monday 1 March 2027", mail: "Write again, with something new to show them. “Just checking in” doesn’t count." },
+  bot: { mood: "waving", saw: "They asked. Don’t dodge it.", does: "Tell the truth.", kind: "sent", head: "Sent", mail: "Hi, largely, yes. Our own AI does a lot of the reading and the writing here. Taha decides what we build, and if you’d like a call, it’s with him." },
+  other: { mood: "curious", saw: "Not the right person. They told me who is.", does: "Write to Priya. Leave this one alone.", kind: "sent", head: "Sent to Priya", mail: "Hi Priya, your colleague said you’re the one to ask. The short version: we’d like to make you one finished piece of marketing, free. Want to see it?" },
+  sign: { mood: "concerned", saw: "A signature is a promise. That’s not mine to give.", does: "Ask a person.", kind: "held", head: "Draft, waiting for a person", mail: "Hi, thanks for sending the form. I’ve passed it to the person who can sign it." },
+  away: { mood: "sleepy", saw: "That’s the inbox talking, not a person.", does: "Wait until they’re back.", kind: "wait", head: "The first morning they’re back", mail: "One short email. Never two." },
+  stop: { mood: "concerned", saw: "That’s a no. No clever last line.", does: "Stop.", kind: "none", head: "Nothing sent", mail: "Off every list, the same day." },
   no: { mood: "calm", saw: "A polite no is still a no.", does: "Leave them in peace.", kind: "none", head: "Nothing sent", mail: "Every follow-up to them is cancelled." },
   thanks: { mood: "proud", saw: "Nothing to answer here.", does: "Stay quiet.", kind: "none", head: "Nothing sent", mail: "Replying to a thank you a minute later is what a machine does." },
-  yes: { mood: "celebrating", saw: "A yes. Now it has to exist.", does: "Start the work, not a sales pitch.", kind: "sent", head: "Sent", mail: "Great, I'm on it. The next email from me is the finished piece, not a question." },
-  odd: { mood: "thinking", saw: "I'm not sure what they mean.", does: "Ask a person instead of guessing.", kind: "held", head: "Waiting for a person", mail: "\"I can't tell what they want here. My draft is ready, have a look before it goes.\"" },
+  yes: { mood: "celebrating", saw: "A yes. Now it has to exist.", does: "Start the work, not a sales pitch.", kind: "sent", head: "Sent", mail: "Great, I’m on it. The next email from me is the finished piece, not a question." },
+  odd: { mood: "thinking", saw: "I’m not sure what they mean.", does: "Ask a person instead of guessing.", kind: "held", head: "Waiting for a person", mail: "“I can’t tell what they want here. My draft is ready, have a look before it goes.”" },
 };
 const PICKS: [string, string][] = [["price", "What does it cost?"], ["later", "Not now. Try me in March."], ["bot", "Is this a bot?"], ["other", "Ask Priya, she runs marketing."], ["sign", "Can you sign our security form?"]];
 const RULES: [RegExp, string][] = [
@@ -45,7 +45,7 @@ export default function C() {
   return (
     <Scene room="paperroom" className="pnC" label="Write back to Penn">
       <div className="k-in">
-        <div className="pnC-top"><h2 className="k-h2">Go on, write back. <span className="k-soft">Penn reads it and decides.</span></h2><p className="k-p">He&apos;s the AI that answers the emails you get back. Be vague, be rude, be on holiday.</p></div>
+        <div className="pnC-top"><h2 className="k-h2">Go on, write back. Penn reads it and decides.</h2><p className="k-p">Penn is our AI. Nobody who writes back to you gets forgotten, or pestered. Be vague, be rude, be on holiday.</p></div>
         <div className="pnC-g">
           <div className="pnC-you">
             <form onSubmit={(e) => { e.preventDefault(); const v = text.trim(); if (v.length > 1) { go(RULES.find(([r]) => r.test(v))?.[1] ?? "odd", v.slice(0, 160)); setText(""); } }}>
@@ -55,7 +55,6 @@ export default function C() {
             <div className="pnC-p" role="group" aria-label="Or press one of these">{PICKS.map(([id, w]) => <button key={id} type="button" aria-pressed={said === w} onClick={() => go(id, w)}>{w}</button>)}</div>
           </div>
           <div className="pnC-him" ref={him}>
-            <div className="k-red k-slide pnC-red" aria-hidden="true" />
             <div className="pnC-penn" data-penn-stage=""><PennBody mood={mood} /></div>
             <div className="k-win pnC-win" aria-live="polite">
               <p className="pnC-said"><span>You wrote</span>{said}</p>
@@ -65,7 +64,7 @@ export default function C() {
               </div>
               <div className={`pnC-o is-${o.kind} ${step >= 3 ? "k-swap" : "is-off"}`} key={`o${said}${step >= 3}`} aria-hidden={step < 3}>
                 <b>{(k === "later" && when) || o.head}</b><p>{o.mail}</p>
-                {o.kind === "held" && <div className="ps-foot" aria-hidden="true"><u className="is-main">Send</u><u>Adjust</u><u>Don&apos;t send</u></div>}
+                {o.kind === "held" && <div className="ps-foot" aria-hidden="true"><u className="is-main">Send</u><u>Adjust</u><u>Don’t send</u></div>}
               </div>
             </div>
           </div>
