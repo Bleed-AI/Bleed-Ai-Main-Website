@@ -12,7 +12,7 @@ export function monthly(plan: Plan, next: Plan): string {
 /** What happens to the one-time domains. Empty when nothing does. */
 export function domains(plan: Plan, next: Plan): string {
   const x = onceOf(plan), y = onceOf(next);
-  return x === y ? "" : y && x ? `Sending domains go from ${money(x)} to ${money(y)}, once.` : y ? `Sending domains are ${money(y)}, once.` : next.email ? "Sending domains are included." : "No sending domains to pay.";
+  return x === y ? "" : y && x ? `Email domains go from ${money(x)} to ${money(y)}, once.` : y ? `Email domains are ${money(y)}, once.` : next.email ? "Email domains are included." : "No email domains to pay.";
 }
 /** Both, for the note, the sheet and a screen reader. */
 export const effect = (plan: Plan, next: Plan) => [`${monthly(plan, next)}.`, domains(plan, next)].filter(Boolean).join(" ");

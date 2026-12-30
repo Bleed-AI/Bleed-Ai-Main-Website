@@ -64,7 +64,7 @@ export default function SendPlan({ site, call, goal, plan, who, was, form: f, se
             <h2 id="pb-send-h" className="pb-dh">{call ? "Save this plan" : "Two details, then pick a time"}</h2>
             {!call && <p className="pb-lead">Taha reads your plan before you talk. Nothing is charged.</p>}
             <div id="pb-send-d" className="pb-slip">
-              <p><b>{nameOf(plan)}, {money(total(plan))} a month</b>{once > 0 && `, plus ${money(once)} once for sending domains`}</p>
+              <p><b>{nameOf(plan)}, {money(total(plan))} a month</b>{once > 0 && `, plus ${money(once)} once for email domains`}</p>
               <ul>{[...ALWAYS.slice(0, 2), ...AREAS.filter((a) => plan[a.id]).map((a) => ({ id: a.id, row: a.levels[plan[a.id]].row }))].map((x) => <li key={x.id}><Ic id={x.id} />{x.row}</li>)}{kind !== KINDS[0] && (plan.email || plan.linkedin) ? <li><Ic id={kind.id} />Written to: {kind.name.toLowerCase()}</li> : null}</ul>
             </div>
             <div className="pp-field"><label htmlFor="pb-name">Name</label><input id="pb-name" ref={nameI} className="pp-input" autoComplete="name" maxLength={120} {...field("name")} />{why("name")}</div>
