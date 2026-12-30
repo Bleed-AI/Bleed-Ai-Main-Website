@@ -92,8 +92,8 @@ export default function PennLive() {
   // he arrives when the page is idle, unless he was sent away. A button that asks for him brings him back.
   useEffect(() => {
     const ask = (e: Event) => { const t = (e.target as Element | null)?.closest?.("[data-ask-penn]"); if (!t) return; e.preventDefault(); s.away = false; try { sessionStorage.removeItem(HIDE); } catch {} setHere(true); const q = (t as HTMLElement).dataset.askPenn || null; setTimeout(() => openChat(q), 30); };
-    document.addEventListener("click", ask); let id = 0; try { if (sessionStorage.getItem(HIDE) !== "1") id = window.setTimeout(() => setHere(true), 900); } catch { setHere(true); }
-    return () => { document.removeEventListener("click", ask); clearTimeout(id); };
+    document.addEventListener("click", ask); document.documentElement.dataset.pennHere = ""; let id = 0; try { if (sessionStorage.getItem(HIDE) !== "1") id = window.setTimeout(() => setHere(true), 900); } catch { setHere(true); }
+    return () => { document.removeEventListener("click", ask); delete document.documentElement.dataset.pennHere; clearTimeout(id); };
   }, [openChat, s]);
 
   useEffect(() => {

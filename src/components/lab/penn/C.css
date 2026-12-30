@@ -1,0 +1,21 @@
+.pnC { overflow: clip; }
+.pnC-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 72px; align-items: end; } .pnC-top .k-h2 { max-width: 13em; }
+.pnC-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; margin-top: 72px; align-items: start; }
+.pnC-you { padding-top: 92px; }
+.pnC-f { display: flex; gap: 8px; margin-top: 10px; padding: 7px 7px 7px 20px; background: #fff; border-radius: 12px; box-shadow: var(--k-sh-s); } .pnC-f:focus-within { box-shadow: 0 0 0 2px #17171A; }
+.pnC-f input { flex: 1; min-width: 0; height: 50px; border: 0; outline: 0; background: none; font: inherit; font-size: 20px; font-weight: 500; letter-spacing: -.015em; color: #17171A; } .pnC-f input::placeholder { color: #7A766B; } .k .pnC-f input:focus-visible { outline: 0; }
+.pnC-f button { height: 50px; padding: 0 22px; border: 0; border-radius: 8px; background: #17171A; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; } .pnC-f button:disabled { background: #E3DED2; color: #6F6A5F; cursor: default; }
+.pnC-p { margin-top: 26px; border-top: 1px solid var(--k-hair); }
+.pnC-p button { display: block; width: 100%; text-align: left; min-height: 58px; padding: 12px 0; background: none; border: 0; border-bottom: 1px solid var(--k-hair); font: inherit; font-size: 20px; font-weight: 500; letter-spacing: -.016em; line-height: 1.3; color: #5B5B66; cursor: pointer; transition: color .2s, transform .3s var(--k-swap); } .pnC-p button[aria-pressed="true"] { color: #C4161C; }
+@media (hover: hover) and (pointer: fine) { .pnC-p button:hover { color: #17171A; transform: translateX(6px); } .pnC-p button[aria-pressed="true"]:hover { color: #C4161C; } }
+.pnC-him { position: relative; padding: 122px 0 56px; scroll-margin-top: 70px; }
+.pnC-red { left: 96px; right: calc((min(100vw, 1304px) - 1240px) / -2 - (100vw - min(100vw, 1304px)) / 2); top: 182px; bottom: 0; }
+.pnC-penn { position: absolute; z-index: 1; left: 22px; top: -53px; width: 238px; pointer-events: none; }
+.pnC-win { position: relative; margin-right: 40px; padding: 26px 32px 30px; }
+.pnC-said { font-size: clamp(22px, 2vw, 28px); line-height: 1.25; font-weight: 500; letter-spacing: -.022em; padding-bottom: 20px; border-bottom: 1px solid var(--k-hair); overflow-wrap: anywhere; min-height: 84px; } .pnC-said span { display: block; font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0; color: var(--k-grey); margin-bottom: 3px; }
+.pnC-s { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 20px 0 24px; min-height: 124px; } .pnC-s p { font-size: 19px; line-height: 1.35; font-weight: 500; letter-spacing: -.014em; margin-top: 4px; text-wrap: balance; } .pnC-s > div:not([data-on]) { opacity: .4; }
+.pnC-o { background: var(--k-paper); border-radius: 8px; padding: 20px 22px 22px; min-height: 178px; } .pnC-o.is-off { visibility: hidden; } .pnC-o b { font-size: 15px; font-weight: 600; color: var(--k-grey); } .pnC-o > p { margin-top: 8px; font-size: 18px; line-height: 1.52; letter-spacing: -.006em; text-wrap: pretty; } .pnC-o .ps-foot { padding: 16px 0 0; } .pnC-o .ps-foot u:not(.is-main) { background: #fff; }
+.pnC-o.is-wait b, .pnC-o.is-none b { font-size: 24px; letter-spacing: -.022em; color: #17171A; font-weight: 500; }
+.pnC-ex { margin-top: 26px; }
+@media (max-width: 1100px) { .pnC-top, .pnC-g { grid-template-columns: 1fr; } .pnC-g { gap: 56px; margin-top: 48px; } .pnC-you { padding-top: 0; } .pnC-him { margin-inline: -32px; padding-inline: 32px; } .pnC-win { margin-right: 0; } .pnC-red { left: 0; right: 0; } }
+@media (max-width: 760px) { .pnC-g { gap: 40px; margin-top: 34px; } .pnC-him { margin-inline: -20px; padding: 92px 20px 32px; } .pnC-penn { width: 178px; left: 2px; top: -40px; } .pnC-red { top: 128px; } .pnC-win { padding: 20px 20px 22px; } .pnC-s { grid-template-columns: 1fr; gap: 16px; min-height: 176px; } .pnC-said { min-height: 78px; } .pnC-o { padding: 16px 18px 20px; min-height: 226px; } .pnC-o > p { font-size: 17px; } .pnC-p { margin-top: 20px; } .pnC-p button { font-size: 18px; min-height: 52px; padding: 10px 0; } .pnC-f input { font-size: 18px; } }

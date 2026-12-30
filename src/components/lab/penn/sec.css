@@ -1,0 +1,7 @@
+/* Shared by the four Penn sections. Prefix ps-. */
+.ps-mail { width: 100%; } .ps-mail header { display: flex; align-items: baseline; gap: 12px; padding: 16px 22px 13px; border-bottom: 1px solid var(--k-hair); }
+.ps-mail header b { font-size: 15.5px; font-weight: 600; } .ps-mail header span { font-size: 14px; color: var(--k-grey); } .ps-mail header em { margin-left: auto; font-style: normal; font-size: 14px; color: var(--k-grey); white-space: nowrap; }
+.ps-mail .ps-body { padding: 18px 22px 22px; font-size: 16.5px; line-height: 1.58; letter-spacing: -.004em; } .ps-body p + p { margin-top: .75em; }
+.ps-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 0 22px 20px; } .ps-foot u { text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; font-size: 15px; font-weight: 600; background: #EFECE5; color: #17171A; } .ps-foot u.is-main { background: #17171A; color: #fff; } .ps-foot span { font-size: 14px; color: var(--k-grey); }
+.ps-ask { display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; font-size: 17px; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } .ps-ask:hover { text-decoration-color: currentColor; }
+.ps-ask { display: none; margin-top: 22px; } html[data-penn-here] .ps-ask { display: inline-flex; }
