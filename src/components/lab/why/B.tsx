@@ -15,7 +15,7 @@ const A: { q: string; a: string; show: () => ReactNode; when: string }[] = [
       <div className="whyB-cut"><p className="whyB-h">AI drafted 20 posts for our founder. These lines never went out.</p>
         <div><q>One free check that doubled our LinkedIn acceptance rate.</q><p>Out. We never measured that.</p></div>
         <div><q>The lists got smaller. The replies didn&apos;t.</q><p>Out. It sounds great. Nobody had counted the replies.</p></div>
-        <p className="k-cap">4 of the 20 went back whole, for words he&apos;d never say out loud. <a className="k-link" href={NIGHT}>His post about it</a></p></div>) },
+        <p className="k-cap">4 of the 20 went back whole, for words he&apos;d never say out loud. <a className="k-link" href={NIGHT}>His post</a></p></div>) },
   { q: "Why not hire someone?", a: "Do it once you've sold this by hand and can sit with them every week. Before that, it's a big bet on one person.", when: "If somebody in-house has time to lead them, hire.",
     show: () => (
       <div className="whyB-cost"><p className="whyB-h">What one year costs</p>
@@ -37,7 +37,7 @@ export default function WhyB() {
           <ul>{A.map((x, i) => <li key={x.q}><h2><button type="button" aria-expanded={i === at} aria-controls="whyB-show" onClick={() => setAt(i)}>{x.q}</button></h2>{i === at && <div className="k-swap"><p className="whyB-a">{x.a}</p><p className="k-cap">{x.when}</p><div className="whyB-phone k-win"><S /></div></div>}</li>)}</ul>
           <a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a>
         </div>
-        <div className="whyB-r" id="whyB-show" aria-live="polite"><span className="k-red k-slide whyB-red" aria-hidden="true" /><div className="k-win k-lay whyB-win"><div key={at} className="k-swap"><S /></div></div></div>
+        <div className="whyB-r" id="whyB-show"><span className="k-red k-slide whyB-red" aria-hidden="true" /><div className="k-win k-lay whyB-win"><div key={at} className="k-swap"><S /></div></div></div>
       </div>
     </Scene>
   );

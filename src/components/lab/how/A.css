@@ -9,18 +9,18 @@
 @media (hover:hover) and (pointer:fine) { .howA-pick button:hover { color:var(--k-ink); } }
 .howA-r { position:relative; grid-column:2; grid-row:1/3; padding:0 0 0 0; }
 .howA-red { left:-56px; right:-120px; top:72px; bottom:-8px; --from:120px; }
-.howA-win { position:relative; height:660px; } .howA-win .smp-bar { position:relative; }
-.howA-win::after { content:""; position:absolute; inset:auto 0 0; height:70px; background:linear-gradient(rgb(255 255 255/0),#fff); pointer-events:none; }
+.howA-win { position:relative; height:752px; } .howA-win > div { min-height:100%; display:grid; }
 .howA-cap { position:relative; margin-top:18px; color:#fff; padding-bottom:28px; }
 .howA-go { grid-column:1; padding-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; } .howA-go .k-cap { flex:1 1 180px; }
 .howA-price { margin-top:120px; padding-top:32px; border-top:1px solid var(--k-ink); }
 .howA-price ul { display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:24px 48px; margin:36px 0 32px; }
 .howA-price li p { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; font-size:18px; } .howA-price li b { font-weight:600; } .howA-price li i { font-style:normal; font-size:14px; line-height:20px; color:var(--k-red); font-weight:600; }
-.howA-price strong { display:block; margin:8px 0 10px; font-weight:500; font-size:44px; line-height:1; letter-spacing:-.045em; font-variant-numeric:tabular-nums; } .howA-price small { font-size:16px; letter-spacing:0; color:var(--k-grey); font-weight:500; } .howA-price .is-main strong { font-size:80px; margin-top:2px; }
-.howA-price li > span { display:block; font-size:16px; line-height:24px; color:var(--k-grey); max-width:22em; } .howA-price li:not(.is-main) { align-self:end; }
-@media (max-width:1100px) { .howA-top { grid-template-columns:minmax(0,340px) minmax(0,1fr); column-gap:56px; } .howA-red { left:-32px; right:-60px; } .howA-price .is-main strong { font-size:60px; } .howA-win .smp-buy li { grid-template-columns:20px 1fr 1.2fr; } .howA-win .smp-who { display:none !important; } }
+.howA-price strong { display:block; margin:8px 0 10px; font-weight:500; font-size:44px; line-height:1; letter-spacing:-.045em; font-variant-numeric:tabular-nums; } .howA-price small { margin-left:8px; font-size:16px; letter-spacing:0; color:var(--k-grey); font-weight:500; } .howA-price .is-main strong { font-size:80px; margin-top:2px; }
+.howA-price li > span { display:block; font-size:16px; line-height:24px; color:var(--k-grey); max-width:22em; } .howA-price li { align-self:end; } .howA-price li > span { min-height:48px; }
+@media (max-width:1100px) { .howA-top { grid-template-columns:minmax(0,340px) minmax(0,1fr); column-gap:56px; } .howA-red { left:-32px; right:-60px; } .howA-price .is-main strong { font-size:60px; } }
+@media (min-width:861px) and (max-width:1100px) { .howA-win .smp-buy li { grid-template-columns:20px 1fr 1.2fr; } .howA-win .smp-who { display:none; } }
 @media (max-width:860px) {
   .howA-top { display:flex; flex-direction:column; } .howA-pick { display:flex; gap:8px; overflow-x:auto; margin:26px -20px 0; padding:0 20px 4px; border:0; scrollbar-width:none; } .howA-pick li { flex:none; border:0; } .howA-pick button { padding:0 18px; min-height:48px; border-radius:8px; background:var(--k-paper); color:var(--k-ink); } .howA-pick button[aria-pressed=true] { background:var(--k-ink); color:#fff; } .howA-pick b { font-size:17px; line-height:24px; letter-spacing:-.01em; } .howA-fold[data-on] { display:none; }
-  .howA-r { margin-top:28px; } .howA-red { left:-20px; right:-20px; top:48px; } .howA-win { height:520px; } .howA-go { padding-top:28px; } .howA-go .k-btn { width:100%; } .howA-go .k-cap { flex-basis:100%; }
+  .howA-r { margin-top:28px; } .howA-red { left:-20px; right:-20px; top:48px; } .howA-win { height:580px; } .howA-go { padding-top:28px; } .howA-go .k-btn { width:100%; } .howA-go .k-cap { flex-basis:100%; }
   .howA-price { margin-top:72px; } .howA-price ul { grid-template-columns:1fr; gap:28px; } .howA-price .is-main strong { font-size:64px; }
 }

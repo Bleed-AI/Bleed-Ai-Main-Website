@@ -18,7 +18,7 @@ export default function HowA() {
             <h2 className="k-h2">See our work before you pay for it.</h2>
             <p className="k-p">Pick one. We make it for your company, and it&apos;s yours whatever you decide.</p>
             <ul className="howA-pick">
-              {PICKS.map((x, i) => <li key={x.id}><button type="button" aria-pressed={i === at} onClick={() => setAt(i)}><b>{x.name}</b><span className="howA-fold" data-on={i === at || undefined}><span>{x.line}</span></span></button></li>)}
+              {PICKS.map((x, i) => <li key={x.id}><button type="button" aria-pressed={i === at} onClick={(e) => { setAt(i); e.currentTarget.scrollIntoView({ inline: "center", block: "nearest" }); }}><b>{x.name}</b><span className="howA-fold" data-on={i === at || undefined}><span>{x.line}</span></span></button></li>)}
             </ul>
           </div>
           <div className="howA-r">

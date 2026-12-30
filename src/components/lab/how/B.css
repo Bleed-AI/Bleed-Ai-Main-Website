@@ -3,12 +3,12 @@
 .howB-free { position:relative; background:var(--k-red); color:#fff; overflow:hidden; display:flex; flex-direction:column; align-items:flex-end; } .howB-field { position:absolute; inset:0; background:var(--k-red); --from:-120px; } .howB-field::after { content:""; position:absolute; inset:0; background:url("/images/paper/grain.webp"); opacity:.05; mix-blend-mode:multiply; }
 .howB-free .howB-in { padding-bottom:56px; }
 .howB-num { margin:10px 0 0 -.05em; font-weight:500; letter-spacing:-.065em; line-height:.86; font-variant-numeric:tabular-nums; font-size:clamp(76px,9.2vw,132px); } .howB-num small { display:inline-block; margin-left:16px; font-size:18px; letter-spacing:0; color:var(--k-grey); }
-.howB-free .howB-num { font-size:clamp(170px,22vw,320px); margin-top:14px; }
+.howB-free .howB-num { font-size:clamp(170px,22vw,320px); margin-top:32px; }
 .howB-say { margin:36px 0 32px; font-size:20px; line-height:30px; max-width:25em; text-wrap:pretty; }
-.howB-piece { position:relative; width:calc(100% - 72px - max(32px,50vw - 620px)); max-width:516px; margin-right:72px; height:300px; margin-top:auto; }
+.howB-piece { position:relative; width:calc(100% - 72px - max(32px,50vw - 620px)); max-width:516px; margin-right:72px; height:400px; margin-top:auto; }
 .howB-paid { background:#fff; } .howB-paid .howB-in { padding-inline:72px 32px; }
 .howB-paid .howB-num { margin-top:14px; }
-.howB-list { margin-top:36px; border-top:1px solid var(--k-ink); } .howB-list li { display:grid; grid-template-columns:1fr; padding:13px 0; border-bottom:1px solid var(--k-hair); } .howB-list b { font-size:19px; line-height:26px; font-weight:600; letter-spacing:-.012em; } .howB-list span { font-size:16px; line-height:24px; color:var(--k-grey); }
+.howB-list { margin-top:36px; border-top:1px solid var(--k-ink); } .howB-list li { display:grid; align-content:start; grid-template-columns:1fr; padding:13px 0; border-bottom:1px solid var(--k-hair); } .howB-list b { text-wrap:balance; font-size:19px; line-height:26px; font-weight:600; letter-spacing:-.012em; } .howB-list span { font-size:16px; line-height:24px; color:var(--k-grey); }
 .howB-list.is-goal b { font-size:26px; line-height:32px; font-weight:500; letter-spacing:-.025em; }
 .howB-and { margin-top:32px; font-size:16px; color:var(--k-grey); } .howB-and + .howB-list { margin-top:12px; display:grid; grid-template-columns:1fr 1fr; column-gap:32px; } .howB-paid .k-cap { margin-top:22px; }
 @media (max-width:1100px) { .howB-in { padding:80px 40px 64px 32px; } .howB-paid .howB-in { padding-inline:40px 32px; } .howB-and + .howB-list { grid-template-columns:1fr; } .howB-piece { width:calc(100% - 72px); margin-right:40px; } }

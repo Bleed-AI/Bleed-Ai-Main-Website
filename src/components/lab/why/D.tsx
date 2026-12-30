@@ -19,12 +19,12 @@ export default function WhyD() {
     <Scene label="Anyone can write the page now, being picked is the hard part" className="whyD">
       <div className="k-in">
         <div className="whyD-top"><h2 className="k-h2">Anyone can write the page now. <span className="k-soft">Getting it picked is the job.</span></h2>
-          <p className="k-p">A solar company asked ChatGPT which CRM to buy. It pulled up these 35 pages and showed the buyer 3. Four of the others are called &ldquo;best solar CRM&rdquo;.</p></div>
+          <p className="k-p">We asked ChatGPT which CRM a solar company should get. It pulled up these 35 pages and showed 3. Four of the rest are &ldquo;best solar CRM&rdquo; articles.</p></div>
         <ul className="whyD-grid" aria-label="35 pages ChatGPT pulled up for one question, three of them shown to the buyer">
           {ALL.map(([site, what, on], i) => <li key={i} className={on ? "is-on" : ""} style={css({ "--n": i })}><b>{site}</b><span>{what}</span>{on ? <em>Shown</em> : <><i /><i /><i /></>}</li>)}
         </ul>
         <div className="whyD-foot"><p className="k-h3">So we don&apos;t stop when it&apos;s written. <span className="k-soft">We ask the assistants again every month, and work on the pages they open.</span></p><a className="k-btn" href={freeBuildHref("ai")} data-penn-cta="">See who AI names in your market, free</a></div>
-        <p className="k-cap whyD-src">One of our test questions, 23 December 2026, through OpenAI&apos;s API. Over 180 answers it was 36 pages pulled up and 3 shown. <a className="k-link" href="/blog/what-sources-does-chatgpt-use/">The whole count</a></p>
+        <p className="k-cap whyD-src">One real answer, 23 December 2026, through OpenAI&apos;s API. Over 180 answers it was 36 pages pulled up and 3 shown. <a className="k-link" href="/blog/what-sources-does-chatgpt-use/">The whole count</a></p>
       </div>
     </Scene>
   );

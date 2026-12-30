@@ -5,11 +5,11 @@ import { FREE_BUILD } from "@/lib/offer";
 import "./C.css";
 
 /** What's still yours. One list of the real work; press a choice and only what stays on the founder's desk keeps its ink. Our view, and it says so. */
-const JOBS = ["Decide what to say", "Find who to write to", "Write it", "Check every fact", "Design it", "Make the film", "Say yes or no", "Publish it on time", "Stay out of spam", "Answer the email replies", "Chase the quiet ones", "Count what worked", "Tell what only you know", "Take the call"];
+const JOBS = ["Decide what to say", "Find who to write to", "Write it", "Check every fact", "Design it", "Make the film", "Say yes or no", "Publish it on time", "Stay out of spam", "Answer the email replies", "Chase the quiet ones", "Count what worked", "Say what only you know", "Take the call"];
 const WAYS: { id: string; name: string; left: number[]; line: string }[] = [
   { id: "chatgpt", name: "ChatGPT", left: [0, 1, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13], line: "It writes, and it draws. You do everything around it." },
-  { id: "hire", name: "One hire", left: [4, 5, 6, 8, 9, 10, 12, 13], line: "A good marketer takes a lot off you. It's still one person." },
-  { id: "agency", name: "A normal agency", left: [3, 5, 6, 9, 10, 12, 13], line: "They run their channel. What comes back lands with you." },
+  { id: "hire", name: "one hire", left: [4, 5, 6, 8, 9, 10, 12, 13], line: "A good marketer takes a lot off you. It's still one person." },
+  { id: "agency", name: "a normal agency", left: [3, 5, 6, 9, 10, 12, 13], line: "They run their channel. What comes back lands with you." },
   { id: "us", name: "BleedAI", left: [6, 12, 13], line: "You know things nobody else knows. You say yes. You take the call." },
 ];
 export default function WhyC() {
@@ -23,7 +23,7 @@ export default function WhyC() {
           <div className="whyC-n" aria-live="polite"><p key={w.id} className="k-num k-swap">{w.left.length}</p><p className="whyC-of">of {JOBS.length} jobs are still yours</p><p key={w.id + "l"} className="whyC-line k-swap">{w.line}</p></div>
           <ul>{JOBS.map((j, i) => <li key={j} data-yours={w.left.includes(i) || undefined}>{j}<span className="sr-only">{w.left.includes(i) ? ", still yours" : ", done for you"}</span></li>)}</ul>
         </div>
-        <div className="whyC-foot"><a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a><p className="k-cap">Our view, from doing all fourteen. A great hire or a great agency will beat it.</p></div>
+        <div className="whyC-foot"><a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a><p className="k-cap">Our view, from doing the other eleven every week. A great hire or a great agency may do better.</p></div>
       </div>
     </Scene>
   );

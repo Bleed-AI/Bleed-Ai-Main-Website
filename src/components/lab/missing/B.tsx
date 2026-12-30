@@ -7,7 +7,7 @@ const N = 1457;
 /** One tile of the pattern is one person, so the picture is the number. 47 x 31 = 1,457. */
 function Dots({ cols, rows, id }: { cols: number; rows: number; id: string }) {
   const s = 20;
-  return <svg className={`misB-dots is-${id}`} viewBox={`0 0 ${cols * s} ${rows * s}`} aria-hidden="true"><defs><pattern id={`misB-${id}`} width={s} height={s} patternUnits="userSpaceOnUse"><circle cx={s / 2} cy={s / 2} r="5.4" fill="#4A4A52" /></pattern></defs><rect width={cols * s} height={rows * s} fill={`url(#misB-${id})`} /></svg>;
+  return <svg className={`misB-dots is-${id}`} viewBox={`0 0 ${cols * s} ${rows * s}`} aria-hidden="true"><defs><pattern id={`misB-${id}`} width={s} height={s} patternUnits="userSpaceOnUse"><circle cx={s / 2} cy={s / 2} r="5.4" fill="#565660" /></pattern></defs><rect width={cols * s} height={rows * s} fill={`url(#misB-${id})`} /></svg>;
 }
 export default function MissingB() {
   return (
