@@ -6,8 +6,11 @@
 .partB-stage { position:relative; height:776px; }
 .partB-say .k-soft { display:block; }
 .partB-work { position:absolute; left:0; top:0; width:560px; } .partB-work .pt-post { border-radius:12px; box-shadow:var(--k-sh); font-size:17px; line-height:26px; }
-.partB-foot { display:flex; gap:8px; align-items:center; margin-top:18px; font-size:16px; line-height:24px; color:#5B5B66; } .is-on .partB-foot { color:#17171A; font-weight:600; font-size:20px; } .partB-foot svg { color:var(--k-red); }
+.partB-foot { display:flex; gap:8px; align-items:center; margin-top:18px; font-size:16px; line-height:24px; color:#5B5B66; }
 .partB-press { position:absolute; left:88px; right:calc((100vw - 1240px)/-2 - 8px); top:270px; height:372px; transition:transform .9s var(--k-slide),visibility 0s .9s; }
+/* the yes, on a sheet exactly as big as the button */
+.partB-yes { position:absolute; left:88px; right:calc((100vw - 1240px)/-2 - 8px); top:270px; height:372px; background:var(--k-ink); color:#fff; border-radius:2px; padding:0 56px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; box-shadow:0 24px 60px -20px rgba(20,16,10,.4); } .partB-yes[hidden] { display:none; }
+.partB-yes svg { position:absolute; right:56px; top:48px; } .partB-yes b { font-weight:500; font-size:clamp(66px,8.6vw,124px); letter-spacing:-.055em; line-height:1; } .partB-yes p { font-size:24px; line-height:32px; letter-spacing:-.015em; margin-top:16px; }
 .partB-press span { position:absolute; inset:0; background:var(--k-red); color:#fff; display:flex; align-items:center; padding-left:56px; border-radius:2px; box-shadow:0 24px 60px -20px rgba(20,16,10,.4); transition:background .2s var(--k-swap); }
 .partB-press span::after { content:""; position:absolute; inset:0; background:url("/images/paper/grain.webp"); opacity:.05; mix-blend-mode:multiply; }
 .partB-press b { position:relative; z-index:1; font-weight:500; font-size:clamp(76px,10.4vw,150px); letter-spacing:-.055em; line-height:1; transition:transform .28s var(--k-swap); }
@@ -15,8 +18,8 @@
 .partB-press:active b { transform:scale(.985); transform-origin:0 50%; }
 .is-on .partB-press { transform:translateX(110%); visibility:hidden; }
 .partB-press:focus-visible { outline-offset:-10px; outline-color:#fff; }
-.partB-again { position:absolute; left:0; bottom:0; min-height:44px; font-size:16px; font-weight:600; text-decoration:underline; text-underline-offset:5px; text-decoration-color:#bdbdb8; }
+.partB-again { position:absolute; left:56px; bottom:18px; min-height:44px; font-size:16px; font-weight:600; text-decoration:underline; text-underline-offset:5px; text-decoration-color:rgb(255 255 255/.5); } .partB .partB-yes :focus-visible { outline-color:#fff; }
 @media (prefers-reduced-motion:reduce) { .partB-press, .partB-press * { transition:none; } }
-@media (max-width:1300px) { .partB-press { right:-32px; } }
-@media (max-width:1100px) { .partB-in { gap:48px 40px; } .partB-work { width:100%; } .partB-press { left:48px; } .partB-press span { padding-left:32px; } }
-@media (max-width:760px) { .partB-in { grid-template-columns:1fr; } .partB-say ol { margin:28px 0 24px; font-size:18px; } .partB-stage { height:856px; } .partB-press { left:24px; right:-20px; top:330px; height:300px; } .partB-press span { padding-left:28px; } .partB-press b { font-size:66px; } }
+@media (max-width:1300px) { .partB-press, .partB-yes { right:-32px; } }
+@media (max-width:1100px) { .partB-in { gap:48px 40px; } .partB-work { width:100%; } .partB-press, .partB-yes { left:48px; } .partB-yes { padding:0 32px; } .partB-again { left:32px; } .partB-press span { padding-left:32px; } }
+@media (max-width:760px) { .partB-in { grid-template-columns:1fr; } .partB-say ol { margin:28px 0 24px; font-size:18px; } .partB-stage { height:856px; } .partB-press, .partB-yes { left:24px; right:-20px; top:330px; height:300px; } .partB-yes { padding:0 28px; } .partB-yes b { font-size:62px; } .partB-yes p { font-size:19px; line-height:27px; margin-top:10px; } .partB-yes svg { width:40px; right:28px; top:16px; } .partB-again { left:28px; } .partB-press span { padding-left:28px; } .partB-press b { font-size:66px; } }

@@ -1,16 +1,12 @@
-/* One line, five days, four screens. It scrolls sideways inside its own rail; the page never does. */
-.k.waysC { background:var(--k-paper); overflow:clip; --k-hair:#D9D2C3; }
-.waysC-top { display:grid; grid-template-columns:minmax(0,800px) auto; justify-content:space-between; gap:20px 60px; align-items:end; }
-.waysC-days { display:flex; gap:4px; background:#E8E3D7; border-radius:10px; padding:4px; } .waysC-days button { min-height:46px; padding:0 18px; border-radius:8px; font-size:16px; font-weight:600; color:var(--k-grey); transition:background .2s var(--k-swap),color .2s var(--k-swap); margin-left:0; } .waysC-days button[aria-pressed=true] { background:#fff; color:var(--k-ink); box-shadow:0 1px 2px rgba(20,16,10,.16); }
-@media (hover:hover) and (pointer:fine) { .waysC-days button[aria-pressed=false]:hover { color:var(--k-ink); } }
-.waysC-rail { --pad:max(32px,calc((100vw - 1240px)/2)); display:flex; gap:56px; overflow-x:auto; scroll-snap-type:x proximity; padding:52px var(--pad) 72px; scroll-padding-left:var(--pad); scrollbar-width:none; } .waysC-rail::-webkit-scrollbar { display:none; }
-.waysC-day { flex:none; width:var(--w); scroll-snap-align:start; }
-.waysC-line { display:flex; align-items:baseline; gap:14px; border-top:2px solid var(--k-ink); padding-top:16px; margin-right:-56px; font-size:16px; line-height:24px; } .waysC-day:last-child .waysC-line { margin-right:0; } .waysC-line b { font-weight:600; } .waysC-line span { color:var(--k-grey); }
-.waysC-day .k-h3 { margin:8px 0 28px; min-height:70px; max-width:18.5em; text-wrap:balance; }
-.waysC-show { max-height:600px; overflow:clip; border-radius:12px; box-shadow:var(--k-sh); } .waysC-show > * { box-shadow:none; }
-.waysC-cap { max-width:1304px; } .waysC .waysC-cap { font-size:14px; }
-@media (max-width:1100px) { .waysC-top { grid-template-columns:1fr; } .waysC-days { justify-self:start; } }
-@media (max-width:760px) {
-  .waysC-days { display:none; } .waysC-rail { flex-direction:column; overflow:visible; padding:40px 20px 40px; gap:48px; } .waysC-day { width:auto; } .waysC-line { margin-right:0; } .waysC-day .k-h3 { min-height:0; margin-bottom:20px; } .waysC-show { margin-inline:-8px; max-height:520px; } .waysC-day:last-child .waysC-show { max-height:none; }
-}
-.waysC-then { display:block; }
+/* A diary page: four days side by side, each with what she really sees. */
+.k.waysC { background:var(--k-paper); overflow:clip; --k-hair:#D9D2C3; padding-block:92px 72px; }
+.waysC-in { width:100%; max-width:1464px; margin-inline:auto; padding-inline:32px; } .waysC-in .k-h2 { max-width:15em; }
+.waysC-week { list-style:none; margin:44px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; }
+.waysC-week > li { min-width:0; display:grid; grid-template-rows:auto auto 1fr; }
+.waysC-line { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-top:2px solid var(--k-ink); padding-top:14px; margin-right:-20px; padding-right:20px; font-size:16px; line-height:24px; } .waysC-week > li:last-child .waysC-line { margin-right:0; padding-right:0; } .waysC-line b { font-weight:600; } .waysC-line span { color:var(--k-grey); }
+.waysC .k-h3 { font-size:22px; line-height:28px; margin:8px 0 22px; min-height:84px; text-wrap:pretty; }
+.waysC-show { height:536px; overflow:clip; border-radius:12px; background:#fff; box-shadow:var(--k-sh); } .waysC-show > * { box-shadow:none !important; border-radius:0; }
+.waysC .wc-ask { padding:18px 18px 8px; } .waysC .wc-ask h3 { font-size:23px; line-height:27px; margin-bottom:6px; } .waysC .wc-ask label { margin-top:4px; } .waysC .wc-out { padding:16px 18px 18px; } .waysC .wc-out output { font-size:46px; margin:4px 0 8px; } .waysC .wc-out > p + output + p { line-height:21px; } .waysC .wc-send { padding-top:12px; } .waysC .wc-send span { padding:8px 12px; } .waysC .wc-send button { min-height:44px; }
+.waysC .k-cap { margin-top:28px; }
+@media (max-width:1240px) { .waysC-week { grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 24px; } .waysC .k-h3 { min-height:56px; } .waysC-line { margin-right:0; padding-right:0; } }
+@media (max-width:760px) { .k.waysC { padding-block:72px 56px; } .waysC-in { padding-inline:20px; } .waysC-week { grid-template-columns:minmax(0,1fr); margin-top:36px; gap:36px; } .waysC .k-h3 { min-height:0; margin-bottom:16px; } .waysC-show { margin-inline:-8px; height:340px; } .waysC-week > li:last-child .waysC-show { height:auto; } }

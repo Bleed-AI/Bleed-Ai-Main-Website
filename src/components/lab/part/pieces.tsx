@@ -6,13 +6,13 @@ export type Waiting = { id: PieceKind; kind: string; title: string; when: string
 export const WAITING: Waiting[] = [
   {
     id: "post", kind: "LinkedIn post", title: "The pay was in line fourteen", when: "Goes out Thu, Jan 14, 8:30 AM", done: "Goes out Thursday, 8:30",
-    text: ["A warehouse called us in November. Their night shift ad had been up for seven weeks.", "I read it. The first three lines were about the company. The pay was in line fourteen.", "We moved the pay to line one and the start time to line two. Same job, same money.", "If your ad isn't working, read the first line out loud. Would you stop for it?"],
+    text: ["A warehouse called us in November. Their night shift ad had been up for seven weeks.", "I read it. The first three lines were about the company. The pay was in line fourteen.", "We moved the pay to line one and the start time to line two. Same job, same money.", "If your ad isn’t working, read the first line out loud. Would you stop for it?"],
     short: ["Seven weeks, one night shift ad, hardly anyone applied. The pay was in line fourteen.", "We moved it to line one.", "Read your first line out loud. Would you stop for it?"],
     checks: ["Sounds like Leo", "Every number has a source", "Nothing you told us not to say"],
   },
   {
     id: "article", kind: "Article", title: "How long does it take to staff a night shift?", when: "Goes live Fri, Jan 15 on your blog", done: "On your blog Friday",
-    text: ["Most warehouses start looking four weeks before they need people. For nights, that's about four weeks too late.", "Here is what the wait looks like, week by week, and the two things that shorten it."],
+    text: ["Most warehouses start looking four weeks before they need people. For nights, that’s about four weeks too late.", "Here is what the wait looks like, week by week, and the two things that shorten it."],
     short: ["Start eight weeks before you need people on nights. Here is why, week by week."],
     checks: ["Answers the question in the first lines", "Every number has a source", "An AI assistant can read the page"],
   },
