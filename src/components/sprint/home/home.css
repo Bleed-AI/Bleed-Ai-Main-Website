@@ -1,6 +1,8 @@
 /* Sprint homepage, January 2027. Everything is prefixed sh- and sits on the paper kit (app/paper.css). Motion moves in few steps,
    like our own paper films: --cut is the shared timing. Nothing here changes another page. */
 .sh { --cut: steps(5, end); --sg: 128px; }
+/* home-light.css snaps sections; with a pinned day that catches the mouse wheel for good. Off on this page. */
+html:has(main.sh) { scroll-snap-type: none !important; } main.sh :is(section, div) { scroll-snap-align: none !important; }
 .sh .pp-sec { --g: var(--sg); }
 @media (max-width: 760px) { .sh { --sg: 62px; } }
 .sh :where(section, .sh-switch) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }

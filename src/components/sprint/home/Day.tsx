@@ -134,14 +134,14 @@ const MOOD: { before: Look; after: Look }[] = [
   { before: { face: "flat" }, after: { face: "calm", arms: "point" } },
   { before: { face: "calm" }, after: { face: "smile", arms: "up" } },
 ];
-function Ruth({ i, still }: { i: number; still: boolean }) {
+function Ruth({ i, still, seen }: { i: number; still: boolean; seen: boolean }) {
   const [late, setLate] = useState(still);
   useEffect(() => {
     setLate(still);
-    if (still) return;
+    if (still || !seen) return;
     const t = setTimeout(() => setLate(true), 1500);
     return () => clearTimeout(t);
-  }, [i, still]);
+  }, [i, still, seen]);
   const look = late ? MOOD[i].after : MOOD[i].before;
   return <span className={`sh-ruth ${late ? "is-late" : ""}`} aria-hidden="true"><Person hair="bob" hairTone="#3A2A22" tone="#C99F78" top="#C4161C" {...look} /></span>;
 }
@@ -209,7 +209,7 @@ export default function Day() {
         <div className="sh-pin-in pp-in">
           <div className="sh-day-w">
             <Clock to={STOPS[i].m} still={still} />
-            <div className="sh-ruth-phone"><Ruth i={i} still={still} /></div>
+            <div className="sh-ruth-phone"><Ruth i={i} still={still} seen={seen} /></div>
             <div className="sh-stack">
               {STOPS.map((s, k) => (
                 <div key={s.way} className={k === i ? "is-on" : ""} aria-hidden={k !== i} inert={k !== i}>
@@ -224,7 +224,7 @@ export default function Day() {
               {STOPS.map((s, k) => <button key={s.m} type="button" aria-pressed={k === i} aria-label={`${say(s.m)}, ${s.way}`} className={k < i ? "is-past" : ""} onClick={() => go(k)}>{say(s.m)}</button>)}
             </div>
           </div>
-          <div ref={stage} className="sh-stage"><div className={`sh-ruth-desk d${i}`}><Ruth i={i} still={still} /></div><div key={i} className="sh-stage-in"><Scene /></div></div>
+          <div ref={stage} className="sh-stage"><div className={`sh-ruth-desk d${i}`}><Ruth i={i} still={still} seen={seen} /></div><div key={i} className="sh-stage-in"><Scene /></div></div>
         </div>
       </div>
     </section>
