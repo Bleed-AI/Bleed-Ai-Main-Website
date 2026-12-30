@@ -2,7 +2,7 @@
 // The page's own ending: the same board as the opening, with the visitor's question on it and every slip face down.
 // It opens the free build form with AI picked and the question filled in (src/lib/free-build.ts). No AI is called here.
 import { useState } from "react";
-import type { CSSProperties, FormEvent, ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { freeBuildHref } from "@/lib/free-build";
 
 const SLIPS = [118, 164, 92, 140, 186, 104, 150, 128, 172, 96, 158, 112, 144, 180, 100, 134];
@@ -30,7 +30,7 @@ export default function AskYours({ you }: { you: ReactNode }) {
         <p id={`${ID}-n`} className="av-ask-n" role={bad ? "alert" : undefined}>{bad || "Next, your name and your site. No card."}</p>
       </form>
       <div className="av-face" aria-hidden="true">
-        {SLIPS.map((w, i) => <i key={i} data-lit={v.length > 0 && (v.length * 7 + i * 5) % 9 < 3 || undefined} style={{ width: w, "--r": `${((i * 37) % 5) - 2}deg` } as CSSProperties} />)}
+        {SLIPS.map((w, i) => <i key={i} data-lit={v.length > 0 && (v.length * 7 + i * 5) % 9 < 3 || undefined} style={{ width: w }} />)}
         {you}
       </div>
     </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import { Plus_Jakarta_Sans, Shantell_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Navigation from "@/components/Navigation";
 import SiteFooterPaper from "@/components/SiteFooterPaper";
 import "../home-light.css";
@@ -10,8 +10,6 @@ import { FAQS } from "@/components/sprint/authority/faqs";
 
 // Authority and branding (sprint of 30 December 2026). Same address as before. The page before it was LinkedInConcept.
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700", "800"] });
-// The handwriting of our own films, for red pen notes only.
-const hand = Shantell_Sans({ subsets: ["latin"], variable: "--font-hand", display: "swap", weight: ["500"] });
 
 const description = "Posts and animated films for your LinkedIn profile and your company page, every week, made from what you already know. You talk, we make it, you say yes.";
 
@@ -29,7 +27,7 @@ const ld = [
 
 export default function LinkedinAuthorityPage() {
   return (
-    <div className={`${jakarta.variable} ${hand.variable} bai-jakarta pp`}>
+    <div className={`${jakarta.variable} bai-jakarta pp`}>
       <a href="#main" className="pp-skip">Skip to content</a>
       <div className="bai bai-light">
         <Navigation light />

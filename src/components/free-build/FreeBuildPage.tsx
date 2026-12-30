@@ -6,7 +6,7 @@ import { FREE_BUILD_PAGE as C } from "@/lib/free-build";
 /**
  * The free build page. The old /trial/ address forwards here (vercel.json).
  * The 2 free weeks are retired (Taha 2026-12-16 and 2026-12-17, campaign-master direction-2026-12 DECISIONS #18 #33 #75).
- * Round 2 (2026-12-30): your website first, one large finished piece beside it, and the paper hand writes your name on it.
+ * Round 2 (2026-12-30): your website first, one large finished piece beside it, and your address on its label.
  */
 export default function FreeBuildPage({ path }: { path: string }) {
   return (

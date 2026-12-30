@@ -6,7 +6,7 @@ import "./exhibits.css";
 
 /** One LinkedIn post in the feed. REAL by default: Taha's post of 24 Dec 2026 with its chart. No like or comment counts: we never invent them. */
 export default function LinkedInPost({ name = "Taha Anwar", line = "Founder, BleedAI", photo = "/images/taha-headshot.jpg", when = "24 Dec", text = PT_POST.slice(0, 2), more = true, media, example = false, className = "" }: {
-  name?: string; line?: string; photo?: string; when?: string; text?: string[]; /** "...more" after the last line */ more?: boolean; /** picture, film or anything 4:5 or 1:1; null for a text post */ media?: ReactNode; example?: boolean; className?: string;
+  name?: string; line?: string; photo?: string; when?: string; text?: ReactNode[]; /** "...more" after the last line */ more?: boolean; /** picture, film or anything 4:5 or 1:1; null for a text post */ media?: ReactNode; example?: boolean; className?: string;
 }) {
   return (
     <div className={`x xl k-win ${className}`} role="group" aria-label={`A LinkedIn post by ${name}${example ? ". Example" : ""}`}>

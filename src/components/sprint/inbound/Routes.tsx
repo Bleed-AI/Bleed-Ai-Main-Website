@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 import { Section, SectionHead } from "@/components/paper";
-import { Written } from "./Pen";
+import { Value } from "./Value";
 
 const PICKS = [200, 2000, 20000];
 const LO = Math.log(50), HI = Math.log(50000);
@@ -62,7 +62,7 @@ export default function Routes() {
         </div>
         <div className="ib-to">
           <span>If 1 visitor in 100 leaves a name, your {n} make</span>
-          <b><Written text={String(names)} /></b>
+          <b><Value text={String(names)} /></b>
           <span>{names === 1 ? "name" : "names"} a month. Only a sum. Yours could be lower.</span>
         </div>
       </div>

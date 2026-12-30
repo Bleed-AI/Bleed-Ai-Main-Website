@@ -9,11 +9,12 @@ import Plan from "./Plan";
 import Questions from "./Questions";
 import End from "./End";
 import Tag from "./Tag";
+import "@/components/paper/moves.css";
 import "./inbound.css";
 
 /**
- * /inbound-engine/. One trick, told all the way down: the reader is the visitor. A slip that knows almost nothing about them,
- * a calculator that asks, their numbers in every scene after it, and the same slip at the end, filled in or still blank.
+ * /inbound-engine/. One trick, told all the way down: the reader is the visitor. A card that knows almost nothing about them,
+ * a calculator that asks, their numbers in every scene after it, and the same card at the end, filled in or still blank.
  */
 export default function InboundPage() {
   return (

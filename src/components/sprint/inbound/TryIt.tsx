@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Section, SectionHead } from "@/components/paper";
 import { DOORS, TARGET, firstReply, madeUpEmail, money, parseMoney, short, useLead, type Bit } from "./lead";
-import { SlipEdge, calm, useSeen } from "./ui";
+import { calm, useSeen } from "./ui";
 
 const len = (b: Bit) => (typeof b === "string" ? b.length : b.mark.length);
 
@@ -127,7 +127,6 @@ export default function TryIt() {
               <b>Contact form</b><span>&ldquo;Hi, please send more info&rdquo;</span><time>Tue</time>
             </div>
             <div key={l.sends} className={`ib-lead ${l.sends ? "is-landing" : ""}`}>
-              <SlipEdge />
               <div className="ib-row is-new">
                 <b>{who}</b><span>{subject}</span><time>now</time>
               </div>

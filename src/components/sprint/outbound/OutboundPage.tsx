@@ -2,8 +2,7 @@ import { Btn, Faq, PaperShell, Section, SectionHead, TextLink } from "@/componen
 import { PLAN_FROM } from "@/lib/offer";
 import { ASK, CALL, QUESTIONS, RESULTS } from "./data";
 import HeroStory from "./HeroStory";
-import PenMark from "./PenMark";
-import EndHand from "./EndHand";
+import MoreRow from "./MoreRow";
 import Burned from "./Burned";
 import FollowOne from "./FollowOne";
 import ReplyPile from "./ReplyPile";
@@ -100,8 +99,8 @@ export default function OutboundPage() {
         <h3 className="ox-four">Four campaigns, the flop included. <span>The first two are not in that count.</span></h3>
         <div className="ox-results">
           {RESULTS.map((r) => (
-            <article key={r.who} className={r.bad ? "is-bad" : ""}>
-              <p className="ox-rnum"><b>{r.big}{(r.bad || r.hit === 529) && <PenMark strike={r.bad} />}</b> {r.unit}</p>
+            <article key={r.who} className={r.bad ? "is-bad" : r.hit === 529 ? "is-top" : ""}>
+              <p className="ox-rnum"><b>{r.big}</b> {r.unit}</p>
               <div className="ox-rbody">
                 <h3>{r.who}</h3>
                 <div className="ox-scale" aria-hidden="true"><i style={{ width: `${(r.sent / MAX) * 100}%` }}><u style={{ width: `${(r.hit / r.sent) * 100}%` }} /></i></div>
@@ -154,7 +153,7 @@ export default function OutboundPage() {
           <div className="ox-list25" role="img" aria-label="An example of the list: a name, a company and the reason to write now, 25 rows.">
             <div className="pp-sheet" aria-hidden="true">
               {SAMPLE.map((s, i) => <div key={s[0]} className="r"><span>{i + 1}</span><b>{s[0]}</b><em>{s[1]}</em><p>{s[2]}</p><i>email written</i></div>)}
-              <div className="more"><span>and 22 more<EndHand /></span></div>
+              <MoreRow />
             </div>
             <span className="pp-ex">Example</span>
           </div>
