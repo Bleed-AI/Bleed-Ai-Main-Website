@@ -8,6 +8,8 @@
 .x-ex { margin-left:auto; font-size:14px; line-height:20px; color:#5B5B66; white-space:nowrap; }
 @media (prefers-reduced-motion:no-preference) { .x-play .x-l, .x-play.x-l { animation:k-line .45s cubic-bezier(.23,1,.32,1) both; animation-delay:var(--d,0ms); } }
 
+.x .is-late { --d:1700ms; }
+
 /* email thread */
 .xe-tools { display:flex; align-items:center; gap:20px; height:48px; padding:0 20px; color:#444746; } .xe-tools s { width:1px; height:20px; background:#DADCE0; margin-inline:-4px; } .xe-tools span { margin-left:auto; display:flex; align-items:center; gap:14px; font-size:14px; color:#5E5E5E; }
 .xe-subject { display:flex; align-items:center; gap:12px; padding:12px 24px 14px 76px; } .xe-tools + .xe-subject { padding-top:6px; } .xe-subject h3 { font-size:23px; line-height:30px; font-weight:400; letter-spacing:0; color:#1F1F1F; }

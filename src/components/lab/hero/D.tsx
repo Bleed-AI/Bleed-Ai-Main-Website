@@ -14,7 +14,7 @@ export default function HeroD() {
         <h1 className="k-h1 heroD-h">The last marketing team you&rsquo;ll ever hire.</h1>
         <div className="heroD-do"><FreeButton kind="is-white" /><Rate /></div>
       </div>
-      <div className="heroD-row" aria-label="Four finished pieces: a film, an email and its reply, a post, an article">
+      <div className="heroD-row" role="group" aria-label="Four finished pieces: a film, an email and its reply, a post, an article">
         <div className="k-lay heroD-film" style={css({ "--i": 0 })}><div className="k-win"><Film src="/images/lab-hero/ovens-tall" label="A frame of our film Just say ovens" /></div></div>
         <div className="k-lay heroD-mail" style={css({ "--i": 1 })}><EmailThread messages={SHORT_THREAD.slice(1)} tools={false} end={false} /></div>
         <div className="k-lay heroD-post" style={css({ "--i": 2 })}><LinkedInPost /></div>
