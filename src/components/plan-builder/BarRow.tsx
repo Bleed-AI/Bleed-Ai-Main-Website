@@ -8,11 +8,15 @@ import { lastIn, levelAt, money, nextIn, onceOf, orderOf, points, put, sizeOf, t
 export const keyOf = (s: Spot) => `${s.area}${s.level}`;
 /** A goal with its amount, in one breath: "Unlimited posts, up to 5 a week", "15,000 emails a month". */
 export const full = (s: Spot) => { const l = levelAt(s); return `${l.name}${l.pace.startsWith("a ") ? " " : ", "}${l.pace}`; };
-/** What a press does to the price, said before the press. The one-time domains are said when the press changes them. */
+/** What a press does to the monthly price, said before the press. Short enough for a phone button. */
+export function monthly(plan: Plan, next: Plan): string {
+  const a = total(plan), b = total(next);
+  return b > a ? `plan becomes ${money(b)}` : b < a ? `plan drops to ${money(b)}` : points(next) > points(plan) ? "included" : `plan stays ${money(b)}`;
+}
+/** The same with the one-time domains, for the note, the sheet and a screen reader. On the page the receipt carries them. */
 export function effect(plan: Plan, next: Plan): string {
-  const a = total(plan), b = total(next), x = onceOf(plan), y = onceOf(next);
-  const month = b > a ? `plan becomes ${money(b)}` : b < a ? `plan drops to ${money(b)}` : points(next) > points(plan) ? "included" : `plan stays ${money(b)}`;
-  return x === y ? month : `${month}, ${y && x ? `domains ${money(y)}, not ${money(x)}` : y ? `domains ${money(y)} once` : next.email ? "domains included" : "no domains to pay"}`;
+  const month = monthly(plan, next), x = onceOf(plan), y = onceOf(next);
+  return x === y ? month : `${month}. ${y && x ? `The one-time sending domains go from ${money(x)} to ${money(y)}` : y ? `Sending domains are ${money(y)}, once` : next.email ? "Sending domains are included" : "No sending domains to pay"}`;
 }
 /** Pressing a block: an empty one goes in with the ones before it, the last one comes off, one further back takes you back to it. */
 export function press(plan: Plan, s: Spot): { next: Plan; does: "add" | "off" | "back" } {
@@ -48,7 +52,7 @@ export default function BarRow({ bar, main, plan, skip, fresh, ghost, setGhost, 
         <button type="button" className="br-b is-plus" aria-disabled={!up}
           onPointerEnter={(e) => { if (e.pointerType === "mouse") setGhost(up); }} onPointerLeave={() => setGhost(null)} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setGhost(up); }} onBlur={() => setGhost(null)}
           onClick={() => { if (plus) { onSet(plus); if (ghost) setGhost(nextIn(bar, plus, skip)); } }}>
-          <b aria-hidden="true">+</b><span>{up && plus ? <><span className="pb-sr">Add </span>{plusName(up)} <small>{effect(plan, plus)}</small></> : <>This bar is full</>}</span>
+          <b aria-hidden="true">+</b><span>{up && plus ? <><span className="pb-sr">Add </span>{plusName(up)} <small>{monthly(plan, plus)}</small></> : <>This bar is full</>}</span>
         </button>
       </div>
       {top}

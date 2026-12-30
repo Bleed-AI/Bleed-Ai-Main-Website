@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { ALL_BLOCKS, BARS, BASE, GOALS, KINDS, TIERS, adds, areaOf, clean, decode, encode, fillTo, goalOf, interested, money, nameOf, onceOf, orderOf, points, priceOf, put, readWho, readyFor, room, tierOf, total, type Goal, type Plan, type Spot, type Tier } from "./math";
 import Always from "./Always";
-import BarRow, { effect, full, keyOf, noteOf, press } from "./BarRow";
+import BarRow, { monthly, full, keyOf, noteOf, press } from "./BarRow";
 import { BottomSheet, Bubble, type Pointed } from "./Explain";
 import HowEmail from "./HowEmail";
 import Ic from "./icons";
@@ -204,7 +204,7 @@ export default function PlanBuilder({ site = "", call: callProp = false }: { sit
       </div>
 
       <Bubble el={at?.el ?? null} note={note} onStay={stay} onLeave={away} onShut={shut} />
-      {tapped && tapNext && <BottomSheet note={noteOf(plan, tapped, true)} act={(() => { const e = effect(plan, tapNext.next), v = tapNext.does === "add" ? "Add it" : tapNext.does === "off" ? "Take it off" : "Go back to this"; return `${v}, ${e}`; })()} onAct={() => pressBlock(tapped)} onClose={() => setTapped(null)} />}
+      {tapped && tapNext && <BottomSheet note={noteOf(plan, tapped, true)} act={(() => { const e = monthly(plan, tapNext.next), v = tapNext.does === "add" ? "Add it" : tapNext.does === "off" ? "Take it off" : "Go back to this"; return `${v}, ${e}`; })()} onAct={() => pressBlock(tapped)} onClose={() => setTapped(null)} />}
       {how && <HowEmail onClose={() => setHow(false)} />}
       {sending && <SendPlan site={site} call={call} goal={goal} plan={plan} who={who} was={was} form={form} setForm={setForm} company={lead.company} slug={lead.slug} sent={sent} onSent={() => setSent(true)} onClose={() => setSending(false)} />}
     </div>
