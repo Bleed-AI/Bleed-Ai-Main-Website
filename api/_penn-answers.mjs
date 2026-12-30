@@ -43,16 +43,16 @@ export const ANSWERS = [
     words: ["contract", "commit", "commitment", "minimum", "lock in", "locked", "cancel", "month to month", "terms", "notice"] },
   { id: "keep", q: "What do I keep if I stop?", mood: "calm", act: "free", next: ["contract", "price", "free"],
     a: "Everything we made: the articles, posts, pages, the buyer list, the emails and their replies, and your sending domains.",
-    words: ["keep", "own", "ownership", "if i stop", "if we stop", "leave", "belongs"] },
+    words: ["keep", "own", "ownership", "own the domains", "if i leave", "if i stop", "if we stop", "leave", "belongs"] },
   { id: "when", q: "When will I see something?", mood: "thinking", act: "free", next: ["promise", "domain", "free"],
     a: "Posts and articles go out first. LinkedIn invitations start in week one. Email starts in week three, because new inboxes need about two weeks to warm up. Being named by AI takes longer, and nobody honest can give you a date for that.",
-    words: ["when", "how long", "how fast", "timeline", "results take", "soon", "how quickly", "start date"] },
+    words: ["when", "how long", "how long until", "see results", "how fast", "timeline", "results take", "soon", "how quickly", "start date"] },
   { id: "promise", q: "Can you guarantee leads?", mood: "calm", act: "call", next: ["proof", "notwork", "free"],
     a: "No, and I’d be careful with anyone who does before they’ve seen your market. We promise the work and an honest count of what came back. If something isn’t working, we move that work somewhere else at the same price.",
     words: ["guarantee", "guaranteed", "promise", "roi", "return"] },
   { id: "notwork", q: "What if it doesn’t work?", mood: "thinking", act: "call", next: ["promise", "contract", "proof"],
     a: "We tell you, with the numbers, and move the work: another market, another offer, or another channel. The price stays the same. It’s month to month, so you’re never stuck with us.",
-    words: ["doesn't work", "doesnt work", "what if it not work", "isn't working", "fail", "refund", "money back", "no results"] },
+    words: ["doesn't work", "doesnt work", "does not work", "will not work", "isn't working", "fail", "refund", "money back", "no results"] },
   { id: "proof", q: "Show me real results.", mood: "proud", act: "free", next: ["promise", "who", "free"],
     a: "A software company with a free trial offer: 529 people interested from 11,436 sent. A company that runs a conference: 102 interested in one month. And a video studio: 48 of the 423 founders we emailed wrote back. The client videos are on our homepage.",
     words: ["results", "proof", "case study", "case studies", "clients", "references", "reviews", "testimonials", "examples", "success"] },
@@ -79,7 +79,7 @@ export const ANSWERS = [
     words: ["stop chasing", "give up", "pushy", "annoying follow", "too many emails", "nagging"] },
   { id: "who", q: "Who is this for?", mood: "calm", act: "free", next: ["haveteam", "price", "free"],
     a: "Companies that sell to other businesses, about 10 to 50 people, run by the founder, with nobody in charge of marketing. If you have one person doing all of it, we make the things they never get to.",
-    words: ["who is it for", "right fit", "small company", "small companies", "startup", "good fit", "do you work with"] },
+    words: ["who is it for", "right fit", "small company", "small companies", "startup", "good fit"] },
   { id: "haveteam", q: "We already have a marketer.", mood: "happy", act: "call", next: ["different", "price", "free"],
     a: "Good, keep them. They know your company. We do the making: the lists, the emails, the posts, the articles, the counting. They decide, and stop doing everything themselves at night.",
     words: ["marketer", "marketing person", "marketing team", "in house", "in-house", "already have an agency", "marketing manager"] },
@@ -103,7 +103,7 @@ export const ANSWERS = [
     words: ["linkedin", "posting", "never posted", "camera", "personal brand", "content"] },
   { id: "regulated", q: "We’re in health, legal or finance.", mood: "calm", act: "call", next: ["approve", "price", "free"],
     a: "It works, a bit slower. Up to 3 posts a week and 2 articles a month, and your own expert reads every piece before it goes out.",
-    words: ["health", "healthcare", "medical", "legal", "law", "finance", "compliance", "regulated", "hipaa"] },
+    words: ["health", "healthcare", "medical", "legal", "law", "law firm", "finance", "accounting", "compliance", "regulated", "hipaa"] },
   { id: "one", q: "I only need a landing page.", mood: "calm", act: "price", next: ["free", "contract", "keep"],
     a: "Then take one month. $2,500 gets you the page plus the rest of that month’s work, and you can stop after it. Or ask for the page as your free build and see how it looks first.",
     words: ["landing page", "only need", "just need", "one off", "one-off", "website", "calculator", "single project"] },
@@ -122,23 +122,35 @@ export const FIRST = ["price", "different", "free", "pennwork"];
 export const byId = (id) => ANSWERS.find((x) => x.id === id);
 
 const norm = (s) => ` ${String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9$,' ]+/g, " ").replace(/\s+/g, " ").trim()} `;
-/** The written answer that fits what somebody typed, with a score. Exact question = 100. Used when there is no live answer. */
+// Words that do not change what is being asked. Anything else he did not recognise means: this may be another question.
+const PLAIN = new Set(("a an the and or but so to of in on at for from with without by as is are am be been was were do does did done can could will would should shall may might must have has had i im ive we our us you your youre me my mine it its this that these those there here he she they them his her their who what whats when where which why how if then than just only even still also too very really actually exactly please hi hello hey ok okay yes no not dont doesnt isnt cant wont get got give need want like know tell explain say mean about any some all one more much many long take takes make made use work works help see show look thing things something anything kind sort bit let lets go going first back up out per each every year month months monthly week weeks day days now soon company companies business businesses firm people person someone somebody bleedai penn taha marketing service services plan plans offer offers buy hire pay paying charge money dollars hurt affect happen happens possible right sure good real main old new able guys sir thanks thank").split(" "));
+const tokens = (s) => norm(s).trim().split(/[ ,]+/).map((w) => w.replace(/'/g, "")).filter(Boolean);
+/** The written answer that fits what somebody typed. Exact question = 100. sure = it answers THIS question: nothing important in it is left over. */
 export function bestWritten(text) {
   const t = norm(text);
-  let best = null, score = 0;
+  let best = null, score = 0, used = [];
   for (const x of ANSWERS) {
-    if (norm(x.q).trim() === t.trim()) return { answer: x, score: 100 };
-    let s = 0;
-    for (const w of x.words) { const k = norm(w), n = w.split(" ").length; if (t.includes(k) || t.includes(k.trimEnd() + "s ")) s += n * n + 1; }
-    if (s > score) { score = s; best = x; }
+    if (norm(x.q).trim() === t.trim()) return { answer: x, score: 100, sure: true };
+    let s = 0; const hits = [];
+    for (const w of x.words) { const k = norm(w), n = w.split(" ").length; if (t.includes(k) || t.includes(k.trimEnd() + "s ")) { s += n * n + 1; hits.push(...tokens(w)); } }
+    if (s > score) { score = s; best = x; used = [...hits, ...tokens(x.q)]; }
   }
-  return { answer: best, score };
+  const known = new Set(used), left = tokens(text).filter((w) => !PLAIN.has(w) && !known.has(w) && !known.has(w.replace(/s$/, "")) && !/^\d+$/.test(w)).length;
+  return { answer: best, score, sure: !!best && (score >= 5 ? left <= 1 : score >= 2 && left === 0) };
 }
-/** Two questions in one message: the two written answers, or null when there is only one question. An answer that already holds the other wins alone. */
+/** Everything the written answers can say about a message, or null. Two questions get both answers; a question he does not know is said out loud. */
 const HOLDS = { howmany: ["when", "launch", "price", "promise"], launch: ["price"], price: ["growth"], contract: ["keep"], build: ["free"], free: ["freecatch"] };
-export function bestTwo(text) {
-  const got = []; // in the order they were asked
-  for (const part of String(text || "").split(/[?!.\n;]+|,|\b(?:and|also|plus)\b/i)) { const b = bestWritten(part); if (b.answer && b.score >= 2 && !got.includes(b.answer)) got.push(b.answer); }
-  const left = got.filter((x) => !got.some((y) => y !== x && (HOLDS[y.id] ?? []).includes(x.id)));
-  return left.length >= 2 ? [left[0], left[1]] : null;
+export const DUNNO = "I don’t have that one. Taha does.";
+export function fromWritten(text) {
+  const whole = bestWritten(text), got = []; let missed = false;
+  for (const sentence of String(text || "").split(/[?!.\n;]+/)) {
+    let any = false;
+    for (const part of [...sentence.split(/,|\b(?:and|also|plus)\b/i), sentence]) { const b = bestWritten(part); if (b.sure) { any = true; if (!got.includes(b.answer)) got.push(b.answer); } }
+    if (!any && tokens(sentence).filter((w) => !PLAIN.has(w)).length && tokens(sentence).length > 2) missed = true;
+  }
+  if (!got.length && whole.sure) got.push(whole.answer);
+  const left = got.filter((x) => !got.some((y) => y !== x && (HOLDS[y.id] ?? []).includes(x.id))).slice(0, 2);
+  if (!left.length) return null;
+  if (missed && !whole.sure && left.length === 1 && !/[?!.\n;]\s*\S/.test(String(text))) return null; // one sentence, half understood: that is a no
+  return { text: [...left.map((x) => x.a), ...(missed && left.length < 2 ? ["The other part: " + DUNNO[0].toLowerCase().replace("i", "I") + DUNNO.slice(1)] : [])].join("\n\n"), act: missed ? "call" : left.find((x) => x.act !== "none")?.act ?? "none", mood: left[0].mood, next: left.flatMap((x) => x.next).filter((i, n, a) => a.indexOf(i) === n && !left.some((x) => x.id === i)).slice(0, 3) };
 }

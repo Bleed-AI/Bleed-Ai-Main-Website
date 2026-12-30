@@ -1,5 +1,5 @@
 /* Penn on the page (PennLive.tsx) and his chat (Chat.tsx) */
-.plive { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 60; --pw: 110px; color: #0E0E10; font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif; }
+.plive { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 60; --pw: 104px; color: #0E0E10; font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif; }
 .plive-m { position: absolute; left: 0; top: 0; width: var(--pw); height: calc(var(--pw) * .9); pointer-events: none; will-change: transform; z-index: 3; }
 .plive-m[data-dock="1"] { position: fixed; }
 .plive-m[data-on="0"] { visibility: hidden; }
@@ -20,7 +20,7 @@
 .plive-say.is-l { border-bottom-right-radius: 4px; } .plive-say.is-r { border-bottom-left-radius: 4px; }
 
 /* the chat */
-.pchat { position: fixed; right: 24px; bottom: 24px; width: 400px; height: min(560px, calc(100dvh - 190px)); display: flex; flex-direction: column; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px rgba(40,32,20,.08), 0 3px 6px rgba(40,32,20,.08), 0 30px 70px rgba(40,32,20,.24); z-index: 2; }
+.pchat { position: fixed; right: 24px; bottom: 24px; width: 400px; height: min(var(--ph, 560px), calc(100dvh - 190px)); display: flex; flex-direction: column; background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px rgba(40,32,20,.08), 0 3px 6px rgba(40,32,20,.08), 0 30px 70px rgba(40,32,20,.24); z-index: 2; }
 .pchat-h { display: flex; align-items: center; gap: 4px; min-height: 62px; padding: 8px 8px 8px 122px; border-bottom: 1px solid #ECE8DF; background: var(--p-paper, #F4F1EA) var(--p-grain, none); border-radius: 18px 18px 0 0; }
 .pchat-h div { flex: 1; min-width: 0; display: grid; line-height: 1.25; } .pchat-h b { font-size: 16px; font-weight: 700; letter-spacing: -.01em; } .pchat-h span { font-size: 13px; color: #55555F; }
 .pchat-hide { height: 44px; padding: 0 8px; background: none; border: 0; font: inherit; font-size: 13px; color: #55555F; cursor: pointer; } .pchat-hide:hover { color: #C4161C; }
@@ -40,7 +40,7 @@
 .pchat-s { margin: 8px 18px 12px; font-size: 12.5px; line-height: 1.4; color: #6A6558; }
 .pchat button:focus-visible, .pchat a:focus-visible, .pchat-l:focus-visible { outline: 2px solid #0E0E10; outline-offset: 2px; }
 @media (max-width: 640px) {
-  .pchat { right: 0; left: 0; bottom: var(--kb, 0px); width: auto; height: min(600px, calc(100dvh - 130px - var(--kb, 0px))); border-radius: 20px 20px 0 0; } .pchat-h { border-radius: 20px 20px 0 0; padding-left: 96px; }
+  .pchat { right: 0; left: 0; bottom: var(--kb, 0px); width: auto; height: min(var(--ph, 600px), calc(100dvh - 130px - var(--kb, 0px))); border-radius: 20px 20px 0 0; } .pchat-h { border-radius: 20px 20px 0 0; padding-left: 96px; }
   .pchat-c button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -58,3 +58,4 @@
 @media (max-width: 899px) { .plive-r { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .plive-m[data-home="1"] .plive-b { left: calc(50% - 28px); right: auto; top: calc(52.8% - 28px); bottom: auto; width: 56px; height: 56px; border-radius: 50%; } }
 .plive-say { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .plive-w, .plive-r { transition: none; } }
+.pchat[data-side="l"] { right: auto; left: 24px; }

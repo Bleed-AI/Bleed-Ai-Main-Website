@@ -29,7 +29,7 @@ export default function B() {
       <div className="k-in pnB-g">
         <div className="pnB-l">
           <p className="k-num pnB-num">51</p>
-          <h2 className="k-h2">follow-ups were due. Penn read the thread and sent nothing.</h2>
+          <h2 className="k-h2">times, Penn decided not to send the follow-up.</h2>
           <p className="k-p">Penn is our AI. He answers the people who write back to your emails, and he knows when one more message would only annoy them.</p>
           <button type="button" className="ps-ask" data-ask-penn="pennstop">Ask him when he stops</button>
           <p className="k-cap pnB-c">Counted in our own campaigns, 18 November to 30 December 2026. He wrote down why each time.</p>

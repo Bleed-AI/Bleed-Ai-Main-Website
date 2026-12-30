@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 // The written answers live beside the function that hands them to the live Penn, so both always say the same.
-import { ANSWERS, FIRST, bestTwo, bestWritten, byId } from "../../../../api/_penn-answers.mjs";
+import { ANSWERS, DUNNO, FIRST, bestWritten, byId, fromWritten } from "../../../../api/_penn-answers.mjs";
 import type { Mood } from "./rig";
 
 type Act = "none" | "free" | "call" | "price";
@@ -10,7 +10,6 @@ const BTN: Record<Exclude<Act, "none">, { href: string; label: string }> = {
   free: { href: "/free-build/", label: "Get my free build" }, call: { href: "/book-call/", label: "15 minutes with Taha" }, price: { href: "/pricing/", label: "See the plans" },
 };
 const HELLO = "Hi, I’m Penn, BleedAI’s AI agent. Most days I answer people who write back to our emails. Right now I’m all yours.";
-const PERSON = "That one deserves a person. Taha takes 15 minute calls. Or ask me about the price, the free build or how we work, I know those by heart.";
 const ENOUGH = "You’ve asked good questions. Take the last step and talk to Taha.";
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let live = true; // false once the function says it is switched off, so nobody waits for it twice
@@ -45,11 +44,10 @@ export default function Chat({ first, name = "", onMood, onTalk, onClose, onHide
       const w = id ? { answer: byId(id), score: 100 } : bestWritten(q);
       if (w.score >= 100 && w.answer) { await wait(still ? 0 : 750); if (over()) return; await say({ text: w.answer.a, act: w.answer.act as Act, next: w.answer.next }, w.answer.mood as Mood); return; }
       if (++typed.current > 25) { await wait(500); await say({ text: ENOUGH, act: "call" }, "proud"); return; }
-      const [l] = await Promise.all([fetchLive(q, past), wait(still ? 0 : 900)]); if (over()) return; const near = w.answer, two = bestTwo(q);
-      if (l) await say({ text: l.answer, act: l.act, next: (near && w.score >= 2 ? near.next : FIRST).slice(0, 2) }, l.mood);
-      else if (two) await say({ text: `${two[0].a}\n\n${two[1].a}`, act: (two.find((x) => x.act !== "none")?.act ?? "none") as Act, next: [...two[0].next, ...two[1].next].filter((i) => !two.some((x) => x.id === i)).slice(0, 2) }, two[0].mood as Mood);
-      else if (near && w.score >= 2) await say({ text: near.a, act: near.act as Act, next: near.next }, near.mood as Mood);
-      else await say({ text: PERSON, act: "call", next: ["price", "free", "different"] }, "concerned");
+      const [l] = await Promise.all([fetchLive(q, past), wait(still ? 0 : 900)]); if (over()) return; const known = fromWritten(q);
+      if (l) await say({ text: l.answer, act: l.act, next: (known ? known.next : FIRST).slice(0, 2) }, l.mood);
+      else if (known) await say({ text: known.text, act: known.act as Act, next: known.next }, known.mood as Mood);
+      else await say({ text: DUNNO, act: "call", next: ["price", "free", "different"] }, "concerned");
     } finally { if (!over()) at.current = false; }
   }, [onMood, say, still]);
 
