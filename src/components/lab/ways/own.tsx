@@ -9,7 +9,7 @@ const OWEN = { from: "Owen Tarrant", addr: "owen@ridgelinedock.com", tone: "#3F4
 export const RUTH = { from: "Ruth Kessler", addr: "ruth@aldermoorfurniture.com", tone: "#6B4E71" };
 export const SUBJECT = "dock 4, Columbus";
 export const THREAD: Mail[] = [
-  { ...OWEN, to: "ruth", when: "Tue, 8:12 AM", body: ["Ruth,", "I read the driver reviews of your Columbus warehouse. Six of them since October say the same thing: dock 4 is down again.", "We fix dock doors and nothing else. Want to see what a year of looking after all eleven would cost?", "Owen"] },
+  { ...OWEN, to: "ruth", when: "Tue, 8:12 AM", body: ["Ruth,", "I read the driver reviews of your Columbus warehouse. Six of them since October say the same thing: dock 4 is down again.", "We fix dock doors and nothing else. Want to see what a year of looking after all eleven would cost?", "Owen, Ridgeline Dock"] },
   { ...RUTH, to: "owen", when: "Tue, 8:47 AM", body: ["Ha. The drivers told you before they told me.", "Yes, send it. And what’s wrong with 4, any idea?"] },
   { ...OWEN, to: "ruth", when: "Tue, 8:59 AM", body: ["Ruth, here it is, door by door, parts included.", "On 4, going by what the drivers write, I’d look at the bottom sensor before the motor. It’s the cheap one. Page 2 shows how to check it in five minutes.", "Owen"], file: { name: "Eleven doors, one year.pdf", size: "2 pages" } },
 ];

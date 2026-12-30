@@ -16,7 +16,7 @@ const TRUE: Record<WayId, string> = { outbound: "Nobody knows we exist.", author
 const PLAIN: Record<WayId, string> = { outbound: "Email and LinkedIn to your buyers", authority: "Posts and short films in your name", ai: "Being named by ChatGPT", inbound: "Pages and tools on your own site" };
 const THEN: Record<WayId, string> = {
   outbound: "The right person at the right company hears from you, with a reason to answer. When they write back, Penn, our AI, answers the email.",
-  authority: "By the time they need someone, they’ve seen your name for months. Unlimited posts, up to 5 a week.",
+  authority: "By the time they need someone, they’ve seen your name for months. Up to 5 posts a week.",
   ai: "Your pages are there to be read when a buyer asks. Nobody can promise you a mention, so we ask every month and count.",
   inbound: "They find something useful to do there, and a place to leave an email.",
 };

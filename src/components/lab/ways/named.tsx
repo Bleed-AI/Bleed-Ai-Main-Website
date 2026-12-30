@@ -16,7 +16,7 @@ const mark = (n: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns
 export function NamedEmail({ n, kind }: P) {
   const m = SETS[kind].mail;
   return <EmailThread subject={m.subject} tools={false} messages={[
-    { from: n, photo: mark(n), to: m.buyer.split(" ")[0].toLowerCase(), when: "Tue, 8:12 AM", body: [...m.body(n), n] },
+    { from: `Sam, ${n}`, photo: mark(n), to: m.buyer.split(" ")[0].toLowerCase(), when: "Tue, 8:12 AM", body: [...m.body(n), `Sam, ${n}`] },
     { from: m.buyer, tone: m.tone, to: "you", when: "Tue, 8:47 AM", body: m.back },
   ]} />;
 }
