@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import type { Spot } from "./math";
 
 /** What a goal or a tile says about itself. */
-export type Note = { key: string; title: string; lines: [string, string][]; foot?: string };
+export type Note = { key: string; title: string; lines: [string, string][]; foot?: string[] };
 /** What the mouse or the keyboard is on: a goal (its words are made from the plan as it is now) or a tile with fixed words. */
 export type Pointed = { el: HTMLElement; spot?: Spot; note?: Note };
 export const NOTE_ID = "pb-note";
@@ -34,10 +34,10 @@ export function Bubble({ el, note, onStay, onLeave, onShut }: { el: HTMLElement 
     place();
     window.addEventListener("scroll", moved, { passive: true }); window.addEventListener("resize", place);
     return () => { window.removeEventListener("scroll", moved); window.removeEventListener("resize", place); };
-  }, [el, note?.key, note?.foot, onShut]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [el, note?.key, note?.foot?.join(), onShut]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div ref={box} id={NOTE_ID} role="tooltip" className={`nt${el && note ? " is-on" : ""}${pos.side === "above" ? " is-up" : ""}`} style={{ left: pos.x, top: pos.y, maxHeight: pos.high, "--tail": `${pos.tail}px` } as CSSProperties} onPointerEnter={onStay} onPointerLeave={onLeave}>
-      {note && <><b className="nt-h">{note.title}</b><Lines note={note} />{note.foot && <p className="nt-f">{note.foot}</p>}</>}
+      {note && <><b className="nt-h">{note.title}</b><Lines note={note} />{!!note.foot?.length && <div className="nt-f">{note.foot.map((f) => <p key={f}>{f}</p>)}</div>}</>}
     </div>
   );
 }

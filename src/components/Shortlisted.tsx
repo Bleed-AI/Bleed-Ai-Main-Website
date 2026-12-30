@@ -73,7 +73,7 @@ const faqs: PaperQA[] = [
   { q: "Will Google penalise this content?", a: "No. Google ranks helpful content no matter how it was made, and every article answers a real buyer question with real sources." },
   { q: "Do I need a new website?", a: "No. We publish the articles on your site (or set up a blog if you don't have one) and make small fixes so AI crawlers can read it. If you want the homepage rebuilt too, that is a service you can add." },
   { q: "How is this different from a $99 tracking tool?", a: "A tool tells you that you're missing. We do the work that gets you named, and the tracking is one service of five.", more: true },
-  { q: "What is a service, and can I change mine?", a: `Each service is a full piece of work that arrives every month, like up to 5 LinkedIn posts a week or up to 1 new article a week. ${SWAP_LINE} If articles are working and posts are not, swap the posts for more articles next month.`, more: true },
+  { q: "What is a service, and can I change mine?", a: `Each service is a full piece of work that arrives every month, like up to 5 LinkedIn posts a week or a new article every week. ${SWAP_LINE} If articles are working and posts are not, swap the posts for more articles next month.`, more: true },
   { q: "I already have an agency.", a: "Keep them if they get you named by ChatGPT. Get your first build free and compare.", more: true },
   { q: "What is the free first build?", a: "We run your AI search check on your buyers' questions and build the article that closes the worst gap, for you to judge. No card needed.", more: true },
   { q: "Can I cancel?", a: "Anytime. It's month to month, and you keep everything we made.", more: true },

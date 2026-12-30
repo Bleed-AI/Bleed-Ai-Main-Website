@@ -6,7 +6,7 @@ type Note = { at: number; span: number; t: string; end?: boolean };
 type Bar = { a: number; b: number; t: string; k: "ink" | "warm" | "red" };
 const WEEKS: { you?: Note; bars: Bar[]; more?: Note }[] = [
   { you: { at: 1, span: 2, t: "One call, 30 minutes" }, more: { at: 4, span: 2, t: "Yes or no to the names", end: true }, bars: [{ a: 1, b: 5, t: "We build the list and throw companies out", k: "ink" }, { a: 2, b: 5, t: "New inboxes warm up", k: "warm" }] },
-  { you: { at: 4, span: 2, t: "Yes or no to the emails", end: true }, bars: [{ a: 1, b: 5, t: "LinkedIn requests start", k: "ink" }, { a: 1, b: 5, t: "Still warming up", k: "warm" }] },
+  { you: { at: 4, span: 2, t: "Yes or no to the emails", end: true }, bars: [{ a: 1, b: 5, t: "LinkedIn invitations start", k: "ink" }, { a: 1, b: 5, t: "Still warming up", k: "warm" }] },
   { bars: [{ a: 1, b: 5, t: "LinkedIn goes on", k: "ink" }, { a: 1, b: 5, t: "First emails go out, replies get answered", k: "red" }] },
   { you: { at: 1, span: 2, t: "Take any calls" }, more: { at: 4, span: 2, t: "Read the results with us", end: true }, bars: [{ a: 1, b: 5, t: "LinkedIn", k: "ink" }, { a: 1, b: 5, t: "Emails and replies", k: "red" }] },
 ];

@@ -20,10 +20,10 @@ const usd = (x: number) => `$${n(x)}`;
 
 const HOLDS = [
   ["Up to 15,000 emails", "to about 7,500 people"],
-  ["Up to 600 LinkedIn requests", "from your profile"],
+  ["Up to 600 LinkedIn invitations", "from your profile"],
   ["A landing page", "built once"],
   ["Unlimited posts", "up to 5 a week"],
-  ["Unlimited articles", "up to 1 new one a week"],
+  ["Unlimited articles", "a new one every week"],
   ["Every email reply answered", "by Penn"],
   ["Strategy call and a one page report", ""],
 ];

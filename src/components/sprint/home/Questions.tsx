@@ -9,7 +9,7 @@ const FIRST: QA[] = [
 ];
 const MORE: QA[] = [
   { q: "When will I see something?", text: "Your free build comes first. After that, posts and articles are the first things to go out. New sending inboxes warm up for about two weeks before the first campaign. Being named by AI takes longer, and nobody can promise it." },
-  { q: "Does unlimited really mean unlimited?", text: "There is no monthly limit on posts and articles, at a steady pace: up to 5 posts and 1 new article a week. Both are in every plan. In health, legal and finance the pace is lower, because your own expert approves each piece." },
+  { q: "Does unlimited really mean unlimited?", text: "There is no monthly limit on posts and articles, at a steady pace: up to 5 posts a week and a new article every week. Both are in every plan. In health, legal and finance the pace is lower, because your own expert approves each piece." },
   { q: "Who answers the replies?", text: "Penn, our AI, answers the email replies and follows up. When he isn't sure he asks a person instead of guessing. On LinkedIn you answer, and we tell you who wrote." },
   { q: "What if something stops working?", text: "We move that work to something else, any month, at the same price. You don't look for a new agency because one channel went quiet." },
   { q: "What is BleedAI?", text: DEFINING_SENTENCE },

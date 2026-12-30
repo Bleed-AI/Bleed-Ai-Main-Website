@@ -70,9 +70,9 @@ const Ledger = () => (
 );
 const JOBS: [string, ReactNode, ReactNode][] = [
   ["Check", "20 questions your buyers ask, put to ChatGPT, Claude, Perplexity and Google, more than once.", <CheckSheet key="c" />],
-  ["Write", "Unlimited articles, up to one new one a week, on your own site. You approve each one.", <Fan key="w" />],
+  ["Write", "Unlimited articles, a new one every week, on your own site. You approve each one.", <Fan key="w" />],
   ["Fix", "Your pages on review sites and directories, rewritten so AI can tell what you do and for whom.", <Listing key="f" />],
-  ["Ask", "Up to 40 sites AI already reads, asked to add you, and chased.", <Ledger key="a" />],
+  ["Ask", "Up to 40 websites AI already reads, asked to recommend you, and chased.", <Ledger key="a" />],
 ];
 const MONTHS = [["Month 1", "First count, first article, pages rewritten. You may see nothing yet."], ["Month 2", "Sites asked and chased. New articles. Second count."], ["Month 3", "Third count. More work goes where something moved."]];
 
@@ -236,9 +236,9 @@ export default function AiPage() {
               <p className="av-rh">One month: named by AI</p>
               <ul>
                 <li><span>Questions checked</span><b>20</b></li>
-                <li><span>Articles</span><b>Unlimited, up to 1 new a week</b></li>
-                <li><span>Pages on other sites rewritten</span><b>2</b></li>
-                <li><span>Sites asked and chased</span><b>Up to 40</b></li>
+                <li><span>Articles</span><b>Unlimited, a new one every week</b></li>
+                <li><span>Marketplace or directory pages rewritten</span><b>2</b></li>
+                <li><span>Websites asked to recommend you</span><b>Up to 40</b></li>
                 <li><span>Landing page</span><b>1, built once</b></li>
                 <li><span>LinkedIn posts</span><b>Unlimited, up to 5 a week</b></li>
                 <li><span>Outside tools</span><b>Paid by us</b></li>

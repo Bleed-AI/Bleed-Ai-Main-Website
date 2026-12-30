@@ -4,11 +4,11 @@ import model from "./model.json";
  *  THE BLOCK MODEL (30 Dec 2026): a goal is one or two blocks, five blocks are the base price, every block above adds the same amount.
  *  Blocks are internal: draw them, never print the word, their number, or a price beside one goal. */
 export type Hover = { what: string; get: string; need: string; when: string };
-export type Level = { pts: number; n: number; name: string; pace: string; /** the amount and the words under it in the box */ big: string; unit: string; /** what plus says */ step: string; row: string; text: string; once?: boolean; hover: Hover };
+export type Level = { pts: number; n: number; name: string; pace: string; /** the amount and the words under it in the box */ big: string; unit: string; /** what the counter says when it is not the step: emails count in 5,000s */ x?: number; /** what plus says */ step: string; row: string; text: string; once?: boolean; hover: Hover };
 export type Kind = { id: string; name: string; short: string; line: string };
-export type Area = { id: string; name: string; levels: Level[]; kinds?: Kind[]; parts: { id: string; name: string; line: string }[] };
+export type Area = { id: string; name: string; levels: Level[]; kinds?: Kind[]; /** an addition, one and several: "10,000 more emails" */ more: [string, string]; parts: { id: string; name: string; line: string }[] };
 export type Bar = { id: string; name: string; short: string; areas: string[] };
-export type Goal = { id: string; bar?: string; tag: string; name: string; short: string; line: string; plan: Plan; strong: Plan };
+export type Goal = { id: string; bar?: string; tag: string; name: string; short: string; line: string; /** what the wish brings, with no promise in it */ gain: string; plan: Plan; strong: Plan };
 export type Tier = { id: "steady" | "strong" | "full"; name: string; blocks: number; calls: number; badge?: string; line: string };
 /** What every plan holds and no goal pays for: unlimited posts and articles first (S34). bar = the bar it is shown in. */
 export type Always = { id: string; bar?: string; name: string; pace: string; row: string; note: string; link?: { href: string; label: string } };
@@ -83,8 +83,11 @@ export const tools = (plan: Plan) => ({ monthly: 0, once: onceOf(plan) });
 /** How many of the people we write to would be interested, at our own average with and without our best campaign. */
 export const interested = (plan: Plan): [number, number] | null => { const l = clean(plan).email; if (!l) return null; const p = areaOf("email").levels[l].n / 2, [a, b] = model.average.interested; return [Math.floor(p * a), Math.floor(p * b)]; };
 
-/** What a bigger plan adds to this one: the icon of the work and the amount it goes up to. */
-export const adds = (from: Plan, to: Plan) => AREAS.filter((a) => (to[a.id] || 0) > (from[a.id] || 0)).map((a) => ({ id: a.id, label: a.levels[to[a.id]].row }));
+/** What a bigger plan really adds to this one: "10,000 more emails", never the new total. */
+export const adds = (from: Plan, to: Plan) => AREAS.filter((a) => (to[a.id] || 0) > (from[a.id] || 0)).map((a) => {
+  const l = a.levels[to[a.id]], d = l.n - a.levels[from[a.id] || 0].n;
+  return { id: a.id, label: from[a.id] ? `${d.toLocaleString("en-US")} more ${a.more[d === 1 ? 0 : 1]}` : l.row };
+});
 
 /** The plan in a link: ?goal=meetings&plan=b.linkedin1.email3.pages1&who=picked. b = today's blocks. Without it, a link from before 30 Dec 2026.
  *  posts and articles in an older link are dropped: every plan holds more of them now. */
@@ -93,7 +96,7 @@ export function decode(s: string | null): { plan: Plan; old: boolean; was: numbe
   if (!s) return null;
   const raw: Plan = {};
   for (const part of s.slice(0, 300).split(".")) { const m = /^([a-z]+)(\d{1,2})$/.exec(part); if (m) raw[m[1]] = Number(m[2]); }
-  if (s.split(".")[0] === "b") { const plan = clean(raw); return Object.keys(plan).length ? { plan, old: false, was: 0 } : null; }
+  if (s.split(".")[0] === "b") { const plan = clean(raw); return Object.keys(plan).length || s === "b" ? { plan, old: false, was: 0 } : null; }
   const plan: Plan = {}; let pts = 0;
   for (const [id, a] of Object.entries(model.old.areas as unknown as Record<string, { to: [string, number[]][]; pts: number[] }>)) {
     const l = Math.min(raw[id] || 0, a.pts.length - 1);
