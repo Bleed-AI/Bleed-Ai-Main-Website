@@ -18,7 +18,7 @@ export default function OutcomePackages({
 }) {
   const pkgs = packagesFor(outcome);
   const cards = pkgs.length + 1;
-  const cols = cards >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-2 lg:grid-cols-3";
+  const cols = cards >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : cards === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
   const rise = (i: number) => (animate ? { className: "pr-rise", style: { animationDelay: `${i * 80}ms` } } : { className: "" });
   return (
     <div className={`grid gap-6 pt-3 ${cols}`}>

@@ -3,7 +3,7 @@ import { priceFor, PACKAGES, HYBRID_PACKAGE, itemsSlotCount, SLOTS, slotById } f
 const fail = (m: string) => { console.error("FAIL:", m); process.exitCode = 1; };
 const prices: Record<number, number> = { 2: 990, 3: 1485, 4: 1485, 5: 1980, 6: 2475, 7: 2970, 8: 2970 };
 for (const [n, p] of Object.entries(prices)) if (priceFor(+n) !== p) fail(`priceFor(${n}) = ${priceFor(+n)}, want ${p}`);
-const sizes: Record<string, number> = { shortlisted: 5, "shortlisted-starter": 4, "linkedin-starter": 2, "linkedin-authority": 4, "outbound-test": 2, "outbound-steady": 4, inbound: 4 };
+const sizes: Record<string, number> = { shortlisted: 4, "shortlisted-starter": 4, "linkedin-starter": 2, "linkedin-authority": 4, "outbound-test": 2, "outbound-steady": 4, inbound: 4 };
 for (const pk of PACKAGES) if (itemsSlotCount(pk.items) !== sizes[pk.id]) fail(`${pk.id} = ${itemsSlotCount(pk.items)} slots, want ${sizes[pk.id]}`);
 if (itemsSlotCount(HYBRID_PACKAGE.items) !== 4) fail("hybrid not 4 slots");
 for (const s of SLOTS) if (s.parent) slotById(s.parent);

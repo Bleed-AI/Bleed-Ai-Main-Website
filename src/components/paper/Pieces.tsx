@@ -163,7 +163,7 @@ export function Quote({ children, by, role }: { children: ReactNode; by: string;
 }
 
 /** The ending of every page. The words are fixed. `link` adds a second, quiet way out. */
-export function FinalCta({ link = { href: "/book-call/", label: "or book a call" } }: { link?: { href: string; label: string } | null }) {
+export function FinalCta({ link = { href: "/book-call/", label: "or book a strategy call" } }: { link?: { href: string; label: string } | null }) {
   return (
     <section id="final-cta" className="pp-sec" style={{ paddingBottom: "clamp(72px, 9vw, 112px)" }}>
       <div className="pp-in is-text rv flex flex-col items-center text-center">

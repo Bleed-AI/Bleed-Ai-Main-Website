@@ -19,7 +19,7 @@ export default function Ending({ first }: { first: Ink }) {
           <p className="pp-sub mt-3">{ENDING.sub}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={own ? `${FREE_BUILD.href}?for=${encodeURIComponent(ink.text)}` : FREE_BUILD.href} data-penn-cta="" className="pp-btn">{FREE_BUILD.label}<Arrow /></a>
-            <a className="pp-link" href="/book-call/">or book a call</a>
+            <a className="pp-link" href="/book-call/">or book a strategy call</a>
           </div>
         </div>
         <div className="pp-sheet wi-endcard rv" style={{ "--rot": "0.8deg", "--d": "100ms" } as React.CSSProperties} aria-hidden="true">

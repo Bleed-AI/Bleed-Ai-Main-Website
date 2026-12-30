@@ -163,7 +163,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               Join the outbound list
             </a>
             <a href="/book-call" className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-white/15 text-white font-semibold text-[15px] hover:border-white/40 transition-colors">
-              Book a call
+              Book a strategy call
             </a>
           </div>
         </div>

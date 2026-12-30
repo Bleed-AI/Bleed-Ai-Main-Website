@@ -57,8 +57,8 @@ export default function BookWidget() {
         className="book-widget-toggle"
         onClick={() => setOpen(true)}
         style={{ display: open ? "none" : "flex" }}
-        title="Book a call with Taha"
-        aria-label="Book a call with Taha"
+        title="Book a strategy call with Taha"
+        aria-label="Book a strategy call with Taha"
       >
         <svg width="23" height="23" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
           <path d="M12 2.2s-6.6 7.35-6.6 12.1A6.6 6.6 0 0 0 12 20.9a6.6 6.6 0 0 0 6.6-6.6C18.6 9.55 12 2.2 12 2.2z" />

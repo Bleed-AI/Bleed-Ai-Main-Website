@@ -55,7 +55,7 @@ interface PkgRef {
 
 function packagesWith(id: string): PkgRef[] {
   const out: PkgRef[] = [];
-  for (const p of PACKAGES) {
+  for (const p of PACKAGES.filter((x) => !x.old)) {
     const it = p.items.find((x) => x.slot === id);
     if (!it) continue;
     const o = OUTCOMES.find((x) => x.id === p.outcome);
