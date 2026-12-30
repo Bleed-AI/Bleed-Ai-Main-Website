@@ -1,224 +1,212 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { ALL_IN, AREAS, BASE, GOALS, amount, clean, decode, encode, fits, goalOf, marks, money, partsOf, points, readFlips, room, row, ticked, toolLine, tools, total, wishes, type Part, type Plan } from "./math";
-import Always, { AlwaysStrip } from "./Always";
+import { ALL_BLOCKS, BARS, BASE, GOALS, KINDS, TIERS, adds, areaOf, clean, decode, encode, fillTo, goalOf, interested, money, nameOf, onceOf, orderOf, points, priceOf, put, readWho, readyFor, room, tierOf, total, type Goal, type Plan, type Spot, type Tier } from "./math";
+import Always from "./Always";
+import BarRow, { effect, full, keyOf, noteOf, press } from "./BarRow";
+import { BottomSheet, Bubble, type Pointed } from "./Explain";
+import HowEmail from "./HowEmail";
 import Ic from "./icons";
-import Tip from "./Tip";
-import { LookBox, type Look } from "./LookBox";
+import PlanCard from "./PlanCard";
+import Roll from "./Roll";
 import SendPlan, { type Form } from "./SendPlan";
-import ExitAsk from "./ExitAsk";
 import "./plan-builder.css";
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const same = (a: Plan, b: Plan) => encode(a) === encode(b);
 
 /** The plan builder. The website's /pricing/ and the call page (services.bleedai.com) both render this one component.
- *  Pick a goal, get one ready plan, move the effort. Moving is free; past the mark on a bar the total goes up; never under the base. Each bar opens to show the services inside it: ticking one never changes the price. */
+ *  Pick a start, get a full plan, then build: every goal is a block, plus drops in the next one and says what the plan becomes first. */
 export default function PlanBuilder({ site = "", call: callProp = false }: { site?: string; call?: boolean }) {
   const [goal, setGoal] = useState(GOALS[0].id);
-  const [plan, setPlan] = useState<Plan>(GOALS[0].plan);
-  const [flips, setFlips] = useState<string[]>([]);   // ticks that differ from the usual ones; they never change the price
-  const [extra, setExtra] = useState<string[]>([]);
-  const [open, setOpen] = useState<string | null>(null);
+  const [plan, setPlan] = useState<Plan>(clean(GOALS[0].plan));
+  const [skip, setSkip] = useState<string[]>([]);          // taken off by hand: plus offers these last
+  const [who, setWho] = useState(KINDS[0].id);
+  const [undo, setUndo] = useState<{ goal: string; plan: Plan; by: "goal" | "level" } | null>(null);
+  const [turn, setTurn] = useState("");                   // what a start or a level did to the one-time domains
+  const [leaving, setLeaving] = useState<Spot | null>(null);
+  const [fresh, setFresh] = useState<Record<string, number>>({});   // blocks that just landed, in the order they land
+  const [ghost, setGhost] = useState<Spot | null>(null);   // what a press here would fill
+  const [at, setAt] = useState<Pointed | null>(null);
+  const [tapped, setTapped] = useState<Spot | null>(null);
+  const [how, setHow] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState<Form>({ name: "", email: "", site: "", note: "", hp: "" });
-  const [look, setLook] = useState<Look | null>(null);
-  const [held, setHeld] = useState<Look | null>(null);
-  const [reading, setReading] = useState(false);
   const [call, setCall] = useState(callProp);
-  const [who, setWho] = useState({ company: "", slug: "" });
-  const [copied, setCopied] = useState("");
+  const [lead, setLead] = useState({ company: "", slug: "" });
+  const [was, setWas] = useState(0);                       // what an older link used to cost
+  const [old, setOld] = useState(false);
   const [said, setSaid] = useState("");
-  const [last, setLast] = useState("");
-  const [docked, setDocked] = useState(true);
-  const ready = useRef(false), touched = useRef(false), busy = useRef(false), moved = useRef(""), kept = useRef<Record<string, { plan: Plan; extra: string[]; flips: string[] }>>({});
-  const card = useRef<HTMLDivElement>(null), rec = useRef<HTMLDivElement>(null);
+  const [docked, setDocked] = useState(false), [live, setLive] = useState(false);
+  const ready = useRef(false), touched = useRef(false), wait = useRef<ReturnType<typeof setTimeout> | null>(null), landed = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const card = useRef<HTMLDivElement>(null), bars = useRef<HTMLDivElement>(null), levels = useRef<HTMLDivElement>(null), news = useRef("");
   const uid = useId();
-  busy.current = sending;
 
-  // open from a link: a shared plan, a goal, or a call
+  // open from a link: a shared plan, a start, or a call
   useEffect(() => {
-    const q = new URLSearchParams(location.search), g = q.get("goal"), p = decode(q.get("plan")), old = q.get("email");
-    if (g && GOALS.some((x) => x.id === g)) { setGoal(g); setPlan(goalOf(g).plan); }
-    if (p) { setPlan(p); setExtra(Object.keys(p)); }
-    setFlips(old === "picked" || old === "own" ? ["broad", old] : readFlips(q.get("do")));
+    const q = new URLSearchParams(location.search), g = q.get("goal"), p = decode(q.get("plan"));
+    if (g && GOALS.some((x) => x.id === g)) { setGoal(g); setPlan(clean(goalOf(g).plan)); }
+    if (p) { setPlan(p.plan); setOld(p.old); setWas(p.old ? p.was : 0); }
+    setWho(readWho(q));
     if (q.get("call") === "1") setCall(true);
-    setWho({ company: (q.get("company") || "").slice(0, 80), slug: (q.get("for") || "").slice(0, 80) });
+    setLead({ company: (q.get("company") || "").slice(0, 80), slug: (q.get("for") || "").slice(0, 80) });
     ready.current = true;
+    document.documentElement.classList.remove("pb-wait");
   }, []);
   useEffect(() => {
     if (!ready.current || !touched.current) return;   // a first visit keeps its clean address
     const q = new URLSearchParams(location.search);
-    q.set("goal", goal); q.set("plan", encode(plan));
-    q.delete("email"); if (flips.length) q.set("do", flips.join(".")); else q.delete("do");
+    q.set("goal", goal); q.set("plan", encode(plan)); q.delete("do"); q.delete("email");
+    if (who !== KINDS[0].id) q.set("who", who); else q.delete("who");
     history.replaceState(null, "", `${location.pathname}?${q}${location.hash}`);
-  }, [goal, plan, flips]);
+  }, [goal, plan, who]);
 
-  const g = goalOf(goal);
-  const place = (id: string) => (g.show.indexOf(id) + 1 || 99);   // the goal's own bars first, in its own order
-  const show = AREAS.filter((a) => g.show.includes(a.id) || extra.includes(a.id) || plan[a.id]).sort((a, b) => place(a.id) - place(b.id));
-  const hidden = AREAS.filter((a) => !show.includes(a));
-  const sum = total(plan), left = room(plan), at = marks(plan, look && look.goal === goal ? look.plan : g.plan, last), tool = tools(plan), topSum = tool.monthly, ideas = fits(plan, show.map((a) => a.id));
-  const empty = points(plan) === 0;
+  const sum = total(plan), used = points(plan), tier = tierOf(plan), left = room(plan);
+  const steps = TIERS.findIndex((t) => t.id === tier.id), nextTier: Tier | undefined = TIERS[steps + 1];
+  const custom = !TIERS.some((t) => same(plan, clean(readyFor(goal, t.id))));
 
-  // the bottom bar on a phone steps aside while the receipt itself is on screen
+  // the bar at the bottom of a phone is there while you build and the plan itself is off the screen
   useEffect(() => {
-    const el = rec.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const o = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting && e.boundingClientRect.top > 0), { rootMargin: "0px 0px -90px 0px" });
-    o.observe(el);
+    const a = card.current, b = bars.current, on = { plan: true, bars: false };
+    if (!a || !b || typeof IntersectionObserver === "undefined") return;
+    const o = new IntersectionObserver((all) => { for (const e of all) on[e.target === a ? "plan" : "bars"] = e.isIntersecting; setDocked(on.bars && !on.plan); }, { rootMargin: "-120px 0px -90px 0px" });
+    o.observe(a); o.observe(b);
     return () => o.disconnect();
   }, []);
-
-  // one short sentence per change for a screen reader, once the hand is still
+  // for a screen reader, once the hand is still: what changed, then the price
   useEffect(() => {
     if (!touched.current) return;
-    const t = setTimeout(() => {
-      const a = AREAS.find((x) => x.id === moved.current); moved.current = "";
-      setSaid(`${a ? `${a.name}: ${plan[a.id] ? amount(a, plan[a.id]).text : "not in the plan"}. ` : ""}${money(sum)} a month${topSum ? `, plus ${money(topSum)} in tools` : ""}.${left ? " There is room left at this price." : ""}`);
-    }, 500);
+    const t = setTimeout(() => setSaid(`${news.current} ${nameOf(plan)}, ${money(sum)} a month.${left ? " There is room for more at this price." : ""}`.trim()), 500);
     return () => clearTimeout(t);
-  }, [plan, sum, topSum, left]);
+  }, [plan, sum, left]);
+  useEffect(() => () => { if (wait.current) clearTimeout(wait.current); if (landed.current) clearTimeout(landed.current); }, []);
 
-  const change = () => { touched.current = true; setSent(false); };
-  // what they built under one goal is there again when they come back to it
-  const pick = (id: string) => { change(); kept.current[goal] = { plan, extra, flips }; const was = kept.current[id]; setGoal(id); setPlan(was?.plan ?? goalOf(id).plan); setExtra(was?.extra ?? []); setFlips(was?.flips ?? []); setOpen(null); setLook(null); };
-  const flip = (id: string) => { change(); setFlips((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id])); };
-  const set = (id: string, to: number | ((v: number) => number)) => { change(); moved.current = id; setLast(id); setPlan((p) => clean({ ...p, [id]: typeof to === "number" ? to : to(p[id] || 0) })); };
-  const add = (id: string) => { setExtra((x) => [...x, id]); set(id, 1); requestAnimationFrame(() => document.getElementById(`${uid}-${id}`)?.focus()); };
-  const apply = useCallback((r: Look) => {
-    setHeld(null); setLook(r); setLast(""); setForm((x) => (x.site ? x : { ...x, site: r.host })); setGoal(r.goal); setPlan(clean(r.plan)); setExtra(Object.keys(r.plan)); setFlips([]); setSent(false); touched.current = true;
-    requestAnimationFrame(() => { card.current?.focus({ preventScroll: true }); card.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); });
-  }, []);
-  // an answer that lands after they started building never replaces their plan: it waits to be asked for
-  const onLook = useCallback((r: Look) => { if (touched.current || busy.current) { setHeld(r); setSaid(`We've read ${r.host}. A plan is ready above the bars, or keep yours.`); } else apply(r); }, [apply]);
-  const onBusy = useCallback((b: boolean) => { setReading(b); if (b) { touched.current = false; setHeld(null); } }, []);
-  const copy = async () => {
-    const u = new URL(location.href); u.searchParams.delete("call"); u.searchParams.delete("test"); u.searchParams.set("goal", goal); u.searchParams.set("plan", encode(plan));
-    try { await navigator.clipboard.writeText(u.href); setCopied("Link copied"); } catch { setCopied("Copy it from the address bar"); }
-    setTimeout(() => setCopied(""), 2500);
+  const move = (next: Plan, words?: string) => {
+    const list = (a: Plan, b: Plan) => BARS.flatMap(orderOf).filter((s) => (b[s.area] || 0) === s.level && (a[s.area] || 0) < s.level).map(full);
+    const put_ = list(plan, next), off = list(next, plan);
+    news.current = words ?? [put_.length ? `Added: ${put_.join("; ")}.` : "", off.length ? `Taken off: ${off.join("; ")}.` : ""].filter(Boolean).join(" ");
+    touched.current = true; setLive(true); setSent(false); setTurn("");   // from the first press on, numbers roll
+    const drops: Record<string, number> = {}; let n = 0;
+    for (const b of BARS) for (const s of orderOf(b)) if ((next[s.area] || 0) >= s.level && (plan[s.area] || 0) < s.level) drops[keyOf(s)] = n++;
+    if (landed.current) clearTimeout(landed.current);
+    setFresh(drops); landed.current = setTimeout(() => setFresh({}), 700 + n * 70);
+    setPlan(clean(next));
   };
+  const hand = (next: Plan) => move(next);
+  /** A start or a level swaps many goals at once: keep the way back, and say it when the one-time cost changes. */
+  const swap = (next: Plan, by: "goal" | "level", words?: string) => {
+    const x = onceOf(plan), y = onceOf(next);
+    setUndo((u) => (custom ? { goal, plan, by } : u && { ...u, by })); setSkip([]); move(next, words);
+    if (x !== y) setTurn(y ? `Sending domains are now ${money(y)}, once.` : next.email ? "Sending domains are now included." : "No sending domains to pay.");
+  };
+  const pressBlock = (s: Spot, stay = false) => {
+    const { next } = press(plan, s);
+    if (wait.current) clearTimeout(wait.current);
+    if (!stay) { setAt(null); setGhost(null); }   // under a mouse or the keyboard the note stays and says what the next press does
+    setSkip((x) => (next[s.area] ? x.filter((a) => a !== s.area) : [...x.filter((a) => a !== s.area), s.area]));
+    hand(next);
+  };
+  const setBar = (next: Plan) => { setSkip((x) => x.filter((a) => !next[a])); hand(next); };
+  const pickGoal = (g: Goal) => { if (g.id === goal) return; const next = clean(readyFor(g.id, tier.id)); setGoal(g.id); swap(next, "goal", `${g.name}: ${BARS.flatMap(orderOf).filter((s) => next[s.area] === s.level).map(full).join("; ")}.${custom || undo ? " You can put back what you had." : ""}`); };
+  const pickTier = (t: Tier) => { const next = fillTo(goal, t.id, plan); if (same(next, plan)) return; swap(next, "level"); };
+  const back = () => { if (!undo) return; setGoal(undo.goal); move(undo.plan); setUndo(null); requestAnimationFrame(() => levels.current?.querySelector<HTMLButtonElement>(".is-now")?.focus({ preventScroll: true })); };
+
+  const point = useCallback((p: Pointed, quick = false) => { if (wait.current) clearTimeout(wait.current); if (quick) setAt(p); else wait.current = setTimeout(() => setAt(p), 140); }, []);
+  const away = useCallback(() => { if (wait.current) clearTimeout(wait.current); wait.current = setTimeout(() => setAt(null), 120); }, []);
+  const shut = useCallback(() => { if (wait.current) clearTimeout(wait.current); setAt(null); }, []);
+  const stay = useCallback(() => { if (wait.current) clearTimeout(wait.current); }, []);
+  useEffect(() => { if (!at) return; const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setAt(null); }; document.addEventListener("keydown", esc); return () => document.removeEventListener("keydown", esc); }, [at]);
+
+  const mails = plan.email ? areaOf("email").levels[plan.email].n : 0, reach = !!(plan.email || plan.linkedin);
+  const more = nextTier ? adds(plan, fillTo(goal, nextTier.id, plan)) : [];
+  const tapNext = tapped ? press(plan, tapped) : null;
+  const hope = interested(plan);
+  const could = ghost && (plan[ghost.area] || 0) < ghost.level ? points(put(plan, ghost.area, ghost.level)) : used;
+  const note = at ? (at.spot ? noteOf(plan, at.spot) : at.note ?? null) : null;
+  const mine = BARS.find((b) => b.id === goalOf(goal).bar), order = mine ? [mine, ...BARS.filter((b) => b !== mine)] : BARS;   // the bar of what they want most comes first
+  const toCard = () => { card.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); card.current?.focus({ preventScroll: true }); };
 
   return (
-    <div className={`pb${call ? " is-call" : ""}`}>
+    <div className={`pb${call ? " is-call" : ""}${live ? " is-live" : ""}`}>
+      {/* a shared plan is never shown as the standard one first: the plan waits for its own numbers, six seconds at most */}
+      <script dangerouslySetInnerHTML={{ __html: 'if(/[?&]plan=/.test(location.search)){var d=document.documentElement;d.classList.add("pb-wait");setTimeout(function(){d.classList.remove("pb-wait")},6000)}' }} />
       <p className="pb-sr" role="status">{said}</p>
-      <div className="pb-ask">
-        <h2 id={`${uid}-q`}>{call ? (who.company ? `What does ${who.company} need most?` : "What do you need most?") : "What do you want most?"}</h2>
-        <div className="pb-goals" role="radiogroup" aria-labelledby={`${uid}-q`}>
+      <div className="st">
+        <h2 id={`${uid}-q`}>{call && lead.company ? `What does ${lead.company} want most?` : "What do you want most?"}</h2>
+        <div className="st-r" role="radiogroup" aria-labelledby={`${uid}-q`}>
           {GOALS.map((x) => (
             <label key={x.id} className={goal === x.id ? "is-on" : ""}>
-              <input type="radio" name={`${uid}-goal`} value={x.id} checked={goal === x.id} onChange={() => pick(x.id)} />
-              <em>{x.tag}</em>
-              <b>{x.name}</b>
-              <span>{x.line}</span>
+              <input type="radio" name={`${uid}-goal`} value={x.id} checked={goal === x.id} onChange={() => pickGoal(x)} />
+              <span className="st-i"><Ic id={x.id} /></span><b>{x.name}<small>{x.tag}</small></b>
             </label>
           ))}
         </div>
-        {!call && <LookBox onDone={onLook} onBusy={onBusy} />}
+        {undo?.by === "goal" && <p className="st-u">{turn} <button type="button" className="tx" onClick={back}>Put back what I had</button></p>}
       </div>
-
-      {held && <p className="pb-held">We&apos;ve read {held.host}. <button type="button" onClick={() => apply(held)}>Show the plan we&apos;d start with</button> or keep yours.</p>}
-      {look && (
-        <div ref={card} tabIndex={-1} className="pb-look" role="region" aria-labelledby={`${uid}-look`}>
-          <span className="pp-tape is-left" aria-hidden="true" />
-          <p id={`${uid}-look`} className="pb-look-h">We read {look.host}. We&apos;d start with this: <b>{goalOf(look.goal).name}</b></p>
-          <p>{look.why}</p>
-          {look.saw.length > 0 && <ul>{look.saw.map((s) => <li key={s}>{s}</li>)}</ul>}
-          <p className="pp-small">A first read of your public site. We go deeper before we talk.</p>
-        </div>
-      )}
 
       <div className="pb-grid">
-        <div className="pb-bars">
-          <div className="pb-bars-h">
-            <h3>Your month</h3>
-            <p>Moving work between the bars is free. In the striped part <i className="pb-key" aria-hidden="true" /> the total goes up.</p>
-          </div>
-          {show.map((a) => {
-            const v = plan[a.id] || 0, am = amount(a, v), isOpen = open === a.id, max = a.levels.length - 1, inc = at[a.id], did = `${uid}-${a.id}`, all = partsOf(a), on = all.filter((p) => ticked(p.id, flips));
-            const tile = (p: Part) => (
-              <li key={p.id} className={ticked(p.id, flips) ? "is-on" : ""}>
-                <label>
-                  <input type="checkbox" checked={ticked(p.id, flips)} onChange={() => flip(p.id)} />
-                  <span className="pb-tile-i"><Ic id={p.id} /></span>
-                  <span className="pb-tile-t"><b>{p.name}</b><span>{p.line}</span>{p.note && <em>{p.note}</em>}</span>
-                  <i className="pb-box-i" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.6 6.4 12 13 4.4" /></svg></i>
-                </label>
-              </li>
-            );
-            return (
-              <div key={a.id} className={`pb-row${v ? "" : " is-off"}${isOpen ? " is-open" : ""}`} role="group" aria-labelledby={`${did}-l`}>
-                <div className="pb-row-h">
-                  <span className="pb-row-i"><Ic id={a.id} /></span>
-                  <label id={`${did}-l`} htmlFor={did}>{a.name}</label>
-                  <Tip about={a.name}><b>{v ? `${am.text}.` : `${a.name} is not in this plan.`}</b>{a.depth.map((d) => <span key={d}>{d}.</span>)}<a className="pp-link" href={`${site}${a.href}`} target={call ? "_blank" : undefined} rel="noopener">See an example</a></Tip>
-                  <p className="pb-amt" aria-hidden="true">{v ? <>{am.upTo && <small>up to</small>}<b>{am.n}</b><small>{am.unit}</small></> : <small>not in this plan</small>}</p>
-                </div>
-                <div className="pb-slide">
-                  <button type="button" aria-label={`Less ${a.name}`} aria-disabled={!v} onClick={() => { if (v) set(a.id, (n) => n - 1); }}>&minus;</button>
-                  <div className={`pb-track${v > inc ? " is-over" : ""}`} style={{ "--f": v / max, "--i": inc / max } as CSSProperties}>
-                    <input id={did} type="range" min={0} max={max} step={1} value={v} onChange={(e) => set(a.id, Number(e.target.value))} aria-valuetext={v ? `${am.text}${v > inc ? ". Adds to the total" : ""}` : "Not in the plan"} />
-                    {inc < max && <i className="pb-tick" aria-hidden="true" />}
-                  </div>
-                  <button type="button" aria-label={`More ${a.name}`} aria-disabled={v === max} title={v < max && v + 1 > inc ? "Adds to the total" : undefined} onClick={() => { if (v < max) set(a.id, (n) => n + 1); }}>+</button>
-                </div>
-                <button type="button" className="pb-open" aria-expanded={isOpen} aria-controls={`${did}-d`} onClick={() => setOpen(isOpen ? null : a.id)}>
-                  <span className="pb-open-i">{[...a.parts, ...(a.kinds ?? [])].sort((x, y) => Number(ticked(y.id, flips)) - Number(ticked(x.id, flips))).map((p) => <i key={p.id} className={ticked(p.id, flips) ? "is-on" : ""}><Ic id={p.id} />{p.short}</i>)}</span>
-                  <span className="pb-open-b"><b>{isOpen ? "Close" : `See all ${all.length}`}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg></b>{!isOpen && <small>same price</small>}<span className="pb-sr"> in {a.name}</span></span>
+          <div className="mt">
+            <h3>How much we do</h3>
+            <div className="mt-c" aria-hidden="true">{Array.from({ length: ALL_BLOCKS }, (_, i) => <i key={i} className={i < used ? "is-on" : i < could ? "is-peek" : ""} style={{ "--i": i } as CSSProperties} />)}</div>
+            <div ref={levels} className="mt-s" role="group" aria-label="How much work">
+              {TIERS.map((t) => (
+                <button key={t.id} type="button" className={`is-${t.id}${tier.id === t.id ? (used > t.blocks ? " is-past" : " is-now") : ""}`} aria-pressed={tier.id === t.id && used <= t.blocks} onClick={() => pickTier(t)}>
+                  <b>{t.name}</b><span>{money(priceOf(t.blocks))}</span>{t.badge && <em>{t.badge}</em>}
                 </button>
-                <div id={`${did}-d`} className="pb-in" hidden={!isOpen}>
-                  <p className="pb-in-h">{on.length ? "Tick what you want. The price stays the same." : "Nothing is ticked. Tick one, or move the bar to zero."}</p>
-                  {a.kinds && <><h4 id={`${did}-k`}>Who we write to</h4><ul className="is-three" aria-labelledby={`${did}-k`}>{a.kinds.map(tile)}</ul><h4 id={`${did}-p`}>What we do</h4></>}
-                  <ul aria-label={a.kinds ? undefined : `Inside ${a.name}`} aria-labelledby={a.kinds ? `${did}-p` : undefined} className={a.parts.length === 3 ? "is-three" : undefined}>{a.parts.map(tile)}</ul>
-                </div>
-              </div>
-            );
-          })}
-          {hidden.length > 0 && (
-            <div className="pb-more">
-              <span>Add to your month</span>{hidden.map((a) => <button key={a.id} type="button" aria-label={`Add ${a.name}`} onClick={() => add(a.id)}><Ic id={a.id} />{a.name}</button>)}
+              ))}
             </div>
-          )}
-        </div>
-
-        <aside className="pb-side" aria-label="Your plan">
-          <div ref={rec} className="pb-rec">
-            <div className="pb-total"><strong>{money(sum)}</strong><span>a month</span></div>
-            <p className="pb-plus">{toolLine(tool)}{tool.items.length > 0 && <Tip about="the tools"><b>What outreach runs on</b>
-              {tool.items.map((x) => <span key={x.name} className="pb-sum"><span>{x.name}</span>{!tool.all && <span>{money(x.monthly ?? x.once ?? 0)}{x.monthly ? " a month" : " once"}</span>}</span>)}
-              {tool.all ? <span className="pb-sum is-yours"><span>All included in this plan</span></span> : <>
-              <span className="pb-sum is-ours"><span>We pay</span><span>{money(tool.coverMonthly)} a month{tool.coverOnce > 0 && `, ${money(tool.coverOnce)} once`}</span></span>
-              <span className="pb-sum is-yours"><span>You pay</span><span>{money(topSum)} a month{tool.once > 0 && `, ${money(tool.once)} once`}</span></span>
-              <span>From {money(ALL_IN)} a month, all of it is included.</span></>}</Tip>}</p>
-            <div className="pb-state">
-              {empty ? <p>Every plan starts at {money(BASE)}. Move a bar to fill it.</p>
-                : left > 0 ? <><p>Still {money(BASE)}, the starting price. {ideas.length ? "You have work left to place:" : "Move another bar up to use what is left."}</p>
-                    {ideas.length > 0 && <div className="pb-ideas">{ideas.map((i, n) => <span key={i.id}>{n > 0 && <em>or</em>}<button type="button" onClick={() => { set(i.id, i.level); requestAnimationFrame(() => document.getElementById(`${uid}-${i.id}`)?.focus({ preventScroll: true })); }}>{i.label}</button></span>)}</div>}</>
-                : sum > BASE ? <p>That&apos;s more work than {money(BASE)} covers. <button type="button" onClick={() => { change(); setPlan(g.plan); setExtra([]); requestAnimationFrame(() => document.getElementById(`${uid}-${g.show[0]}`)?.focus({ preventScroll: true })); }}>Back to {money(BASE)}</button></p>
-                : <p className="is-ink">Month to month. Cancel any time.</p>}
+            <div className="mt-m">
+              {used === 0 ? <>Press a block to start. Every plan holds at least {money(BASE)} of work.</>
+                : left > 0 ? <><b>You have room left.</b> What says &ldquo;included&rdquo; keeps the price at {money(BASE)}.</>
+                : nextTier ? <><b>{nextTier.name} adds, for {money(priceOf(nextTier.blocks) - sum)} more a month</b><ul className="mt-a">{[...more, { id: "call", label: `A ${nextTier.calls === 2 ? "second" : "third"} call` }].map((x) => <li key={x.id}><Ic id={x.id} />{x.label}</li>)}</ul></>
+                : <><b>Every bar is full.</b> This is the most we do for one company.</>}
+              {undo?.by === "level" ? <> {turn} <button type="button" className="tx" onClick={back}>Put back what I had</button></> : !undo && turn && <> {turn}</>}
             </div>
-
-            <dl className="pb-lines">
-              {show.filter((a) => plan[a.id]).map((a) => { const r = row(a.id, plan[a.id]), w = wishes(plan, flips, a.id); return <div key={a.id}><dt>{r.name}{w.length > 0 && <small>{w.join(", ")}</small>}</dt><dd>{r.n}</dd></div>; })}
-            </dl>
-            <button type="button" className="pp-btn pb-go" aria-disabled={empty} onClick={() => { if (!empty) setSending(true); }}>{call ? "Save this plan" : "Book a call with this plan"}</button>
-            {!call && <p className="pb-who">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/home/taha-face.webp" alt="" width={34} height={34} />Nothing is charged. 15 minutes with Taha, our founder.</p>}
-            <p className="pb-links"><button type="button" onClick={copy}>{copied || (call ? "Copy a link to this plan" : "Copy a link")}</button>{!call && <a href={`${site}/free-build/`}>Get one piece free first</a>}</p>
-            <AlwaysStrip />
+            {old && <p className="mt-old">{touched.current ? `Your older link showed ${money(was)} a month.` : <>This link is from our older price list, so we matched it to the nearest plan of today.{was !== sum && ` It showed ${money(was)} a month. This one is ${money(sum)}.`}</>}</p>}
           </div>
-          {!call && plan.email > 0 && <figure className="pb-said"><blockquote>&ldquo;Over 100 opportunities in December alone.&rdquo;</blockquote><figcaption>Martijn Versteeg, founder of Group Effort in the Netherlands, on our email outreach. <a className="pp-link" href={`${site}/#results-section`}>See the campaigns</a></figcaption></figure>}
-        </aside>
+
+        <PlanCard box={card} plan={plan} site={site} call={call} goal={goal} who={who} onBook={() => setSending(true)} onMore={() => { levels.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" }); levels.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true }); }} />
+
+        <div ref={bars} className="pb-bars">
+          <p className="pb-tipline">Red pieces are in your plan. <span className="is-mouse">Hover over anything</span><span className="is-touch">Tap anything</span> to see what you get.</p>
+          {order.map((b) => (
+            <BarRow key={b.id} bar={b} main={b === mine} plan={plan} skip={skip} fresh={fresh} ghost={ghost} setGhost={setGhost} leaving={leaving} setLeaving={setLeaving} onSet={setBar} onPress={pressBlock} onPoint={point} onAway={away} onTap={setTapped} noteKey={note?.key ?? ""}
+              top={b.id === "outbound" ? (
+                <p className={`ob${mails ? "" : " is-none"}`}>
+                  <span className="pb-sr">{mails ? `Up to ${mails.toLocaleString("en-US")} emails to about ${(mails / 2).toLocaleString("en-US")} people a month` : "No emails in this plan"}</span>
+                  <span aria-hidden="true">{mails ? <><small>up to</small> <strong><Roll value={mails} /></strong> emails <span className="ob-p">to about <b><Roll value={mails / 2} /></b> people</span></> : "No emails in this plan yet"}</span>
+                  {hope && <span className="ob-h">Our average: {hope[0]} to {hope[1]} of them interested, no promise. Sending starts in week three.</span>}
+                </p>
+              ) : undefined}>
+              {b.id === "inbound" && <p className="br-n">Built once, then we start the next thing you pick. Same price.</p>}
+              {b.id === "outbound" && (
+                <div className="wh" hidden={!reach}>
+                  <span id={`${uid}-w`}>Who we write to</span>
+                  <div role="radiogroup" aria-labelledby={`${uid}-w`}>
+                    {KINDS.map((k) => <label key={k.id} className={who === k.id ? "is-on" : ""}><input type="radio" name={`${uid}-who`} checked={who === k.id} onChange={() => { touched.current = true; setSent(false); setWho(k.id); }} />{k.short}</label>)}
+                  </div>
+                  <p>{KINDS.find((k) => k.id === who)?.line}. Same price.</p>
+                  <button type="button" className="tx" onClick={() => setHow(true)}>How we find them and stay out of spam</button>
+                </div>
+              )}
+            </BarRow>
+          ))}
+          <button type="button" className="tx pb-jump" onClick={toCard}>Go to your plan</button>
+        </div>
       </div>
 
-      <Always />
+      <Always tier={tier} onPoint={point} onAway={away} noteKey={note?.key ?? ""} />
 
-      <div className={`pb-dock${docked ? "" : " is-away"}`}><p aria-hidden="true"><b>{money(sum)}</b> a month{(topSum > 0 || tool.once > 0) && <small>plus {topSum > 0 && `${money(topSum)} a month`}{topSum > 0 && tool.once > 0 && ", "}{tool.once > 0 && `${money(tool.once)} once`}</small>}</p><button type="button" tabIndex={-1} aria-hidden="true" className="pp-btn is-small" onClick={() => { if (!empty) setSending(true); }}>{call ? "Save" : "Book a call"}</button></div>
+      <div className={`pb-dock${docked ? "" : " is-away"}`} aria-hidden={!docked}>
+        <button type="button" className="dk-p" tabIndex={docked ? 0 : -1} onClick={toCard}><b>{money(sum)}</b> a month<small>{nameOf(plan)}. See the plan</small></button>
+        <button type="button" className="pp-btn is-small" tabIndex={docked ? 0 : -1} aria-disabled={used === 0} onClick={() => { if (used) setSending(true); }}>{call ? "Save" : "Book a call"}</button>
+      </div>
 
-      {sending && <SendPlan site={site} call={call} goal={goal} plan={plan} flips={flips} form={form} setForm={setForm} company={who.company || look?.company || ""} slug={who.slug} sent={sent} onSent={() => setSent(true)} onClose={() => setSending(false)} />}
-      {!call && <ExitAsk off={sent || sending || reading || !!look || !!held} site={site} onDone={(r) => { setSending(false); onLook(r); }} />}
+      <Bubble el={at?.el ?? null} note={note} onStay={stay} onLeave={away} onShut={shut} />
+      {tapped && tapNext && <BottomSheet note={noteOf(plan, tapped, true)} act={(() => { const e = effect(plan, tapNext.next), v = tapNext.does === "add" ? "Add it" : tapNext.does === "off" ? "Take it off" : "Go back to this"; return `${v}, ${e}`; })()} onAct={() => pressBlock(tapped)} onClose={() => setTapped(null)} />}
+      {how && <HowEmail onClose={() => setHow(false)} />}
+      {sending && <SendPlan site={site} call={call} goal={goal} plan={plan} who={who} was={was} form={form} setForm={setForm} company={lead.company} slug={lead.slug} sent={sent} onSent={() => setSent(true)} onClose={() => setSending(false)} />}
     </div>
   );
 }

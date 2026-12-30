@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GOALS, clean, type Plan } from "./math";
 
+// OFF THE PAGE since 30 Dec 2026 (Taha: "get rid of the look at my company"). Kept for its rework; nothing imports it but ExitAsk.
 /** Where the builder talks to: the small functions on services.bleedai.com (campaign-master apps/services-page/api). */
 export const API = process.env.NEXT_PUBLIC_PLAN_API || "https://services.bleedai.com/api";
 export type Look = { host: string; company: string; goal: string; plan: Plan; why: string; saw: string[] };
