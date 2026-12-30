@@ -1,9 +1,9 @@
 import model from "@/components/plan-builder/model.json";
 
-/** What we offer, in one place. A price is printed on /pricing/ and nowhere else on the site. */
+/** What we offer, in one place. Prices live on /pricing/; a service page may repeat the starting price from PLAN_FROM, never type it. */
 export const OBJECTIVE = "Be the name buyers and AI assistants bring up.";
 
-/** /pricing/ only. */
+/** The starting price. */
 export const PLAN_FROM: number = model.base;
 
 /** The four service pages (Taha 2026-12-30, sprint-2027-01 DECISIONS S3). The menu, the footer and /about/ read this list. */
