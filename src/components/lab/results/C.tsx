@@ -29,7 +29,7 @@ export default function ResultsC() {
           <svg viewBox="0 0 300 200" className="resC-front" aria-hidden="true"><path d="M0 0 150 112 300 0V198a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z" fill="#F1ECE1" /><path d="M0 200 128 95M300 200 172 95" fill="none" stroke="#DED6C6" strokeWidth="1.2" /><path d="M0 0 150 112 300 0" fill="none" stroke="#CFC6B3" strokeWidth="1.2" /></svg>
         </span>
       </div>
-      <div className="k-in"><p className="k-p resC-p">One campaign for a software trial offer. We emailed 11,436 people, 952 wrote back, and 529 of them were interested.</p></div>
+      <div className="k-in"><p className="k-h2 resC-p">529 of them were interested.</p><p className="k-p">One campaign, 11,436 people, a software trial offer.</p></div>
     </Scene>
   );
 }
