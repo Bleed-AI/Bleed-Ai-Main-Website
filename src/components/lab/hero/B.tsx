@@ -20,7 +20,7 @@ export default function HeroB() {
         <p className="heroB-note hx-cap">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/penn/face-happy.webp" alt="" width={72} height={72} />
-          <span><b>Penn wrote the answer.</b> He&rsquo;s our AI. He answers the email replies and agrees the time, and you take the call.</span>
+          <span><b>Penn wrote the answer.</b> He&rsquo;s our AI. He answers the email replies, and you take the call.</span>
         </p>
       </div>
     </Scene>
