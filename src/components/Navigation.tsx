@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FREE_BUILD, SERVICES } from "@/lib/offer";
 import { freeBuildHref } from "@/lib/free-build";
+import Logo2 from "@/components/lab/look/Logo2";
 import "@/app/paper.css";
 
 // The menu (Taha 2026-12-30, sprint-2027-01): the four service pages and Pricing in one flat row, and one red button,
@@ -64,7 +65,7 @@ export default function Navigation({}: { light?: boolean } = {}) {
       <nav aria-label="Main" className="pp-nav" style={open ? { zIndex: 9992 } : undefined}>
         <div className="pp-nav-in mx-auto flex h-14 items-center justify-between px-5 sm:h-[58px] sm:px-8">
           <a href="/" aria-label="BleedAI, home" className="shrink-0">
-            <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={160} height={48} className="h-8 w-auto sm:h-9 lg:h-11" />
+            <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={160} height={48} className="look1-only h-8 w-auto sm:h-9 lg:h-11" /><Logo2 />
           </a>
           <div className="hidden items-center gap-7 lg:flex">
             {SERVICES.map((s) => (

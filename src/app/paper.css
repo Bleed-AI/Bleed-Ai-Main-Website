@@ -163,6 +163,7 @@ a.pp-sheet { display: block; color: inherit; text-decoration: none; transition: 
 
 /* ---- header ---- */
 .pp-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--p-hair); }
+.look2-only { display: none; align-items: baseline; font-family: var(--font-jakarta), system-ui, sans-serif; font-weight: 700; letter-spacing: -.05em; line-height: 1; color: #17171A; white-space: nowrap; } html[data-look="2"] .look2-only { display: inline-flex; } html[data-look="2"] .look1-only { display: none; }
 /* the menu and the footer stand on the edges of the page under them: 1,088 px of content on the paper pages, 1,240 on the pages built with the lab kit */
 .pp-nav-in { max-width: 1152px; }
 @media (min-width: 640px) { body:has(main .k-in) :is(.pp-nav-in, .pp-foot .pp-in) { max-width: 1304px; } }

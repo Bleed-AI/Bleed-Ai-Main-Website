@@ -2,11 +2,13 @@
 .heroF-top { display:grid; grid-template-columns:auto minmax(320px,430px); justify-content:space-between; align-items:start; gap:40px; padding-top:clamp(26px,5svh,50px); } .heroF .hx-lead { color:var(--k-ink); text-wrap:pretty; font-size:clamp(17px,1.32vw,19px); padding-top:.35em; }
 @media (min-width:761px) { .heroF .hx-h1 { white-space:nowrap; } }
 .heroF-do { display:flex; align-items:center; gap:20px; margin-top:16px; }
-.heroF-wall { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; margin-top:clamp(18px,3.4svh,34px); }
-.heroF-why { flex:none; width:100%; max-width:1304px; margin-inline:auto; padding:clamp(12px,2.2svh,20px) 32px clamp(4px,.8svh,8px); font-size:clamp(21px,2vw,28px); line-height:1.3; font-weight:500; letter-spacing:-.022em; } .heroF-wall { border-top:1px solid var(--k-hair); }
+.heroF-wall { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; margin-top:clamp(10px,2svh,22px); }
+.heroF-why { flex:none; width:100%; max-width:1304px; margin-inline:auto; padding:clamp(12px,2.2svh,20px) 32px clamp(4px,.8svh,8px); font-size:clamp(21px,2vw,28px); line-height:1.3; font-weight:500; letter-spacing:-.022em; }
 .heroF-grey > div { padding-left:0; margin-left:var(--x); } .heroF-grey p { width:max-content; white-space:nowrap; font-size:var(--t); line-height:1.42; font-weight:500; letter-spacing:-.03em; color:var(--k-ink); opacity:.27; } .heroF-grey span { padding-right:.95em; }
 .heroF-one { flex:none; padding:0 max(32px,calc(50vw - 620px)) clamp(10px,2svh,22px); color:var(--k-red); } .heroF-one .hn { --b:min(11vw,18.5svh,168px); box-shadow:0 2px 0 rgba(196,22,28,.28); }
-.heroF-say { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; margin-top:10px; font-size:17px; line-height:24px; font-weight:500; color:var(--k-ink); } .heroF-say button { min-height:44px; padding:0; font:inherit; font-weight:600; color:var(--k-ink); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:5px; text-decoration-color:var(--k-red); cursor:pointer; }
+.heroF-say { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px; min-height:48px; max-width:1240px; margin-top:12px; font-size:17px; line-height:24px; font-weight:500; color:var(--k-ink); } .heroF .heroF-say .k-btn { min-height:48px !important; padding:0 22px; font-size:16px; }
+.heroF-kinds { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; } .heroF-kinds button { min-height:44px; padding:0; font:inherit; font-weight:600; color:var(--k-ink); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:5px; text-decoration-color:#C9C4B8; cursor:pointer; transition:color .2s,text-decoration-color .2s; } .heroF-kinds button[aria-pressed=true] { color:var(--k-red); text-decoration-color:var(--k-red); }
+@media (hover:hover) { .heroF-kinds button:hover { text-decoration-color:var(--k-red); } }
 /* first second: everything has its final place, only the ink changes. Then a slow drift, held while off screen, under the pointer or while somebody types. */
 @media (prefers-reduced-motion:no-preference) {
   .heroF.k-go .heroF-grey > div { animation:heroF-back 1.1s .35s var(--k-land) both; } .heroF.k-go .hn-in { animation:heroF-in .7s .1s var(--k-land) both; }
@@ -17,5 +19,5 @@
 @media (max-width:1180px) and (min-width:761px) { .heroF-top { grid-template-columns:auto minmax(280px,330px); gap:24px; } .heroF .hx-lead { font-size:16px; padding-top:0; } .heroF-do { flex-direction:column; align-items:flex-start; gap:8px; margin-top:12px; } .heroF-do .k-btn { min-height:48px; padding:0 20px; font-size:16px; } }
 @media (max-width:760px) {
   .heroF { --t:27px; } .heroF-top { display:block; padding-top:28px; } .heroF-top br { display:none; } .heroF .hx-lead { margin-top:14px; padding:0; font-size:17px; line-height:25px; } .heroF-do { display:block; margin-top:18px; } .heroF-do .k-btn { width:100%; } .heroF-do .hx-rate { margin-top:12px; }
-  .heroF-wall { margin-top:22px; padding:0 0 20px; } .heroF-why { padding:16px 20px 6px; font-size:20px; } .heroF-one { padding:4px 20px 10px; } .heroF-one .hn { --b:clamp(44px,15.4vw,62px); } .heroF-say { margin-top:8px; gap:0 18px; font-size:16px; }
+  .heroF-wall { margin-top:22px; padding:0 0 20px; } .heroF-why { padding:16px 20px 6px; font-size:20px; } .heroF-one { padding:4px 20px 10px; } .heroF-one .hn { --b:clamp(44px,15.4vw,62px); } .heroF-say { margin-top:10px; gap:8px 18px; font-size:16px; } .heroF-kinds { gap:0 10px; font-size:15px; letter-spacing:-.01em; } .heroF .heroF-say .k-btn { width:100%; }
 }

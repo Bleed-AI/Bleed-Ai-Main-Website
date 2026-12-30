@@ -1,0 +1,18 @@
+/* THE SECOND LOOK, a proposal (/?look=2, /?look=1 switches it off). Everything here sits under html[data-look="2"], so without it nothing changes.
+   Headlines and large numbers: Special Gothic Condensed One, the face of a newspaper front page and a printer's poster. Body stays Plus Jakarta Sans.
+   Two headline sizes on the whole page: --h1 and --h2. */
+html[data-look="2"] .bai-jakarta { --lf:var(--font-look),"Arial Narrow",Impact,sans-serif; --h1:min(8.1vw,14.6svh,117px); --h2:clamp(52px,5.7vw,82px); }
+html[data-look="2"] .k :is(.k-h1,.k-h2,.k-num), html[data-look="2"] .k .k-h1[data-long], html[data-look="2"] .whyC-ways b, html[data-look="2"] :is(.hn-in,.hn-full) { font-family:var(--lf) !important; font-weight:400 !important; letter-spacing:-.012em !important; }
+html[data-look="2"] .k .k-h1 { font-size:var(--h1) !important; line-height:.92 !important; }
+html[data-look="2"] .k .k-h2, html[data-look="2"] .k .k-h1[data-long] { font-size:var(--h2) !important; line-height:.95 !important; }
+html[data-look="2"] .k .k-h1[data-long] { max-width:15em; } html[data-look="2"] .k.endA .k-h1 { max-width:12em; }
+html[data-look="2"] .k .k-num { font-size:clamp(150px,19vw,280px) !important; line-height:.82 !important; }
+/* "What's true for you?" is a label over four sentences, not a headline */
+html[data-look="2"] .k.waysB .waysB-left .k-h2 { font-family:inherit !important; font-weight:500 !important; font-size:24px !important; line-height:32px !important; letter-spacing:-.022em !important; }
+html[data-look="2"] .whyC-ways b { font-size:clamp(120px,17vw,290px); line-height:.8; margin-left:0; font-variant-numeric:normal; }
+html[data-look="2"] .heroF-one .hn { --b:min(15.5vw,24svh,216px); min-height:calc(var(--b)*1.12); } html[data-look="2"] .hn-in { line-height:1.12; } html[data-look="2"] .hn-caret { height:calc(var(--b)*.76); margin-bottom:calc(var(--b)*.18); }
+@media (max-width:760px) {
+  html[data-look="2"] .bai-jakarta { --h1:64px; --h2:48px; } html[data-look="2"] .k .k-num { font-size:150px !important; } html[data-look="2"] .whyC-ways b { font-size:min(27vw,124px); }
+  html[data-look="2"] .k.waysB .waysB-left .k-h2 { font-size:20px !important; line-height:28px !important; }
+  html[data-look="2"] .heroF-one .hn { --b:clamp(68px,23vw,92px); } html[data-look="2"] .hn-in { font-size:min(calc(var(--b)*var(--word)),max(50px,calc(var(--b)*var(--fit)))); line-height:1.1; }
+}
