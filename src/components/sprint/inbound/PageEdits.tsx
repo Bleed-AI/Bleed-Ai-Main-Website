@@ -85,6 +85,8 @@ export default function PageEdits() {
 
   useEffect(() => { if (seen) play(); }, [seen, play]);
   useEffect(() => () => { run.current.off = true; }, []);
+  // the slip in the margin steps aside while the hand is out
+  useEffect(() => { document.documentElement.toggleAttribute("data-ib-pen", auto); return () => document.documentElement.removeAttribute("data-ib-pen"); }, [auto]);
   const pick = (k: number) => { stop(); setGone(k === 0); setN(k); };
   const asks = n === 4 && !auto;
 

@@ -147,7 +147,7 @@ export default function TryIt() {
               </div>
             </div>
           </div>
-          <p className="ib-hint">Drag the days under 30 and read the reply again.</p>
+          <p className="ib-hint">{l.days > TARGET ? "Drag the days under 30 and read the reply again." : "Now drag the days past 30."}</p>
         </div>
       </div>
       <span className="sr-only" role="status">{l.sends > 0 ? `The lead landed in the example inbox: ${who}, ${subject}.` : ""}</span>

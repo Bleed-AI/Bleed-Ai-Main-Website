@@ -22,7 +22,7 @@ export default function Tag() {
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  const name = l.name && l.name !== EXAMPLE.name ? l.name.split(/\s/)[0].slice(0, 9) : "";
+  const name = l.name && l.name !== EXAMPLE.name ? l.name.split(/\s/)[0].slice(0, 24) : "";
   const t = s.secs < 60 ? s.secs - (s.secs % 5) : s.secs - (s.secs % 10); // a calm clock
   return (
     <div className={`ib-tagslip ${on ? "is-on" : ""}`} aria-hidden="true">

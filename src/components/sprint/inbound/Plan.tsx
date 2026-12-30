@@ -12,7 +12,7 @@ import { Written } from "./Pen";
 const P = `$${PLAN_FROM.toLocaleString("en-US")}`;
 type Block = [name: string, note: string, tone: "once" | "next" | "on"];
 const MONTHS: { you: string; blocks: [Block, Block, Block] }[] = [
-  { you: "Your page and the first article go live. The calculator is ready for you to test.", blocks: [["Landing page", "Built once", "once"], ["Calculator, quiz or guide", "Built once", "once"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
+  { you: "The first article goes live too.", blocks: [["Landing page", "Live this month", "once"], ["Calculator, quiz or guide", "Ready for you to test", "once"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
   { you: "The calculator goes live. The finished work turns into this.", blocks: [["Giveaway posts", "The page is done, so its share moves here", "next"], ["LinkedIn requests and emails", "Up to 600 and up to 5,000 a month", "next"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
   { you: "First articles start to show in Google for narrow questions. That\u2019s our judgement, not a promise.", blocks: [["Giveaway posts", "They carry on", "next"], ["A second page and 2 posts a week", "Or keep the emails. You pick, any month", "next"], ["Unlimited articles", "Up to 1 new one a week", "on"]] },
 ];
@@ -43,7 +43,7 @@ export default function Plan() {
           <div className="ib-cal-n" role="group" aria-label="Choose a month">{MONTHS.map((_, k) => <button key={k} type="button" aria-pressed={k === m} onClick={() => pick(k)} data-press="the months">{k + 1}</button>)}</div>
         </div>
         <div className="ib-stack" aria-live="polite">
-          {M.blocks.map(([t, s, tone], i) => <div key={`${i}${t}`} className={`ib-block s${i} is-${tone}`}><b>{t}</b><span>{tone === "once" ? "Month one" : s}</span>{tone === "once" && <i className="ib-stamp">{s}</i>}</div>)}
+          {M.blocks.map(([t, s, tone], i) => <div key={`${i}${t}`} className={`ib-block s${i} is-${tone}`}><b>{t}</b><span>{s}</span>{tone === "once" && <i className="ib-stamp">Built once</i>}</div>)}
           <p className="ib-stack-n">{M.you}</p>
         </div>
         <div className="ib-tag">
