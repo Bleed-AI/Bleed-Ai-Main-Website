@@ -1,15 +1,14 @@
 /* Penn on the page (PennLive.tsx) and his chat (Chat.tsx) */
-.plive { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 60; --pw: 132px; color: #0E0E10; font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif; }
+.plive { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 60; --pw: 110px; color: #0E0E10; font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif; }
 .plive-m { position: absolute; left: 0; top: 0; width: var(--pw); height: calc(var(--pw) * .9); pointer-events: none; will-change: transform; z-index: 3; }
 .plive-m[data-dock="1"] { position: fixed; }
 .plive-m[data-on="0"] { visibility: hidden; }
 /* he is cut off at the ground line, so he can sink into the paper and come up again */
-.plive-c { position: absolute; inset: -30% -20% 0; clip-path: inset(0 0 15.5% 0); }
-.plive-u { position: absolute; left: calc(20% / 1.4); right: calc(20% / 1.4); bottom: 0; will-change: transform; }
+.plive-c { position: absolute; inset: 0; } .plive-c[data-cut="1"] { clip-path: inset(-40% -20% 16% -20%); } /* no box wider than him: a box past the edge makes the page scroll sideways */
+.plive-u { position: absolute; left: 0; right: 0; bottom: 0; will-change: transform; }
 .plive-g { position: absolute; left: 24%; right: 24%; bottom: 11.5%; height: 8.5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(58,20,14,.42), rgba(58,20,14,.16) 55%, transparent); }
 .plive-b { position: absolute; left: 17%; right: 17%; top: 10%; bottom: 14%; border-radius: 46%; background: none; border: 0; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .plive-b:focus-visible { outline: 2px solid #0E0E10; outline-offset: 4px; }
-.plive-m[data-home="1"] .plive-x { right: auto; left: 4%; }
 .plive-x { position: absolute; right: 9%; top: 8%; width: 24px; height: 24px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #55555F; box-shadow: 0 1px 2px rgba(40,32,20,.2), 0 3px 8px rgba(40,32,20,.14); cursor: pointer; pointer-events: none; opacity: 0; scale: .8; transition: opacity .18s, scale .18s; }
 .plive-x::after { content: ""; position: absolute; inset: -8px; }
 @media (hover: hover) and (pointer: fine) { .plive-m:has(.plive-b:hover) .plive-x, .plive-x:hover { opacity: 1; scale: 1; pointer-events: auto; } .plive-x:hover { color: #C4161C; } }
@@ -51,4 +50,11 @@
   .is-dots i { animation: pdot 1.1s infinite ease-in-out; } .is-dots i:nth-child(2) { animation-delay: .14s; } .is-dots i:nth-child(3) { animation-delay: .28s; } @keyframes pdot { 0%, 60%, 100% { translate: 0 0; opacity: .45; } 30% { translate: 0 -5px; opacity: 1; } }
 }
 @media print { .plive { display: none; } }
-@media (max-width: 899px) { .plive-m[data-home="1"] .plive-b { left: 1%; } }
+.plive-w { position: absolute; inset: 0; transition: opacity .16s, transform .24s cubic-bezier(.2, .9, .3, 1); transform-origin: 50% 80%; }
+.plive-w[data-hid="1"] { opacity: 0; transform: scale(.82); }
+/* the light round behind him: a phone's button, and on red */
+.plive-r { position: absolute; left: 50%; top: 52.8%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(20,16,10,.14), 0 10px 26px -8px rgba(20,16,10,.34); opacity: 0; transition: opacity .2s; }
+.plive-m[data-back="1"] .plive-r { opacity: 1; } .plive-m[data-back="1"] .plive-g { visibility: hidden; }
+@media (max-width: 899px) { .plive-r { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .plive-m[data-home="1"] .plive-b { left: calc(50% - 28px); right: auto; top: calc(52.8% - 28px); bottom: auto; width: 56px; height: 56px; border-radius: 50%; } }
+.plive-say { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .plive-w, .plive-r { transition: none; } }

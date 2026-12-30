@@ -39,7 +39,7 @@ export const ANSWERS = [
     a: "No, because we never send from it. Outreach goes from separate domains we set up for you, and new inboxes warm up for about two weeks first. Your main domain stays out of it.",
     words: ["domain", "spam", "deliverability", "reputation", "blacklist", "burn", "inbox"] },
   { id: "contract", q: "Do I need a contract?", mood: "happy", act: "price", next: ["keep", "price", "free"],
-    a: "No. It’s month to month and you can cancel any time. What we made for you stays yours.",
+    a: "No contract. It’s month to month and you can cancel any time. What we made for you stays yours.",
     words: ["contract", "commit", "commitment", "minimum", "lock in", "locked", "cancel", "month to month", "terms", "notice"] },
   { id: "keep", q: "What do I keep if I stop?", mood: "calm", act: "free", next: ["contract", "price", "free"],
     a: "Everything we made: the articles, posts, pages, the buyer list, the emails and their replies, and your sending domains.",
@@ -58,7 +58,7 @@ export const ANSWERS = [
     words: ["results", "proof", "case study", "case studies", "clients", "references", "reviews", "testimonials", "examples", "success"] },
   { id: "time", q: "How much of my time does it take?", mood: "calm", act: "free", next: ["approve", "when", "free"],
     a: "About two hours a month. A strategy call, your yes on the work, and a short talk about your stories so the posts sound like you.",
-    words: ["my time", "hours", "time does it take", "time from me", "busy", "effort", "workload", "involved"] },
+    words: ["how much of my time", "my time", "hours", "time does it take", "time from me", "busy", "effort", "workload", "involved"] },
   { id: "approve", q: "Do I approve things first?", mood: "calm", act: "free", next: ["unsure", "time", "aiwork"],
     a: "Yes. You approve every post and article before it goes live, and every email before the first one goes out. For replies you choose: I can show you each answer first, or send them myself and ask you about the hard ones.",
     words: ["approve", "approval", "sign off", "control", "review before", "before it goes"] },
@@ -133,4 +133,12 @@ export function bestWritten(text) {
     if (s > score) { score = s; best = x; }
   }
   return { answer: best, score };
+}
+/** Two questions in one message: the two written answers, or null when there is only one question. An answer that already holds the other wins alone. */
+const HOLDS = { howmany: ["when", "launch", "price", "promise"], launch: ["price"], price: ["growth"], contract: ["keep"], build: ["free"], free: ["freecatch"] };
+export function bestTwo(text) {
+  const got = []; // in the order they were asked
+  for (const part of String(text || "").split(/[?!.\n;]+|,|\b(?:and|also|plus)\b/i)) { const b = bestWritten(part); if (b.answer && b.score >= 2 && !got.includes(b.answer)) got.push(b.answer); }
+  const left = got.filter((x) => !got.some((y) => y !== x && (HOLDS[y.id] ?? []).includes(x.id)));
+  return left.length >= 2 ? [left[0], left[1]] : null;
 }

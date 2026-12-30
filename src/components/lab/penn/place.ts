@@ -20,18 +20,34 @@ export function look(vw = document.documentElement.clientWidth, vh = innerHeight
     const r = el.getBoundingClientRect(), k = cut(r, clip), on = seen(r) && !!k;
     if (!on && (r.width > 1 || r.height > 1) && el.tagName !== "BODY" && (r.top >= vh + 40 || r.bottom <= -40) && getComputedStyle(el).overflow !== "visible") return;
     if (!on && r.top >= vh + 900) return; // far below: nothing inside it can reach the screen
-    if (on && THINGS.has(el.tagName)) { const cs = getComputedStyle(el); if (cs.visibility !== "hidden" && !(r.width * r.height > big && (cs.pointerEvents === "none" || el.closest("[aria-hidden=true]")))) busy.push(k!); if (el.tagName === "svg" || el.tagName === "SELECT") return; }
+    if (on && THINGS.has(el.tagName)) { const cs = getComputedStyle(el); if (cs.visibility !== "hidden" && !((r.width * r.height > big || r.width > vw * 0.9) && (cs.pointerEvents === "none" || el.closest("[aria-hidden=true]")))) busy.push(k!); if (el.tagName === "svg" || el.tagName === "SELECT") return; }
     if (on && r.width > 60 && r.height > 40 && r.width < vw * 0.97) { const cs = getComputedStyle(el); if (cs.boxShadow !== "none" || (cs.borderTopWidth !== "0px" && cs.borderLeftWidth !== "0px" && cs.borderTopStyle !== "none") || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor)) cards.push(k!); }
     if (on && r.width > 60 && r.height > 40 && getComputedStyle(el).overflowY !== "visible") clip = k!;
+    let unseen: boolean | null = null; // words kept only for measuring do not count
     for (let n = el.firstChild; n; n = n.nextSibling) {
       if (n.nodeType === 1) walk(n as Element, clip);
-      else if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) { range.selectNodeContents(n); for (const q of range.getClientRects()) { const z = seen(q) && cut(q, clip); if (z) busy.push(z); } }
+      else if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim() && !(unseen ??= getComputedStyle(el).visibility === "hidden")) { range.selectNodeContents(n); for (const q of range.getClientRects()) { const z = seen(q) && cut(q, clip); if (z) busy.push(z); } }
     }
   };
   walk(document.body, { x: -1e5, y: -1e5, w: 2e5, h: 2e5 });
   return { busy, cards };
 }
 
+/** Quick look while the page moves: are words, a picture or a button under this box right now? */
+export function covers(b: Box): boolean {
+  const g = document.createRange(), done = new Set<Element>();
+  for (const fx of [0.08, 0.5, 0.92]) for (const fy of [0.08, 0.5, 0.92]) {
+    const e = document.elementsFromPoint(b.x + b.w * fx, b.y + b.h * fy).find((n) => !n.closest("[data-penn-root]")); if (!e || done.has(e)) continue; done.add(e);
+    if (THINGS.has(e.tagName) || e.closest("a, button, svg, label")) return true;
+    for (const n of e.childNodes) if (n.nodeType === 3 && n.nodeValue?.trim()) { g.selectNodeContents(n); for (const q of g.getClientRects()) if (hit(b, { x: q.left, y: q.top, w: q.width, h: q.height }, 4)) return true; }
+  }
+  return false;
+}
+/** Is the page red at this point? Then he needs something light behind him. */
+export function onRed(x: number, y: number): boolean {
+  for (const e of document.elementsFromPoint(x, y)) { if (e.closest("[data-penn-root]")) continue; const m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/.exec(getComputedStyle(e).backgroundColor); if (!m || m[4] === "0") continue; return +m[1] > 130 && +m[2] < 75 && +m[3] < 75; }
+  return false;
+}
 /** A heading is as wide as its column: take the box of its words instead. */
 const wordsOf = (e: Element): Box => { if (e.matches("a, button")) return boxOf(e); const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
 /** Empty room beside something, feet on the same line as its lower edge: to the right first, then to the left. Null when there is none. */
@@ -39,7 +55,8 @@ export function beside(anchor: Element, w: number, h: number, all: Box[]): { x: 
   const sheet = anchor.closest("form, .k-sheet, .k-win"), r = sheet ? boxOf(sheet) : wordsOf(anchor), vw = document.documentElement.clientWidth;
   if (r.w < 2) return null;
   for (const gap of [30, 52, 84, 130, 190, 260, 340, 440]) for (const x of [r.x + r.w + gap, r.x - gap - w]) for (const dy of [4, 16, -10, 30]) {
-    const me = { x, y: r.y + r.h - h + dy, w, h }; if (me.x > 14 && me.x + w < vw - 14 && me.y > 88 && me.y + h < innerHeight - 12 && free(me, all, 12)) return { x: me.x, y: me.y };
+    const me = { x, y: r.y + r.h - h + dy, w, h }; if (me.x > 24 && me.x + w < vw - 26 && // his picture has air around him, and that must stay on the page too
+       me.y > 88 && me.y + h < innerHeight - 12 && free(me, all, 12)) return { x: me.x, y: me.y };
   }
   return null;
 }
