@@ -138,7 +138,8 @@
 
 /* ---- showpiece 3: the films ---- */
 .sa-films { --fh: 560px; display: grid; grid-template-columns: calc(var(--fh) * .8) minmax(0, 1fr) 272px; margin-top: 34px; align-items: stretch; }
-.sa-films > .sa-film { height: var(--fh); border-radius: 3px 0 0 3px; } .sa-films > .sa-film video { height: 100%; }
+.sa-screen { display: contents; } .sa-screen > .sa-film { height: var(--fh); border-radius: 3px 0 0 3px; } .sa-screen > .sa-film video { height: 100%; } .sa-film video { cursor: pointer; }
+.sa-price li small { display: block; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--red); }
 .sa-script { background: #fff; color: var(--ink); padding: 26px 26px 22px; height: var(--fh); display: flex; flex-direction: column; }
 .sa-script h3 { font-size: 21px; font-weight: 700; margin: 0 0 14px; letter-spacing: -.02em; line-height: 1.25; }
 .sa-script ol { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; scrollbar-width: none; display: grid; gap: 14px; align-content: start; padding-bottom: 180px; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
@@ -196,16 +197,16 @@
 .sa-scis img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50.6% 38.6%; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 901px) {
   /* before the cut: one yellow sheet. The scissors go right to left and each piece drops, turned over, as they pass */
-  .sa-pieces li { --at: 0s; overflow: hidden; }
+  .sa-pieces li { --at: 0s; --one: 17px 0 0 #EBD474, 0 -17px 0 #EBD474, 17px -17px 0 #EBD474; overflow: hidden; } .sa-pieces li:last-child { --one: 0 -17px 0 #EBD474; }
   .sa-pieces li:nth-child(5) { --at: .3s; } .sa-pieces li:nth-child(4) { --at: .56s; } .sa-pieces li:nth-child(3) { --at: .82s; } .sa-pieces li:nth-child(2) { --at: 1.08s; } .sa-pieces li:nth-child(1) { --at: 1.32s; }
   .sa-pieces li::before { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--sun) var(--grain); background-blend-mode: multiply; }
-  .sa-five:not(.is-cut) .sa-pieces li { rotate: 0deg; box-shadow: 16px 0 0 #EBD474, 0 -17px 0 #EBD474, 16px -17px 0 #EBD474; } .sa-five:not(.is-cut) .sa-pieces li:last-child { box-shadow: 0 -17px 0 #EBD474; }
+  .sa-five:not(.is-cut) .sa-pieces li { rotate: 0deg; box-shadow: var(--one); }
   .is-cut .sa-pieces li { animation: sa-drop .62s var(--at) both; }
   .is-cut .sa-pieces li::before { transform: translateY(-101%); transition: transform .5s var(--out) calc(var(--at) + .12s); }
   .is-cut .sa-scis { animation: sa-cut 1.7s linear forwards; }
   .is-cut .sa-scis .t { animation: sa-t .19s ease-in-out 8 alternate; } .is-cut .sa-scis .u { animation: sa-u .19s ease-in-out 8 alternate; }
 }
-@keyframes sa-drop { 0% { rotate: 0deg; box-shadow: 16px 0 0 #EBD474, 0 -17px 0 #EBD474; } 1% { box-shadow: var(--drop); } 45% { transform: translateY(22px); animation-timing-function: ease-out; } 75% { transform: translateY(-4px); } 100% { transform: none; } }
+@keyframes sa-drop { 0% { rotate: 0deg; box-shadow: var(--one); } 1% { box-shadow: var(--drop); } 45% { transform: translateY(22px); animation-timing-function: ease-out; } 75% { transform: translateY(-4px); } 100% { transform: none; } }
 @keyframes sa-cut { 0% { opacity: 0; transform: translateX(120px); } 6% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(calc(-1 * min(1090px, 92vw))); } }
 @keyframes sa-t { to { transform: rotate(15deg); } } @keyframes sa-u { to { transform: rotate(-15deg); } }
 
@@ -276,6 +277,16 @@
 .sa-judge li small { font-size: 14px; color: var(--grey); }
 .sa-judge li span { font-size: 19px; font-weight: 600; line-height: 1.38; letter-spacing: -.012em; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color .15s; }
 .sa-judge li a:hover span { text-decoration-color: var(--red); }
+.sa-judge li i { display: none; }
+@media (min-width: 901px) {
+  .sa-judge { display: block; } .sa-judge ul { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 22px; margin-top: 34px; }
+  .sa-judge li a, .sa-judge li:last-child a { position: relative; height: 100%; min-height: 336px; align-content: space-between; padding: 24px 24px 28px; border: 0; background: var(--sun) var(--grain); background-blend-mode: multiply; box-shadow: var(--drop); transition: translate .22s var(--out), rotate .22s var(--out); }
+  .sa-judge li:nth-child(1) a { rotate: -.9deg; } .sa-judge li:nth-child(2) a { background: #fff; box-shadow: 0 0 0 1px #ece7dc, var(--drop); rotate: .5deg; } .sa-judge li:nth-child(3) a { background: var(--night); color: #fff; rotate: -.5deg; overflow: hidden; }
+  .sa-judge li small { color: inherit; font-size: 14.5px; font-weight: 600; } .sa-judge li span { font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -.028em; } .sa-judge li:nth-child(2) span { font-size: 24px; } .sa-judge li:nth-child(3) span { position: relative; z-index: 2; font-size: 19px; line-height: 1.32; letter-spacing: -.015em; }
+  .sa-judge li i { display: block; position: absolute; inset: 56px 0 120px; background: center 58% / cover no-repeat; }
+  .sa-judge li i::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 48px; height: 48px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff' d='M6 3.6 16.2 10 6 16.4z'/%3E%3C/svg%3E") center / 26px no-repeat; border-radius: 4px; }
+}
+@media (min-width: 901px) and (hover: hover) { .sa-judge li a:hover { translate: 0 -5px; rotate: 0deg; } }
 .sa .sa-next { font-size: 17px; line-height: 1.6; margin-top: 16px; }
 
 .sa-faq { display: grid; grid-template-columns: 1fr 1.9fr; gap: 20px 56px; align-items: start; }
@@ -362,9 +373,10 @@
   /* the calendar page fades upwards here, so it never crosses the names of the two pages */
   .sa-leaf.is-off { transform: translate(-6px, -18px) rotate(-10deg); transition: transform .3s ease-in, opacity .22s linear .06s; }
   .sa-feed.is-co .sa-more { display: none; }
-  .sa-films { --fh: 82vw; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; margin: 20px -20px 0; padding: 0 20px; scrollbar-width: none; flex-wrap: nowrap; } .sa-films::-webkit-scrollbar { display: none; }
-  .sa-films > .sa-film { flex: 0 0 calc(var(--fh) * .8); scroll-snap-align: start; } .sa-script { flex: 0 0 74vw; padding: 16px 16px 14px; scroll-snap-align: start; } .sa-script h3 { font-size: 18px; margin-bottom: 8px; } .sa-script li { font-size: 16px; } .sa-script p { font-size: 15.5px; }
-  .sa-tickets { flex: 0 0 74vw; grid-template-columns: 1fr; margin: 0 0 0 12px; gap: 8px; scroll-snap-align: end; } .sa-tickets button { grid-template-columns: 76px 1fr; } .sa-tickets img { width: 76px; height: calc((82vw - 16px) / 3); }
+  .sa-films { --fh: 82vw; display: block; margin-top: 20px; } .sa-screen { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; } .sa-screen::-webkit-scrollbar { display: none; }
+  .sa-screen > .sa-film { flex: 0 0 calc(var(--fh) * .8); scroll-snap-align: start; } .sa-script { flex: 0 0 74vw; padding: 16px 16px 14px; scroll-snap-align: start; } .sa-script h3 { font-size: 18px; margin-bottom: 8px; } .sa-script li { font-size: 16px; } .sa-script p { font-size: 15.5px; }
+  .sa-tickets { grid-template-columns: repeat(3, 1fr); margin: 10px 0 0; gap: 8px; } .sa-tickets button { grid-template-columns: 1fr; gap: 0; padding: 0; align-content: start; } .sa-tickets img { width: 100%; height: 66px; object-position: 50% 18%; } .sa-tickets span { padding: 7px 8px 9px; } .sa-tickets b { font-size: 14px; } .sa-tickets small { display: none; }
+  .sa-post .sa-film-btn svg { width: 18px; height: 18px; padding: 3px; margin: 22px -20px 0 0; border-radius: 3px; }
   .sa-line { grid-template-columns: 1fr; gap: 16px; margin-top: 20px !important; } .sa-line li { padding: 0; } .sa-line div { margin: 0; height: 58px; gap: 5px; border-bottom-width: 2px; } .sa-line i { flex-basis: 26px; height: 32px; } .sa-line .is-film { flex-basis: 32px; height: 42px; } .sa-line .is-art { flex-basis: 34px; height: 50px; background-size: calc(100% - 16px) 18px, 62% 5px, auto; } .sa-line .is-red::after { top: 12px; box-shadow: 2px 7px 0 var(--red); }
   .sa-line h3 { font-size: 18px; margin: 9px 0 2px; } .sa-line p { font-size: 15.5px; line-height: 1.42; }
   .sa-end { margin-top: 64px; padding: 48px 0 66px; } .sa-ask textarea { min-height: 70px; }

@@ -52,7 +52,7 @@ export default function Film({ src, label, hold = false, now = false, onTime, cl
       <video
         ref={vid} muted loop playsInline preload={load ? "auto" : "none"} poster={`${src}.jpg`} src={load ? `${src}.mp4` : undefined}
         width={600} height={750} aria-label={label}
-        onPlay={() => setOn(true)} onPause={() => setOn(false)}
+        onClick={toggle} onPlay={() => setOn(true)} onPause={() => setOn(false)}
         onTimeUpdate={onTime ? (e) => onTime(e.currentTarget.currentTime) : undefined}
       />
       <button type="button" className="sa-film-btn" onClick={toggle} aria-label={`${on ? "Stop" : "Play"}: ${label}`}>

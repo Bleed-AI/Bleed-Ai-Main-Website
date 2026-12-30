@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Film from "./Film";
+import { calm } from "./hooks";
 
 /**
  * Showpiece 3. One film takes the band, with its own script running beside it: the line being spoken is marked, in time
@@ -53,6 +54,7 @@ export default function Films() {
   const [at, setAt] = useState(0);
   const [asked, setAsked] = useState(false); // a ticket was pressed: that press is also "play"
   const roll = useRef<HTMLOListElement>(null);
+  const strip = useRef<HTMLDivElement>(null); // on a phone the three parts are one strip: go back to the screen
   const f = FILMS[big];
   const time = (t: number) => {
     let i = 0;
@@ -65,10 +67,11 @@ export default function Films() {
     if (!ol || !li) return;
     ol.scrollTo({ top: li.offsetTop - ol.clientHeight * 0.24, behavior: at ? "smooth" : "auto" });
   }, [at, big]);
-  const show = (i: number) => { setAt(0); setAsked(true); setBig(i); };
+  const show = (i: number) => { setAt(0); setAsked(true); setBig(i); strip.current?.scrollTo({ left: 0, behavior: calm() ? "auto" : "smooth" }); };
 
   return (
     <div className="sa-films">
+      <div ref={strip} className="sa-screen">
       <Film key={f.src} src={`/images/sprint-authority/${f.src}`} label={`${f.kind}. ${f.about}`} onTime={time} now={asked} className="is-big" />
       <div className="sa-script">
         <h3>{f.kind}</h3>
@@ -76,6 +79,7 @@ export default function Films() {
           {f.script.map(([t, l], i) => <li key={`${big}-${t}`} className={i === at ? "is-now" : ""}>{l}</li>)}
         </ol>
         <p>You change the script as often as you like. Then we draw.</p>
+      </div>
       </div>
       <div className="sa-tickets" role="group" aria-label="Pick a film">
         {FILMS.map((x, i) => (

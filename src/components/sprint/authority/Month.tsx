@@ -40,7 +40,7 @@ export default function Month() {
         <p>A plan to start with:</p>
         <ul>
           <li>Unlimited posts, up to 5 a week</li>
-          <li>4 films</li>
+          <li>4 films{films > 4 && <small>{films} films raise the total. Set it on the pricing page.</small>}</li>
           <li>LinkedIn outreach, up to 600 connection requests</li>
           <li>2 articles</li>
           <li>A call with us each month</li>

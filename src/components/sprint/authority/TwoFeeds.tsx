@@ -56,7 +56,7 @@ function Carousel({ run }: { run: boolean }) {
   return (
     <div className="sa-car" role="group" aria-label="Carousel, four pages">
       <div className="sa-car-win">
-        <div className="sa-car-row" style={{ transform: `translateX(calc(${-i} * (var(--cw) + 8px)))` }}>
+        <div className="sa-car-row" style={{ transform: i === SLIDES.length - 1 ? `translateX(min(0px, calc(100% - ${SLIDES.length} * (var(--cw) + 8px) - 8px)))` : `translateX(calc(${-i} * (var(--cw) + 8px)))` }}>
           {SLIDES.map((s, n) => (
             <div key={s.big} className="sa-slide" style={{ background: s.bg, color: s.ink }} aria-hidden={n !== i}>
               <b>{s.big}</b>{s.small && <span>{s.small}</span>}

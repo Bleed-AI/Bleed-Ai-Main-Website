@@ -18,10 +18,10 @@ const Head = ({ title, sub, id }: { title: React.ReactNode; sub?: React.ReactNod
   <div className="sa-head"><h2 id={id} className="pp-h2">{title}</h2>{sub && <p className="pp-sub">{sub}</p>}</div>
 );
 
-const READ = [
+const READ: { d: string; t: string; h: string; film?: boolean }[] = [
   { d: "22 December", t: "I'm sad to say it: Upwork is dead for my company.", h: "https://www.linkedin.com/posts/taha-outbound_im-sad-to-say-it-upwork-is-dead-for-my-activity-7541148090423123968-7T66" },
   { d: "26 December", t: "The biggest lie of the past couple of years: \"AI kills jobs but creates new ones, so it all works out.\"", h: "https://www.linkedin.com/posts/taha-outbound_the-biggest-lie-of-the-past-couple-of-years-activity-7542597646511652864-NAAf" },
-  { d: "28 December, a film", t: "Phil sends Nadia a proposal in March. She doesn't want it, but he's so nice.", h: "https://www.linkedin.com/posts/taha-outbound_phil-sends-nadia-a-proposal-in-march-she-activity-7543375384709566464-Cjhp" },
+  { film: true, d: "28 December, a film", t: "Phil sends Nadia a proposal in March. She doesn't want it, but he's so nice.", h: "https://www.linkedin.com/posts/taha-outbound_phil-sends-nadia-a-proposal-in-march-she-activity-7543375384709566464-Cjhp" },
 ];
 
 export default function AuthorityPage() {
@@ -91,7 +91,7 @@ export default function AuthorityPage() {
           </p>
         </div>
         <ul>
-          {READ.map((r) => <li key={r.h}><a href={r.h} target="_blank" rel="noopener noreferrer"><small>{r.d}</small><span>{r.t}</span></a></li>)}
+          {READ.map((r) => <li key={r.h}><a href={r.h} target="_blank" rel="noopener noreferrer"><small>{r.d}</small><span>{r.t}</span>{r.film && <i aria-hidden="true" style={{ backgroundImage: "url(/images/sprint-authority/circle-back.jpg)" }} />}</a></li>)}
         </ul>
       </section>
 
