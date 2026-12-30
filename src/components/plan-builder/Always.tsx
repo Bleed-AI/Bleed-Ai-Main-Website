@@ -27,14 +27,16 @@ export function Included({ x, onPoint, onAway, noteKey }: { x: Item; onPoint: (p
 const by = (id: string) => ALWAYS.find((x) => x.id === id)!;
 const img = (src: string, w: number, h: number, cls = "") => <img src={src} alt="" width={w} height={h} loading="lazy" className={cls} />; // eslint-disable-line @next/next/no-img-element
 
-/** What every plan holds, shown as the real thing: our own post and article big, the rest one short line each. */
+/** What every plan holds, shown as the real thing: our own post and article big, the rest one short line each.
+ *  The post is Taha's of 8 December 2026 (campaign-master posts/2026-12-07-penn-follow-ups). It holds no number, so nothing in it can go out of date.
+ *  Never the "agency shortlist is wide open" card: that study was corrected on 23 December 2026 (PROOF-AND-CREDIBILITY.md). */
 export default function Always({ once, calls }: { /** the one-time domains are on top of this plan */ once: boolean; calls: number }) {
   const row = (id: string, mark: ReactNode, title: string, line: ReactNode) => <li className={`al-r r-${id}`}><span className="al-m">{mark}</span><div><h3>{title}</h3>{line && <p>{line}</p>}</div></li>;
   return (
     <section id="in-every-plan" className="al" aria-labelledby="al-h">
       <h2 id="al-h" className="pp-h2">In every plan</h2>
       <div className="al-g">
-        <div className="al-c"><h3>{by("posts").name}</h3><p>Up to 5 a week</p><div className="al-p">{img("/images/home/tile-linkedin.webp", 640, 592)}</div></div>
+        <div className="al-c"><h3>{by("posts").name}</h3><p>Up to 5 a week</p><div className="al-p">{img("/images/free-build/post-bring-something.webp", 1000, 1250)}</div></div>
         <div className="al-c"><h3>{by("articles").name}</h3><p>A new one every week</p><div className="al-p">{img("/images/free-build/article-crawler-check.webp", 1050, 860)}</div></div>
       </div>
       <ul className="al-l">
