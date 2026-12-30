@@ -5,6 +5,9 @@ import board from "@/content/boards/managed-it-providers.json";
 import { ARTICLE, BOARD, BUYERS, EMAILS, PAGE, POST, TOOL } from "./examples.data";
 import { BUILDS, INBOUND_KINDS, type BuildId, type InboundKind } from "@/lib/free-build";
 
+import { AiAnswer, ArticlePage, LinkedInPost } from "@/components/lab/exhibits";
+import "@/components/lab/kit/kit.css";
+
 /* eslint-disable @next/next/no-img-element */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -52,10 +55,7 @@ function Article() {
   return (
     <>
       <Label real href={ARTICLE.href} open={ARTICLE.open}>{ARTICLE.label}</Label>
-      <a href={ARTICLE.href} target="_blank" rel="noopener" className="fb-win fb-in" style={d(40)}>
-        <span className="fb-bar" aria-hidden="true"><i /><i /><i /><b>{ARTICLE.bar}</b></span>
-        <img src={ARTICLE.img} alt={ARTICLE.alt} width={ARTICLE.w} height={ARTICLE.h} />
-      </a>
+      <div className="fb-in" style={d(40)}><ArticlePage /></div>
       <p className="fb-under">{ARTICLE.under}</p>
     </>
   );
@@ -82,16 +82,7 @@ function LinkedIn({ typed }: { typed: string }) {
     <>
       {typed && <p className="fb-sheet fb-line fb-in"><b>Your line.</b> &ldquo;{typed}&rdquo; We&apos;ll build the post around it. This is a finished one:</p>}
       <Label real href={POST.href} open="See it on LinkedIn">Taha&apos;s post of 23 December 2026.</Label>
-      <div className="fb-sheet fb-post fb-in" style={d(60)}>
-        <div className="fb-post-h">
-          <img src="/images/taha-headshot.jpg" alt="" width={46} height={46} />
-          <span><b>Taha Anwar</b><small>Founder, BleedAI</small></span>
-          <img src="/images/brand/linkedin.png" alt="LinkedIn" width={22} height={22} />
-        </div>
-        {POST.lines.map((l) => <p key={l}>{l}</p>)}
-        <p className="fb-more">...more</p>
-        <img className="fb-post-img" src={POST.img} alt="Bar chart: which physical therapy software four AI assistants name in 32 answers. WebPT 32, Prompt Health 30, Jane 28." width={1080} height={1350} />
-      </div>
+      <div className="fb-live fb-in" style={d(60)}><LinkedInPost text={POST.lines} /></div>
     </>
   );
 }
@@ -127,12 +118,12 @@ function Ai({ typed: question }: { typed: string }) {
 }
 
 /** Not chosen yet: the finished pieces, one large at a time, each on top of the last. Goes round once, then waits. */
-const DECK: { id: BuildId; img?: string; real: string }[] = [
-  { id: "ai", img: BOARD.article.img, real: "From an article of ours, December 2026" },
+const DECK: { id: BuildId; show?: ReactNode; real: string }[] = [
+  { id: "article", show: <ArticlePage />, real: "An article on this site" },
   { id: "outbound", real: "An example, for a made up company" },
-  { id: "linkedin", img: POST.img, real: "From Taha's post of 23 December 2026" },
-  { id: "inbound", img: TOOL.img, real: "A calculator on this site" },
-  { id: "article", img: ARTICLE.img, real: "An article on this site" },
+  { id: "linkedin", show: <div className="fb-narrow"><LinkedInPost text={POST.lines} /></div>, real: "Taha's post of 23 December 2026" },
+  { id: "inbound", show: <span className="fb-win"><span className="fb-bar"><i /><i /><i /><b>{TOOL.bar}</b></span><img src={TOOL.img} alt="" /></span>, real: "A calculator on this site" },
+  { id: "ai", show: <div className="fb-narrow"><AiAnswer short ask={false} close="" /></div>, real: "A real ChatGPT answer, through OpenAI's API" },
 ];
 function Deck({ onPick, hold }: { onPick: (id: BuildId) => void; hold: boolean }) {
   const [at, setAt] = useState(0);
@@ -148,7 +139,7 @@ function Deck({ onPick, hold }: { onPick: (id: BuildId) => void; hold: boolean }
       <div className="fb-pile">
         {DECK.slice(0, at + 1).map((x, i) => (
           <div key={x.id} className="fb-card" aria-hidden={i !== at}>
-            {x.img ? <img src={x.img} alt="" /> : (
+            {x.show ?? (
               <span className="fb-mini"><b>25 companies, and why now</b>{BUYERS.slice(0, 5).map(([co, why], k) => <span key={co}><em>{k + 1}</em>{co.split(",")[0]}<u>{why}</u></span>)}</span>
             )}
           </div>

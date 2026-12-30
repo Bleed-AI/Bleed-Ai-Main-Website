@@ -62,7 +62,7 @@ export default function Navigation({}: { light?: boolean } = {}) {
   return (
     <>
       <nav aria-label="Main" className="pp-nav" style={open ? { zIndex: 9992 } : undefined}>
-        <div className="mx-auto flex h-14 max-w-[1152px] items-center justify-between px-5 sm:h-[58px] sm:px-8">
+        <div className="pp-nav-in mx-auto flex h-14 items-center justify-between px-5 sm:h-[58px] sm:px-8">
           <a href="/" aria-label="BleedAI, home" className="shrink-0">
             <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={160} height={48} className="h-8 w-auto sm:h-9 lg:h-11" />
           </a>
