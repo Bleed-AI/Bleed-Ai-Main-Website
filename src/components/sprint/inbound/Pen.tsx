@@ -39,7 +39,7 @@ export function Written({ text, className = "", hidden = false }: { text: string
 export function Hand({ className = "" }: { className?: string }) {
   return (
     <span className={`ib-hand ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 560 578"><path d="M334 572L556 494L2700 3000L2330 3000Z" fill="#17171A" /></svg>
+      <svg viewBox="0 0 560 578"><path d="M341 574L558 496L2690 2990L2275 2990Z" fill="#151515" /></svg>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/paper/hand.webp" alt="" width={560} height={578} />
     </span>
@@ -79,9 +79,18 @@ function place(hand: HTMLElement | null, box: HTMLElement, x: number, y: number,
 }
 const point = (r: ReturnType<typeof show>) => (r.m ? { x: r.m.a * r.x + r.m.c * r.y + r.m.e, y: r.m.b * r.x + r.m.d * r.y + r.m.f } : null);
 
+/** On a small screen the hand would lie on the words, so it goes home when it has finished. */
+export function leave(hand: HTMLElement | null) {
+  if (!hand || window.innerWidth >= 960) return;
+  hand.style.transition = "transform .7s cubic-bezier(.5,0,.8,.4), opacity .1s .6s";
+  hand.style.transform += " translate(340px, 420px)";
+  hand.style.opacity = "0";
+}
+
 /** Leave the hand resting where the last step ends. */
 export function rest(hand: HTMLElement | null, box: HTMLElement, el: PenStep["el"]) {
   if (!el) return;
+  if (window.innerWidth < 960) { show(el, 1); return; }
   const p = point(show(el, 1));
   if (p) place(hand, box, p.x, p.y, true);
 }

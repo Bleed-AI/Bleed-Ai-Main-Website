@@ -43,7 +43,7 @@ export default function Plan() {
           <div className="ib-cal-n" role="group" aria-label="Choose a month">{MONTHS.map((_, k) => <button key={k} type="button" aria-pressed={k === m} onClick={() => pick(k)} data-press="the months">{k + 1}</button>)}</div>
         </div>
         <div className="ib-stack" aria-live="polite">
-          {M.blocks.map(([t, s, tone], i) => <div key={`${i}${t}`} className={`ib-block s${i} is-${tone}`}><b>{t}</b><span>{s}</span></div>)}
+          {M.blocks.map(([t, s, tone], i) => <div key={`${i}${t}`} className={`ib-block s${i} is-${tone}`}><b>{t}</b><span>{tone === "once" ? "Month one" : s}</span>{tone === "once" && <i className="ib-stamp">{s}</i>}</div>)}
           <p className="ib-stack-n">{M.you}</p>
         </div>
         <div className="ib-tag">

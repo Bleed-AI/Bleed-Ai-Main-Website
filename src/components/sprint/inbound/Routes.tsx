@@ -18,13 +18,14 @@ export default function Routes() {
   const n = v.toLocaleString("en-US");
   const names = Math.max(1, Math.round(v / 100));
   const roads = [
-    { k: "own", label: "Visits you have", w: 3 + 64 * t * t },
-    { k: "art", label: "Articles", w: 15 },
-    { k: "post", label: "Giveaway posts", w: 7 + 30 * (1 - t) },
-    { k: "li", label: "LinkedIn requests", w: 4 + 27 * (1 - t) },
-    { k: "mail", label: "Emails", w: 3 + 22 * (1 - t) },
+    { k: "own", s: "Yours", label: "Visits you have", w: 3 + 64 * t * t },
+    { k: "art", s: "Articles", label: "Articles", w: 15 },
+    { k: "post", s: "Posts", label: "Giveaway posts", w: 7 + 30 * (1 - t) },
+    { k: "li", s: "LinkedIn", label: "LinkedIn requests", w: 4 + 27 * (1 - t) },
+    { k: "mail", s: "Emails", label: "Emails", w: 3 + 22 * (1 - t) },
   ];
   const GAP = 5, H = 380, step = H / roads.length;
+  let x1 = 175 - (roads.reduce((a, r) => a + r.w * 0.86, 0) + 12) / 2;
   let y1 = H / 2 - (roads.reduce((a, r) => a + r.w, 0) + GAP * 4) / 2;
 
   return (
@@ -49,6 +50,16 @@ export default function Routes() {
             return <path key={r.k} d={`M0 ${y0}C270 ${y0} 290 ${a} 560 ${a}`} strokeWidth={r.w} className={r.k === "own" ? "is-own" : ""} />;
           })}
         </svg>
+        <div className="ib-roads-m" aria-hidden="true">
+          <div>{roads.map((r) => <b key={r.k}>{r.s}</b>)}</div>
+          <svg viewBox="0 0 350 190" preserveAspectRatio="none">
+            {roads.map((r, i) => {
+              const x0 = 35 + 70 * i, k = 0.86, a2 = x1 + (r.w * k) / 2;
+              x1 += r.w * k + 3;
+              return <path key={r.k} d={`M${x0} 0C${x0} 105 ${a2} 85 ${a2} 190`} strokeWidth={r.w * k} className={r.k === "own" ? "is-own" : ""} />;
+            })}
+          </svg>
+        </div>
         <div className="ib-to">
           <span>If 1 visitor in 100 leaves a name, your {n} make</span>
           <b><Written text={String(names)} /></b>

@@ -11,7 +11,7 @@ import { Hand, blank, runPen, wait } from "./Pen";
 
 const EDITS = [
   { t: "Say their problem back", why: "Nobody came to be welcomed." },
-  { t: "Ask for one thing", why: "\u201cLearn more\u201d leads nowhere. A call has a length and a day." },
+  { t: "Ask for one thing", why: "\u201cLearn more\u201d leads nowhere. This one says what happens next." },
   { t: "Give them something to use", why: "Every competitor has quality, integrity and service." },
   { t: "Answer the awkward question", why: "They\u2019d ask it on the phone. Put the price on the page." },
 ];
@@ -28,11 +28,11 @@ function Mock({ n, days, held }: { n: number; days: number; held: number }) {
       <div className="ib-pg-hero">
         <div className={`ib-spot ${on(1)}`}>
           <div className="ib-old"><strong>Welcome to Northline Financial<Strike /></strong><span>Innovative, client-focused solutions for businesses of every size.</span></div>
-          <div className="ib-new is-a"><strong>{slow ? `Your customers owe you money. Get it in ${TARGET} days, not ${days}.` : `You\u2019re paid in ${days} days. Let\u2019s keep it that way.`}</strong><span>For wholesalers who are tired of chasing invoices.</span></div>
+          <div className="ib-new is-a"><strong>{slow ? `Your customers owe you money. Get it in ${TARGET} days, not ${days}.` : `You\u2019re paid in ${days} days. Let\u2019s keep it that way.`}</strong><span>{slow ? "For wholesalers who are tired of chasing invoices." : "For wholesalers whose customers pay on time, so far."}</span></div>
         </div>
         <div className={`ib-spot is-btn ${on(2)}`}>
           <div className="ib-old"><span className="ib-oldbtn">Learn more<Strike d="M4 7C30 1 60 10 97 3" /></span></div>
-          <div className="ib-new is-b"><span className="ib-newbtn">Book a 15 minute call</span></div>
+          <div className="ib-new is-b"><span className="ib-newbtn">{slow ? "Book a 15 minute call" : "Warn me when it slips"}</span></div>
         </div>
       </div>
       <div className={`ib-spot is-three ${on(3)}`}>
@@ -105,6 +105,7 @@ export default function PageEdits() {
             <span className="pp-link">Play it again</span>
           </button>
         </div>
+        <p className="ib-cap" aria-hidden="true">{n > 0 && <b key={n}>{EDITS[n - 1].t}</b>}</p>
         <div ref={stage} className="ib-page-w">
           <div className={`pp-win ib-page ${auto && n ? `hit${n % 2}` : ""}`}>
             <div className="pp-win-bar"><i /><i /><i /><b>northline.example</b><span className="pp-ex">Example, made-up firm</span></div>

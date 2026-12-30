@@ -8,6 +8,7 @@ import Routes from "./Routes";
 import Plan from "./Plan";
 import Questions from "./Questions";
 import End from "./End";
+import Tag from "./Tag";
 import "./inbound.css";
 
 /**
@@ -26,6 +27,7 @@ export default function InboundPage() {
         <Plan />
         <Questions />
         <End />
+        <Tag />
       </LeadProvider>
     </PaperShell>
   );

@@ -100,7 +100,7 @@ export default function TryIt() {
               </div>
               <div className="ib-out" aria-live="polite">
                 <div><b>{l.sales ? money(l.held) : "$0"}</b><span>{l.sales ? "is out there right now" : "Type a yearly amount, like 2.4m"}</span></div>
-                <div><b>{l.sales ? money(l.back) : "$0"}</b><span>{l.sales && !l.back ? `to win back, you're under ${TARGET} days` : `comes back if you're paid in ${TARGET} days`}</span></div>
+                <div><b>{l.sales ? money(l.back) : "$0"}</b><span>{l.sales && !l.back ? `to win back, you're already at ${TARGET} days or less` : `comes back if you're paid in ${TARGET} days`}</span></div>
                 <div className="ib-bars" aria-hidden="true">
                   <i style={{ width: `${pctNow}%` }} /><i className="is-goal" style={{ width: `${Math.min(pctGoal, pctNow)}%` }} />
                 </div>

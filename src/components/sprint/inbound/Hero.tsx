@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Btn } from "@/components/paper";
 import { ASK } from "./words";
 import { Loop, Slip, calm } from "./ui";
-import { Hand, Written, finish, rest, runPen, useLetters, wait } from "./Pen";
+import { Hand, Written, finish, leave, rest, runPen, useLetters, wait } from "./Pen";
 import { readWords, timeWords, useSeenSoFar, useWatch } from "./watch";
 
 export default function Hero() {
@@ -29,7 +29,7 @@ export default function Hero() {
       await wait(250, stop);
       const r = b.getBoundingClientRect();
       await runPen(b, h, steps, stop, { x: r.right + 260, y: r.bottom + 160 });
-      if (!stop.off) { setWrote(true); settle(); }
+      if (!stop.off) { setWrote(true); settle(); await wait(500, stop); leave(h); }
     })();
     window.addEventListener("resize", settle);
     return () => { stop.off = true; window.removeEventListener("resize", settle); };

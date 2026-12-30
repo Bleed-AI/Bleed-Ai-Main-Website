@@ -8,7 +8,7 @@ import { Btn, Section } from "@/components/paper";
 import { ASK, type Build } from "./words";
 import { EXAMPLE, useLead } from "./lead";
 import { Loop, Slip, calm, useSeen } from "./ui";
-import { Hand, Written, finish, rest, runPen, useLetters, wait } from "./Pen";
+import { Hand, Written, finish, leave, rest, runPen, useLetters, wait } from "./Pen";
 import { readWords, timeWords, useSeenSoFar, type Seen } from "./watch";
 
 const PICKS: { b: Build; t: string }[] = [{ b: "landing-page", t: "A landing page" }, { b: "calculator", t: "A calculator or quiz" }, { b: "article", t: "An article" }];
@@ -36,7 +36,7 @@ export default function End() {
       await wait(200, stop);
       const r = b.getBoundingClientRect();
       await runPen(b, h, steps, stop, { x: r.right + 220, y: r.bottom + 120 });
-      if (!stop.off) settle();
+      if (!stop.off) { settle(); await wait(700, stop); leave(h); }
     })();
     window.addEventListener("resize", settle);
     return () => { stop.off = true; window.removeEventListener("resize", settle); };
