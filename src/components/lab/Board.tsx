@@ -17,8 +17,10 @@ export default function Board() {
         <p className="lo-say" role="status">{copied}</p>
         <nav className="lo-jump" aria-label="Sections">{SECTIONS.map((s) => <a key={s.id} href={`#${s.id}`}>{s.name}</a>)}</nav>
       </header>
-      {SECTIONS.map((s) => (
+      {SECTIONS.map((s, i) => (
         <section key={s.id} id={s.id} className="lo-sec">
+          {i === 0 && <p className="lo-part">Claude&apos;s page, in this order</p>}
+          {s.off && !SECTIONS[i - 1]?.off && <p className="lo-part">More sections, not on Claude&apos;s page. Choose a version to add it</p>}
           <div className="lo-head"><h2>{s.name}{s.fresh && <i>New</i>}</h2><p>{s.job}</p>{s.note && <p className="lo-note">{s.note}</p>}</div>
           <ul>{s.versions.map((v) => { const on = picks[s.id] === v.id; return (
             <li key={v.id} data-on={on || undefined}>
@@ -29,7 +31,7 @@ export default function Board() {
               </a>
               <button type="button" aria-pressed={on} onClick={() => choose(s.id, v.id)}>{on ? "Chosen" : "Choose"}</button>
             </li>); })}
-            <li className="lo-none" data-on={!picks[s.id] || undefined}><button type="button" aria-pressed={!picks[s.id]} onClick={() => choose(s.id, "")}>{picks[s.id] ? "Leave this section out" : "Left out"}</button></li>
+            {!s.alone && <li className="lo-none" data-on={!picks[s.id] || undefined}><button type="button" aria-pressed={!picks[s.id]} onClick={() => choose(s.id, "")}>{picks[s.id] ? "Leave this section out" : "Left out"}</button></li>}
           </ul>
         </section>
       ))}

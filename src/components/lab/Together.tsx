@@ -17,7 +17,7 @@ export default function Together() {
     <>
       <main className="bai bai-light relative overflow-x-clip lb-main">
         <Navigation light />
-        {SECTIONS.map((s) => { const V = picks[s.id] && MAP[`${s.id}/${picks[s.id]}`]; return V ? <div key={s.id} id={`s-${s.id}`} data-penn={s.id}><V /></div> : null; })}
+        {SECTIONS.filter((s) => !s.alone).map((s) => { const V = picks[s.id] && MAP[`${s.id}/${picks[s.id]}`]; return V ? <div key={s.id} id={`s-${s.id}`} data-penn={s.id}><V /></div> : null; })}
         <HomeMotion />
       </main>
       <div className="bai"><FooterCompact /></div>

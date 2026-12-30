@@ -23,3 +23,4 @@
 .lo a:focus-visible,.lo button:focus-visible,.lb a:focus-visible,.lb button:focus-visible{outline:3px solid #c4161c;outline-offset:2px}
 
 body{background:#fff}
+.lo-part{font-size:20px;font-weight:700;letter-spacing:-.01em;padding-bottom:28px}

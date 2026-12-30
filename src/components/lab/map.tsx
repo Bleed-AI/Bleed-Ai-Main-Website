@@ -64,4 +64,8 @@ export const MAP: Record<string, ComponentType> = {
   "hero/D": dynamic(() => import("./hero/D")),
   "hero/E": dynamic(() => import("./hero/E")),
   "founder/A": dynamic(() => import("./missing/C")),
+  "hero/F": dynamic(() => import("./hero/F")),
+  "logo/A": dynamic(() => import("./logo/A")),
+  "logo/B": dynamic(() => import("./logo/B")),
+  "logo/C": dynamic(() => import("./logo/C")),
 };
