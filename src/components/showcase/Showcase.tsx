@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { readFreeBuild, typedAsNote, type BuildId } from "@/lib/free-build";
 import { reduced } from "@/components/lab/kit/kit";
 import { isKind } from "./adapt";
-import { Gone, Offline, Unread, forget, keep, kept, playsSamples, readAddress, readRun, sampleName, startRun, type Kept } from "./engine";
+import { Gone, Offline, Unread, forget, keep, kept, playsSamples, readAddress, readRun, sampleName, startRun, warm, type Kept } from "./engine";
 import { dataOf, type CompanyData, type Kind, type NamedData, type QuestionData, type Run, type SkeletonData } from "./types";
 import { HAND, KIND, NEXT, START, STOPS, AHEAD, type HandWhy } from "./words";
 import Company from "./stops/Company";
@@ -149,6 +149,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     if (q && /^[\w-]{6,80}$/.test(q)) void resume({ id: q, host: "", stop: 0 });
     else if (k && !k.sent && k.id === now && !(site && readAddress(site).ok && (readAddress(site) as { host?: string }).host !== k.host)) void resume(k);
     else if (k && !k.sent && !sampleName()?.match(/unread|served|limit/)) setBack(k);
+    warm();
     setReady(true);
     if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !k && window.scrollY < 40) box.current?.focus({ preventScroll: true });
   }, [resume]);

@@ -19,6 +19,9 @@ export function sampleName(): string | null {
   return q ?? (API ? null : "auto");
 }
 
+/** On a preview with ?sample= the saved answers are fetched while the visitor still reads the first screen. */
+export const warm = () => { if (sampleName()) void samples()?.catch(() => {}); };
+
 async function call(what: "start" | "read", body: object): Promise<unknown> {
   if (!API) throw new Error("no engine");
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
