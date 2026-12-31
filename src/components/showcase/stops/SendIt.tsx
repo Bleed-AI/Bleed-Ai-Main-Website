@@ -59,7 +59,7 @@ export default function SendIt({ f, setF, host, name, hand, build, onBuild, note
         <button type="submit" className="k-btn" disabled={state === "sending"}>{state === "sending" ? "Sending" : hand === "not_served" ? "Send it to the team" : hand ? "Make mine, free" : "Finish mine, free"}</button>
         <div className="sc-who">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/taha-headshot.jpg" alt="" width={48} height={48} loading="lazy" />
+          <img src="/images/taha-headshot.jpg" alt="" width={48} height={48} />
           <p>{hand === "not_served" ? <><b>Taha Anwar&rsquo;s team reads it.</b> No card.</> : <><b>Taha Anwar&rsquo;s team makes it.</b> {hand ? "No card." : <>{PROMISE} It&rsquo;s yours to keep. If you like it, we ask for a short review. No card.</>}</>}</p>
         </div>
         <p className="k-cap">{hand === "not_served" ? PRIVACY_ONLY : PRIVACY} <a className="k-link" href="/privacy-policy/">Privacy policy</a></p>

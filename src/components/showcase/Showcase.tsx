@@ -156,6 +156,8 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
   useEffect(() => { if (run?.id && !hand) { const k = kept(); keep({ id: run.id, host: run.host, company: run.company, at: k?.id === run.id ? k.at : Date.now(), stop: at, build: mine ?? undefined, sent: !!sent, fixed, ownQ }); } }, [run?.id, run?.host, run?.company, at, mine, sent, hand, fixed, ownQ]);
 
   /* ------------------------------------------------ the camera */
+  // The photo on the last sheet is fetched while they read the names, so that it is there when they arrive.
+  useEffect(() => { if (at === 2) new Image().src = "/images/taha-headshot.jpg"; }, [at]);
   const live = useRef(""); live.current = hand ? "" : run?.id ?? "";
   const go = useCallback((to: number, how: "press" | "follow" | "back" = "press") => {
     setAt(to); setFar((f) => Math.max(f, to));
@@ -214,7 +216,10 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
 
   const [rerun, setRerun] = useState(false);
   // The first line of their article: the companies that really came up in half the answers or more.
-  const often = open(2) && v.today && v.said.length > 1 ? others(named.data, v.said, name, host).filter((t) => t.by >= Math.max(2, v.said.length / 2)).slice(0, 4).map((t) => t.name) : [];
+  const half = Math.max(2, v.said.length / 2), mineBy = v.kind === "in" ? named.data.you?.by ?? v.said.filter((a) => a.you).length : 0;
+  const rest = open(2) && v.today && v.said.length > 1 ? others(named.data, v.said, name, host).filter((t) => t.by >= half).map((t) => t.name) : [];
+  // Named often themselves: they stand first. Named, but in fewer answers: no such line, it would leave them out.
+  const often = v.kind === "in" ? (mineBy >= half ? [name, ...rest.slice(0, 3)] : []) : v.kind === "out" ? rest.slice(0, 4) : [];
   const lead = often.length > 1 && !ownQ && !fixed ? `Ask ${v.said.map((a) => a.name).join(", ").replace(/, ([^,]*)$/, " or $1")} and the same names come up: ${often.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
   /** Corrected, and the engine could not look again: the honest way on is the last sheet. The row on top still opens the others. */
   const skip = !!fixed && !rerun && at === 0;
