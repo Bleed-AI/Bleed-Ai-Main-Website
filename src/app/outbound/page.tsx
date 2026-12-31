@@ -15,9 +15,7 @@ import { outcomeById, PRICE_LINE } from "@/lib/slots";
 
 const OUTCOME = "outbound" as const;
 const outcome = outcomeById(OUTCOME);
-// Outbound is waitlist only until its live switch is on (Taha ruling #32, 2026-11-30): no free weeks promised here.
-// The button still goes to the start form (/trial/?outcome=outbound, sent to app.bleedai.com/start), where outbound is the waitlist.
-const OUTBOUND_LIST = "Join the outbound list";
+// Outbound is open again (Taha, 31 December 2026; it was a waiting list since ruling #32 of 2026-11-30): start free, or book a call.
 
 export const metadata: Metadata = buildMeta({
   title: `${outcome.name}: ${outcome.title}`,
@@ -38,7 +36,7 @@ const faqs = [
   },
   {
     q: "How fast is the first send?",
-    a: "Outbound email is opening in small groups. Every campaign sends from its own warmed inboxes, and those take a few weeks to get ready, so we open a few at a time. Join the list and we tell you when your inboxes are ready.",
+    a: "Emails start in week three, because new inboxes warm up for about two weeks first. LinkedIn starts in week one.",
   },
   {
     q: "What if a market does not bite?",
@@ -65,8 +63,6 @@ export default function OutboundPage() {
         }
         sub="We find the companies showing the signals your best customers showed, reach the people who decide by email and LinkedIn, and handle every reply until a call is on your calendar."
         points={["Buyers found by signal", "Email and LinkedIn on the same people", "Every reply handled for you"]}
-        buttonLabel={OUTBOUND_LIST}
-        hint="Every campaign sends from its own warmed inboxes, and those take a few weeks to get ready, so we open a few at a time."
       />
 
       <StatsStrip />
@@ -148,12 +144,18 @@ export default function OutboundPage() {
         outcome={OUTCOME}
         title={
           <>
-            Outbound email is opening in <em className="hd-em">small groups.</em>
+            Start with one piece of work, <em className="hd-em">free.</em>
           </>
         }
-        sub="Join the list and we tell you when your inboxes are ready."
-        buttonLabel={OUTBOUND_LIST}
-        footnote={false}
+        sub={
+          <>
+            We make it for your company and you keep it. Or{" "}
+            <a href="/book-call/?outcome=outbound" className="font-semibold text-white underline decoration-[#ff5a52]/60 underline-offset-4 hover:decoration-[#ff5a52]">
+              book a 15 min call with Taha
+            </a>
+            {" "}and plan your outbound with him.
+          </>
+        }
       />
 
       <Footer />
