@@ -42,10 +42,12 @@ export default function Named({ step, open, show, name, host, question }: { step
   const cell = (a: Assistant, r: { name: string; who?: string[] }) => r.who ? r.who.includes(a.name) : a.names!.some((x) => same(x, r.name));
   // Named: their line stands where the count puts it. Not named: under the list.
   const mine = d.you?.by ?? v.said.filter((a) => a.you).length, place = v.kind === "in" ? rows.filter((r) => r.by >= mine).length : rows.length;
+  /** Its place in the list that assistant gave; -1 when it stood too far down to show. */
+  const at = (a: Assistant, who: string) => { const k = a.names!.findIndex((x) => near(x, who)); return k < 9 ? k : -1; };
   const line = (r: (typeof rows)[number], i: number) => (
     <tr key={r.name} style={{ "--i": i } as CSSProperties}>
       <th scope="row">{r.name}</th>
-      {v.said.map((a) => <td key={a.name} data-by={a.name} className={cell(a, r) ? "is-yes" : ""}>{cell(a, r) ? <><i aria-hidden="true" /><em aria-hidden="true" style={{ "--dy": `${(place > i ? i : i + 2) * -ROW + Math.min(8, Math.max(0, a.names!.findIndex((x) => near(x, r.name)))) * 27}px` } as CSSProperties}>{r.name}</em><span className="sr-only">named</span></> : <><u aria-hidden="true" /><span className="sr-only">not named</span></>}</td>)}
+      {v.said.map((a) => <td key={a.name} data-by={a.name} className={cell(a, r) ? "is-yes" : ""}>{cell(a, r) ? <><i aria-hidden="true" />{at(a, r.name) > -1 && <em aria-hidden="true" style={{ "--dy": `${(place > i ? i : i + 2) * -ROW + at(a, r.name) * 27}px` } as CSSProperties}>{r.name}</em>}<span className="sr-only">named</span></> : <><u aria-hidden="true" /><span className="sr-only">not named</span></>}</td>)}
     </tr>
   );
   return (
