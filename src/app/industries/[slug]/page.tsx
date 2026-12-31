@@ -156,11 +156,11 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             Ready to reach your buyers?
           </h2>
           <p className="text-white/60 text-[15px] leading-relaxed mb-8 max-w-lg mx-auto">
-            Outbound email is opening in small groups. Join the list and we tell you when your inboxes are ready. Or book a call to talk it through.
+            Start with one piece of work, free. We make it for your company and you keep it. Or book a call and plan your outbound with Taha.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="/trial/?outcome=outbound" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#B1130F] text-white font-semibold text-[15px] hover:scale-105 transition-transform">
-              Join the outbound list
+            <a href="/free-build/?outcome=outbound" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#B1130F] text-white font-semibold text-[15px] hover:scale-105 transition-transform">
+              Get your first build free
             </a>
             <a href="/book-call" className="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-white/15 text-white font-semibold text-[15px] hover:border-white/40 transition-colors">
               Book a strategy call
