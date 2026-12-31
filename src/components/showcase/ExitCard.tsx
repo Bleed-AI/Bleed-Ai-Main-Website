@@ -9,7 +9,7 @@ import { mailOk, sendBuild } from "./send";
 
 const ONCE = "showcase-exit";
 export default function ExitCard({ armed, host, note, build, page }: { armed: boolean; host: string; note: string[]; build: BuildId; page: string }) {
-  const box = useRef<HTMLDialogElement>(null), from = useRef<Element | null>(null), [email, setEmail] = useState(""), [state, setState] = useState<"" | "bad" | "sending" | "failed" | "sent" | "preview">("");
+  const box = useRef<HTMLDialogElement>(null), h2 = useRef<HTMLHeadingElement>(null), from = useRef<Element | null>(null), [email, setEmail] = useState(""), [state, setState] = useState<"" | "bad" | "sending" | "failed" | "sent" | "preview">("");
   useEffect(() => {
     if (!armed) return;
     try { if (sessionStorage.getItem(ONCE)) return; } catch { /* private window */ }
@@ -17,6 +17,7 @@ export default function ExitCard({ armed, host, note, build, page }: { armed: bo
     const show = () => {
       if (off || document.querySelector("dialog[open]")) return;
       const a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; // never while somebody types
+      if ([...document.querySelectorAll<HTMLInputElement>(".sc-send input")].some((i) => i.value.trim())) return; // half a form is filled in: leave them to it
       off = true; from.current = a; try { sessionStorage.setItem(ONCE, "1"); } catch { /* fine */ }
       box.current?.showModal();
     };
@@ -32,12 +33,13 @@ export default function ExitCard({ armed, host, note, build, page }: { armed: bo
     setState("sending");
     const r = await sendBuild({ name: "", email, website: host, build, note: ["EXIT CARD: asked for a copy of what they have seen so far, nothing else. Send that one email.", ...note], page });
     setState(r);
+    if (r !== "failed") setTimeout(() => h2.current?.focus(), 30);
   };
   const done = state === "sent" || state === "preview";
   return (
     <dialog ref={box} className="k sc-exit" aria-labelledby="sc-exit-h" onClose={() => (from.current as HTMLElement | null)?.focus?.({ preventScroll: true })} onMouseDown={(e) => e.target === box.current && box.current?.close()}>
       <div>
-        <h2 id="sc-exit-h">{done ? "It's on its way to you." : "Want a copy of this?"}</h2>
+        <h2 id="sc-exit-h" ref={h2} tabIndex={-1}>{done ? "It's on its way to you." : "Want a copy of this?"}</h2>
         {done ? (
           <><p>{state === "preview" ? "Preview site: nothing was sent." : `A person sends it within one working day, to ${email.trim()}.`}</p><button type="button" className="k-btn is-ink" onClick={() => box.current?.close()}>Back to the table</button></>
         ) : (

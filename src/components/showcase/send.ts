@@ -20,7 +20,7 @@ export async function sendBuild(s: Send): Promise<"sent" | "preview" | "failed">
   if (typeof navigator !== "undefined" && navigator.onLine === false) return "failed";
   if (!isLive()) { await new Promise((r) => setTimeout(r, 500)); return "preview"; }
   try {
-    const r = await fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload(s)) });
+    const r = await fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload(s)), signal: AbortSignal.timeout(15000) });
     return r.ok ? "sent" : "failed";
   } catch { return "failed"; }
 }

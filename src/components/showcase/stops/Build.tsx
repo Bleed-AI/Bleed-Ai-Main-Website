@@ -4,14 +4,14 @@ import type { Kind } from "../types";
 import { KIND, ORDER } from "../words";
 import Finished, { TAG } from "../Finished";
 
-export default function Build({ picked, ours, open, onPick }: { picked: Kind | null; ours: Kind | null; reason?: string; open: boolean; onPick: (k: Kind) => void }) {
+export default function Build({ picked, ours, locked, onPick }: { picked: Kind | null; ours: Kind | null; locked: boolean; onPick: (k: Kind) => void }) {
   const at = picked ?? "article", t = TAG[at], order = ours ? [ours, ...ORDER.filter((k) => k !== ours)] : ORDER;
   return (
     <div className="sc-build">
-      <fieldset className="sc-picks">
+      <fieldset className="sc-picks" disabled={locked}>
         <legend className="sr-only">What should we make first?</legend>
         {order.map((k) => (
-          <label key={k} className={at === k && (picked || open) ? "is-on" : ""}>
+          <label key={k} className={picked === k ? "is-on" : ""}>
             <input type="radio" name="showcase-build" value={k} checked={picked === k} onChange={() => onPick(k)} />
             <b>{KIND[k].name}</b>{k === ours && <em>Our pick</em>}<span>{KIND[k].line}</span>
           </label>

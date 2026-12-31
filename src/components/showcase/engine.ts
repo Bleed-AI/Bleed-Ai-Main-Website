@@ -65,7 +65,7 @@ export function readAddress(raw: string): Typed {
 }
 
 /* ---------------------------------------------------------------- coming back */
-export interface Kept { id: string; host: string; company?: string; at: number; stop: number; build?: string; sent?: boolean }
+export interface Kept { id: string; host: string; company?: string; at: number; stop: number; build?: string; sent?: boolean; fixed?: string; ownQ?: string }
 const KEY = "showcase-run", DAYS = 30;
 export function keep(k: Kept) { try { localStorage.setItem(KEY, JSON.stringify(k)); } catch { /* private window: this visit only */ } }
 export function kept(): Kept | null {

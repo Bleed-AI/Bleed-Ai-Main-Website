@@ -6,6 +6,8 @@ import type { Assistant, Kind, NamedData, Part, Run, SkeletonData, Step, StepKey
 const KEYS: StepKey[] = ["company", "question", "named", "build", "skeleton"];
 /** No dashes as punctuation, no left over [placeholder], no {FirstName}. */
 export const tidy = (s: unknown, max = 600) => String(s ?? "").replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/[;,]?\s*[^.;]*\[[^\]]*\][^.;]*\.?/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+/** What an assistant said, for reading: links and footnote numbers out, every word of the answer kept. */
+const said = (s: unknown) => String(s ?? "").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\s*\[\d+(?:,\s*\d+)*\]/g, "").replace(/\*\*|__|^#+\s*/gm, "").replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, 1600);
 const parts = (a: any): Part[] => (Array.isArray(a) ? a : []).map((x) => ({ h: tidy(x.heading ?? x.h, 140), says: tidy(x.covers ?? x.says, 260) })).filter((x) => x.h);
 
 /** A row of menu items or titles that the reader took for a sentence: nobody recognises it as their own words. */
@@ -24,7 +26,7 @@ function skeleton(d: any): SkeletonData {
   return out;
 }
 function named(d: any): NamedData {
-  const seen: Assistant[] = (d?.assistants ?? []).map((a: any) => ({ name: a.label ?? a.name, names: a.state === "failed" || a.failed ? undefined : (a.names ?? []).map((n: string) => tidy(n, 70)), you: !!a.you, failed: a.state === "failed" || !!a.failed, answer: tidy(a.answer ?? a.start, 1500), whole: !!a.answer, sources: a.sources, like: tidy(a.like, 70) || undefined }));
+  const seen: Assistant[] = (d?.assistants ?? []).map((a: any) => ({ name: a.label ?? a.name, names: a.state === "failed" || a.failed ? undefined : (a.names ?? []).map((n: string) => tidy(n, 70)), you: !!a.you, failed: a.state === "failed" || !!a.failed, answer: said(a.answer ?? a.start), whole: !!a.answer, sources: a.sources, like: tidy(a.like, 70) || undefined }));
   const tally = d?.tally ?? d?.most_named?.map((m: any) => ({ name: tidy(m.name, 70), by: m.by.length, who: m.by }));
   const by = d?.you?.by ?? d?.named_you ?? seen.filter((a) => a.you).length;
   return { date: d?.date, assistants: seen, asked: d?.asked, tally, you: d?.you ?? (seen.length ? { named: by > 0, by } : undefined) };

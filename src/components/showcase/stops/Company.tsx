@@ -23,7 +23,7 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
   step: { state: StepState; lines?: string[]; data: CompanyData }; open: boolean; fixed: string; onFix: (t: string) => void; onOther: (t: string) => void; onNone?: () => void;
   back: Kept | null; onBack?: (k: Kept) => void; onForget?: () => void; short?: boolean;
 }) {
-  const id = useId(), [fix, setFix] = useState<"" | "ask" | "done">(""), [other, setOther] = useState(""), [sells, setSells] = useState("");
+  const id = useId(), [no, setNo] = useState<"" | "sells" | "site">(""), [fix, setFix] = useState<"" | "ask" | "done">(fixed ? "done" : ""), [other, setOther] = useState(""), [sells, setSells] = useState("");
   const len = Math.max(15, started ? host.length : typed.length), quotes = step.data.quotes ?? [], said = `${step.data.sells ?? ""} ${step.data.buyers ?? ""}`;
 
   if (!started) return (
@@ -50,14 +50,15 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
           {fix === "done" && <p className="k-swap">Thanks. The finished piece uses your words. The next sheets still follow our first reading. <button type="button" className="k-link" onClick={() => setFix("ask")}>Change it</button></p>}
           {fix === "ask" && (
             <div className="sc-fix-two k-swap">
-              <form onSubmit={(e) => { e.preventDefault(); const t = sells.trim(); if (t) { onFix(t.replace(/^we sell\s+/i, "").slice(0, 140)); setFix("done"); } }}>
+              <form onSubmit={(e) => { e.preventDefault(); const t = sells.trim(); setNo(t ? "" : "sells"); if (!t) e.currentTarget.querySelector("input")?.focus(); if (t) { onFix(t.replace(/^we sell\s+/i, "").slice(0, 140)); setFix("done"); } }}>
                 <label htmlFor={`${id}-s`}>Say it in your words: you sell</label>
-                <span><input id={`${id}-s`} className="sc-field" value={sells} maxLength={140} placeholder={fixed || step.data.sells || "what, and to whom"} onChange={(e) => setSells(e.target.value)} /><button className="k-btn is-ink" type="submit">Use this</button></span>
+                <span><input id={`${id}-s`} className="sc-field" value={sells} maxLength={140} placeholder={fixed || step.data.sells || "what, and to whom"} aria-invalid={no === "sells"} aria-describedby={no === "sells" ? `${id}-sb` : undefined} onChange={(e) => setSells(e.target.value)} /><button className="k-btn is-ink" type="submit">Use this</button></span>
+                {no === "sells" && <p id={`${id}-sb`} role="alert" className="sc-bad">One line is enough.</p>}
               </form>
-              <form noValidate onSubmit={(e) => { e.preventDefault(); if (other.trim()) onOther(other); }}>
+              <form noValidate onSubmit={(e) => { e.preventDefault(); if (other.trim()) { setNo(""); onOther(other); } else { setNo("site"); e.currentTarget.querySelector("input")?.focus(); } }}>
                 <label htmlFor={`${id}-o`}>Wrong company? The right address</label>
-                <span><input id={`${id}-o`} className="sc-field" value={other} inputMode="url" autoCapitalize="none" spellCheck={false} maxLength={200} placeholder="yourcompany.com" onChange={(e) => setOther(e.target.value)} /><button className="k-btn is-ink" type="submit">Look again</button></span>
-                {bad && <p role="alert" className="sc-bad">{bad}</p>}
+                <span><input id={`${id}-o`} className="sc-field" value={other} inputMode="url" autoCapitalize="none" spellCheck={false} maxLength={200} placeholder="yourcompany.com" aria-invalid={no === "site" || !!bad} aria-describedby={no === "site" || bad ? `${id}-ob` : undefined} onChange={(e) => setOther(e.target.value)} /><button className="k-btn is-ink" type="submit">Look again</button></span>
+                {(no === "site" || bad) && <p id={`${id}-ob`} role="alert" className="sc-bad">{bad || "Type the right address first."}</p>}
               </form>
             </div>
           )}
