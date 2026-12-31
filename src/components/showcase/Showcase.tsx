@@ -16,7 +16,7 @@ import Question from "./stops/Question";
 import Named, { verdict } from "./stops/Named";
 import Build from "./stops/Build";
 import Skeleton from "./stops/Skeleton";
-import SendIt from "./stops/SendIt";
+import SendIt, { EMPTY } from "./stops/SendIt";
 import Shelf from "./Shelf";
 import Count from "./Count";
 import ExitCard from "./ExitCard";
@@ -36,11 +36,13 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
   const [mine, setMine] = useState<Kind | null>(null), [fixed, setFixed] = useState(""), [ownQ, setOwnQ] = useState(""), [carried, setCarried] = useState("");
   const [sent, setSent] = useState<"" | "sent" | "preview">(""), [back, setBack] = useState<Kept | null>(null), [ready, setReady] = useState(false);
   const [follow, setFollow] = useState(true), [slow, setSlow] = useState(false), [gaveUp, setGaveUp] = useState<string[]>([]);
+  /** What they typed in the last sheet lives here, so that no change of state can lose it. */
+  const [fields, setFields] = useState(EMPTY), [made, setMade] = useState<Kind | null>(null);
   const token = useRef(0), top = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null), box = useRef<HTMLInputElement>(null), scrolled = useRef(0);
 
   const host = run?.host || "", started = !!run || !!hand;
   const company = dataOf<CompanyData>(run, "company"), question = dataOf<QuestionData>(run, "question"), named = dataOf<NamedData>(run, "named"), skeleton = dataOf<SkeletonData>(run, "skeleton");
-  const picked: Kind | null = mine ?? (isKind(run?.pick?.build) ? run!.pick!.build as Kind : null);
+  const picked: Kind | null = made ?? mine ?? (isKind(run?.pick?.build) ? run!.pick!.build as Kind : null);
   const ours = isKind(run?.pick?.build) ? run!.pick!.build as Kind : null;
   const name = run?.company || host;
   const over = run?.state === "done";
@@ -56,12 +58,12 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
   /* ------------------------------------------------ starting, reading, giving up */
   const begin = useCallback(async (site: string) => {
     const my = ++token.current;
-    setBusy(true); setHand(null); setAt(0); setFar(0); setSent(""); setFixed(""); setOwnQ(""); setFollow(true); setGaveUp([]); setBack(null); setOffline(false);
+    setBusy(true); setHand(null); setAt(0); setFar(0); setSent(""); setFixed(""); setOwnQ(""); setFollow(true); setGaveUp([]); setBack(null); setOffline(false); setMade(null); setSlow(false);
     setRun({ id: "", host: site, state: "running", steps: [] });
     setTimeout(() => head.current?.focus({ preventScroll: true }), 60);
     try {
       // One stumble of the connection is not a reason to give up on somebody.
-      const r = await startRun(site).catch(async (e) => { if (!(e instanceof Offline) || navigator.onLine === false) throw e; await new Promise((ok) => setTimeout(ok, 1500)); return startRun(site); });
+      const t0 = Date.now(), r = await startRun(site).catch(async (e) => { if (!(e instanceof Offline) || navigator.onLine === false || Date.now() - t0 > 4000) throw e; await new Promise((ok) => setTimeout(ok, 1500)); return startRun(site); });
       if (my !== token.current) return;
       if ((CLOSED as readonly string[]).includes(r.state)) { forget(); setHand(why(r)); setRun({ ...r, host: r.host || site }); return; }
       setRun(r);
@@ -92,40 +94,44 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     } finally { if (my === token.current) setBusy(false); }
   }, []);
 
+  /** Something about their company is on the table already: then no late failure takes it away. */
+  const heardUs = useRef(false); heardUs.current = dataOf(run, "company").state === "done";
   // Read the run until it is finished. An answer for a run that was replaced is dropped.
   const id = run?.id, going = run?.state === "running" && !!id && !hand;
   useEffect(() => {
     if (!going || !id) return;
-    const my = token.current; let t: ReturnType<typeof setTimeout>, miss = 0;
+    const my = token.current, since = Date.now(); let t: ReturnType<typeof setTimeout>, miss = 0, dead = false;
     const tick = async () => {
+      if (Date.now() - since > 600e3) { setGaveUp([...STEPS].slice(1)); return; }
       let wait = READ_EVERY;
       try {
         const r = await readRun(id);
-        if (my !== token.current) return;
+        if (dead || my !== token.current) return;
         miss = 0; setOffline(false);
         if ((CLOSED as readonly string[]).includes(r.state)) { forget(); setHand(why(r)); return; }
         setRun((old) => ({ ...r, id, host: r.host || old?.host || "" }));
         if (r.state === "done") return;
       } catch (e) {
-        if (my !== token.current) return;
-        if (e instanceof Gone) { forget(); setHand("stuck"); return; }
+        if (dead || my !== token.current) return;
+        if (e instanceof Gone) { forget(); setGaveUp([...STEPS].slice(1)); if (!heardUs.current) setHand("stuck"); return; }
         if (e instanceof Offline && ++miss > 1) setOffline(true);
         wait = Math.min(8000, READ_EVERY * (miss + 1));
       }
       t = setTimeout(tick, wait);
     };
     t = setTimeout(tick, 400);
-    return () => clearTimeout(t);
+    return () => { dead = true; clearTimeout(t); };
   }, [going, id]);
 
   // The clock of the step that is working: a kind line after 25 seconds, and after the limit the table goes on without it.
   const working = going ? STEPS.find((k) => { const st = dataOf(run, k).state; return st !== "done" && st !== "skipped" && !gaveUp.includes(k); }) ?? "" : "";
   useEffect(() => {
     setSlow(false);
+    if (busy && !run?.id) { const a = setTimeout(() => setSlow(true), 12e3); return () => clearTimeout(a); }
     if (!going || !working) return;
     const a = setTimeout(() => setSlow(true), SLOW), b = setTimeout(() => { if (working === "company") setHand("stuck"); else setGaveUp((g) => [...g, working]); }, STEP_LIMIT);
     return () => { clearTimeout(a); clearTimeout(b); };
-  }, [going, working]);
+  }, [going, working, busy, run?.id]);
   const began = run?.id;
   useEffect(() => { if (!going || !began) return; const t = setTimeout(() => setGaveUp([...STEPS].slice(1)), RUN_LIMIT); return () => clearTimeout(t); }, [going, began]);
 
@@ -140,7 +146,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     const q = new URLSearchParams(window.location.search).get("run"), k = kept();
     let now = ""; try { now = sessionStorage.getItem("showcase-now") || ""; } catch { /* none */ }
     if (q && /^[\w-]{6,80}$/.test(q)) void resume({ id: q, host: "", stop: 0 });
-    else if (k && !k.sent && k.id === now && !(site && readAddress(site).ok && !site.includes(k.host))) void resume(k);
+    else if (k && !k.sent && k.id === now && !(site && readAddress(site).ok && (readAddress(site) as { host?: string }).host !== k.host)) void resume(k);
     else if (k && !k.sent && !sampleName()?.match(/unread|served|limit/)) setBack(k);
     setReady(true);
     if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !k && window.scrollY < 40) box.current?.focus({ preventScroll: true });
@@ -172,7 +178,8 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     let t: ReturnType<typeof setTimeout>;
     const move = () => {
       const y = top.current?.getBoundingClientRect().top ?? 0;
-      if (document.hidden || Date.now() - scrolled.current < 2500 || y < -60) { t = setTimeout(move, 1200); return; }
+      const on = document.activeElement; // a control on the sheet has the focus: they are using it
+      if (document.hidden || Date.now() - scrolled.current < 2500 || y < -60 || on?.closest(".sc-spot")) { t = setTimeout(move, 1200); return; }
       go(at + 1, "follow");
     };
     t = setTimeout(move, Math.max(5200, words * 300));
@@ -220,13 +227,21 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     top.current?.scrollIntoView({ block: "nearest" });
     void begin(a.host);
   };
-  const restart = () => { token.current++; setRun(null); setHand(null); setAt(0); setFar(0); setSent(""); setBad(""); setMine(null); forget(); setTimeout(() => box.current?.focus(), 80); };
+  // They corrected what they sell: look again from their words, when the engine can. When it cannot, the sheets stay and say so.
+  const [rerun, setRerun] = useState(false);
+  const again = async (says: string) => {
+    const my = token.current; setRerun(false);
+    const r = await startRun(host, says).catch(() => null);
+    if (!r?.said || !r.id || my !== token.current) return;
+    token.current++; setRerun(true); setOwnQ(""); setMine(null); setGaveUp([]); setFar(0); setRun(r);
+  };
+  const restart = () => { token.current++; const u = new URL(window.location.href); if (u.searchParams.has("run")) { u.searchParams.delete("run"); window.history.replaceState(null, "", u.pathname + u.search); } setMade(null); setFixed(""); setOwnQ(""); setCarried(""); setRerun(false); setGaveUp([]); setRun(null); setHand(null); setAt(0); setFar(0); setSent(""); setBad(""); setMine(null); forget(); setTimeout(() => box.current?.focus(), 80); };
 
-  const form = <SendIt host={hand === "unreadable" && readAddress(typed).ok ? typed.trim() : host} name={name} hand={hand} build={(picked ?? "any") as BuildId} onBuild={(b) => setMine(b)} note={note} page={page} sent={sent}
-    onSent={(s) => { setSent(s); setTimeout(() => { window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); head.current?.focus({ preventScroll: true }); }, 60); }} table={{ sells: titles[0], question: ownQ || question.data.question, line: v.line, piece: picked ? KIND[picked].name : "", title: skeletonTitle(skeleton.data, picked) }} again={restart} />;
+  const form = <SendIt f={fields} setF={setFields} host={hand === "unreadable" && readAddress(typed).ok ? typed.trim() : host} name={name} hand={hand} build={(picked ?? "any") as BuildId} onBuild={(b) => setMine(b)} note={note} page={page} sent={sent}
+    onSent={(s) => { setMade(picked); setSent(s); setTimeout(() => { window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); head.current?.focus({ preventScroll: true }); }, 60); }} table={{ sells: titles[0], question: ownQ || question.data.question, line: v.line, piece: picked ? KIND[picked].name : "", title: skeletonTitle(skeleton.data, picked) }} again={restart} />;
 
   const pieces: ReactNode[] = [
-    <Company key="c" typed={typed} onType={(t) => { setTyped(t); if (bad) setBad(""); }} onStart={submit} bad={bad} box={box} started={!!run} busy={busy} host={host} step={company} open={open(0)} fixed={fixed} onFix={setFixed} onOther={submit} onNone={() => { setRun({ id: "", host: "", state: "limit", steps: [] }); setHand("none"); }} back={ready ? back : null} onBack={(k) => void resume(k)} onForget={() => { forget(); setBack(null); }} />,
+    <Company key="c" typed={typed} onType={(t) => { setTyped(t); if (bad) setBad(""); }} onStart={submit} bad={bad} box={box} started={!!run} busy={busy} host={host} step={company} open={open(0)} fixed={fixed} onFix={(t) => { setFixed(t); void again(t); }} onSkip={() => go(5)} onAgain={rerun} onOther={submit} onNone={() => { setRun({ id: "", host: "", state: "limit", steps: [] }); setHand("none"); }} back={ready ? back : null} onBack={(k) => void resume(k)} onForget={() => { forget(); setBack(null); }} />,
     <Question key="q" step={question} open={open(1)} show={at >= 1} own={ownQ} onOwn={setOwnQ} />,
     <Named key="n" step={named} open={open(2)} show={at >= 2} name={name} host={host} question={question.data.question} />,
     <Build key="b" picked={picked} ours={ours} locked={!!sent} onPick={setMine} />,
@@ -258,7 +273,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
           <div className="sc-dock-in">
             <p className={status ? "" : "is-name"}>{status || name}{slow && at === 0 && !open(0) && <> <button type="button" className="k-link" onClick={() => setHand("stuck")}>Leave my email instead</button></>}</p>
             {follow && at < 2 && seen && <span className="sc-moving">Moving on by itself.</span>}{follow && at < 2 && seen && <button type="button" className="sc-stay" onClick={() => setFollow(false)}>Stay here</button>}
-            <button type="button" className={`k-btn ${at === 2 && !open(2) ? "is-line" : ""}`} data-next="" disabled={at === 0 && !open(0)} onClick={() => go(at + 1)}>{NEXT[at]}</button>
+            <button type="button" className={`k-btn ${at === 2 && !open(2) ? "is-line" : ""}`} data-next="" disabled={at === 0 && !open(0)} onClick={() => { if (at === 3 && !picked && open(3)) setMine("article"); go(at + 1); }}>{NEXT[at]}</button>
           </div>
         </div>
       )}
@@ -290,7 +305,7 @@ function Table({ at, far, spots, wide, hide, onUse }: { onUse: () => void; at: n
       <div className="sc-track">
         {spots.map((s, i) => (
           <div key={i} ref={i === at ? cur : undefined} className={`sc-spot ${i === at ? "is-at" : ""}`} inert={i !== at}>
-            {i <= far && (wide || i === 0) ? s : i === 1 && !wide ? <Count rows={5} play /> : <div className="sc-blank" aria-hidden="true"><b>{AHEAD[i]}</b></div>}
+            {i <= far && (wide || i === 0) ? s : i === 1 && !wide ? <Count rows={4} play /> : <div className="sc-blank" aria-hidden="true"><b>{AHEAD[i]}</b></div>}
           </div>
         ))}
       </div>

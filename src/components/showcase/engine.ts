@@ -35,9 +35,10 @@ async function call(what: "start" | "read", body: object): Promise<unknown> {
 /** The engine could not make an address out of what was typed. */
 export class Unread extends Error {}
 
-export async function startRun(site: string): Promise<Run> {
+/** `says`: what they sell in their own words. An engine that ran from it answers with `said: true`; one that cannot, ignores it. */
+export async function startRun(site: string, says = ""): Promise<Run & { said?: boolean }> {
   const s = sampleName(), lib = s ? await samples() : null;
-  const r = s && lib ? lib.sampleStart(s, site) : adapt(await call("start", { site }), site);
+  const r = s && lib ? lib.sampleStart(s, site) : await call("start", says ? { site, says } : { site }).then((j) => ({ ...adapt(j, site), said: !!(j as { said?: boolean }).said }));
   // A company it remembers comes back as "done" with nothing in it yet: the findings are fetched with the first read.
   return r.state === "done" && r.steps.every((x) => x.state === "waiting") ? { ...r, state: "running" } : r;
 }

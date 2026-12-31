@@ -35,6 +35,8 @@ export const HAND = {
 };
 export type HandWhy = keyof typeof HAND;
 export const PROMISE = "Within one working day a person writes back, to tell you when it's ready or that we're not the right team for it.";
+/** In the list on the fourth sheet, so that the headline and the pick are the same thing. */
+export const PICK: Partial<Record<Kind, string>> = { ai: "An article, with the count", article: "An article on its own" };
 /** On the last sheet: what is made, said the same way as on the sheets before. */
 export const MADE: Record<Kind, string> = { article: "Your article", ai: "Your article, and the full count", outbound: "Your 25 buyers", inbound: "Your page or tool", linkedin: "Your LinkedIn post" };
 export const PRIVACY_ONLY = "We use your details to answer you and to stay in touch about our work. Tell us to stop any time.";

@@ -16,11 +16,12 @@ export function verdict(d: NamedData, company: string) {
   const today = !d.date || d.date.slice(0, 10) === new Date().toISOString().slice(0, 10) || d.date.slice(0, 10) === local();
   const when = today ? "today" : date ? `on ${date}` : "then", who = company || "Your company";
   if (!n) return { kind: "none" as const, line: "", big: "", today, date, said };
-  if (!any) return { kind: "nobody" as const, line: `No company was named ${when}, in ${n} answers.`, big: "That place is open.", today, date, said };
-  if (d.you?.named || by > 0) return { kind: "in" as const, line: `${who} came up in ${by} of ${n} ${when}.`, big: `came up in ${by} of ${n} answers ${when}`, all: by === n, today, date, said };
+  const many = n === 1 ? "1 answer" : `${n} answers`, these = n === 1 ? "this one answer" : `these ${n} answers`;
+  if (!any) return { kind: "nobody" as const, line: `No company was named ${when}, in ${many}.`, big: "That place is open.", today, date, said };
+  if (d.you?.named || by > 0) return { kind: "in" as const, line: `${who} came up in ${by} of ${many} ${when}.`, big: `came up in ${by} of ${many} ${when}`, all: by === n && n > 1, today, date, said };
   const like = said.filter((a) => a.like);
   if (like.length) return { kind: "maybe" as const, line: `${list(like.map((a) => `${a.name} named ${a.like}`))}, which may or may not be ${who}.`, big: `may have come up ${when}`, today, date, said };
-  return { kind: "out" as const, line: `${who} didn't come up ${when}, in ${n} answers.`, big: `didn't come up in these ${n} answers ${when}`, today, date, said };
+  return { kind: "out" as const, line: `${who} didn't come up ${when}, in ${many}.`, big: `didn't come up in ${these} ${when}`, today, date, said };
 }
 function local() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; }
 
@@ -84,12 +85,12 @@ function Waiting({ all, question }: { all: Assistant[]; question: string }) {
           {rows.slice(0, 4).map((a) => (
             <li key={a.name} className={a.names || a.failed ? "is-in" : ""}>
               <b>{a.name}</b>
-              {a.failed ? <span>No answer this time.</span> : a.names ? <span className="sc-in">{a.names.length ? <><strong>{a.names.slice(0, 2).join(", ")}</strong>{a.names.length > 2 && ` and ${a.names.length - 2} more`}</> : "Named nobody."}</span> : <span>Reading the web</span>}
+              {a.failed ? <span>No answer this time.</span> : a.names ? <span className="sc-in">{a.names.length ? <><strong>{a.names.slice(0, 2).join(", ")}</strong>{a.names.length > 2 && <small> and {a.names.length - 2} more</small>}</> : "Named nobody."}</span> : <span>Reading the web</span>}
             </li>
           ))}
         </ul>
       </div>
-      <aside><p className="sc-cap">While you wait: one we finished, for another trade</p><Count rows={5} play bare /></aside>
+      <aside><p className="sc-cap">While you wait: one we finished, for another trade</p><Count rows={3} play bare /></aside>
     </div>
   );
 }

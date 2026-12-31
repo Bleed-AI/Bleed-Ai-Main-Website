@@ -19,10 +19,10 @@ export function telling(text: string, said: string): { t: string; on: boolean }[
   return out;
 }
 
-export default function Company({ typed, onType, onStart, bad, box, started, busy, host, step, open, fixed, onFix, onOther, onNone, back, onBack, onForget, short }: {
+export default function Company({ typed, onType, onStart, bad, box, started, busy, host, step, open, fixed, onFix, onOther, onNone, onSkip, onAgain, back, onBack, onForget, short }: {
   typed: string; onType: (t: string) => void; onStart: (t: string) => void; bad: string; box: RefObject<HTMLInputElement | null>; started: boolean; busy: boolean; host: string;
   step: { state: StepState; lines?: string[]; data: CompanyData }; open: boolean; fixed: string; onFix: (t: string) => void; onOther: (t: string) => void; onNone?: () => void;
-  back: Kept | null; onBack?: (k: Kept) => void; onForget?: () => void; short?: boolean;
+  onSkip?: () => void; onAgain?: boolean; back: Kept | null; onBack?: (k: Kept) => void; onForget?: () => void; short?: boolean;
 }) {
   const id = useId(), [no, setNo] = useState<"" | "sells" | "site">(""), [fix, setFix] = useState<"" | "ask" | "done">(fixed ? "done" : ""), [other, setOther] = useState(""), [sells, setSells] = useState("");
   const len = Math.max(15, started ? host.length : typed.length), quotes = step.data.quotes ?? [], said = `${step.data.sells ?? ""} ${step.data.buyers ?? ""}`;
@@ -48,7 +48,7 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
       {open && (
         <div className="sc-fix">
           {fix === "" && <button type="button" className="k-link" onClick={() => setFix("ask")}>Not right? Fix it</button>}
-          {fix === "done" && <p className="k-swap">Thanks. The finished piece uses your words. The next sheets still follow our first reading. <button type="button" className="k-link" onClick={() => setFix("ask")}>Change it</button></p>}
+          {fix === "done" && <p className="k-swap">Thanks. {onAgain ? <>The finished piece uses your words. </> : <>The finished piece uses your words. The next sheets came from our first reading, so you can skip them. </>}<button type="button" className="k-link" onClick={() => setFix("ask")}>Change it</button> {onSkip && <button type="button" className="k-link" onClick={onSkip}>Skip to the last sheet</button>}</p>}
           {fix === "ask" && (
             <div className="sc-fix-two k-swap">
               <form onSubmit={(e) => { e.preventDefault(); const t = sells.trim(); setNo(t ? "" : "sells"); if (!t) e.currentTarget.querySelector("input")?.focus(); if (t) { onFix(t.replace(/^we sell\s+/i, "").slice(0, 140)); setFix("done"); } }}>
