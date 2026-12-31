@@ -3,7 +3,7 @@
 .sc { --w:min(1080px,100vw - 64px); --gap:72px; padding-block:28px 0; display:flow-root; font-family:var(--font-jakarta),system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
 :where(.sc) :where(p,ol,ul,dl,dd,figure,fieldset,blockquote,h2,h3) { margin:0; padding:0; border:0; list-style:none; min-width:0; }
 :where(.sc) :where(button) { font:inherit; color:inherit; cursor:pointer; } .sc button:disabled { cursor:default; }
-.sc .k-link { background:none; border:0; padding:0; font-weight:600; min-height:28px; } .sc .k-btn { border:0; } .sc .k-btn:disabled { background:#D9D6CF; color:#5B5B66; }
+.sc .k-link { background:none; border:0; padding:0; font-weight:600; min-height:28px; } .sc .k-btn { border:0; } @media (hover:hover) { .sc .k-btn.is-line:hover { background:var(--k-paper); } .sc .k-btn:disabled:hover { background:#D9D6CF; } } .sc .k-btn:disabled { background:#D9D6CF; color:#5B5B66; }
 .sc-top { width:var(--w); margin-inline:auto; scroll-margin-top:84px; }
 .sc .sc-h { outline:none; font-weight:500; font-size:clamp(40px,5.4vw,78px); line-height:1.02; letter-spacing:-.036em; text-wrap:balance; }
 .sc.is-on .sc-h { font-size:clamp(32px,3.7vw,52px); line-height:1.08; letter-spacing:-.031em; max-width:20em; } .sc.is-on .sc-h.is-long { font-size:clamp(28px,2.9vw,42px); line-height:1.12; max-width:24em; }
