@@ -2,6 +2,7 @@
 /** Stop 3, the moment that decides it: who the assistants named, large, one after the other, and then the visitor's own company on the red sheet. */
 import { useState, type CSSProperties } from "react";
 import type { Assistant, NamedData, StepState } from "../types";
+import Count from "../Count";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const nice = (d?: string) => { const m = d?.match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : ""; };
@@ -30,7 +31,7 @@ export default function Named({ step, open, show, name, host, question }: { step
   if (v.kind === "none") return (
     <div className="sc-sheet sc-none"><p className="sc-big">The assistants didn&rsquo;t answer in time.</p><p className="k-p">We ask them again by hand for your finished piece. You can go on, the rest doesn&rsquo;t need it.</p></div>
   );
-  const tally = (d.tally?.length ? d.tally : count(v.said)).filter((t) => !same(t.name, name)), rows = tally.slice(0, 5);
+  const tally = (d.tally?.length ? d.tally : count(v.said)).filter((t) => !same(t.name, name) && !same(t.name, host.split(".")[0])), rows = tally.slice(0, 5);
   const cell = (a: Assistant, r: { name: string; who?: string[] }) => r.who ? r.who.includes(a.name) : a.names!.some((x) => same(x, r.name));
   // Named: their line stands where the count puts it. Not named: under the list.
   const mine = d.you?.by ?? v.said.filter((a) => a.you).length, place = v.kind === "in" ? rows.filter((r) => r.by >= mine).length : rows.length;
@@ -70,25 +71,24 @@ function count(said: Assistant[]) {
   return [...m.values()].sort((a, b) => b.by - a.by);
 }
 
-/** While they answer: the visitor's own question stays on top and every assistant's column fills when it is ready. Beside it something finished to read. */
+/** While they answer: the visitor's own question on top, one large row per assistant that fills the moment it is ready. Beside it a finished count to read, smaller and named as what it is. */
 function Waiting({ all, question }: { all: Assistant[]; question: string }) {
-  const three = ["ChatGPT", "Claude", "Perplexity", "Google AI"].map((n) => all.find((a) => a.name.toLowerCase().includes(n.toLowerCase())) ?? { name: n } as Assistant);
-  for (const a of all) if (!three.includes(a)) three.push(a);
+  const rows = ["ChatGPT", "Claude", "Perplexity", "Google AI"].map((n) => all.find((a) => a.name.toLowerCase().includes(n.toLowerCase())) ?? { name: n } as Assistant);
+  for (const a of all) if (!rows.includes(a)) rows.push(a);
   return (
     <div className="sc-sheet sc-wait">
-      {question && <p className="sc-wait-q">{question}</p>}
-      <div className="sc-cols">
-        {three.slice(0, 4).map((a) => (
-          <div key={a.name} className={a.names ? "is-in" : ""}>
-            <h2>{a.name}</h2>
-            {a.failed ? <p>No answer this time.</p> : a.names ? <ul>{a.names.slice(0, 5).map((n, i) => <li key={n} className="sc-in" style={{ "--i": i } as CSSProperties}>{n}</li>)}{!a.names.length && <li>Named nobody.</li>}</ul> : <p className="sc-think">Reading the web</p>}
-          </div>
-        ))}
+      <div>
+        {question && <p className="sc-wait-q">{question}</p>}
+        <ul>
+          {rows.slice(0, 4).map((a) => (
+            <li key={a.name} className={a.names || a.failed ? "is-in" : ""}>
+              <b>{a.name}</b>
+              {a.failed ? <span>No answer this time.</span> : a.names ? <span className="sc-in">{a.names.length ? <><strong>{a.names.slice(0, 2).join(", ")}</strong>{a.names.length > 2 && ` and ${a.names.length - 2} more`}</> : "Named nobody."}</span> : <span>Reading the web</span>}
+            </li>
+          ))}
+        </ul>
       </div>
-      <aside>
-        <p><b>While you wait, one we finished.</b> We asked four assistants who to hire for managed IT, 48 answers in December 2026. They named 133 companies. Only a few came up again and again: Dataprise and Ntiva in 28 answers each.</p>
-        <a className="k-link" href="/who-ai-names/managed-it-providers/" target="_blank" rel="noopener">See that count</a>
-      </aside>
+      <aside><p className="sc-cap">While you wait: one we finished, for another trade</p><Count rows={5} play bare /></aside>
     </div>
   );
 }

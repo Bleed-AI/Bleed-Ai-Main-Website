@@ -3,10 +3,10 @@
 import type { CSSProperties } from "react";
 import board from "@/content/boards/managed-it-providers.json";
 
-export default function Count({ rows = 6, play = false }: { rows?: number; play?: boolean }) {
+export default function Count({ rows = 6, play = false, bare = false }: { rows?: number; play?: boolean; bare?: boolean }) {
   return (
-    <div className={`k-sheet sc-count ${play ? "is-play" : ""}`}>
-      <p className="sc-cap">A real one: managed IT, December 2026</p>
+    <div className={`${bare ? "is-bare" : "k-sheet"} sc-count ${play ? "is-play" : ""}`}>
+      <p className="sc-cap">{bare ? "Managed IT, December 2026" : "A real one: managed IT, December 2026"}</p>
       <p className="sc-count-q">&ldquo;Which managed IT provider should a company like ours use?&rdquo;</p>
       <ol>{board.providers.slice(0, rows).map((p, i) => (
         <li key={p.name} style={{ "--i": i, "--p": p.total / board.answers } as CSSProperties}><b>{p.name}</b><span>{p.total} of {board.answers} answers</span><i aria-hidden="true" /></li>
