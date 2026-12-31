@@ -14,12 +14,13 @@ export default function Skeleton({ kind, data, open, name, host }: { kind: Kind;
   const d = data[kind];
   if (!d) return <div className="sc-sheet sc-none"><p className="sc-big">This one we start by hand.</p><p className="k-p">Tell us where to send it, and it comes finished. Or go back and look at another kind.</p></div>;
   if (kind === "article") { const a = data.article!; return (
-    <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}<h2>{a.title}</h2><Parts of={a.sections} /></article></div>
+    <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}<h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}<Parts of={a.sections} /></article></div>
   ); }
   if (kind === "ai") { const a = data.ai!; return (
     <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}
-      {!!a.questions?.length && <div className="sc-qs"><p>We ask every assistant these, more than once, and count who comes up:</p><ul>{a.questions.slice(0, 3).map((q, n) => <li key={q} className="sc-in" style={i(n)}>{q}</li>)}</ul><p>Then the article for the biggest gap:</p></div>}
-      <h2>{a.title}</h2><Parts of={a.sections} /></article></div>
+      <h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}<Parts of={a.sections} />
+      {(!!a.questions?.length || a.gap) && <div className="sc-qs">{a.gap && <p><b>The gap it fills.</b> {a.gap}</p>}{!!a.questions?.length && <><p><b>And the count behind it.</b> We put these to every assistant, more than once:</p><ul>{a.questions.slice(0, 3).map((q) => <li key={q}>{q}</li>)}</ul></>}</div>}
+    </article></div>
   ); }
   if (kind === "outbound") { const o = data.outbound!; return (
     <div className="sc-two">
@@ -31,6 +32,7 @@ export default function Skeleton({ kind, data, open, name, host }: { kind: Kind;
     <div className="k-win sc-li">
       <div className="sc-li-h"><i aria-hidden="true">{(name || host).slice(0, 1).toUpperCase()}</i><p><b>The founder of {name || host}</b><span>First draft</span></p></div>
       {l.lines.slice(0, 6).map((t, n) => <p key={t} className="sc-in" style={i(n)}>{t}</p>)}
+      {l.ask && <p className="sc-li-ask sc-in" style={i(l.lines.length)}><b>What we&rsquo;d ask you first.</b> {l.ask}</p>}
       {l.visual && <div className="sc-li-v sc-in" style={i(l.lines.length)}><span>The picture</span><b>{l.visual}</b></div>}
     </div>
   ); }

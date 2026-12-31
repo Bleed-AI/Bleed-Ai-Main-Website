@@ -18,7 +18,7 @@ export const START = {
 };
 export const KIND: Record<Kind, { name: string; a: string; line: string; yours: string }> = {
   article: { name: "An article", a: "an article", line: "One question your buyers ask, answered on your own site.", yours: "Your article, first draft" },
-  ai: { name: "Who AI names", a: "the full count of who AI names", line: "The full count, and an article for the biggest gap.", yours: "Your count, first draft" },
+  ai: { name: "Who AI names", a: "the full count of who AI names", line: "The full count, and an article for the biggest gap.", yours: "First draft of the article. The full count comes with it." },
   outbound: { name: "25 buyers", a: "25 buyers for you", line: "By name, why each one now, and three emails.", yours: "Your list, first draft" },
   inbound: { name: "A page or a tool", a: "a page or a tool", line: "Something people use, and leave their email for.", yours: "Your tool, first draft" },
   linkedin: { name: "A LinkedIn post", a: "a LinkedIn post", line: "Written and designed, ready to publish.", yours: "Your post, first draft" },

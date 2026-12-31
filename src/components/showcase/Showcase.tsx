@@ -7,7 +7,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readFreeBuild, typedAsNote, type BuildId } from "@/lib/free-build";
 import { reduced } from "@/components/lab/kit/kit";
-import { Gone, Offline, forget, keep, kept, playsSamples, readAddress, readRun, sampleName, startRun, type Kept } from "./engine";
+import { isKind } from "./adapt";
+import { Gone, Offline, Unread, forget, keep, kept, playsSamples, readAddress, readRun, sampleName, startRun, type Kept } from "./engine";
 import { dataOf, type CompanyData, type Kind, type NamedData, type QuestionData, type Run, type SkeletonData } from "./types";
 import { HAND, KIND, NEXT, START, STOPS, AHEAD, type HandWhy } from "./words";
 import Company from "./stops/Company";
@@ -17,12 +18,12 @@ import Build from "./stops/Build";
 import Skeleton from "./stops/Skeleton";
 import SendIt from "./stops/SendIt";
 import Shelf from "./Shelf";
+import Count from "./Count";
 import ExitCard from "./ExitCard";
 import "@/components/lab/kit/kit.css";
 import "./showcase.css";
 
 const SLOW = 25e3, STEP_LIMIT = 110e3, READ_EVERY = 1200;
-const isKind = (b?: string | null): b is Kind => !!b && b in KIND;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const plain = (s?: string) => (s ?? "").trim().replace(/[.!?\s]+$/, "");
 
@@ -62,9 +63,10 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
       setRun(r);
       keep({ id: r.id, host: r.host, at: Date.now(), stop: 0 });
       try { sessionStorage.setItem("showcase-now", r.id); } catch { /* private window */ }
-    } catch {
+    } catch (e) {
       if (my !== token.current) return;
-      if (navigator.onLine === false) { setRun(null); setBad("You're offline. Your address is still here, try again when you're back."); }
+      if (e instanceof Unread) setHand("unreadable");
+      else if (navigator.onLine === false) { setRun(null); setBad("You're offline. Your address is still here, try again when you're back."); }
       else { setRun({ id: "", host: site, state: "limit", steps: [] }); setHand("stuck"); }
     } finally { if (my === token.current) setBusy(false); }
   }, []);
@@ -225,7 +227,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
             })}</ol>
           </nav>
         )}
-        <h1 ref={head} tabIndex={-1} key={started ? `${h ? hand : at}${seen}${sent}${picked ?? ""}` : "start"} className={`sc-h ${started ? "k-swap" : ""}`}>{title}</h1>
+        <h1 ref={head} tabIndex={-1} key={started ? `${h ? hand : at}${seen}${sent}${picked ?? ""}` : "start"} className={`sc-h ${started ? "k-swap" : ""} ${at === 0 && !h && (company.data.sells ?? "").length + (company.data.buyers ?? "").length > 62 ? "is-long" : ""}`}>{title}</h1>
         {(!started || h) && <p className="sc-line">{h ? h.line : START.line}</p>}
         {at === 3 && !h && <p className="sc-line k-swap" key={`${picked}`}>{picked && ours && picked !== ours ? KIND[picked].line : run?.pick?.reason || (open(3) ? "You know your buyers best, so pick the one you'd use first." : "You can already look at what each one is.")}</p>}
       </div>
@@ -233,17 +235,18 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
       {h ? <div className="sc-one"><div className="sc-red" aria-hidden="true" />{hand === "unreadable" ? <Company key="again" typed={typed} onType={setTyped} onStart={submit} bad={bad} box={box} started={false} busy={busy} host={host} step={company} open={false} fixed="" onFix={setFixed} onOther={submit} back={null} short /> : null}{form}</div>
         : <Table at={at} far={far} wide={started} spots={pieces} hide={at === 2 && open(2)} />}
 
-      {run && !h && (
+      {run && !h && at < 5 && (
         <div className="sc-dock">
           <div className="sc-dock-in">
-            <p>{status}</p>
+            <p>{status || name}</p>
             {follow && at < 2 && seen && <button type="button" className="sc-stay" onClick={() => setFollow(false)}>Stay here</button>}
-            {at < 5 ? <button type="button" className="k-btn" data-next="" disabled={at === 0 && !open(0)} onClick={() => go(at + 1)}>{NEXT[at]}</button> : <button type="button" className="sc-stay" onClick={restart}>Look at another website</button>}
+            <button type="button" className="k-btn" data-next="" disabled={at === 0 && !open(0)} onClick={() => go(at + 1)}>{NEXT[at]}</button>
           </div>
         </div>
       )}
       <p className="sr-only" role="status">{run && !h && seen && at < 5 ? "Ready. Press the button at the bottom for the next one." : h ? h.line : ""}{offline ? " Your connection dropped." : ""}</p>
       {playsSamples() && <p className="sc-note">Preview: this plays a saved look at one company, whatever you type.</p>}
+      {run && !h && at === 5 && !sent && <p className="sc-again"><button type="button" className="k-link" onClick={restart}>Look at another website</button></p>}
       {!started && <Shelf />}
       <ExitCard armed={!!run && !hand && !sent && far >= 2 && open(2)} host={host} note={note} build={(picked ?? "any") as BuildId} page={page} />
     </div>
@@ -264,12 +267,12 @@ function Table({ at, far, spots, wide, hide }: { at: number; far: number; spots:
     return () => ro.disconnect();
   }, [at]);
   return (
-    <div className={`sc-table ${hide ? "no-red" : ""}`} style={{ "--at": at, "--tall": tall ? `${tall}px` : undefined } as React.CSSProperties}>
+    <div className={`sc-table ${hide ? "no-red" : ""} ${wide ? "" : "is-start"}`} style={{ "--at": at, "--tall": tall ? `${tall}px` : undefined } as React.CSSProperties}>
       <div className="sc-red" aria-hidden="true" />
       <div className="sc-track">
         {spots.map((s, i) => (
           <div key={i} ref={i === at ? cur : undefined} className={`sc-spot ${i === at ? "is-at" : ""}`} inert={i !== at}>
-            {i <= far && (wide || i === 0) ? s : <div className="sc-blank" aria-hidden="true"><b>{AHEAD[i]}</b></div>}
+            {i <= far && (wide || i === 0) ? s : i === 1 && !wide ? <Count rows={5} play /> : <div className="sc-blank" aria-hidden="true"><b>{AHEAD[i]}</b></div>}
           </div>
         ))}
       </div>

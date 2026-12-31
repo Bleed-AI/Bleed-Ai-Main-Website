@@ -10,15 +10,15 @@ export type Kind = Exclude<BuildId, "any">;
 export interface Quote { text: string; url?: string }
 export interface CompanyData { sells?: string; buyers?: string; quotes?: Quote[]; pages_read?: number; thin?: boolean }
 export interface QuestionData { asker?: string; question?: string; others?: string[] }
-export interface Assistant { name: string; names?: string[]; you?: boolean; failed?: boolean; answer?: string }
-export interface NamedData { date?: string; question?: string; assistants?: Assistant[]; tally?: { name: string; by: number }[]; you?: { named: boolean; by: number } }
+export interface Assistant { name: string; names?: string[]; you?: boolean; failed?: boolean; /** what it said: all of it when `whole`, else the first words */ answer?: string; whole?: boolean; sources?: string[] }
+export interface NamedData { date?: string; question?: string; asked?: string[]; assistants?: Assistant[]; tally?: { name: string; by: number; who?: string[] }[]; you?: { named: boolean; by: number } }
 export interface Part { h: string; says?: string }
 export interface SkeletonData {
   outbound?: { buyers?: { who: string; why?: string }[]; email?: { subject?: string; body: string } };
-  article?: { title: string; sections?: Part[] };
-  linkedin?: { lines: string[]; visual?: string };
+  article?: { title: string; opening?: string; sections?: Part[] };
+  linkedin?: { lines: string[]; ask?: string; visual?: string };
   inbound?: { kind?: "calculator" | "landing-page"; title: string; asks?: string[]; gives?: string };
-  ai?: { questions?: string[]; title?: string; sections?: Part[] };
+  ai?: { questions?: string[]; gap?: string; title?: string; opening?: string; sections?: Part[] };
 }
 export interface Step<D = unknown> { key: StepKey; state: StepState; headline?: string; lines?: string[]; data?: D }
 export interface Run {

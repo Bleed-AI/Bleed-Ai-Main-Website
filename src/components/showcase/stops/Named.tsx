@@ -28,8 +28,8 @@ export default function Named({ step, open, show, name, host, question }: { step
   if (v.kind === "none") return (
     <div className="sc-sheet sc-none"><p className="sc-big">The assistants didn&rsquo;t answer in time.</p><p className="k-p">We ask them again by hand for your finished piece. You can go on, the rest doesn&rsquo;t need it.</p></div>
   );
-  const tally = (d.tally?.length ? d.tally : count(v.said)).filter((t) => !same(t.name, name)), rows = tally.slice(0, 6), left = tally.length - rows.length;
-  const cell = (a: Assistant, who: string) => a.names!.some((x) => same(x, who));
+  const tally = (d.tally?.length ? d.tally : count(v.said)).filter((t) => !same(t.name, name)), rows = tally.slice(0, 5);
+  const cell = (a: Assistant, r: { name: string; who?: string[] }) => r.who ? r.who.includes(a.name) : a.names!.some((x) => same(x, r.name));
   const last = rows.length;
   return (
     <div className="sc-sheet sc-names">
@@ -40,22 +40,22 @@ export default function Named({ step, open, show, name, host, question }: { step
           {rows.map((r, i) => (
             <tr key={r.name} style={{ "--i": i } as CSSProperties}>
               <th scope="row">{r.name}</th>
-              {v.said.map((a) => <td key={a.name}>{cell(a, r.name) ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
+              {v.said.map((a) => <td key={a.name} data-by={a.name} className={cell(a, r) ? "is-yes" : ""}>{cell(a, r) ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
             </tr>
           ))}
         </tbody>
-        <tbody className="sc-mine"><tr style={{ "--i": last } as CSSProperties}>
-          <th scope="row"><b>{v.kind === "nobody" ? "Nobody yet" : name || host}</b> <span>{v.big}</span></th>
-          {v.said.map((a) => <td key={a.name}>{a.you ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
+        <tbody className={`sc-mine is-${v.kind}`}><tr style={{ "--i": last } as CSSProperties}>
+          <th scope="row" colSpan={v.kind === "in" ? 1 : v.said.length + 1}><b>{v.kind === "nobody" ? "Nobody yet." : name || host}</b> <span>{v.big}</span></th>
+          {v.kind === "in" && v.said.map((a) => <td key={a.name} data-by={a.name} className={a.you ? "is-yes" : ""}>{a.you ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
         </tr></tbody>
       </table>
       <div className="sc-names-low">
-        <p>{left > 0 && `${left} more came up once. `}{list(v.said.map((a) => a.name))} got the same question{v.date ? ` on ${v.date}` : ""}. Answers change from day to day, so ask them yourself.</p>
+        <p>{list(v.said.map((a) => a.name))} got the same question{v.date && !v.today ? ` on ${v.date}` : " today"}. Answers change from day to day, so ask them yourself.</p>
         <p className="sc-acts">
           {q && <button type="button" className="k-link" onClick={() => { void navigator.clipboard?.writeText(q).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }).catch(() => {}); }}>{copied ? "Copied" : "Copy the question"}</button>}
-          {v.said.filter((a) => a.answer).map((a) => <button key={a.name} type="button" className="k-link" aria-expanded={read === a.name} onClick={() => setRead(read === a.name ? "" : a.name)}>What {a.name} said</button>)}
+          {v.said.filter((a) => a.answer).map((a) => <button key={a.name} type="button" className="k-link" aria-expanded={read === a.name} onClick={() => setRead(read === a.name ? "" : a.name)}>How {a.name} {a.whole ? "answered" : "began"}</button>)}
         </p>
-        {read && <blockquote key={read} className="sc-said k-swap" tabIndex={0} aria-label={`What ${read} said`}>{all.find((a) => a.name === read)?.answer}</blockquote>}
+        {read && <blockquote key={read} className="sc-said k-swap" tabIndex={0} aria-label={`What ${read} said`}>{(() => { const a = all.find((x) => x.name === read); return a ? `${a.answer}${a.whole ? "" : " ..."}` : ""; })()}</blockquote>}
       </div>
     </div>
   );
@@ -68,7 +68,7 @@ function count(said: Assistant[]) {
 
 /** While they answer: the visitor's own question stays on top and every assistant's column fills when it is ready. Beside it something finished to read. */
 function Waiting({ all, question }: { all: Assistant[]; question: string }) {
-  const three = ["ChatGPT", "Claude", "Perplexity"].map((n) => all.find((a) => a.name.toLowerCase().includes(n.toLowerCase())) ?? { name: n } as Assistant);
+  const three = ["ChatGPT", "Claude", "Perplexity", "Google AI"].map((n) => all.find((a) => a.name.toLowerCase().includes(n.toLowerCase())) ?? { name: n } as Assistant);
   for (const a of all) if (!three.includes(a)) three.push(a);
   return (
     <div className="sc-sheet sc-wait">

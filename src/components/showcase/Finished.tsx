@@ -1,12 +1,13 @@
 "use client";
 /** One real finished piece of each kind, for the shelf and beside the choice. The outbound one is made up and says so. */
-import { ArticlePage, AiAnswer, LinkedInPost } from "@/components/lab/exhibits";
+import { ArticlePage, LinkedInPost } from "@/components/lab/exhibits";
 import { ARTICLE, BOARD, BUYERS, EMAILS, PAGE, POST, TOOL } from "@/components/free-build/examples.data";
 import type { Kind } from "./types";
+import Count from "./Count";
 
 export const TAG: Record<Kind | "page", { real: boolean; says: string; href?: string; open?: string }> = {
   article: { real: true, says: "Ours, live on this site.", href: ARTICLE.href, open: "Read it" },
-  ai: { real: true, says: "A real answer from ChatGPT, 20 December 2026.", href: BOARD.href, open: "Open a full count" },
+  ai: { real: true, says: "Our own count, 48 answers from four assistants.", href: BOARD.href, open: "Open it" },
   outbound: { real: false, says: "Made up for show, for a seller of shift planning software. Yours has names, people and addresses." },
   inbound: { real: true, says: "Ours, live on this site.", href: TOOL.href, open: "Try it" },
   page: { real: true, says: "Ours, live on this site.", href: PAGE.href, open: "Open it" },
@@ -23,7 +24,7 @@ function Shot({ p }: { p: typeof TOOL }) {
 }
 export default function Finished({ kind }: { kind: Kind | "page" }) {
   if (kind === "article") return <ArticlePage />;
-  if (kind === "ai") return <AiAnswer ask={false} />;
+  if (kind === "ai") return <Count />;
   if (kind === "linkedin") return <div className="sc-post"><LinkedInPost text={POST.lines} /></div>;
   if (kind === "inbound") return <Shot p={TOOL} />;
   if (kind === "page") return <Shot p={PAGE} />;

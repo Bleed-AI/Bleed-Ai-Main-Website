@@ -1,46 +1,51 @@
 // Talks to the showcase engine (campaign-master apps/services-page/api/showcase.js): start a run, read a run.
-// Without an address for the engine (NEXT_PUBLIC_SHOWCASE_API) the screen plays one of three saved answers, and says so.
+// Two switches, read when the site is built:
+//   NEXT_PUBLIC_SHOWCASE_API      the engine, for example https://services.bleedai.com/api/showcase
+//   NEXT_PUBLIC_SHOWCASE_SAMPLES  "1" on a preview: saved answers can be played (?sample=). Leave it out for bleedai.com and they are not in the build.
 import type { Run } from "./types";
-import { sampleRead, sampleStart, SAMPLE_HOSTS } from "./samples";
+import { adapt } from "./adapt";
+import { Gone, Offline } from "./errors";
+export { Gone, Offline };
 
 const API = (process.env.NEXT_PUBLIC_SHOWCASE_API || "").replace(/\/$/, "");
 export const LIVE_HOSTS = ["bleedai.com", "www.bleedai.com"];
 export const isLive = () => typeof window !== "undefined" && LIVE_HOSTS.includes(window.location.hostname);
+const samples = () => process.env.NEXT_PUBLIC_SHOWCASE_SAMPLES === "1" ? import("./samples") : null;
 
-export class Offline extends Error {}
-export class Gone extends Error {}
-
-/** ?sample=<name> on a preview: plays a saved answer or a state (unreadable, not_served, limit, slow, half, gone). Never on bleedai.com. */
+/** ?sample=<name> on a preview: out, in, one, made-up, or a state (unreadable, not_served, limit, slow, half, fast). Never on bleedai.com. */
 export function sampleName(): string | null {
-  if (typeof window === "undefined" || isLive()) return null;
+  if (process.env.NEXT_PUBLIC_SHOWCASE_SAMPLES !== "1" || typeof window === "undefined" || isLive()) return null;
   const q = new URLSearchParams(window.location.search).get("sample");
   return q ?? (API ? null : "auto");
 }
 
-async function call(url: string, init?: RequestInit): Promise<Run> {
+async function call(what: "start" | "read", body: object): Promise<unknown> {
+  if (!API) throw new Error("no engine");
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
-  let r: Response;
-  try { r = await fetch(url, { ...init, signal: stop.signal }); }
-  catch { throw new Offline(); }
+  try {
+    const r = await fetch(`${API}?do=${what}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: stop.signal });
+    if (r.status === 404 || r.status === 410) throw new Gone();
+    const j = await r.json().catch(() => null) as { state?: string; id?: string } | null;
+    if (r.status === 400) throw new Unread();
+    if (!j || !(j.state || j.id)) throw new Offline();
+    return j;
+  } catch (e) { throw e instanceof Gone || e instanceof Unread ? e : new Offline(); }
   finally { clearTimeout(t); }
-  if (r.status === 404 || r.status === 410) throw new Gone();
-  const j = await r.json().catch(() => null) as Run | null;
-  if (j && j.state && !j.steps) j.steps = [];
-  if (j && (j.id || j.state)) return j; // a 429 or 422 still carries its state
-  throw new Offline();
 }
-/** `again` asks the engine to look afresh instead of using what it remembers. */
+/** The engine could not make an address out of what was typed. */
+export class Unread extends Error {}
+
 export async function startRun(site: string): Promise<Run> {
-  const s = sampleName();
-  const j = s ? sampleStart(s, site) : await call(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site }) });
-  return { ...j, id: j.id || "", host: j.host || site, state: j.state || "running", steps: j.steps || [] };
+  const s = sampleName(), lib = s ? await samples() : null;
+  if (s && lib) return lib.sampleStart(s, site);
+  return adapt(await call("start", { site }), site);
 }
 export async function readRun(id: string): Promise<Run> {
-  if (id.startsWith("sample-")) return sampleRead(id);
-  return call(`${API}?id=${encodeURIComponent(id)}`);
+  const lib = id.startsWith("sample-") ? await samples() : null;
+  if (id.startsWith("sample-")) { if (!lib) throw new Gone(); return lib.sampleRead(id); }
+  return adapt(await call("read", { id }));
 }
 export const playsSamples = () => sampleName() === "auto";
-export { SAMPLE_HOSTS };
 
 /* ---------------------------------------------------------------- the address */
 const MAIL = /^(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail|aol|gmx)\./;

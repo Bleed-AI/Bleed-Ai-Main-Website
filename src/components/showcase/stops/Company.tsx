@@ -5,7 +5,7 @@ import type { CompanyData, StepState } from "../types";
 import type { Kept } from "../engine";
 import { START } from "../words";
 
-const STOP = new Set("about after also been from have into more most only other over some than that their them then they this those through very what when where which while will with your yours ours".split(" "));
+const STOP = new Set("and the for our are can has its not all any but was were who why how out get one two about after also been from have into more most only other over some than that their them then they this those through very what when where which while will with your yours ours".split(" "));
 const root = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/(ing|ers|er|ed|es|s)$/u, "");
 /** Which words of their line carried the answer: the ones that come back in "what you sell" and "to whom". */
 export function telling(text: string, said: string): { t: string; on: boolean }[] {
@@ -24,7 +24,7 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
   back: Kept | null; onBack?: (k: Kept) => void; onForget?: () => void; short?: boolean;
 }) {
   const id = useId(), [fix, setFix] = useState<"" | "ask" | "done">(""), [other, setOther] = useState(""), [sells, setSells] = useState("");
-  const len = Math.max(14, started ? host.length : typed.length), quotes = step.data.quotes ?? [], said = `${step.data.sells ?? ""} ${step.data.buyers ?? ""}`;
+  const len = Math.max(15, started ? host.length : typed.length), quotes = step.data.quotes ?? [], said = `${step.data.sells ?? ""} ${step.data.buyers ?? ""}`;
 
   if (!started) return (
     <form className={`sc-sheet sc-first ${short ? "is-short" : ""}`} noValidate onSubmit={(e) => { e.preventDefault(); onStart(typed); }}>
