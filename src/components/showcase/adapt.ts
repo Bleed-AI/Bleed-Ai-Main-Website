@@ -17,7 +17,7 @@ function skeleton(d: any): SkeletonData {
   const a = d?.all ?? d ?? {}, out: SkeletonData = {};
   if (a.article?.title) out.article = { title: tidy(a.article.title, 160), opening: tidy(a.article.opening), sections: parts(a.article.sections) };
   if (a.ai?.title) out.ai = { title: tidy(a.ai.title, 160), opening: tidy(a.ai.opening), gap: tidy(a.ai.gap), questions: a.ai.questions, sections: parts(a.ai.sections) };
-  if (a.outbound?.buyers?.length) out.outbound = { buyers: a.outbound.buyers.map((b: any) => ({ who: tidy(b.who, 160), why: tidy(b.sign ?? b.why, 220) })), email: a.outbound.email?.body ? { subject: tidy(a.outbound.email.subject, 90), body: String(a.outbound.email.body).replace(/\{+\s*First\s?Name\s*\}+/gi, "Sam").replace(/\s*[\u2013\u2014]\s*/g, ", ") } : undefined };
+  if (a.outbound?.buyers?.length) out.outbound = { buyers: a.outbound.buyers.map((b: any) => ({ who: tidy(b.who, 160), why: tidy(b.sign ?? b.why, 220) })), email: a.outbound.email?.body ? { subject: tidy(a.outbound.email.subject, 90), body: String(a.outbound.email.body).replace(/\{+\s*First\s?Name\s*\}+/gi, "Sam").replace(/\[([^\]]*)\]/g, "$1").replace(/\s*[\u2013\u2014]\s*/g, ", ") } : undefined };
   if (a.linkedin && (a.linkedin.hook || a.linkedin.lines)) out.linkedin = { lines: a.linkedin.lines ?? [a.linkedin.hook, ...(a.linkedin.points ?? [])].map((x: string) => tidy(x)).filter(Boolean), ask: tidy(a.linkedin.ask_founder), visual: tidy(a.linkedin.visual, 240) };
   if (a.inbound && (a.inbound.title || a.inbound.name)) out.inbound = { kind: /land|page/i.test(a.inbound.kind ?? "") ? "landing-page" : "calculator", title: tidy(a.inbound.title ?? a.inbound.name, 140), asks: (a.inbound.asks ?? []).map((x: string) => tidy(x, 140)).filter(Boolean), gives: tidy(a.inbound.gives, 260) };
   // An article and "who AI names" both end in an article: when only one was planned, the other starts from it.
@@ -26,7 +26,7 @@ function skeleton(d: any): SkeletonData {
   return out;
 }
 function named(d: any): NamedData {
-  const seen: Assistant[] = (d?.assistants ?? []).map((a: any) => ({ name: a.label ?? a.name, names: a.state === "failed" || a.failed ? undefined : (a.names ?? []).map((n: string) => tidy(n, 70)), you: !!a.you, failed: a.state === "failed" || !!a.failed, answer: said(a.answer ?? a.start).slice(0, 1600), whole: !!a.answer && said(a.answer).length <= 1600, sources: a.sources, like: tidy(a.like, 70) || undefined }));
+  const seen: Assistant[] = (d?.assistants ?? []).map((a: any) => ({ name: a.label ?? a.name, names: a.state === "failed" || a.failed ? undefined : (a.names ?? []).map((n: string) => tidy(n, 70)), you: !!a.you, failed: a.state === "failed" || !!a.failed, answer: said(a.answer ?? a.start).slice(0, 12000), whole: !!a.answer && said(a.answer).length <= 12000, sources: a.sources, like: tidy(a.like, 70) || undefined }));
   const tally = d?.tally ?? d?.most_named?.map((m: any) => ({ name: tidy(m.name, 70), by: m.by.length, who: m.by }));
   const by = d?.you?.by ?? d?.named_you ?? seen.filter((a) => a.you).length;
   return { date: d?.date, assistants: seen, asked: d?.asked, tally, you: d?.you ?? (seen.length ? { named: by > 0, by } : undefined) };

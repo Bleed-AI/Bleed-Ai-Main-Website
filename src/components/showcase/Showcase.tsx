@@ -218,9 +218,9 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
   // The first line of their article: the companies that really came up in half the answers or more.
   const half = Math.max(2, v.said.length / 2), mineBy = v.kind === "in" ? named.data.you?.by ?? v.said.filter((a) => a.you).length : 0;
   const rest = open(2) && v.today && v.said.length > 1 ? others(named.data, v.said, name, host).filter((t) => t.by >= half).map((t) => t.name) : [];
-  // Named often themselves: they stand first. Named, but in fewer answers: no such line, it would leave them out.
-  const often = v.kind === "in" ? (mineBy >= half ? [name, ...rest.slice(0, 3)] : []) : v.kind === "out" ? rest.slice(0, 4) : [];
-  const lead = often.length > 1 && !ownQ && !fixed ? `Ask ${v.said.map((a) => a.name).join(", ").replace(/, ([^,]*)$/, " or $1")} and the same names come up: ${often.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
+  // Named often themselves: they stand where the count puts them. Named, but in fewer answers: no such line, it would leave them out.
+  const often = v.kind === "in" ? (mineBy >= half ? rest.slice(0, 3).concat(name) : []) : v.kind === "out" ? rest.slice(0, 4) : [];
+  const lead = often.length > 1 && !ownQ && !fixed ? `Ask ${v.said.map((a) => a.name).join(", ").replace(/, ([^,]*)$/, " and $1")}, and ${v.said.length === 2 ? "both" : "at least two of them"} name ${often.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
   /** Corrected, and the engine could not look again: the honest way on is the last sheet. The row on top still opens the others. */
   const skip = !!fixed && !rerun && at === 0;
   const note = useMemo(() => [
