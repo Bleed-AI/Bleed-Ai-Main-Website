@@ -15,6 +15,7 @@ const T = {
   workmail: ["fast", async (p) => { await start(p, "sam@acme.com"); await has(p, "Your own words"); }],
   link: ["fast", async (p) => { await start(p, "https://www.acme.com/about?x=1#team"); await has(p, "Your own words"); }],
   unreadable: ["unreadable", async (p) => { await start(p); await has(p, "We couldn't open"); await p.type('.sc-send input[name="name"]', "Sam"); await p.type('.sc-send input[name="email"]', "sam@acme.com"); await press(p, "Finish mine, free"); await has(p, "Preview site: nothing was sent"); }],
+  cached: ["cached", async (p) => { await start(p); await next(p); await next(p); await has(p, "come up today", 6000); }],
   not_served: ["not_served", async (p) => { await start(p); await has(p, "We'd like a person to look at this one."); if (/israel|insur|serve|not a fit/i.test(await text(p))) throw new Error("says why"); }],
   limit: ["limit", async (p) => { await start(p); await has(p, "Today's live looks are used up."); await press(p, "An article"); }],
   none: ["fast", async (p) => { await press(p, "No website yet?"); await has(p, "No website yet? That's fine."); await press(p, "Finish mine, free"); await has(p, "One line is enough."); }],

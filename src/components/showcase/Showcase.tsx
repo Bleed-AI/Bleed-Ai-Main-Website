@@ -59,7 +59,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     try {
       const r = await startRun(site);
       if (my !== token.current) return;
-      if (r.state === "unreadable" || r.state === "not_served" || r.state === "limit") { setHand(r.state); setRun({ ...r, host: r.host || site }); return; }
+      if (r.state === "unreadable" || r.state === "not_served" || r.state === "limit") { setHand(r.limit === "hour" ? "hour" : r.state); setRun({ ...r, host: r.host || site }); return; }
       setRun(r);
       keep({ id: r.id, host: r.host, at: Date.now(), stop: 0 });
       try { sessionStorage.setItem("showcase-now", r.id); } catch { /* private window */ }

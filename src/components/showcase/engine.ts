@@ -37,8 +37,9 @@ export class Unread extends Error {}
 
 export async function startRun(site: string): Promise<Run> {
   const s = sampleName(), lib = s ? await samples() : null;
-  if (s && lib) return lib.sampleStart(s, site);
-  return adapt(await call("start", { site }), site);
+  const r = s && lib ? lib.sampleStart(s, site) : adapt(await call("start", { site }), site);
+  // A company it remembers comes back as "done" with nothing in it yet: the findings are fetched with the first read.
+  return r.state === "done" && r.steps.every((x) => x.state === "waiting") ? { ...r, state: "running" } : r;
 }
 export async function readRun(id: string): Promise<Run> {
   const lib = id.startsWith("sample-") ? await samples() : null;

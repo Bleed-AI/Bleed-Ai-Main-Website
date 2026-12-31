@@ -6,6 +6,7 @@ import type { Kind } from "../types";
 import { KIND, ORDER, PRIVACY, PROMISE, type HandWhy } from "../words";
 import { mailOk, sendBuild } from "../send";
 
+const AFTER = ["We make it.", "It lands in your inbox, and you say what to change.", "If you liked it, we ask for a short review.", "It's yours either way."];
 export default function SendIt({ host, name, hand, build, onBuild, note, page, sent, onSent, table, again }: {
   host: string; name: string; hand: HandWhy | null; build: BuildId; onBuild: (b: Kind) => void; note: string[]; page: string; sent: "" | "sent" | "preview"; onSent: (s: "sent" | "preview") => void;
   table: { sells: React.ReactNode; question?: string; line: string; piece: string; title: string }; again: () => void;
@@ -31,7 +32,7 @@ export default function SendIt({ host, name, hand, build, onBuild, note, page, s
   if (sent) return (
     <div className="sc-sheet sc-sent">
       <p className="sc-big">{table.piece && host ? <>{table.piece} for {name || host}.</> : "Your first build."}</p>
-      <ol>{["We make it.", "It lands in your inbox, and you say what to change.", "If you liked it, we ask for a short review.", "It's yours either way."].map((x) => <li key={x}>{x}</li>)}</ol>
+      <ol>{AFTER.map((x) => <li key={x}>{x}</li>)}</ol>
       {sent === "preview" && <p className="sc-bad is-calm">Preview site: nothing was sent. On bleedai.com this goes to the team.</p>}
       <p><a className="k-link" href="/pricing/">See what a month with us looks like</a> <button type="button" className="k-link" onClick={again}>Look at another website</button></p>
     </div>
@@ -62,6 +63,7 @@ export default function SendIt({ host, name, hand, build, onBuild, note, page, s
         </div>
         <p className="k-cap">{PRIVACY} <a className="k-link" href="/privacy-policy/">Privacy policy</a></p>
       </form>
+      {hand && <div className="sc-sum"><p className="sc-big">What happens then</p><ol>{AFTER.map((x) => <li key={x}>{x}</li>)}</ol></div>}
       {!hand && (
         <div className="sc-sum" aria-label="On the table so far">
           <p className="sc-cap">{name || host}, on the table</p>

@@ -28,6 +28,7 @@ export const ORDER: Kind[] = ["article", "ai", "outbound", "inbound", "linkedin"
 export const HAND = {
   unreadable: { title: (h: string) => `We couldn't open ${h}.`, line: "Check the spelling, or carry on and a person reads your site." },
   not_served: { title: () => "We'd like a person to look at this one.", line: "Leave your name and email, and a person writes back within one working day." },
+  hour: { title: () => "That's the live looks for this hour.", line: "Yours still gets made. Pick what we should start with, and a person does the reading." },
   limit: { title: () => "Today's live looks are used up.", line: "Yours still gets made. Pick what we should start with, and a person does the reading." },
   none: { title: () => "No website yet? That's fine.", line: "Tell us what you sell. A person takes it from there." },
   stuck: { title: (h: string) => `This is taking too long for ${h}.`, line: "Pick what we should start with, and a person does the reading." },

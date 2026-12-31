@@ -17,6 +17,8 @@ export function verdict(d: NamedData, company: string) {
   if (!n) return { kind: "none" as const, line: "", big: "", today, date, said };
   if (!any) return { kind: "nobody" as const, line: `No company was named ${when}, in ${n} answers.`, big: "That place is open.", today, date, said };
   if (d.you?.named || by > 0) return { kind: "in" as const, line: `${who} came up in ${by} of ${n} ${when}.`, big: `came up in ${by} of ${n} ${when}`, today, date, said };
+  const like = said.filter((a) => a.like);
+  if (like.length) return { kind: "maybe" as const, line: `${list(like.map((a) => `${a.name} named ${a.like}`))}, which may or may not be ${who}.`, big: `may have come up ${when}`, today, date, said };
   return { kind: "out" as const, line: `${who} didn't come up ${when}, in ${n} answers.`, big: `didn't come up ${when}`, today, date, said };
 }
 function local() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; }
@@ -51,6 +53,7 @@ export default function Named({ step, open, show, name, host, question }: { step
         {place < rows.length && <tbody>{rows.slice(place).map((r, i) => line(r, i + place))}</tbody>}
       </table>
       <div className="sc-names-low">
+        {v.said.filter((a) => a.like).map((a) => <p key={a.name}><b>{a.name} named {a.like}.</b> That may be you, or another company with a name like yours, so we don&rsquo;t count it.</p>)}
         <p>{list(v.said.map((a) => a.name))} got the same question{v.date && !v.today ? ` on ${v.date}` : " today"}. Answers change from day to day, so ask them yourself.</p>
         <p className="sc-acts">
           {q && <button type="button" className="k-link" onClick={() => { void navigator.clipboard?.writeText(q).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }).catch(() => {}); }}>{copied ? "Copied" : "Copy the question"}</button>}

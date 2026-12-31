@@ -21,7 +21,7 @@ function skeleton(d: any): SkeletonData {
   return out;
 }
 function named(d: any): NamedData {
-  const seen: Assistant[] = (d?.assistants ?? []).map((a: any) => ({ name: a.label ?? a.name, names: a.state === "failed" || a.failed ? undefined : (a.names ?? []).map((n: string) => tidy(n, 70)), you: !!a.you, failed: a.state === "failed" || !!a.failed, answer: tidy(a.answer ?? a.start, 1500), whole: !!a.answer, sources: a.sources }));
+  const seen: Assistant[] = (d?.assistants ?? []).map((a: any) => ({ name: a.label ?? a.name, names: a.state === "failed" || a.failed ? undefined : (a.names ?? []).map((n: string) => tidy(n, 70)), you: !!a.you, failed: a.state === "failed" || !!a.failed, answer: tidy(a.answer ?? a.start, 1500), whole: !!a.answer, sources: a.sources, like: tidy(a.like, 70) || undefined }));
   const tally = d?.tally ?? d?.most_named?.map((m: any) => ({ name: tidy(m.name, 70), by: m.by.length, who: m.by }));
   const by = d?.you?.by ?? d?.named_you ?? seen.filter((a) => a.you).length;
   return { date: d?.date, assistants: seen, asked: d?.asked, tally, you: d?.you ?? (seen.length ? { named: by > 0, by } : undefined) };
@@ -36,6 +36,6 @@ export function adapt(j: any, site = ""): Run {
     return { key, state: s.state ?? "waiting", headline: tidy(s.headline, 220), lines: (s.lines ?? []).map((l: string) => tidy(l, 260)), data };
   });
   const p = j.pick, id = (p?.id ?? p?.build) as BuildId | undefined;
-  return { id: j.id ?? "", host: j.host || site, company: tidy(j.company || (steps[0].data as { name?: string }).name, 60), state: j.state ?? "running", steps, pick: id ? { build: id, reason: tidy(p.reason, 320) } : undefined };
+  return { id: j.id ?? "", host: j.host || site, company: tidy(j.company || (steps[0].data as { name?: string }).name, 60), state: j.state ?? "running", limit: j.limit, steps, pick: id ? { build: id, reason: tidy(p.reason, 320) } : undefined };
 }
 export const isKind = (k?: string | null): k is Kind => !!k && ["article", "ai", "outbound", "inbound", "linkedin"].includes(k);
