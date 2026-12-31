@@ -16,7 +16,7 @@ const born = new Map<string, number>();
 export function sampleStart(name: string, site: string): Run {
   const blank = { id: "", host: site, steps: [] };
   if (name === "unreadable" || name === "not_served" || name === "limit") return { ...blank, id: name === "limit" ? "" : `sample-${name}`, state: name === "limit" ? "limit" : "running" };
-  const key = ALL[name] ? name : Object.keys(ALL).find((k) => ALL[k].host === site) ?? "out";
+  const key = ALL[name] ? name : Object.keys(ALL).find((k) => ALL[k].host === site) ?? (new URLSearchParams(window.location.search).get("of") || "out");
   const id = `sample-${key}-${name === "slow" || name === "half" || name === "fast" ? name : "play"}-${Date.now()}`;
   return { ...blank, id, host: ALL[key].host, state: "running" };
 }

@@ -1,11 +1,10 @@
 "use client";
 /** Stop 6, and the way out of every state where the table could not be filled. Two fields, one button. */
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { BuildId } from "@/lib/free-build";
 import type { Kind } from "../types";
 import { KIND, ORDER, PRIVACY, PROMISE, type HandWhy } from "../words";
 import { mailOk, sendBuild } from "../send";
-import { readAddress } from "../engine";
 
 export default function SendIt({ host, name, hand, build, onBuild, note, page, sent, onSent, table, again }: {
   host: string; name: string; hand: HandWhy | null; build: BuildId; onBuild: (b: Kind) => void; note: string[]; page: string; sent: "" | "sent" | "preview"; onSent: (s: "sent" | "preview") => void;
@@ -13,11 +12,10 @@ export default function SendIt({ host, name, hand, build, onBuild, note, page, s
 }) {
   const id = useId(), [f, setF] = useState({ name: "", email: "", website: "", more: "", hp: "" }), [tried, setTried] = useState(false), [state, setState] = useState<"" | "sending" | "failed">("");
   const lock = useRef(false), form = useRef<HTMLFormElement>(null);
-  const needSite = !host || hand === "none" || hand === "unreadable";
-  useEffect(() => { if (hand === "unreadable" && host) setF((p) => (p.website ? p : { ...p, website: host })); }, [hand, host]);
+  const needSite = !host && hand !== "none";
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF((p) => ({ ...p, [k]: e.target.value }));
-  const site = needSite ? (readAddress(f.website).ok ? f.website.trim() : hand === "none" ? f.website.trim() || "No website yet" : f.website.trim()) : host;
-  const err = { website: needSite && hand !== "none" && !f.website.trim(), more: hand === "none" && !f.more.trim(), name: !f.name.trim(), email: !mailOk(f.email) };
+  const site = hand === "none" ? "No website yet" : host || f.website.trim();
+  const err = { website: needSite && !f.website.trim(), more: hand === "none" && !f.more.trim(), name: !f.name.trim(), email: !mailOk(f.email) };
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setTried(true);
     const wrong = (["website", "more", "name", "email"] as const).find((k) => err[k]);
@@ -49,7 +47,7 @@ export default function SendIt({ host, name, hand, build, onBuild, note, page, s
             {ORDER.map((k) => <label key={k} className={build === k ? "is-on" : ""}><input type="radio" name="hand-build" checked={build === k} onChange={() => onBuild(k)} />{KIND[k].name}</label>)}
           </fieldset>
         )}
-        {needSite && hand !== "none" && <label>Your website<input className="sc-field" name="website" value={f.website} onChange={set("website")} inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} {...a11y("website")} />{bad("website", "Your site, so we can read it first.")}</label>}
+        {needSite && <label>Your website<input className="sc-field" name="website" value={f.website} onChange={set("website")} inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} {...a11y("website")} />{bad("website", "Your site, so we can read it first.")}</label>}
         {hand === "none" && <label>What you sell, and to whom<textarea className="sc-field" name="more" rows={2} value={f.more} onChange={set("more")} maxLength={600} {...a11y("more")} />{bad("more", "One line is enough.")}</label>}
         <label>Your name<input className="sc-field" name="name" value={f.name} onChange={set("name")} autoComplete="name" maxLength={120} {...a11y("name")} />{bad("name", "Your name, please.")}</label>
         <label>Work email<input className="sc-field" name="email" type="email" value={f.email} onChange={set("email")} autoComplete="email" maxLength={200} {...a11y("email")} />{bad("email", "An email we can reply to.")}</label>

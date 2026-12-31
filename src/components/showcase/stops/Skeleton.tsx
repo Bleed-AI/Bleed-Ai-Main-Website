@@ -12,7 +12,7 @@ export default function Skeleton({ kind, data, open, name, host }: { kind: Kind;
   const draft = <p className="sc-draft">{KIND[kind].yours}</p>;
   if (!open) return <div className="sc-sheet sc-none"><p className="sc-big">Laying out the first draft.</p><p className="k-p">Titles, parts and the first lines, for {name || host}.</p></div>;
   const d = data[kind];
-  if (!d) return <div className="sc-sheet sc-none"><p className="sc-big">This one we start by hand.</p><p className="k-p">Tell us where to send it, and it comes finished. Or go back and look at another kind.</p></div>;
+  if (!d) return <div className="sc-sheet sc-none"><p className="sc-big">{KIND[kind].name} for {name || host} needs a closer look than a machine gives it.</p><p className="k-p">Tell us where to send it and a person makes it from the start. Or go back one and look at another kind.</p></div>;
   if (kind === "article") { const a = data.article!; return (
     <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}<h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}<Parts of={a.sections} /></article></div>
   ); }

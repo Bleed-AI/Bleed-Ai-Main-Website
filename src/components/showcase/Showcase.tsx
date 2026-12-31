@@ -170,6 +170,10 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     return () => clearTimeout(t);
   }, [follow, going, over, hand, run === null, at, seen, words, go]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // On a phone the row of six is wider than the screen: keep the current one in sight.
+  const row = useRef<HTMLElement>(null);
+  useEffect(() => { const el = row.current, b = el?.querySelector<HTMLElement>("[aria-current]"); if (el && b) el.scrollTo({ left: b.offsetLeft - 20, behavior: reduced() ? "auto" : "smooth" }); }, [at]);
+
   /* ------------------------------------------------ the words above the table */
   const v = verdict(named.data, name);
   const nameOf = KIND[picked ?? "article"];
@@ -178,11 +182,11 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     !open(1) ? "Working out what your buyer asks." : question.data.asker ? <>{cap(plain(question.data.asker))} might ask AI this.</> : <>Here&rsquo;s what your buyer might ask AI.</>,
     !open(2) ? "Asking them the same question." : v.kind === "none" ? "We didn't get an answer this time." : v.kind === "nobody" ? "Nobody came up." : v.today ? "Here's who they named today." : <>Here&rsquo;s who they named on {v.date}.</>,
     !open(3) && !picked ? "Picking the first thing to make." : picked && picked !== ours ? <>Then we make this first: {nameOf.a}.</> : <>We&rsquo;d make this first: {nameOf.a}.</>,
-    "Here's the start of yours.",
+    open(4) && picked && !skeleton.data[picked] ? "This one starts with a person." : "Here's the start of yours.",
     sent ? "Got it. The team is on it." : "Where should we send it?",
   ];
   const h = hand ? HAND[hand] : null;
-  const title = !started ? START.title : h ? h.title(host) : titles[at];
+  const title = !started ? START.title : h ? (sent ? titles[5] : h.title(host)) : titles[at];
   const status = offline ? "Your connection dropped. We carry on when it's back."
     : !run ? "" : slow && !open(at) ? "This one takes a little longer. You can go on, it stays here."
     : at === 0 ? (open(0) ? (company.data.pages_read ? `Read ${company.data.pages_read} ${company.data.pages_read === 1 ? "page" : "pages"} of ${host}` : "") : `Opening ${host}`)
@@ -204,8 +208,8 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
   };
   const restart = () => { token.current++; setRun(null); setHand(null); setAt(0); setFar(0); setSent(""); setBad(""); setMine(null); forget(); setTimeout(() => box.current?.focus(), 80); };
 
-  const form = <SendIt host={host} name={name} hand={hand} build={(picked ?? "any") as BuildId} onBuild={(b) => setMine(b)} note={note} page={page} sent={sent}
-    onSent={(s) => { setSent(s); head.current?.focus({ preventScroll: true }); }} table={{ sells: titles[0], question: ownQ || question.data.question, line: v.line, piece: picked ? KIND[picked].name : "", title: skeletonTitle(skeleton.data, picked) }} again={restart} />;
+  const form = <SendIt host={hand === "unreadable" && readAddress(typed).ok ? typed.trim() : host} name={name} hand={hand} build={(picked ?? "any") as BuildId} onBuild={(b) => setMine(b)} note={note} page={page} sent={sent}
+    onSent={(s) => { setSent(s); setTimeout(() => { window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); head.current?.focus({ preventScroll: true }); }, 60); }} table={{ sells: titles[0], question: ownQ || question.data.question, line: v.line, piece: picked ? KIND[picked].name : "", title: skeletonTitle(skeleton.data, picked) }} again={restart} />;
 
   const pieces: ReactNode[] = [
     <Company key="c" typed={typed} onType={(t) => { setTyped(t); if (bad) setBad(""); }} onStart={submit} bad={bad} box={box} started={!!run} busy={busy} host={host} step={company} open={open(0)} fixed={fixed} onFix={setFixed} onOther={submit} onNone={() => { setRun({ id: "", host: "", state: "limit", steps: [] }); setHand("none"); }} back={ready ? back : null} onBack={(k) => void resume(k)} onForget={() => { forget(); setBack(null); }} />,
@@ -220,7 +224,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     <div className={`k sc ${started ? "is-on" : ""} ${over ? "is-over" : ""}`} data-stop={h ? "hand" : at} data-ready={ready ? "" : undefined}>
       <div className="sc-top" ref={top}>
         {run && !h && (
-          <nav className="sc-row" aria-label="What's on the table">
+          <nav ref={row} className="sc-row" aria-label="What's on the table">
             <ol>{STOPS.map((s, i) => {
               const can = i <= far || open(i) && i < 5;
               return <li key={s}><button type="button" disabled={!can} aria-current={i === at ? "step" : undefined} onClick={() => go(i)}>{s}</button></li>;
@@ -228,17 +232,17 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
           </nav>
         )}
         <h1 ref={head} tabIndex={-1} key={started ? `${h ? hand : at}${seen}${sent}${picked ?? ""}` : "start"} className={`sc-h ${started ? "k-swap" : ""} ${at === 0 && !h && (company.data.sells ?? "").length + (company.data.buyers ?? "").length > 62 ? "is-long" : ""}`}>{title}</h1>
-        {(!started || h) && <p className="sc-line">{h ? h.line : START.line}</p>}
+        {(!started || h && !sent) && <p className="sc-line">{h ? h.line : START.line}</p>}
         {at === 3 && !h && <p className="sc-line k-swap" key={`${picked}`}>{picked && ours && picked !== ours ? KIND[picked].line : run?.pick?.reason || (open(3) ? "You know your buyers best, so pick the one you'd use first." : "You can already look at what each one is.")}</p>}
       </div>
 
-      {h ? <div className="sc-one"><div className="sc-red" aria-hidden="true" />{hand === "unreadable" ? <Company key="again" typed={typed} onType={setTyped} onStart={submit} bad={bad} box={box} started={false} busy={busy} host={host} step={company} open={false} fixed="" onFix={setFixed} onOther={submit} back={null} short /> : null}{form}</div>
+      {h ? <div className="sc-one"><div className="sc-red" aria-hidden="true" />{hand === "unreadable" && !sent ? <Company key="again" typed={typed} onType={setTyped} onStart={submit} bad={bad} box={box} started={false} busy={busy} host={host} step={company} open={false} fixed="" onFix={setFixed} onOther={submit} back={null} short /> : null}{form}</div>
         : <Table at={at} far={far} wide={started} spots={pieces} hide={at === 2 && open(2)} />}
 
       {run && !h && at < 5 && (
         <div className="sc-dock">
           <div className="sc-dock-in">
-            <p>{status || name}</p>
+            <p className={status ? "" : "is-name"}>{status || name}</p>
             {follow && at < 2 && seen && <button type="button" className="sc-stay" onClick={() => setFollow(false)}>Stay here</button>}
             <button type="button" className="k-btn" data-next="" disabled={at === 0 && !open(0)} onClick={() => go(at + 1)}>{NEXT[at]}</button>
           </div>
