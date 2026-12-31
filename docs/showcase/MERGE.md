@@ -2,7 +2,7 @@
 
 Created: 2027-01-01 · Last updated: 2027-01-01 · Author: Claude for Taha (night room 01), for Sophiya
 
-**What it is:** `/free-build/` on branch `night-showcase-2026-12-31`, built on `sprint-home-lab-2026-12-30`. The visitor types a website and watches six findings about their own company; name and email come last. Look: https://bleedai-freebuild-preview.vercel.app/free-build/
+**What it is:** `/free-build/` on branch `night-showcase-2026-12-31`, built on `sprint-home-lab-2026-12-30` at commit 7cfbe88. The visitor types a website and watches six findings about their own company; name and email come last. Look: https://bleedai-freebuild-preview.vercel.app/free-build/
 
 ## What changed outside its own folder
 Only `src/app/free-build/page.tsx` (one import and one line) and a new `.env.production`. Everything else is new: `src/components/showcase/`, `docs/showcase/`, `scripts/showcase-*`. Global CSS, navigation, footer, homepage and pricing are untouched. The old form is still there (`components/free-build/FreeBuildPage.tsx`).
@@ -23,10 +23,12 @@ Only `src/app/free-build/page.tsx` (one import and one line) and a new `.env.pro
 - Other pages keep working as they are: `freeBuildHref("ai", "their question")` still arrives with the build chosen and the question in the note, and the homepage's website field (`fb-site`) still fills the box.
 
 ## Free to restyle
-Every size, colour and distance in `showcase.css` · the headlines and lines in `words.ts` · which finished pieces the shelf shows (`Finished.tsx`, `Shelf.tsx`) · the teaser beside the first sheet (`Count.tsx`).
+Every size, colour and distance in `showcase.css` · the headlines and lines in `words.ts` · which finished pieces the shelf shows (`Finished.tsx`, `Shelf.tsx`) · the example beside the first sheet (`Count.tsx`).
+
+**Two things only you can do, because they belong to the whole site:** the red "First build free" button in the header competes with the red button of the page (our judges would outline it on this page, and leave it out on a phone), and the torn paper edge above the footer does not fit the new look.
 
 ## Please keep
-- The count is only a count ("came up in 2 of 4 today"), never a rank and never "never": three or four answers cannot carry more, and they change from day to day.
+- The count is only a count ("came up in 2 of 4 answers today"), never a rank and never "never": three or four answers cannot carry more, and they change from day to day.
 - The four assistants are named, the question can be copied, and what each one said can be opened. That is why people believe it.
 - The email comes last, and nothing is asked before.
 - The company we do not serve gets no reason.
@@ -37,4 +39,7 @@ Every size, colour and distance in `showcase.css` · the headlines and lines in 
 The same address and fields as today's form (`send.ts`): name, email, website, `build_wanted`, `note`, route `free_build`. The note starts with what they wrote themselves, then the showcase id, the build, their corrections and what they were shown. The exit card sends the same with an empty name and a note that starts with "EXIT CARD". **Whoever handles requests has to know that one: it asks for a copy of what they saw, by email, and nothing else.**
 
 ## Checks
-`node scripts/showcase-states.cjs <address> <folder>` drives 23 states and prints one line each. `node scripts/showcase-shots.cjs <address> <folder>` takes every stop at both widths. Both need an address built with the SAMPLES line.
+`node scripts/showcase-states.cjs <address> <folder>` drives 30 states and prints one line each. `node scripts/showcase-shots.cjs <address> <folder>` takes every stop at both widths. Both need an address built with the SAMPLES line. The full browser walk: campaign-master `node scripts/ux/walk.cjs --flow scripts/ux/flows/website-showcase.json --out <folder>` (branch `night-1231/01`). `node scripts/showcase-film.cjs <address> <out.mp4>` records the one minute film.
+
+## If the engine learns to look again
+When a visitor corrects what they sell, the page sends `says: "their words"` to `start`. An engine that answers with `said: true` gives new findings and the sheets change. Today's engine ignores it, so the page says that the next sheets came from the first reading and leads to the last sheet.

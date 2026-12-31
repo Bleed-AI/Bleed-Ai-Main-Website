@@ -46,3 +46,10 @@ White `#FFFFFF`, paper `#F4F1EA`, ink `#17171A`, grey `#5B5B66`, red `#C4161C`. 
 - *Fake progress:* status lines only say what is really happening ("Asking Claude the same question"), with real seconds.
 - *Skeletons as grey bars:* no bars. Every section carries a sentence of what it will say.
 - *Big red danger look when they are missing:* the red sheet is our mark on all six stops, so it does not mean "error" here. The line says "not in today's answers", never "you are invisible".
+
+## What changed while building (four rounds of fresh judges)
+- The first sheet is narrower before the start, so that a real finished count lies beside it.
+- Stop 3 moves: first the four answers as they were given, then every name drops into its row and becomes a mark, last the visitor's own line slides in. Not named: the red row with empty rings. Named: an ink row in its true place, and the red sheet goes back underneath.
+- The wait shows the first real answer about them in full as soon as it is there; the managed IT example is only for the seconds before.
+- The draft stands beside today's result, which is the reason for it. That figure is never inside their article: nobody publishes a chart of being left out.
+- No rank anywhere. The camera stops for good on any press, and never moves while a control on the sheet has the focus.
