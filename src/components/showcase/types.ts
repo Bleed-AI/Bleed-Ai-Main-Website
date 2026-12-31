@@ -10,7 +10,7 @@ export type Kind = Exclude<BuildId, "any">;
 export interface Quote { text: string; url?: string }
 export interface CompanyData { sells?: string; buyers?: string; quotes?: Quote[]; pages_read?: number; thin?: boolean }
 export interface QuestionData { asker?: string; question?: string; others?: string[] }
-export interface Assistant { name: string; names?: string[]; you?: boolean; failed?: boolean }
+export interface Assistant { name: string; names?: string[]; you?: boolean; failed?: boolean; answer?: string }
 export interface NamedData { date?: string; question?: string; assistants?: Assistant[]; tally?: { name: string; by: number }[]; you?: { named: boolean; by: number } }
 export interface Part { h: string; says?: string }
 export interface SkeletonData {

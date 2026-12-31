@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import FreeBuildPage from "@/components/free-build/FreeBuildPage";
+import ShowcasePage from "@/components/showcase/ShowcasePage";
 
 // The door every "Get your first build free" button leads to (Taha 2026-12-16 and 2026-12-17, DECISIONS #18 #33 #75).
 export const metadata: Metadata = buildMeta({
@@ -10,5 +10,5 @@ export const metadata: Metadata = buildMeta({
 });
 
 export default function Page() {
-  return <FreeBuildPage path="/free-build/" />;
+  return <ShowcasePage path="/free-build/" />;
 }

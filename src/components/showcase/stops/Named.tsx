@@ -53,9 +53,9 @@ export default function Named({ step, open, show, name, host, question }: { step
         <p>{left > 0 && `${left} more came up once. `}{list(v.said.map((a) => a.name))} got the same question{v.date ? ` on ${v.date}` : ""}. Answers change from day to day, so ask them yourself.</p>
         <p className="sc-acts">
           {q && <button type="button" className="k-link" onClick={() => { void navigator.clipboard?.writeText(q).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }).catch(() => {}); }}>{copied ? "Copied" : "Copy the question"}</button>}
-          {v.said.filter((a) => (a as Assistant & { answer?: string }).answer).map((a) => <button key={a.name} type="button" className="k-link" aria-expanded={read === a.name} onClick={() => setRead(read === a.name ? "" : a.name)}>What {a.name} said</button>)}
+          {v.said.filter((a) => a.answer).map((a) => <button key={a.name} type="button" className="k-link" aria-expanded={read === a.name} onClick={() => setRead(read === a.name ? "" : a.name)}>What {a.name} said</button>)}
         </p>
-        {read && <blockquote key={read} className="sc-said k-swap" tabIndex={0} aria-label={`What ${read} said`}>{(all.find((a) => a.name === read) as Assistant & { answer?: string })?.answer}</blockquote>}
+        {read && <blockquote key={read} className="sc-said k-swap" tabIndex={0} aria-label={`What ${read} said`}>{all.find((a) => a.name === read)?.answer}</blockquote>}
       </div>
     </div>
   );
