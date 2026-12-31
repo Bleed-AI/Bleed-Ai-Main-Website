@@ -30,24 +30,25 @@ export default function Named({ step, open, show, name, host, question }: { step
   );
   const tally = (d.tally?.length ? d.tally : count(v.said)).filter((t) => !same(t.name, name)), rows = tally.slice(0, 5);
   const cell = (a: Assistant, r: { name: string; who?: string[] }) => r.who ? r.who.includes(a.name) : a.names!.some((x) => same(x, r.name));
-  const last = rows.length;
+  // Named: their line stands where the count puts it. Not named: under the list.
+  const mine = d.you?.by ?? v.said.filter((a) => a.you).length, place = v.kind === "in" ? rows.filter((r) => r.by >= mine).length : rows.length;
+  const line = (r: (typeof rows)[number], i: number) => (
+    <tr key={r.name} style={{ "--i": i } as CSSProperties}>
+      <th scope="row">{r.name}</th>
+      {v.said.map((a) => <td key={a.name} data-by={a.name} className={cell(a, r) ? "is-yes" : ""}>{cell(a, r) ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
+    </tr>
+  );
   return (
     <div className="sc-sheet sc-names">
       <table className={show ? "is-in" : ""}>
         <caption className="sr-only">Who the assistants named, and which of them did</caption>
         <thead><tr><td />{v.said.map((a) => <th key={a.name} scope="col">{a.name}</th>)}</tr></thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={r.name} style={{ "--i": i } as CSSProperties}>
-              <th scope="row">{r.name}</th>
-              {v.said.map((a) => <td key={a.name} data-by={a.name} className={cell(a, r) ? "is-yes" : ""}>{cell(a, r) ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
-            </tr>
-          ))}
-        </tbody>
-        <tbody className={`sc-mine is-${v.kind}`}><tr style={{ "--i": last } as CSSProperties}>
+        <tbody>{rows.slice(0, place).map(line)}</tbody>
+        <tbody className={`sc-mine is-${v.kind}`}><tr style={{ "--i": rows.length } as CSSProperties}>
           <th scope="row" colSpan={v.kind === "in" ? 1 : v.said.length + 1}><b>{v.kind === "nobody" ? "Nobody yet." : name || host}</b> <span>{v.big}</span></th>
           {v.kind === "in" && v.said.map((a) => <td key={a.name} data-by={a.name} className={a.you ? "is-yes" : ""}>{a.you ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
         </tr></tbody>
+        {place < rows.length && <tbody>{rows.slice(place).map((r, i) => line(r, i + place))}</tbody>}
       </table>
       <div className="sc-names-low">
         <p>{list(v.said.map((a) => a.name))} got the same question{v.date && !v.today ? ` on ${v.date}` : " today"}. Answers change from day to day, so ask them yourself.</p>
