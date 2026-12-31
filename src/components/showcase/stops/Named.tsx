@@ -85,6 +85,7 @@ function count(said: Assistant[]) {
 function Waiting({ all, question }: { all: Assistant[]; question: string }) {
   const rows = ["ChatGPT", "Claude", "Perplexity", "Google AI"].map((n) => all.find((a) => a.name.toLowerCase().includes(n.toLowerCase())) ?? { name: n } as Assistant);
   for (const a of all) if (!rows.includes(a)) rows.push(a);
+  const first = all.find((a) => a.names?.length); // the first real answer about them beats any example
   return (
     <div className="sc-sheet sc-wait">
       <div>
@@ -98,7 +99,13 @@ function Waiting({ all, question }: { all: Assistant[]; question: string }) {
           ))}
         </ul>
       </div>
-      <aside><p className="sc-cap">While you wait: one we finished, for another trade</p><Count rows={3} play bare /></aside>
+      {first ? (
+        <aside className="k-swap" key={first.name}>
+          <p className="sc-cap">While the others read: what {first.name} just said</p>
+          <ol className="sc-first-said">{first.names!.slice(0, 7).map((n, i) => <li key={n} className="sc-in" style={{ "--i": i } as CSSProperties}>{n}</li>)}</ol>
+          {first.answer && <p className="sc-first-words">&ldquo;{first.answer.replace(/\s+/g, " ").slice(0, 190).replace(/\s\S*$/, "")} ...&rdquo;</p>}
+        </aside>
+      ) : <aside><p className="sc-cap">While you wait: one we finished, for another trade</p><Count rows={3} play bare /></aside>}
     </div>
   );
 }

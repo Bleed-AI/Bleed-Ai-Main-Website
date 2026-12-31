@@ -13,7 +13,7 @@ export default function Build({ picked, ours, locked, onPick }: { picked: Kind |
         {order.map((k) => (
           <label key={k} className={picked === k ? "is-on" : ""}>
             <input type="radio" name="showcase-build" value={k} checked={picked === k} onChange={() => onPick(k)} />
-            <b>{PICK[k] ?? KIND[k].name}</b><span>{k === ours && <em>Our pick. </em>}{KIND[k].line}</span>
+            <b>{PICK[k] ?? KIND[k].name}</b>{(k === at || k === ours) && <span>{k === ours && <em>Our pick. </em>}{k === at && KIND[k].line}</span>}
           </label>
         ))}
       </fieldset>

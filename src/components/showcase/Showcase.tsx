@@ -13,7 +13,7 @@ import { dataOf, type CompanyData, type Kind, type NamedData, type QuestionData,
 import { HAND, KIND, NEXT, START, STOPS, AHEAD, type HandWhy } from "./words";
 import Company from "./stops/Company";
 import Question from "./stops/Question";
-import Named, { verdict } from "./stops/Named";
+import Named, { others, verdict } from "./stops/Named";
 import Build from "./stops/Build";
 import Skeleton from "./stops/Skeleton";
 import SendIt, { EMPTY } from "./stops/SendIt";
@@ -212,6 +212,9 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     : at === 2 && !open(2) ? (heard ? `${heard} of ${Math.max(4, heard)} ${heard === 1 ? "has" : "have"} answered` : "Waiting for their answers") : "";
 
   const [rerun, setRerun] = useState(false);
+  // The first line of their article: the companies that really came up in half the answers or more.
+  const often = open(2) && v.today && v.said.length > 1 ? others(named.data, v.said, name, host).filter((t) => t.by >= Math.max(2, v.said.length / 2)).slice(0, 4).map((t) => t.name) : [];
+  const lead = often.length > 1 && !ownQ && !fixed ? `Ask ${v.said.map((a) => a.name).join(", ").replace(/, ([^,]*)$/, " or $1")} and the same names come up: ${often.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
   /** Corrected, and the engine could not look again: the honest way on is the last sheet. The row on top still opens the others. */
   const skip = !!fixed && !rerun && at === 0;
   const note = useMemo(() => [
@@ -248,7 +251,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     <Question key="q" step={question} open={open(1)} show={at >= 1} own={ownQ} onOwn={setOwnQ} />,
     <Named key="n" step={named} open={open(2)} show={at >= 2} name={name} host={host} question={question.data.question} />,
     <Build key="b" picked={picked} ours={ours} locked={!!sent} onPick={setMine} />,
-    <Skeleton key="s" today={open(2) ? <Today data={named.data} name={name} host={host} /> : null} kind={picked ?? "article"} data={skeleton.data} open={open(4)} name={name} host={host} />,
+    <Skeleton key="s" lead={lead} had={v.kind === "in" && !!v.all} today={open(2) ? <Today data={named.data} name={name} host={host} /> : null} kind={picked ?? "article"} data={skeleton.data} open={open(4)} name={name} host={host} />,
     form,
   ];
 
