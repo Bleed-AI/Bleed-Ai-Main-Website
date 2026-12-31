@@ -30,7 +30,7 @@ export default function HeroF() {
       <div className="k-in heroF-top">
         <h1 className="k-h1 hx-h1">The last marketing <br />team you&rsquo;ll ever hire.</h1>
         <div>
-          <p className="hx-lead">We find your buyers, write to them, post in your name and answer the email replies. Three people and our own AI, for founder-led companies of 10 to 50.</p>
+          <p className="hx-lead">We find your buyers, write to them, post in your name and answer the email replies. Three people and our own AI, for founder-led companies of 2 to 50.</p>
           <div className="heroF-do"><FreeButton /><p className="heroF-note">An article, 25 buyers or a page, made for you. No card.</p><Rate /></div>
         </div>
       </div>

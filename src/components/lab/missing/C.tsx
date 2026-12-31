@@ -19,7 +19,7 @@ export default function MissingC() {
         <div className="misC-r">
           <h2 className="k-h2">Four reasons not to hire us.</h2>
           <ol>{NOT.map(([a, b]) => <li key={a}><b>{a}</b><span>{b}</span></li>)}</ol>
-          <div className="misC-yes"><p className="k-h3">None of them is you? You already sell, you’re about 10 to 50 people, and nobody owns marketing. Then we should talk.</p><a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a></div>
+          <div className="misC-yes"><p className="k-h3">None of them is you? You already sell, you’re 2 to 50 people, and nobody owns marketing. Then we should talk.</p><a className="k-btn" href={FREE_BUILD.href} data-penn-cta="">{FREE_BUILD.label}</a></div>
         </div>
       </div>
     </Scene>

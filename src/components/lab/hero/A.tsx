@@ -37,7 +37,7 @@ export default function HeroA() {
     <Scene className="hx heroA" label="First screen" at={0}>
       <div className="k-in heroA-top">
         <h1 className="k-h1 hx-h1">The last marketing <br />team you&rsquo;ll ever hire.</h1>
-        <p className="hx-lead">For founder-led companies of 10 to 50 people. We write, post, film and answer the email replies.</p>
+        <p className="hx-lead">For founder-led companies of 2 to 50 people. We write, post, film and answer the email replies.</p>
         <div className="heroA-do"><FreeButton /><Rate /></div>
       </div>
       <div ref={ref} className="heroA-table" onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)} onPointerLeave={() => setHeld(false)} onTouchStart={(e) => setX0(e.touches[0].clientX)} onTouchEnd={swipe}>

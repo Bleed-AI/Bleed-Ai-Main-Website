@@ -72,7 +72,7 @@ function Top1() {
         <h1 className="sh-h1">The last <span className="pp-strip">marketing</span> team you&rsquo;ll <span className={`sh-ever ${step > DOWN ? "is-on" : ""} ${step === DOWN + 1 ? "is-drawing" : ""}`}>ever hire.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6.4C22 2.6 45 8.2 68 4.6C82 2.6 92 5 99 3.4" /></svg>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/paper/hand.webp" alt="" width={560} height={578} aria-hidden="true" /></span></h1>
-        <p className="sh-sub">For founder-led companies of about 10 to 50 people with nobody in marketing. We write, post, film and answer the replies. You can take the job ads down.</p>
+        <p className="sh-sub">For founder-led companies of 2 to 50 people with nobody in marketing. We write, post, film and answer the replies. You can take the job ads down.</p>
         <Go />
       </div>
     </div>
@@ -91,7 +91,7 @@ function Top2() {
     <div ref={ref} className="sh-top sh-t2">
       <div className="sh-t2-words">
         <h1 className="sh-h1">Anyone can build it now.<br />Be the one they&rsquo;ve <span className="pp-strip">heard of</span>.</h1>
-        <p className="sh-sub">ChatGPT and Claude will help anyone make the product. Getting your name around is the hard part. We do it for founder-led companies of about 10 to 50 people with nobody in marketing.</p>
+        <p className="sh-sub">ChatGPT and Claude will help anyone make the product. Getting your name around is the hard part. We do it for founder-led companies of 2 to 50 people with nobody in marketing.</p>
         <Go />
       </div>
       <div className="sh-belt" aria-hidden="true">
@@ -135,7 +135,7 @@ function Top3() {
       </h1>
       <div className="sh-t3-foot">
         <div>
-        <p className="sh-sub"><b>The last marketing team you&rsquo;ll ever hire.</b>For founder-led companies of about 10 to 50 people with nobody in marketing.</p>
+        <p className="sh-sub"><b>The last marketing team you&rsquo;ll ever hire.</b>For founder-led companies of 2 to 50 people with nobody in marketing.</p>
         <Go left />
         </div>
         <NameField id="sh-name-top" label="Put your name up there" />

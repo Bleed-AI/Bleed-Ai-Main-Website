@@ -78,7 +78,7 @@ export default function AboutPage() {
               <li><a href="mailto:contact@bleedai.com"><b>contact@bleedai.com</b><span>For anything that isn&apos;t a call.</span></a></li>
               <li><a href="https://www.linkedin.com/in/taha-outbound" target="_blank" rel="noopener noreferrer"><b>Taha on LinkedIn</b><span>What we test, and what went wrong.</span></a></li>
             </ul>
-            <p className="ab-plain">BleedAI works for founder-led companies of about 10 to 50 people with nobody in marketing. Started in 2021, registered in Wyoming, USA. We work remotely.</p>
+            <p className="ab-plain">BleedAI works for founder-led companies of 2 to 50 people with nobody in marketing. Started in 2021, registered in Wyoming, USA. We work remotely.</p>
           </div>
         </div>
       </Section>

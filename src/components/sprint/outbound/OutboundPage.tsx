@@ -127,7 +127,7 @@ export default function OutboundPage() {
 
       <Section id="not-for-you" className="ox-notsec">
         <div className="ox-not">
-          <div><h2 className="pp-h2">Not for you if</h2><p className="pp-sub">It&rsquo;s made for founder-led companies of about 10 to 50 people with nobody in marketing.</p></div>
+          <div><h2 className="pp-h2">Not for you if</h2><p className="pp-sub">It&rsquo;s made for founder-led companies of 2 to 50 people with nobody in marketing.</p></div>
           <ul>
             <li>Nobody has bought what you sell yet.</li>
             <li>A customer is worth a few hundred dollars, once.</li>
