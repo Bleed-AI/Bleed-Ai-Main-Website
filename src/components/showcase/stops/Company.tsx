@@ -25,7 +25,8 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
   onSkip?: () => void; onAgain?: boolean; back: Kept | null; onBack?: (k: Kept) => void; onForget?: () => void; short?: boolean;
 }) {
   const id = useId(), [no, setNo] = useState<"" | "sells" | "site">(""), [fix, setFix] = useState<"" | "ask" | "done">(fixed ? "done" : ""), [other, setOther] = useState(""), [sells, setSells] = useState("");
-  const len = Math.max(15, started ? host.length : typed.length), quotes = step.data.quotes ?? [], said = `${step.data.sells ?? ""} ${step.data.buyers ?? ""}`;
+  const lit = (t: string) => telling(t, `${step.data.sells ?? ""} ${step.data.buyers ?? ""}`).some((p) => p.on);
+  const len = Math.max(15, started ? host.length : typed.length), every = step.data.quotes ?? [], marked = every.filter((q) => lit(q.text)), quotes = open && marked.length ? marked : every, said = `${step.data.sells ?? ""} ${step.data.buyers ?? ""}`;
 
   if (!started) return (
     <form className={`sc-sheet sc-first ${short ? "is-short" : ""}`} noValidate onSubmit={(e) => { e.preventDefault(); onStart(typed); }}>
@@ -71,7 +72,7 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
           <ul className="sc-quotes">
             {quotes.slice(0, 4).map((q, i) => (
               <li key={q.text} className="sc-in" style={{ "--i": i } as CSSProperties}>
-                <q>{open && said.trim() ? telling(q.text, said).map((p, k) => p.on ? <b key={k}>{p.t}</b> : p.t) : q.text}</q>
+                <q>{open && said.trim() ? telling(q.text, said).map((p, k) => p.on ? <b key={k} style={{ "--k": k } as CSSProperties}>{p.t}</b> : p.t) : q.text}</q>
               </li>
             ))}
           </ul>

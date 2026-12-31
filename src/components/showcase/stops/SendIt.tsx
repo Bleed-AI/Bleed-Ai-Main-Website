@@ -10,7 +10,7 @@ const AFTER = ["A person reads your site and what you wrote.", "Within one worki
 export const EMPTY = { name: "", email: "", website: "", more: "", hp: "" };
 export default function SendIt({ f, setF, host, name, hand, build, onBuild, note, page, sent, onSent, table, again }: {
   f: typeof EMPTY; setF: React.Dispatch<React.SetStateAction<typeof EMPTY>>; host: string; name: string; hand: HandWhy | null; build: BuildId; onBuild: (b: Kind) => void; note: string[]; page: string; sent: "" | "sent" | "preview"; onSent: (s: "sent" | "preview") => void;
-  table: { sells: React.ReactNode; question?: string; line: string; piece: string; title: string }; again: () => void;
+  table: { today: React.ReactNode; line: string; piece: string; title: string }; again: () => void;
 }) {
   const id = useId(), [tried, setTried] = useState(false), [state, setState] = useState<"" | "sending" | "failed">("");
   const lock = useRef(false), form = useRef<HTMLFormElement>(null);
@@ -69,10 +69,9 @@ export default function SendIt({ f, setF, host, name, hand, build, onBuild, note
         <div className="sc-sum" aria-label="On the table so far">
           <p className="sc-cap">{name || host}, on the table</p>
           {table.title && <p className="sc-big">{table.title}</p>}
+          {table.today}
           <dl>
-            <div><dt>You</dt><dd>{table.sells}</dd></div>
-            {table.question && <div><dt>They ask</dt><dd>{table.question}</dd></div>}
-            {table.line && <div><dt>Named</dt><dd>{table.line}</dd></div>}
+            {!table.today && table.line && <div><dt>Named</dt><dd>{table.line}</dd></div>}
             {build !== "any" && <div><dt>First</dt><dd>{MADE[build as Kind]}</dd></div>}
           </dl>
         </div>

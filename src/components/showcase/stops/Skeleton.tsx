@@ -8,17 +8,17 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 const Parts = ({ of }: { of?: Part[] }) => <ol className="sc-parts">{(of ?? []).slice(0, 6).map((p, n) => <li key={p.h} className="sc-in" style={i(n + 1)}><h3>{p.h}</h3>{p.says && <p>{p.says}</p>}</li>)}</ol>;
 const Bar = ({ children }: { children: ReactNode }) => <div className="sc-bar" aria-hidden="true"><i /><i /><i /><span>{children}</span></div>;
 
-export default function Skeleton({ kind, data, open, name, host }: { kind: Kind; data: SkeletonData; open: boolean; name: string; host: string }) {
+export default function Skeleton({ today, kind, data, open, name, host }: { today: ReactNode; kind: Kind; data: SkeletonData; open: boolean; name: string; host: string }) {
   const draft = <p className="sc-draft">{KIND[kind].yours}</p>;
   if (!open) return <div className="sc-sheet sc-none"><p className="sc-big">Laying out the first draft.</p><p className="k-p">Titles, parts and the first lines, for {name || host}.</p></div>;
   const d = data[kind];
   if (!d) return <div className="sc-sheet sc-none"><p className="sc-big">{KIND[kind].name} for {name || host} needs a closer look than a machine gives it.</p><p className="k-p">Tell us where to send it and a person makes it from the start. Or go back one and look at another kind.</p></div>;
   if (kind === "article") { const a = data.article!; return (
-    <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}<h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}<Parts of={a.sections} /></article></div>
+    <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}<h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}{today}<Parts of={a.sections} /></article></div>
   ); }
   if (kind === "ai") { const a = data.ai!; return (
     <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}
-      <h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}<Parts of={a.sections} />
+      <h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}{today}<Parts of={a.sections} />
       {(!!a.questions?.length || a.gap) && <div className="sc-qs">{a.gap && <p><b>The gap it fills.</b> {a.gap}</p>}{!!a.questions?.length && <><p><b>And the count behind it.</b> We will put these to every assistant, several times:</p><ul>{a.questions.slice(0, 3).map((q) => <li key={q}>{q}</li>)}</ul></>}</div>}
     </article></div>
   ); }

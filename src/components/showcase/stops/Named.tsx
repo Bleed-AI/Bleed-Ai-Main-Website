@@ -4,6 +4,8 @@ import { useState, type CSSProperties } from "react";
 import type { Assistant, NamedData, StepState } from "../types";
 import Count from "../Count";
 
+/** How high a row of the table is on a laptop: the names start as the list each assistant gave and drop into their row. */
+const ROW = 51.5;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const nice = (d?: string) => { const m = d?.match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : ""; };
 const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
@@ -25,6 +27,10 @@ export function verdict(d: NamedData, company: string) {
 }
 function local() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; }
 
+/** Everybody else who was named, most answers first. Their own name and their web address are never in it. */
+export const others = (d: NamedData, said: Assistant[], name: string, host: string) => (d.tally?.length ? d.tally : count(said)).filter((t) => !same(t.name, name) && !same(t.name, host.split(".")[0]));
+const near = (a: string, b: string) => { const x = a.toLowerCase(), y = b.toLowerCase(); return x === y || x.startsWith(y) || y.startsWith(x); };
+
 export default function Named({ step, open, show, name, host, question }: { step: { state: StepState; data: NamedData }; open: boolean; show: boolean; name: string; host: string; question?: string }) {
   const [read, setRead] = useState(""), [copied, setCopied] = useState(false);
   const d = step.data, all = d.assistants ?? [], v = verdict(d, name || host), q = d.question || question || "";
@@ -32,21 +38,21 @@ export default function Named({ step, open, show, name, host, question }: { step
   if (v.kind === "none") return (
     <div className="sc-sheet sc-none"><p className="sc-big">The assistants didn&rsquo;t answer in time.</p><p className="k-p">We ask them again by hand for your finished piece. You can go on, the rest doesn&rsquo;t need it.</p></div>
   );
-  const tally = (d.tally?.length ? d.tally : count(v.said)).filter((t) => !same(t.name, name) && !same(t.name, host.split(".")[0])), rows = tally.slice(0, 5);
+  const tally = others(d, v.said, name, host), rows = tally.slice(0, 5);
   const cell = (a: Assistant, r: { name: string; who?: string[] }) => r.who ? r.who.includes(a.name) : a.names!.some((x) => same(x, r.name));
   // Named: their line stands where the count puts it. Not named: under the list.
   const mine = d.you?.by ?? v.said.filter((a) => a.you).length, place = v.kind === "in" ? rows.filter((r) => r.by >= mine).length : rows.length;
   const line = (r: (typeof rows)[number], i: number) => (
     <tr key={r.name} style={{ "--i": i } as CSSProperties}>
       <th scope="row">{r.name}</th>
-      {v.said.map((a) => <td key={a.name} data-by={a.name} className={cell(a, r) ? "is-yes" : ""}>{cell(a, r) ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
+      {v.said.map((a) => <td key={a.name} data-by={a.name} className={cell(a, r) ? "is-yes" : ""}>{cell(a, r) ? <><i aria-hidden="true" /><em aria-hidden="true" style={{ "--dy": `${(place > i ? i : i + 2) * -ROW + Math.min(8, Math.max(0, a.names!.findIndex((x) => near(x, r.name)))) * 27}px` } as CSSProperties}>{r.name}</em><span className="sr-only">named</span></> : <><u aria-hidden="true" /><span className="sr-only">not named</span></>}</td>)}
     </tr>
   );
   return (
     <div className="sc-sheet sc-names">
       <table className={show ? "is-in" : ""}>
         <caption className="sr-only">Who the assistants named, and which of them did</caption>
-        <thead><tr><td />{v.said.map((a) => <th key={a.name} scope="col">{a.name}</th>)}</tr></thead>
+        <thead><tr><td />{v.said.map((a) => <th key={a.name} scope="col">{a.name}<span className="sc-rest" aria-hidden="true">{a.names!.slice(0, 9).map((x, k) => rows.some((r) => near(x, r.name) && cell(a, r)) ? null : <em key={x} style={{ "--k": k } as CSSProperties}>{x}</em>)}</span></th>)}</tr></thead>
         <tbody>{rows.slice(0, place).map(line)}</tbody>
         <tbody className={`sc-mine is-${v.kind}`}><tr style={{ "--i": rows.length } as CSSProperties}>
           <th scope="row" ><b>{v.kind === "nobody" ? "Nobody yet." : name || host}</b> <span>{v.big}</span></th>

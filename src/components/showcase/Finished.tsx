@@ -3,11 +3,10 @@
 import { ArticlePage, LinkedInPost } from "@/components/lab/exhibits";
 import { ARTICLE, BOARD, BUYERS, EMAILS, PAGE, POST, TOOL } from "@/components/free-build/examples.data";
 import type { Kind } from "./types";
-import Count from "./Count";
 
 export const TAG: Record<Kind | "page", { real: boolean; says: string; href?: string; open?: string }> = {
   article: { real: true, says: "Ours, live on this site.", href: ARTICLE.href, open: "Read it" },
-  ai: { real: true, says: "Our own count, 48 answers from four assistants.", href: BOARD.href, open: "Open it" },
+  ai: { real: true, says: "Ours, from a count of 100 ChatGPT answers, live on this site.", href: BOARD.article.href, open: "Read it" },
   outbound: { real: false, says: "Made up for show, for a seller of shift planning software. Yours has names, people and addresses." },
   inbound: { real: true, says: "Ours, live on this site.", href: TOOL.href, open: "Try it" },
   page: { real: true, says: "Ours, live on this site.", href: PAGE.href, open: "Open it" },
@@ -24,7 +23,10 @@ function Shot({ p }: { p: typeof TOOL }) {
 }
 export default function Finished({ kind }: { kind: Kind | "page" }) {
   if (kind === "article") return <ArticlePage />;
-  if (kind === "ai") return <Count />;
+  if (kind === "ai") return (
+    <ArticlePage url={`bleedai.com${BOARD.article.href.replace(/\/$/, "")}`} title={BOARD.article.title} date="23 December 2026" lead="Unless you move freight, you've never heard of Salesdash. It's a CRM for freight people and for nobody else."
+      figure={/* eslint-disable-next-line @next/next/no-img-element */<img src={BOARD.article.img} alt="" width={1200} height={675} loading="lazy" style={{ width: "100%", height: "auto" }} />} body={<p>On 23 December 2026 we asked ChatGPT for a CRM, with web search on, 20 times, as a freight brokerage. It put Salesdash first in all 20 answers.</p>} />
+  );
   if (kind === "linkedin") return <div className="sc-post"><LinkedInPost text={POST.lines} /></div>;
   if (kind === "inbound") return <Shot p={TOOL} />;
   if (kind === "page") return <Shot p={PAGE} />;

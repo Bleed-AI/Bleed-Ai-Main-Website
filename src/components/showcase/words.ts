@@ -18,7 +18,7 @@ export const START = {
 };
 export const KIND: Record<Kind, { name: string; a: string; line: string; yours: string }> = {
   article: { name: "An article", a: "an article", line: "One question your buyers ask, answered on your own site.", yours: "Your article, first draft" },
-  ai: { name: "Who AI names", a: "an article, and the count behind it", line: "We count who every assistant names, then write an article for the biggest gap.", yours: "Your article, first draft. The full count comes with it." },
+  ai: { name: "Who AI names", a: "an article, and who AI names", line: "We count who every assistant names, then write the article that count calls for.", yours: "Your article, first draft. The full list of who AI names comes with it." },
   outbound: { name: "25 buyers", a: "25 buyers for you", line: "By name, why each one now, and three emails.", yours: "Your list, first draft. The 25 real names come in the finished one." },
   inbound: { name: "A page or a tool", a: "a page or a tool", line: "Something people use, and leave their email for.", yours: "Your tool, first draft" },
   linkedin: { name: "A LinkedIn post", a: "a LinkedIn post", line: "Written and designed, ready to publish.", yours: "Your post, first draft" },
@@ -36,8 +36,8 @@ export const HAND = {
 export type HandWhy = keyof typeof HAND;
 export const PROMISE = "Within one working day a person writes back, to tell you when it's ready or that we're not the right team for it.";
 /** In the list on the fourth sheet, so that the headline and the pick are the same thing. */
-export const PICK: Partial<Record<Kind, string>> = { ai: "An article, with the count", article: "An article on its own" };
+export const PICK: Partial<Record<Kind, string>> = { ai: "An article, and who AI names", article: "An article on its own" };
 /** On the last sheet: what is made, said the same way as on the sheets before. */
-export const MADE: Record<Kind, string> = { article: "Your article", ai: "Your article, and the full count", outbound: "Your 25 buyers", inbound: "Your page or tool", linkedin: "Your LinkedIn post" };
+export const MADE: Record<Kind, string> = { article: "Your article", ai: "Your article, and who AI names", outbound: "Your 25 buyers", inbound: "Your page or tool", linkedin: "Your LinkedIn post" };
 export const PRIVACY_ONLY = "We use your details to answer you and to stay in touch about our work. Tell us to stop any time.";
 export const PRIVACY = "We use your details to make your build and to stay in touch about it and our work. Tell us to stop any time.";

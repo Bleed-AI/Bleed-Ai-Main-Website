@@ -19,6 +19,7 @@ import Skeleton from "./stops/Skeleton";
 import SendIt, { EMPTY } from "./stops/SendIt";
 import Shelf from "./Shelf";
 import Count from "./Count";
+import Today from "./Today";
 import ExitCard from "./ExitCard";
 import "@/components/lab/kit/kit.css";
 import "./showcase.css";
@@ -210,6 +211,9 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     : at === 1 ? (open(1) ? "" : "Reading who you sell to")
     : at === 2 && !open(2) ? (heard ? `${heard} of ${Math.max(4, heard)} ${heard === 1 ? "has" : "have"} answered` : "Waiting for their answers") : "";
 
+  const [rerun, setRerun] = useState(false);
+  /** Corrected, and the engine could not look again: the honest way on is the last sheet. The row on top still opens the others. */
+  const skip = !!fixed && !rerun && at === 0;
   const note = useMemo(() => [
     run?.id ? `Showcase: ${run.id}` : "", host ? `Site read: ${host}` : "", picked ? `Build: ${KIND[picked].name}${ours && picked !== ours ? ` (we had picked ${KIND[ours].name})` : ""}` : "",
     fixed ? `They corrected what they sell: ${fixed}` : "", ownQ ? `The question in their words: ${ownQ}` : question.data.question ? `Question shown: ${question.data.question}` : "",
@@ -228,7 +232,6 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     void begin(a.host);
   };
   // They corrected what they sell: look again from their words, when the engine can. When it cannot, the sheets stay and say so.
-  const [rerun, setRerun] = useState(false);
   const again = async (says: string) => {
     const my = token.current; setRerun(false);
     const r = await startRun(host, says).catch(() => null);
@@ -238,14 +241,14 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
   const restart = () => { token.current++; const u = new URL(window.location.href); if (u.searchParams.has("run")) { u.searchParams.delete("run"); window.history.replaceState(null, "", u.pathname + u.search); } setMade(null); setFixed(""); setOwnQ(""); setCarried(""); setRerun(false); setGaveUp([]); setRun(null); setHand(null); setAt(0); setFar(0); setSent(""); setBad(""); setMine(null); forget(); setTimeout(() => box.current?.focus(), 80); };
 
   const form = <SendIt f={fields} setF={setFields} host={hand === "unreadable" && readAddress(typed).ok ? typed.trim() : host} name={name} hand={hand} build={(picked ?? "any") as BuildId} onBuild={(b) => setMine(b)} note={note} page={page} sent={sent}
-    onSent={(s) => { setMade(picked); setSent(s); setTimeout(() => { window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); head.current?.focus({ preventScroll: true }); }, 60); }} table={{ sells: titles[0], question: ownQ || question.data.question, line: v.line, piece: picked ? KIND[picked].name : "", title: skeletonTitle(skeleton.data, picked) }} again={restart} />;
+    onSent={(s) => { setMade(picked); setSent(s); setTimeout(() => { window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); head.current?.focus({ preventScroll: true }); }, 60); }} table={{ today: open(2) && (v.kind === "in" || v.kind === "out") ? <Today data={named.data} name={name} host={host} rows={3} /> : null, line: v.line, piece: picked ? KIND[picked].name : "", title: skeletonTitle(skeleton.data, picked) }} again={restart} />;
 
   const pieces: ReactNode[] = [
     <Company key="c" typed={typed} onType={(t) => { setTyped(t); if (bad) setBad(""); }} onStart={submit} bad={bad} box={box} started={!!run} busy={busy} host={host} step={company} open={open(0)} fixed={fixed} onFix={(t) => { setFixed(t); void again(t); }} onSkip={() => go(5)} onAgain={rerun} onOther={submit} onNone={() => { setRun({ id: "", host: "", state: "limit", steps: [] }); setHand("none"); }} back={ready ? back : null} onBack={(k) => void resume(k)} onForget={() => { forget(); setBack(null); }} />,
     <Question key="q" step={question} open={open(1)} show={at >= 1} own={ownQ} onOwn={setOwnQ} />,
     <Named key="n" step={named} open={open(2)} show={at >= 2} name={name} host={host} question={question.data.question} />,
     <Build key="b" picked={picked} ours={ours} locked={!!sent} onPick={setMine} />,
-    <Skeleton key="s" kind={picked ?? "article"} data={skeleton.data} open={open(4)} name={name} host={host} />,
+    <Skeleton key="s" today={open(2) ? <Today data={named.data} name={name} host={host} /> : null} kind={picked ?? "article"} data={skeleton.data} open={open(4)} name={name} host={host} />,
     form,
   ];
 
@@ -273,7 +276,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
           <div className="sc-dock-in">
             <p className={status ? "" : "is-name"}>{status || name}{slow && at === 0 && !open(0) && <> <button type="button" className="k-link" onClick={() => setHand("stuck")}>Leave my email instead</button></>}</p>
             {follow && at < 2 && seen && <span className="sc-moving">Moving on by itself.</span>}{follow && at < 2 && seen && <button type="button" className="sc-stay" onClick={() => setFollow(false)}>Stay here</button>}
-            <button type="button" className={`k-btn ${at === 2 && !open(2) ? "is-line" : ""}`} data-next="" disabled={at === 0 && !open(0)} onClick={() => { if (at === 3 && !picked && open(3)) setMine("article"); go(at + 1); }}>{NEXT[at]}</button>
+            <button type="button" className={`k-btn ${at === 2 && !open(2) ? "is-line" : ""}`} data-next="" disabled={at === 0 && !open(0)} onClick={() => { if (at === 3 && !picked && open(3)) setMine("article"); go(skip ? 5 : at + 1); }}>{skip ? "Finish it with my words" : NEXT[at]}</button>
           </div>
         </div>
       )}
