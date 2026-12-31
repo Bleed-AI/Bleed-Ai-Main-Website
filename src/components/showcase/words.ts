@@ -34,7 +34,7 @@ export const HAND = {
   stuck: { title: (h: string) => `This is taking too long for ${h}.`, line: "Pick what we should start with. A person reads your site and writes back." },
 };
 export type HandWhy = keyof typeof HAND;
-export const PROMISE = "Within one working day a person writes back, to tell you when it's ready or that we're not the right team for it.";
+export const PROMISE = "Within one working day a person writes back and tells you when it's ready. If we can't make a good one for you, we say so then.";
 /** In the list on the fourth sheet, so that the headline and the pick are the same thing. */
 export const PICK: Partial<Record<Kind, string>> = { ai: "An article, and who AI names", article: "An article on its own" };
 /** On the last sheet: what is made, said the same way as on the sheets before. */

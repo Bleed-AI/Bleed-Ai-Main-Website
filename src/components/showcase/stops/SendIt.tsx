@@ -6,7 +6,7 @@ import type { Kind } from "../types";
 import { KIND, MADE, ORDER, PRIVACY, PRIVACY_ONLY, PROMISE, type HandWhy } from "../words";
 import { mailOk, sendBuild } from "../send";
 
-const AFTER = ["A person reads your site and what you wrote.", "Within one working day we write to you: when it's ready, or that we're not the right team for it.", "When it's made, it lands in your inbox and you say what to change.", "If you like it, we ask for a short review. It's yours either way."];
+const AFTER = ["A person reads your site and what you wrote.", "Within one working day we write to you and say when it's ready. If we can't make a good one for you, we say so then.", "When it's made, it lands in your inbox and you say what to change.", "If you like it, we ask for a short review. It's yours either way."];
 export const EMPTY = { name: "", email: "", website: "", more: "", hp: "" };
 export default function SendIt({ f, setF, host, name, hand, build, onBuild, note, page, sent, onSent, table, again }: {
   f: typeof EMPTY; setF: React.Dispatch<React.SetStateAction<typeof EMPTY>>; host: string; name: string; hand: HandWhy | null; build: BuildId; onBuild: (b: Kind) => void; note: string[]; page: string; sent: "" | "sent" | "preview"; onSent: (s: "sent" | "preview") => void;
