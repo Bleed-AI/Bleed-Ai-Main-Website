@@ -19,13 +19,13 @@ export default function Skeleton({ kind, data, open, name, host }: { kind: Kind;
   if (kind === "ai") { const a = data.ai!; return (
     <div className="k-win sc-page"><Bar>{host}/blog</Bar><article>{draft}
       <h2>{a.title}</h2>{a.opening && <p className="sc-open">{a.opening}</p>}<Parts of={a.sections} />
-      {(!!a.questions?.length || a.gap) && <div className="sc-qs">{a.gap && <p><b>The gap it fills.</b> {a.gap}</p>}{!!a.questions?.length && <><p><b>And the count behind it.</b> We put these to every assistant, more than once:</p><ul>{a.questions.slice(0, 3).map((q) => <li key={q}>{q}</li>)}</ul></>}</div>}
+      {(!!a.questions?.length || a.gap) && <div className="sc-qs">{a.gap && <p><b>The gap it fills.</b> {a.gap}</p>}{!!a.questions?.length && <><p><b>And the count behind it.</b> We will put these to every assistant, several times:</p><ul>{a.questions.slice(0, 3).map((q) => <li key={q}>{q}</li>)}</ul></>}</div>}
     </article></div>
   ); }
   if (kind === "outbound") { const o = data.outbound!; return (
     <div className="sc-two">
       <div className="k-sheet sc-kinds">{draft}<h2>Five kinds of buyer we&rsquo;d start with</h2><ol>{(o.buyers ?? []).slice(0, 5).map((b, n) => <li key={b.who} className="sc-in" style={i(n)}><b>{b.who}</b>{b.why && <span>{b.why}</span>}</li>)}</ol></div>
-      {o.email && <div className="k-win sc-mail sc-in" style={i(5)}><p className="sc-mail-h"><b>{o.email.subject || "Email one"}</b><span>Email one, to the first kind</span></p>{o.email.body.split(/\n+/).filter(Boolean).map((p) => <p key={p}>{p}</p>)}</div>}
+      {o.email && <div className="k-win sc-mail sc-in" style={i(5)}><p className="sc-mail-h"><b>{o.email.subject || "Email one"}</b><span>Email one, to the first kind{/\bSam\b/.test(o.email.body) ? ". Sam is a stand-in until we have the real name." : ""}</span></p>{o.email.body.split(/\n+/).filter(Boolean).map((p) => <p key={p}>{p}</p>)}</div>}
     </div>
   ); }
   if (kind === "linkedin") { const l = data.linkedin!; return (

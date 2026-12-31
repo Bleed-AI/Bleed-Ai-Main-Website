@@ -8,6 +8,9 @@ const KEYS: StepKey[] = ["company", "question", "named", "build", "skeleton"];
 export const tidy = (s: unknown, max = 600) => String(s ?? "").replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/[;,]?\s*[^.;]*\[[^\]]*\][^.;]*\.?/g, "").replace(/\s+/g, " ").trim().slice(0, max);
 const parts = (a: any): Part[] => (Array.isArray(a) ? a : []).map((x) => ({ h: tidy(x.heading ?? x.h, 140), says: tidy(x.covers ?? x.says, 260) })).filter((x) => x.h);
 
+/** A row of menu items or titles that the reader took for a sentence: nobody recognises it as their own words. */
+const menu = (t: string) => { const w = t.split(/\s+/).filter((x) => /\p{L}/u.test(x)); return w.length > 4 && w.filter((x) => /^[^\p{L}]*\p{Lu}/u.test(x)).length / w.length > 0.8; };
+
 function skeleton(d: any): SkeletonData {
   const a = d?.all ?? d ?? {}, out: SkeletonData = {};
   if (a.article?.title) out.article = { title: tidy(a.article.title, 160), opening: tidy(a.article.opening), sections: parts(a.article.sections) };
@@ -31,7 +34,7 @@ export function adapt(j: any, site = ""): Run {
   const steps: Step[] = KEYS.map((key) => {
     const s = (j.steps ?? []).find((x: any) => x.key === key) ?? {}, d = s.data ?? {};
     const data = key === "named" ? named(d) : key === "skeleton" ? skeleton(d)
-      : key === "company" ? { ...d, sells: tidy(d.sells, 120), buyers: tidy(d.buyers, 120), pages_read: d.pages_read ?? d.pages?.length, quotes: (d.quotes ?? []).map((q: any) => ({ ...q, text: tidy(q.text, 220) })).filter((q: any) => q.text) }
+      : key === "company" ? { ...d, sells: tidy(d.sells, 120), buyers: tidy(d.buyers, 120), pages_read: d.pages_read ?? d.pages?.length, quotes: (d.quotes ?? []).map((q: any) => ({ ...q, text: tidy(q.text, 220) })).filter((q: any) => q.text && !menu(q.text)) }
       : key === "question" ? { ...d, question: tidy(d.question, 260), asker: tidy(d.asker, 90), others: (d.others ?? []).map((o: string) => tidy(o, 260)) } : d;
     return { key, state: s.state ?? "waiting", headline: tidy(s.headline, 220), lines: (s.lines ?? []).map((l: string) => tidy(l, 260)), data };
   });

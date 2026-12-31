@@ -180,18 +180,19 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
   const titles: ReactNode[] = [
     !open(0) ? <>Reading {host}.</> : fixed ? <>You sell {plain(fixed)}.</> : company.data.sells ? <>You sell {plain(company.data.sells)}{company.data.buyers ? <> to {plain(company.data.buyers)}</> : null}.</> : company.headline ? `${plain(company.headline)}.` : <>Here&rsquo;s what we read on {host}.</>,
     !open(1) ? "Working out what your buyer asks." : question.data.asker ? <>{cap(plain(question.data.asker))} might ask AI this.</> : <>Here&rsquo;s what your buyer might ask AI.</>,
-    !open(2) ? "Asking them the same question." : v.kind === "none" ? "We didn't get an answer this time." : v.kind === "nobody" ? "Nobody came up." : v.today ? "Here's who they named today." : <>Here&rsquo;s who they named on {v.date}.</>,
-    !open(3) && !picked ? "Picking the first thing to make." : picked && picked !== ours ? <>Then we make this first: {nameOf.a}.</> : <>We&rsquo;d make this first: {nameOf.a}.</>,
+    !open(2) ? "Asking them the same question." : v.kind === "none" ? "We didn't get an answer this time." : v.kind === "nobody" ? "Nobody came up." : v.kind === "in" && v.all && v.today ? `All ${["", "one", "two", "three", "four", "five"][v.said.length] ?? v.said.length} named you today.` : v.today ? "Here's who they named today." : <>Here&rsquo;s who they named on {v.date}.</>,
+    !open(3) && !picked ? "Picking the first thing to make." : <>{picked && picked !== ours ? "Then we make this first:" : <>We&rsquo;d make this first:</>}<br />{picked === "ai" && v.kind === "out" ? <>an article for the question you&rsquo;re missing from.</> : `${nameOf.a}.`}</>,
     open(4) && picked && !skeleton.data[picked] ? "This one starts with a person." : "Here's the start of yours.",
     sent ? "Got it. The team is on it." : "Where should we send it?",
   ];
+  const heard = (named.data.assistants ?? []).length;
   const h = hand ? HAND[hand] : null;
   const title = !started ? START.title : h ? (sent ? titles[5] : h.title(host)) : titles[at];
   const status = offline ? "Your connection dropped. We carry on when it's back."
     : !run ? "" : slow && !open(at) ? "This one takes a little longer. You can go on, it stays here."
     : at === 0 ? (open(0) ? (company.data.pages_read ? `Read ${company.data.pages_read} ${company.data.pages_read === 1 ? "page" : "pages"} of ${host}` : "") : `Opening ${host}`)
     : at === 1 ? (open(1) ? "" : "Reading who you sell to")
-    : at === 2 ? (open(2) ? "" : "Waiting for their answers") : "";
+    : at === 2 && !open(2) ? (heard ? `${heard} of ${Math.max(4, heard)} ${heard === 1 ? "has" : "have"} answered` : "Waiting for their answers") : "";
 
   const note = useMemo(() => [
     run?.id ? `Showcase: ${run.id}` : "", host ? `Site read: ${host}` : "", picked ? `Build: ${KIND[picked].name}${ours && picked !== ours ? ` (we had picked ${KIND[ours].name})` : ""}` : "",
@@ -233,18 +234,18 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
         )}
         <h1 ref={head} tabIndex={-1} key={started ? `${h ? hand : at}${seen}${sent}${picked ?? ""}` : "start"} className={`sc-h ${started ? "k-swap" : ""} ${at === 0 && !h && (company.data.sells ?? "").length + (company.data.buyers ?? "").length > 62 ? "is-long" : ""}`}>{title}</h1>
         {(!started || h && !sent) && <p className="sc-line">{h ? h.line : START.line}</p>}
-        {at === 3 && !h && <p className="sc-line k-swap" key={`${picked}`}>{picked && ours && picked !== ours ? KIND[picked].line : run?.pick?.reason || (open(3) ? "You know your buyers best, so pick the one you'd use first." : "You can already look at what each one is.")}</p>}
+        {at === 3 && !h && <p className="sc-line k-swap" key={`${picked}`}>{picked && ours && picked !== ours ? KIND[picked].line : (v.kind === "none" && open(2) ? picked && KIND[picked].line : run?.pick?.reason) || (open(3) ? "You know your buyers best, so pick the one you'd use first." : "You can already look at what each one is.")}</p>}
       </div>
 
       {h ? <div className="sc-one"><div className="sc-red" aria-hidden="true" />{hand === "unreadable" && !sent ? <Company key="again" typed={typed} onType={setTyped} onStart={submit} bad={bad} box={box} started={false} busy={busy} host={host} step={company} open={false} fixed="" onFix={setFixed} onOther={submit} back={null} short /> : null}{form}</div>
-        : <Table at={at} far={far} wide={started} spots={pieces} hide={at === 2 && open(2)} />}
+        : <Table at={at} far={far} wide={started} spots={pieces} hide={at === 2 && open(2) && v.kind !== "in" && v.kind !== "none"} />}
 
       {run && !h && at < 5 && (
         <div className="sc-dock">
           <div className="sc-dock-in">
             <p className={status ? "" : "is-name"}>{status || name}</p>
-            {follow && at < 2 && seen && <button type="button" className="sc-stay" onClick={() => setFollow(false)}>Stay here</button>}
-            <button type="button" className="k-btn" data-next="" disabled={at === 0 && !open(0)} onClick={() => go(at + 1)}>{NEXT[at]}</button>
+            {follow && at < 2 && seen && <span className="sc-moving">Moving on by itself.</span>}{follow && at < 2 && seen && <button type="button" className="sc-stay" onClick={() => setFollow(false)}>Stay here</button>}
+            <button type="button" className={`k-btn ${at === 2 && !open(2) ? "is-line" : ""}`} data-next="" disabled={at === 0 && !open(0)} onClick={() => go(at + 1)}>{NEXT[at]}</button>
           </div>
         </div>
       )}

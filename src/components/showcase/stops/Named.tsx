@@ -17,10 +17,10 @@ export function verdict(d: NamedData, company: string) {
   const when = today ? "today" : date ? `on ${date}` : "then", who = company || "Your company";
   if (!n) return { kind: "none" as const, line: "", big: "", today, date, said };
   if (!any) return { kind: "nobody" as const, line: `No company was named ${when}, in ${n} answers.`, big: "That place is open.", today, date, said };
-  if (d.you?.named || by > 0) return { kind: "in" as const, line: `${who} came up in ${by} of ${n} ${when}.`, big: `came up in ${by} of ${n} ${when}`, today, date, said };
+  if (d.you?.named || by > 0) return { kind: "in" as const, line: `${who} came up in ${by} of ${n} ${when}.`, big: `came up in ${by} of ${n} answers ${when}`, all: by === n, today, date, said };
   const like = said.filter((a) => a.like);
   if (like.length) return { kind: "maybe" as const, line: `${list(like.map((a) => `${a.name} named ${a.like}`))}, which may or may not be ${who}.`, big: `may have come up ${when}`, today, date, said };
-  return { kind: "out" as const, line: `${who} didn't come up ${when}, in ${n} answers.`, big: `didn't come up ${when}`, today, date, said };
+  return { kind: "out" as const, line: `${who} didn't come up ${when}, in ${n} answers.`, big: `didn't come up in these ${n} answers ${when}`, today, date, said };
 }
 function local() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; }
 
@@ -48,8 +48,8 @@ export default function Named({ step, open, show, name, host, question }: { step
         <thead><tr><td />{v.said.map((a) => <th key={a.name} scope="col">{a.name}</th>)}</tr></thead>
         <tbody>{rows.slice(0, place).map(line)}</tbody>
         <tbody className={`sc-mine is-${v.kind}`}><tr style={{ "--i": rows.length } as CSSProperties}>
-          <th scope="row" colSpan={v.kind === "in" ? 1 : v.said.length + 1}><b>{v.kind === "nobody" ? "Nobody yet." : name || host}</b> <span>{v.big}</span></th>
-          {v.kind === "in" && v.said.map((a) => <td key={a.name} data-by={a.name} className={a.you ? "is-yes" : ""}>{a.you ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
+          <th scope="row" ><b>{v.kind === "nobody" ? "Nobody yet." : name || host}</b> <span>{v.big}</span></th>
+          {v.said.map((a) => <td key={a.name} data-by={a.name} className={a.you ? "is-yes" : ""}>{a.you ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <><u aria-hidden="true" /><span className="sr-only">not named</span></>}</td>)}
         </tr></tbody>
         {place < rows.length && <tbody>{rows.slice(place).map((r, i) => line(r, i + place))}</tbody>}
       </table>
@@ -58,7 +58,8 @@ export default function Named({ step, open, show, name, host, question }: { step
         <p>{list(v.said.map((a) => a.name))} got the same question{v.date && !v.today ? ` on ${v.date}` : " today"}. Answers change from day to day, so ask them yourself.</p>
         <p className="sc-acts">
           {q && <button type="button" className="k-link" onClick={() => { void navigator.clipboard?.writeText(q).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }).catch(() => {}); }}>{copied ? "Copied" : "Copy the question"}</button>}
-          {v.said.filter((a) => a.answer).map((a) => <button key={a.name} type="button" className="k-link" aria-expanded={read === a.name} onClick={() => setRead(read === a.name ? "" : a.name)}>How {a.name} {a.whole ? "answered" : "began"}</button>)}
+          {v.said.some((a) => a.answer) && <span>Read what they said:</span>}
+          {v.said.filter((a) => a.answer).map((a) => <button key={a.name} type="button" className="k-link" aria-expanded={read === a.name} aria-label={`Read what ${a.name} said`} onClick={() => setRead(read === a.name ? "" : a.name)}>{a.name}</button>)}
         </p>
         {read && <blockquote key={read} className="sc-said k-swap" tabIndex={0} aria-label={`What ${read} said`}>{(() => { const a = all.find((x) => x.name === read); return a ? `${a.answer}${a.whole ? "" : " ..."}` : ""; })()}</blockquote>}
       </div>

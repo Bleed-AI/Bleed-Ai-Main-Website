@@ -42,11 +42,30 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
   );
 
   return (
-    <div className="sc-sheet sc-you">
+    <div className={`sc-sheet sc-you ${open ? "is-read" : ""}`}>
       <p className="sc-type is-set" style={{ "--len": len } as CSSProperties}>{host}</p>
+      {open && (
+        <div className="sc-fix">
+          {fix === "" && <button type="button" className="k-link" onClick={() => setFix("ask")}>Not right? Fix it</button>}
+          {fix === "done" && <p className="k-swap">Thanks. The finished piece uses your words. The next sheets still follow our first reading. <button type="button" className="k-link" onClick={() => setFix("ask")}>Change it</button></p>}
+          {fix === "ask" && (
+            <div className="sc-fix-two k-swap">
+              <form onSubmit={(e) => { e.preventDefault(); const t = sells.trim(); if (t) { onFix(t.replace(/^we sell\s+/i, "").slice(0, 140)); setFix("done"); } }}>
+                <label htmlFor={`${id}-s`}>Say it in your words: you sell</label>
+                <span><input id={`${id}-s`} className="sc-field" value={sells} maxLength={140} placeholder={fixed || step.data.sells || "what, and to whom"} onChange={(e) => setSells(e.target.value)} /><button className="k-btn is-ink" type="submit">Use this</button></span>
+              </form>
+              <form noValidate onSubmit={(e) => { e.preventDefault(); if (other.trim()) onOther(other); }}>
+                <label htmlFor={`${id}-o`}>Wrong company? The right address</label>
+                <span><input id={`${id}-o`} className="sc-field" value={other} inputMode="url" autoCapitalize="none" spellCheck={false} maxLength={200} placeholder="yourcompany.com" onChange={(e) => setOther(e.target.value)} /><button className="k-btn is-ink" type="submit">Look again</button></span>
+                {bad && <p role="alert" className="sc-bad">{bad}</p>}
+              </form>
+            </div>
+          )}
+        </div>
+      )}
       {quotes.length > 0 ? (
         <>
-          <p className="sc-cap">{open ? "Your own words, and the ones that told us" : "Your own words"}</p>
+          <p className="sc-cap">Your own words{open ? ", and the ones that told us" : ""}</p>
           <ul className="sc-quotes">
             {quotes.slice(0, 4).map((q, i) => (
               <li key={q.text} className="sc-in" style={{ "--i": i } as CSSProperties}>
@@ -63,25 +82,6 @@ export default function Company({ typed, onType, onStart, bad, box, started, bus
         </ol>
       )}
       {open && step.data.thin && <p className="k-cap">Your site says little about this, so check us here.</p>}
-      {open && (
-        <div className="sc-fix">
-          {fix === "" && <button type="button" className="k-link" onClick={() => setFix("ask")}>Not right? Fix it</button>}
-          {fix === "done" && <p className="k-swap">Thanks. We use your words for the finished piece. <button type="button" className="k-link" onClick={() => setFix("ask")}>Change it</button></p>}
-          {fix === "ask" && (
-            <div className="sc-fix-two k-swap">
-              <form onSubmit={(e) => { e.preventDefault(); const t = sells.trim(); if (t) { onFix(t.replace(/^we sell\s+/i, "").slice(0, 140)); setFix("done"); } }}>
-                <label htmlFor={`${id}-s`}>Say it in your words: you sell</label>
-                <span><input id={`${id}-s`} className="sc-field" value={sells} maxLength={140} placeholder={fixed || step.data.sells || "what, and to whom"} onChange={(e) => setSells(e.target.value)} /><button className="k-btn is-ink" type="submit">Use this</button></span>
-              </form>
-              <form noValidate onSubmit={(e) => { e.preventDefault(); if (other.trim()) onOther(other); }}>
-                <label htmlFor={`${id}-o`}>Wrong company? The right address</label>
-                <span><input id={`${id}-o`} className="sc-field" value={other} inputMode="url" autoCapitalize="none" spellCheck={false} maxLength={200} placeholder="yourcompany.com" onChange={(e) => setOther(e.target.value)} /><button className="k-btn is-ink" type="submit">Look again</button></span>
-                {bad && <p role="alert" className="sc-bad">{bad}</p>}
-              </form>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
