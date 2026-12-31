@@ -15,6 +15,9 @@ function skeleton(d: any): SkeletonData {
   if (a.outbound?.buyers?.length) out.outbound = { buyers: a.outbound.buyers.map((b: any) => ({ who: tidy(b.who, 160), why: tidy(b.sign ?? b.why, 220) })), email: a.outbound.email?.body ? { subject: tidy(a.outbound.email.subject, 90), body: String(a.outbound.email.body).replace(/\{+\s*First\s?Name\s*\}+/gi, "Sam").replace(/\s*[\u2013\u2014]\s*/g, ", ") } : undefined };
   if (a.linkedin && (a.linkedin.hook || a.linkedin.lines)) out.linkedin = { lines: a.linkedin.lines ?? [a.linkedin.hook, ...(a.linkedin.points ?? [])].map((x: string) => tidy(x)).filter(Boolean), ask: tidy(a.linkedin.ask_founder), visual: tidy(a.linkedin.visual, 240) };
   if (a.inbound && (a.inbound.title || a.inbound.name)) out.inbound = { kind: /land|page/i.test(a.inbound.kind ?? "") ? "landing-page" : "calculator", title: tidy(a.inbound.title ?? a.inbound.name, 140), asks: (a.inbound.asks ?? []).map((x: string) => tidy(x, 140)).filter(Boolean), gives: tidy(a.inbound.gives, 260) };
+  // An article and "who AI names" both end in an article: when only one was planned, the other starts from it.
+  if (!out.article && out.ai?.title) out.article = { title: out.ai.title, opening: out.ai.opening, sections: out.ai.sections };
+  if (!out.ai && out.article) out.ai = { ...out.article };
   return out;
 }
 function named(d: any): NamedData {
