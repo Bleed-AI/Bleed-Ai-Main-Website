@@ -1,0 +1,278 @@
+"use client";
+/**
+ * The free build showcase (Taha S23: "a graphic, animated, Explee-like showcase that can be plugged into the real flow").
+ * One long white table. The visitor types the address straight onto the first sheet; every finding is the next sheet and the camera moves to it.
+ * Plan and reasons: docs/showcase/DESIGN-PLAN.md. The engine: engine.ts. The words: words.ts. The way out: send.ts.
+ */
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { readFreeBuild, typedAsNote, type BuildId } from "@/lib/free-build";
+import { reduced } from "@/components/lab/kit/kit";
+import { Gone, Offline, forget, keep, kept, playsSamples, readAddress, readRun, sampleName, startRun, type Kept } from "./engine";
+import { dataOf, type CompanyData, type Kind, type NamedData, type QuestionData, type Run, type SkeletonData } from "./types";
+import { HAND, KIND, NEXT, START, STOPS, AHEAD, type HandWhy } from "./words";
+import Company from "./stops/Company";
+import Question from "./stops/Question";
+import Named, { verdict } from "./stops/Named";
+import Build from "./stops/Build";
+import Skeleton from "./stops/Skeleton";
+import SendIt from "./stops/SendIt";
+import Shelf from "./Shelf";
+import ExitCard from "./ExitCard";
+import "@/components/lab/kit/kit.css";
+import "./showcase.css";
+
+const SLOW = 25e3, STEP_LIMIT = 110e3, READ_EVERY = 1200;
+const isKind = (b?: string | null): b is Kind => !!b && b in KIND;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const plain = (s?: string) => (s ?? "").trim().replace(/[.!?\s]+$/, "");
+
+export default function Showcase({ page = "/free-build/" }: { page?: string }) {
+  const [typed, setTyped] = useState(""), [bad, setBad] = useState("");
+  const [run, setRun] = useState<Run | null>(null), [at, setAt] = useState(0), [far, setFar] = useState(0);
+  const [hand, setHand] = useState<HandWhy | null>(null), [busy, setBusy] = useState(false), [offline, setOffline] = useState(false);
+  const [mine, setMine] = useState<Kind | null>(null), [fixed, setFixed] = useState(""), [ownQ, setOwnQ] = useState(""), [carried, setCarried] = useState("");
+  const [sent, setSent] = useState<"" | "sent" | "preview">(""), [back, setBack] = useState<Kept | null>(null), [ready, setReady] = useState(false);
+  const [follow, setFollow] = useState(true), [slow, setSlow] = useState(false), [gaveUp, setGaveUp] = useState<string[]>([]);
+  const token = useRef(0), top = useRef<HTMLDivElement>(null), head = useRef<HTMLHeadingElement>(null), box = useRef<HTMLInputElement>(null), scrolled = useRef(0);
+
+  const host = run?.host || "", started = !!run || !!hand;
+  const company = dataOf<CompanyData>(run, "company"), question = dataOf<QuestionData>(run, "question"), named = dataOf<NamedData>(run, "named"), skeleton = dataOf<SkeletonData>(run, "skeleton");
+  const picked: Kind | null = mine ?? (isKind(run?.pick?.build) ? run!.pick!.build as Kind : null);
+  const ours = isKind(run?.pick?.build) ? run!.pick!.build as Kind : null;
+  const name = run?.company || host;
+  const over = run?.state === "done";
+  /** Is there something to see at this stop, or has the engine (or the clock) closed it? */
+  const open = useCallback((i: number) => {
+    if (!run) return false;
+    const key = (["company", "question", "named", "build", "skeleton"] as const)[i];
+    if (!key) return true;
+    const s = dataOf(run, key).state;
+    return s === "done" || s === "skipped" || over || gaveUp.includes(key);
+  }, [run, over, gaveUp]);
+
+  /* ------------------------------------------------ starting, reading, giving up */
+  const begin = useCallback(async (site: string) => {
+    const my = ++token.current;
+    setBusy(true); setHand(null); setAt(0); setFar(0); setSent(""); setFixed(""); setOwnQ(""); setFollow(true); setGaveUp([]); setBack(null); setOffline(false);
+    setRun({ id: "", host: site, state: "running", steps: [] });
+    try {
+      const r = await startRun(site);
+      if (my !== token.current) return;
+      if (r.state === "unreadable" || r.state === "not_served" || r.state === "limit") { setHand(r.state); setRun({ ...r, host: r.host || site }); return; }
+      setRun(r);
+      keep({ id: r.id, host: r.host, at: Date.now(), stop: 0 });
+      try { sessionStorage.setItem("showcase-now", r.id); } catch { /* private window */ }
+    } catch {
+      if (my !== token.current) return;
+      if (navigator.onLine === false) { setRun(null); setBad("You're offline. Your address is still here, try again when you're back."); }
+      else { setRun({ id: "", host: site, state: "limit", steps: [] }); setHand("stuck"); }
+    } finally { if (my === token.current) setBusy(false); }
+  }, []);
+
+  const resume = useCallback(async (k: Pick<Kept, "id" | "host" | "stop" | "build">) => {
+    const my = ++token.current;
+    setBack(null); setHand(null); setBusy(true); setFollow(false);
+    try {
+      const r = await readRun(k.id);
+      if (my !== token.current) return;
+      setRun({ ...r, host: r.host || k.host }); setAt(Math.min(5, k.stop)); setFar(Math.min(5, k.stop)); setTyped(r.host || k.host);
+      if (isKind(k.build)) setMine(k.build);
+    } catch (e) {
+      if (my !== token.current) return;
+      if (e instanceof Gone) forget();
+      setTyped(k.host); setBad(e instanceof Gone ? "" : "We couldn't fetch it just now. Press start and we look again.");
+    } finally { if (my === token.current) setBusy(false); }
+  }, []);
+
+  // Read the run until it is finished. An answer for a run that was replaced is dropped.
+  const id = run?.id, going = run?.state === "running" && !!id && !hand;
+  useEffect(() => {
+    if (!going || !id) return;
+    const my = token.current; let t: ReturnType<typeof setTimeout>, miss = 0;
+    const tick = async () => {
+      let wait = READ_EVERY;
+      try {
+        const r = await readRun(id);
+        if (my !== token.current) return;
+        miss = 0; setOffline(false);
+        if (r.state === "unreadable" || r.state === "not_served" || r.state === "limit") { setHand(r.state); return; }
+        setRun((old) => ({ ...r, id, host: r.host || old?.host || "" }));
+        if (r.state === "done") return;
+      } catch (e) {
+        if (my !== token.current) return;
+        if (e instanceof Gone) { forget(); setHand("stuck"); return; }
+        if (e instanceof Offline && ++miss > 1) setOffline(true);
+        wait = Math.min(8000, READ_EVERY * (miss + 1));
+      }
+      t = setTimeout(tick, wait);
+    };
+    t = setTimeout(tick, 400);
+    return () => clearTimeout(t);
+  }, [going, id]);
+
+  // The clock of the step that is working: a kind line after 25 seconds, and after the limit the table goes on without it.
+  const working = run?.steps.find((s) => s.state === "working")?.key ?? (going ? "company" : "");
+  useEffect(() => {
+    setSlow(false);
+    if (!going || !working) return;
+    const a = setTimeout(() => setSlow(true), SLOW), b = setTimeout(() => { if (working === "company") setHand("stuck"); else setGaveUp((g) => [...g, working]); }, STEP_LIMIT);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [going, working]);
+
+  /* ------------------------------------------------ arriving: a chosen build, a typed question, a run from before */
+  useEffect(() => {
+    const v = readFreeBuild(window.location.search, window.location.hash, (window as { __fbTyped?: string }).__fbTyped);
+    if (isKind(v.id)) setMine(v.id);
+    if (v.typed) setCarried(typedAsNote(v.id, v.typed));
+    let site = "";
+    try { site = sessionStorage.getItem("fb-site") || ""; if (site) sessionStorage.removeItem("fb-site"); } catch { /* none */ }
+    if (site) setTyped(site.slice(0, 200));
+    const q = new URLSearchParams(window.location.search).get("run"), k = kept();
+    let now = ""; try { now = sessionStorage.getItem("showcase-now") || ""; } catch { /* none */ }
+    if (q && /^[\w-]{6,80}$/.test(q)) void resume({ id: q, host: "", stop: 0 });
+    else if (k && !k.sent && k.id === now) void resume(k);
+    else if (k && !k.sent && !sampleName()?.match(/unread|served|limit/)) setBack(k);
+    setReady(true);
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !k && window.scrollY < 40) box.current?.focus({ preventScroll: true });
+  }, [resume]);
+  useEffect(() => { if (run?.id && !hand) { const k = kept(); keep({ id: run.id, host: run.host, company: run.company, at: k?.id === run.id ? k.at : Date.now(), stop: at, build: mine ?? undefined, sent: !!sent }); } }, [run?.id, run?.host, run?.company, at, mine, sent, hand]);
+
+  /* ------------------------------------------------ the camera */
+  const go = useCallback((to: number, how: "press" | "follow" | "back" = "press") => {
+    setAt(to); setFar((f) => Math.max(f, to));
+    const url = window.location.pathname + window.location.search;
+    if (how === "press") { setFollow(false); window.history.pushState({ stop: to }, "", url); }
+    else if (how === "follow") window.history.replaceState({ stop: to }, "", url);
+    const el = top.current, y = el ? el.getBoundingClientRect().top : 0;
+    if (el && (y < -8 || y > 220)) window.scrollTo({ top: window.scrollY + y - 84, behavior: reduced() ? "auto" : "smooth" });
+    if (how !== "follow") setTimeout(() => head.current?.focus({ preventScroll: true }), 60);
+  }, []);
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => { const s = (e.state as { stop?: number } | null)?.stop; setFollow(false); setAt(typeof s === "number" ? s : 0); };
+    const onScroll = () => { scrolled.current = Date.now(); };
+    window.addEventListener("popstate", onPop); window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("popstate", onPop); window.removeEventListener("scroll", onScroll); };
+  }, []);
+  // It follows the work by itself up to the names, only after there was time to read, and never while somebody has scrolled down a sheet.
+  const seen = open(at);
+  const words = at === 0 ? 14 + (company.data.quotes ?? []).reduce((n, q) => n + q.text.split(" ").length, 0) : 16;
+  useEffect(() => {
+    if (!follow || !going && !over || hand || !run || at > 1 || !seen || reduced()) return;
+    let t: ReturnType<typeof setTimeout>;
+    const move = () => {
+      const y = top.current?.getBoundingClientRect().top ?? 0;
+      if (document.hidden || Date.now() - scrolled.current < 2500 || y < -60) { t = setTimeout(move, 1200); return; }
+      go(at + 1, "follow");
+    };
+    t = setTimeout(move, Math.max(5200, words * 300));
+    return () => clearTimeout(t);
+  }, [follow, going, over, hand, run === null, at, seen, words, go]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* ------------------------------------------------ the words above the table */
+  const v = verdict(named.data, name);
+  const nameOf = KIND[picked ?? "article"];
+  const titles: ReactNode[] = [
+    !open(0) ? <>Reading {host}.</> : fixed ? <>You sell {plain(fixed)}.</> : company.data.sells ? <>You sell {plain(company.data.sells)}{company.data.buyers ? <> to {plain(company.data.buyers)}</> : null}.</> : company.headline ? `${plain(company.headline)}.` : <>Here&rsquo;s what we read on {host}.</>,
+    !open(1) ? "Working out what your buyer asks." : question.data.asker ? <>{cap(plain(question.data.asker))} might ask AI this.</> : <>Here&rsquo;s what your buyer might ask AI.</>,
+    !open(2) ? "Asking them the same question." : v.kind === "none" ? "We didn't get an answer this time." : v.kind === "nobody" ? "Nobody came up." : v.today ? "Here's who they named today." : <>Here&rsquo;s who they named on {v.date}.</>,
+    !open(3) && !picked ? "Picking the first thing to make." : picked && picked !== ours ? <>Then we make this first: {nameOf.a}.</> : <>We&rsquo;d make this first: {nameOf.a}.</>,
+    "Here's the start of yours.",
+    sent ? "Got it. The team is on it." : "Where should we send it?",
+  ];
+  const h = hand ? HAND[hand] : null;
+  const title = !started ? START.title : h ? h.title(host) : titles[at];
+  const status = offline ? "Your connection dropped. We carry on when it's back."
+    : !run ? "" : slow && !open(at) ? "This one takes a little longer. You can go on, it stays here."
+    : at === 0 ? (open(0) ? (company.data.pages_read ? `Read ${company.data.pages_read} ${company.data.pages_read === 1 ? "page" : "pages"} of ${host}` : "") : `Opening ${host}`)
+    : at === 1 ? (open(1) ? "" : "Reading who you sell to")
+    : at === 2 ? (open(2) ? "" : "Waiting for their answers") : "";
+
+  const note = useMemo(() => [
+    run?.id ? `Showcase: ${run.id}` : "", host ? `Site read: ${host}` : "", picked ? `Build: ${KIND[picked].name}${ours && picked !== ours ? ` (we had picked ${KIND[ours].name})` : ""}` : "",
+    fixed ? `They corrected what they sell: ${fixed}` : "", ownQ ? `The question in their words: ${ownQ}` : question.data.question ? `Question shown: ${question.data.question}` : "",
+    v.line ? `Shown: ${v.line}` : "", carried, hand ? `No live look: ${hand}` : "",
+  ], [run?.id, host, picked, ours, fixed, ownQ, question.data.question, v.line, carried, hand]);
+
+  const submit = (raw: string) => {
+    const a = readAddress(raw);
+    if (!a.ok) { setBad(START[a.why]); box.current?.focus(); return; }
+    setBad(""); setTyped(a.host);
+    top.current?.scrollIntoView({ block: "nearest" });
+    void begin(a.host);
+  };
+  const restart = () => { token.current++; setRun(null); setHand(null); setAt(0); setFar(0); setSent(""); setBad(""); setMine(null); forget(); setTimeout(() => box.current?.focus(), 80); };
+
+  const form = <SendIt host={host} name={name} hand={hand} build={(picked ?? "any") as BuildId} onBuild={(b) => setMine(b)} note={note} page={page} sent={sent}
+    onSent={(s) => { setSent(s); head.current?.focus({ preventScroll: true }); }} table={{ sells: titles[0], question: ownQ || question.data.question, line: v.line, piece: picked ? KIND[picked].name : "", title: skeletonTitle(skeleton.data, picked) }} again={restart} />;
+
+  const pieces: ReactNode[] = [
+    <Company key="c" typed={typed} onType={(t) => { setTyped(t); if (bad) setBad(""); }} onStart={submit} bad={bad} box={box} started={!!run} busy={busy} host={host} step={company} open={open(0)} fixed={fixed} onFix={setFixed} onOther={submit} onNone={() => { setRun({ id: "", host: "", state: "limit", steps: [] }); setHand("none"); }} back={ready ? back : null} onBack={(k) => void resume(k)} onForget={() => { forget(); setBack(null); }} />,
+    <Question key="q" step={question} open={open(1)} show={at >= 1} own={ownQ} onOwn={setOwnQ} />,
+    <Named key="n" step={named} open={open(2)} show={at >= 2} name={name} host={host} question={question.data.question} />,
+    <Build key="b" picked={picked} ours={ours} reason={run?.pick?.reason} open={open(3)} onPick={setMine} />,
+    <Skeleton key="s" kind={picked ?? "article"} data={skeleton.data} open={open(4)} name={name} host={host} />,
+    form,
+  ];
+
+  return (
+    <div className={`k sc ${started ? "is-on" : ""} ${over ? "is-over" : ""}`} data-stop={h ? "hand" : at} data-ready={ready ? "" : undefined}>
+      <div className="sc-top" ref={top}>
+        {run && !h && (
+          <nav className="sc-row" aria-label="What's on the table">
+            <ol>{STOPS.map((s, i) => {
+              const can = i <= far || open(i) && i < 5;
+              return <li key={s}><button type="button" disabled={!can} aria-current={i === at ? "step" : undefined} onClick={() => go(i)}>{s}</button></li>;
+            })}</ol>
+          </nav>
+        )}
+        <h1 ref={head} tabIndex={-1} key={started ? `${h ? hand : at}${seen}${sent}${picked ?? ""}` : "start"} className={`sc-h ${started ? "k-swap" : ""}`}>{title}</h1>
+        {(!started || h) && <p className="sc-line">{h ? h.line : START.line}</p>}
+        {at === 3 && !h && <p className="sc-line k-swap" key={`${picked}`}>{picked && ours && picked !== ours ? KIND[picked].line : run?.pick?.reason || (open(3) ? "You know your buyers best, so pick the one you'd use first." : "You can already look at what each one is.")}</p>}
+      </div>
+
+      {h ? <div className="sc-one"><div className="sc-red" aria-hidden="true" />{hand === "unreadable" ? <Company key="again" typed={typed} onType={setTyped} onStart={submit} bad={bad} box={box} started={false} busy={busy} host={host} step={company} open={false} fixed="" onFix={setFixed} onOther={submit} back={null} short /> : null}{form}</div>
+        : <Table at={at} far={far} wide={started} spots={pieces} hide={at === 2 && open(2)} />}
+
+      {run && !h && (
+        <div className="sc-dock">
+          <div className="sc-dock-in">
+            <p>{status}</p>
+            {follow && at < 2 && seen && <button type="button" className="sc-stay" onClick={() => setFollow(false)}>Stay here</button>}
+            {at < 5 ? <button type="button" className="k-btn" data-next="" disabled={at === 0 && !open(0)} onClick={() => go(at + 1)}>{NEXT[at]}</button> : <button type="button" className="sc-stay" onClick={restart}>Look at another website</button>}
+          </div>
+        </div>
+      )}
+      <p className="sr-only" role="status">{run && !h && seen && at < 5 ? "Ready. Press the button at the bottom for the next one." : h ? h.line : ""}{offline ? " Your connection dropped." : ""}</p>
+      {playsSamples() && <p className="sc-note">Preview: this plays a saved look at one company, whatever you type.</p>}
+      {!started && <Shelf />}
+      <ExitCard armed={!!run && !hand && !sent && far >= 2 && open(2)} host={host} note={note} build={(picked ?? "any") as BuildId} page={page} />
+    </div>
+  );
+}
+
+function skeletonTitle(d: SkeletonData, k: Kind | null) {
+  if (!k) return "";
+  return (k === "article" ? d.article?.title : k === "ai" ? d.ai?.title : k === "inbound" ? d.inbound?.title : k === "linkedin" ? d.linkedin?.lines?.[0] : d.outbound?.email?.subject ? `Email one: ${d.outbound.email.subject}` : "") || "";
+}
+
+/** The table. Every sheet lies on it from the start; only the one in front can be used. */
+function Table({ at, far, spots, wide, hide }: { at: number; far: number; spots: ReactNode[]; wide: boolean; hide: boolean }) {
+  const cur = useRef<HTMLDivElement>(null), [tall, setTall] = useState(0);
+  useEffect(() => {
+    const el = cur.current; if (!el) return;
+    const ro = new ResizeObserver(() => setTall(el.offsetHeight)); ro.observe(el); setTall(el.offsetHeight);
+    return () => ro.disconnect();
+  }, [at]);
+  return (
+    <div className={`sc-table ${hide ? "no-red" : ""}`} style={{ "--at": at, "--tall": tall ? `${tall}px` : undefined } as React.CSSProperties}>
+      <div className="sc-red" aria-hidden="true" />
+      <div className="sc-track">
+        {spots.map((s, i) => (
+          <div key={i} ref={i === at ? cur : undefined} className={`sc-spot ${i === at ? "is-at" : ""}`} inert={i !== at}>
+            {i <= far && (wide || i === 0) ? s : <div className="sc-blank" aria-hidden="true"><b>{AHEAD[i]}</b></div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,90 @@
+"use client";
+/** Stop 3, the moment that decides it: who the assistants named, large, one after the other, and then the visitor's own company on the red sheet. */
+import { useState, type CSSProperties } from "react";
+import type { Assistant, NamedData, StepState } from "../types";
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const nice = (d?: string) => { const m = d?.match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : ""; };
+const list = (a: string[]) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`);
+const same = (a: string, b: string) => a.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") === b.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+/** The count in one honest sentence. Only assistants that really answered are counted, and never a rank. */
+export function verdict(d: NamedData, company: string) {
+  const said = (d.assistants ?? []).filter((a) => !a.failed && Array.isArray(a.names)), n = said.length;
+  const by = d.you?.by ?? said.filter((a) => a.you).length, any = said.some((a) => a.names!.length), date = nice(d.date);
+  const today = !d.date || d.date.slice(0, 10) === new Date().toISOString().slice(0, 10) || d.date.slice(0, 10) === local();
+  const when = today ? "today" : date ? `on ${date}` : "then", who = company || "Your company";
+  if (!n) return { kind: "none" as const, line: "", big: "", today, date, said };
+  if (!any) return { kind: "nobody" as const, line: `No company was named ${when}, in ${n} answers.`, big: "That place is open.", today, date, said };
+  if (d.you?.named || by > 0) return { kind: "in" as const, line: `${who} came up in ${by} of ${n} ${when}.`, big: `came up in ${by} of ${n} ${when}`, today, date, said };
+  return { kind: "out" as const, line: `${who} didn't come up ${when}, in ${n} answers.`, big: `didn't come up ${when}`, today, date, said };
+}
+function local() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; }
+
+export default function Named({ step, open, show, name, host, question }: { step: { state: StepState; data: NamedData }; open: boolean; show: boolean; name: string; host: string; question?: string }) {
+  const [read, setRead] = useState(""), [copied, setCopied] = useState(false);
+  const d = step.data, all = d.assistants ?? [], v = verdict(d, name || host), q = d.question || question || "";
+  if (!open) return <Waiting all={all} question={q} />;
+  if (v.kind === "none") return (
+    <div className="sc-sheet sc-none"><p className="sc-big">The assistants didn&rsquo;t answer in time.</p><p className="k-p">We ask them again by hand for your finished piece. You can go on, the rest doesn&rsquo;t need it.</p></div>
+  );
+  const tally = (d.tally?.length ? d.tally : count(v.said)).filter((t) => !same(t.name, name)), rows = tally.slice(0, 6), left = tally.length - rows.length;
+  const cell = (a: Assistant, who: string) => a.names!.some((x) => same(x, who));
+  const last = rows.length;
+  return (
+    <div className="sc-sheet sc-names">
+      <table className={show ? "is-in" : ""}>
+        <caption className="sr-only">Who the assistants named, and which of them did</caption>
+        <thead><tr><td />{v.said.map((a) => <th key={a.name} scope="col">{a.name}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={r.name} style={{ "--i": i } as CSSProperties}>
+              <th scope="row">{r.name}</th>
+              {v.said.map((a) => <td key={a.name}>{cell(a, r.name) ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
+            </tr>
+          ))}
+        </tbody>
+        <tbody className="sc-mine"><tr style={{ "--i": last } as CSSProperties}>
+          <th scope="row"><b>{v.kind === "nobody" ? "Nobody yet" : name || host}</b> <span>{v.big}</span></th>
+          {v.said.map((a) => <td key={a.name}>{a.you ? <><i aria-hidden="true" /><span className="sr-only">named</span></> : <span className="sr-only">not named</span>}</td>)}
+        </tr></tbody>
+      </table>
+      <div className="sc-names-low">
+        <p>{left > 0 && `${left} more came up once. `}{list(v.said.map((a) => a.name))} got the same question{v.date ? ` on ${v.date}` : ""}. Answers change from day to day, so ask them yourself.</p>
+        <p className="sc-acts">
+          {q && <button type="button" className="k-link" onClick={() => { void navigator.clipboard?.writeText(q).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }).catch(() => {}); }}>{copied ? "Copied" : "Copy the question"}</button>}
+          {v.said.filter((a) => (a as Assistant & { answer?: string }).answer).map((a) => <button key={a.name} type="button" className="k-link" aria-expanded={read === a.name} onClick={() => setRead(read === a.name ? "" : a.name)}>What {a.name} said</button>)}
+        </p>
+        {read && <blockquote key={read} className="sc-said k-swap" tabIndex={0} aria-label={`What ${read} said`}>{(all.find((a) => a.name === read) as Assistant & { answer?: string })?.answer}</blockquote>}
+      </div>
+    </div>
+  );
+}
+function count(said: Assistant[]) {
+  const m = new Map<string, { name: string; by: number }>();
+  for (const a of said) for (const n of new Set(a.names)) { const k = [...m.keys()].find((x) => same(x, n)) ?? n; const e = m.get(k) ?? { name: n, by: 0 }; e.by++; m.set(k, e); }
+  return [...m.values()].sort((a, b) => b.by - a.by);
+}
+
+/** While they answer: the visitor's own question stays on top and every assistant's column fills when it is ready. Beside it something finished to read. */
+function Waiting({ all, question }: { all: Assistant[]; question: string }) {
+  const three = ["ChatGPT", "Claude", "Perplexity"].map((n) => all.find((a) => a.name.toLowerCase().includes(n.toLowerCase())) ?? { name: n } as Assistant);
+  for (const a of all) if (!three.includes(a)) three.push(a);
+  return (
+    <div className="sc-sheet sc-wait">
+      {question && <p className="sc-wait-q">{question}</p>}
+      <div className="sc-cols">
+        {three.slice(0, 4).map((a) => (
+          <div key={a.name} className={a.names ? "is-in" : ""}>
+            <h2>{a.name}</h2>
+            {a.failed ? <p>No answer this time.</p> : a.names ? <ul>{a.names.slice(0, 5).map((n, i) => <li key={n} className="sc-in" style={{ "--i": i } as CSSProperties}>{n}</li>)}{!a.names.length && <li>Named nobody.</li>}</ul> : <p className="sc-think">Reading the web</p>}
+          </div>
+        ))}
+      </div>
+      <aside>
+        <p><b>While you wait, one we finished.</b> We asked four assistants who to hire for managed IT, 48 answers in December 2026. They named 133 companies. Only a few came up again and again: Dataprise and Ntiva in 28 answers each.</p>
+        <a className="k-link" href="/who-ai-names/managed-it-providers/" target="_blank" rel="noopener">See that count</a>
+      </aside>
+    </div>
+  );
+}

@@ -1,0 +1,47 @@
+{
+  "id": "sample", "host": "harrowlanestaffing.example", "company": "Harrow Lane Staffing", "state": "done",
+  "steps": [
+    { "key": "company", "state": "done", "headline": "You sell night shift crews to warehouses", "data": {
+      "sells": "trained night shift crews", "buyers": "warehouses in peak season", "pages_read": 6,
+      "quotes": [
+        { "text": "Trained crews for warehouses that run through the night.", "url": "https://harrowlanestaffing.example/" },
+        { "text": "Peak season starts in October. Our crews start in September.", "url": "https://harrowlanestaffing.example/peak" },
+        { "text": "Twelve people on your floor inside two weeks, nights first.", "url": "https://harrowlanestaffing.example/how-it-works" }
+      ] } },
+    { "key": "question", "state": "done", "data": {
+      "asker": "An operations manager at a pet food maker",
+      "question": "Which staffing agency can get us 12 reliable night shift warehouse workers in Ohio before peak season?",
+      "others": ["What does a night shift warehouse crew cost per hour in Ohio?", "Temp agency or our own hires for a second shift?"] } },
+    { "key": "named", "state": "done", "data": {
+      "date": "2027-01-01",
+      "assistants": [
+        { "name": "ChatGPT", "names": ["Northfield Labor", "Tallow and Pike", "Ridgeway Crews", "Second Shift Co"], "you": false, "answer": "Invented answer for tests. For night shift warehouse work in Ohio I would call Northfield Labor first, then Tallow and Pike." },
+        { "name": "Claude", "names": ["Northfield Labor", "Ridgeway Crews", "Ohio Dock Partners"], "you": false, "answer": "Invented answer for tests. Northfield Labor and Ridgeway Crews both place night crews." },
+        { "name": "Perplexity", "names": ["Tallow and Pike", "Northfield Labor", "Ohio Dock Partners", "Lantern Staffing"], "you": false, "answer": "Invented answer for tests. Tallow and Pike is mentioned most often for peak season work." }
+      ],
+      "tally": [ { "name": "Northfield Labor", "by": 3 }, { "name": "Tallow and Pike", "by": 2 }, { "name": "Ridgeway Crews", "by": 2 }, { "name": "Ohio Dock Partners", "by": 2 }, { "name": "Second Shift Co", "by": 1 }, { "name": "Lantern Staffing", "by": 1 } ],
+      "you": { "named": false, "by": 0 } } },
+    { "key": "build", "state": "done" },
+    { "key": "skeleton", "state": "done", "data": {
+      "article": { "title": "How long does it take to staff a night shift in Ohio?", "sections": [
+        { "h": "The short answer, with a number", "says": "Two weeks for the first twelve people, and what makes it four." },
+        { "h": "Why nights take longer than days", "says": "Who says yes to nights, and what they ask before they do." },
+        { "h": "What to have ready before you call anyone", "says": "The five facts an agency needs on the first call." },
+        { "h": "What it costs, line by line", "says": "Hourly rate, shift bonus and the part most quotes leave out." },
+        { "h": "A calendar for peak season", "says": "Counting back from October to the day you should start." } ] },
+      "outbound": { "buyers": [
+        { "who": "Pet food makers opening a second site", "why": "A new building needs a night crew before it needs a sign." },
+        { "who": "Cold stores with open ads for shift leads", "why": "Four ads in a month usually means more shifts, not more turnover." },
+        { "who": "Parcel sorters going into peak season", "why": "They hire late every year and know it." },
+        { "who": "Distributors that just won a large contract", "why": "The start date is fixed and the people are not." },
+        { "who": "Factories moving from one shift to two", "why": "Nobody inside has staffed a night before." } ],
+        "email": { "subject": "your second site", "body": "Eleven night shift jobs went up for your new building in nine days.\n\nWe put twelve people on a floor like yours inside two weeks, nights first. Want the week by week plan?" } },
+      "linkedin": { "lines": ["Most warehouses start hiring for peak season in October.", "The good night crews were gone in September.", "Here is the calendar we count back from, and the week people always miss."], "visual": "The ten weeks before peak season, with the week the crews run out marked." },
+      "inbound": { "kind": "calculator", "title": "When do you have to start hiring for peak season?", "asks": ["People you need", "Your busiest week", "Day or night shift", "Crews you have today"], "gives": "The date to start, and what every week of waiting costs." },
+      "ai": { "questions": ["Which agency can staff a night shift in Ohio fast?", "How long does it take to hire 12 warehouse workers?", "Temp agency or own hires for a second shift?"], "title": "How long does it take to staff a night shift in Ohio?", "sections": [
+        { "h": "The short answer, with a number", "says": "Two weeks for the first twelve, stated in the first line so it can be quoted." },
+        { "h": "Who does this in Ohio", "says": "An honest comparison that includes you." },
+        { "h": "What it costs, line by line", "says": "The numbers assistants look for and rarely find." } ] } } }
+  ],
+  "pick": { "build": "article", "reason": "Your buyer asks this, and Northfield Labor and Tallow and Pike came up. This puts your answer on your own site." }
+}

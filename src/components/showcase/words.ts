@@ -1,0 +1,37 @@
+// Every word a visitor reads in the showcase that is not about their own company. No em or en dashes.
+import type { Kind } from "./types";
+
+export const STOPS = ["You", "Their question", "Who gets named", "Your build", "How it starts", "Send it"] as const;
+export const NEXT = ["What your buyer asks", "See who gets named", "What we'd make first", "Show me how it starts", "Get it finished, free"] as const;
+/** On the blank sheets further along the table. */
+export const AHEAD = ["", "What your buyer asks AI", "Who gets named", "What we'd make first", "How yours starts", "Where to send it"] as const;
+
+export const START = {
+  title: "Get your first build free.",
+  line: "Type your website. We show you who AI names when your buyers ask, then start one finished piece of marketing for you.",
+  button: "Start with my website",
+  small: "No email needed to look. No card.",
+  none: "No website yet?",
+  empty: "Type your website first.",
+  mail: "That's an email address. Which website is yours?",
+  shape: "That doesn't look like a website. Try it like this: yourcompany.com",
+};
+export const KIND: Record<Kind, { name: string; a: string; line: string; yours: string }> = {
+  article: { name: "An article", a: "an article", line: "One question your buyers ask, answered on your own site.", yours: "Your article, first draft" },
+  ai: { name: "Who AI names", a: "the full count of who AI names", line: "The full count, and an article for the biggest gap.", yours: "Your count, first draft" },
+  outbound: { name: "25 buyers", a: "25 buyers for you", line: "By name, why each one now, and three emails.", yours: "Your list, first draft" },
+  inbound: { name: "A page or a tool", a: "a page or a tool", line: "Something people use, and leave their email for.", yours: "Your tool, first draft" },
+  linkedin: { name: "A LinkedIn post", a: "a LinkedIn post", line: "Written and designed, ready to publish.", yours: "Your post, first draft" },
+};
+export const ORDER: Kind[] = ["article", "ai", "outbound", "inbound", "linkedin"];
+
+export const HAND = {
+  unreadable: { title: (h: string) => `We couldn't open ${h}.`, line: "Check the spelling, or carry on and a person reads your site." },
+  not_served: { title: () => "We'd like a person to look at this one.", line: "Leave your name and email, and a person writes back within one working day." },
+  limit: { title: () => "Today's live looks are used up.", line: "Yours still gets made. Pick what we should start with, and a person does the reading." },
+  none: { title: () => "No website yet? That's fine.", line: "Tell us what you sell. A person takes it from there." },
+  stuck: { title: (h: string) => `This is taking too long for ${h}.`, line: "Pick what we should start with, and a person does the reading." },
+};
+export type HandWhy = keyof typeof HAND;
+export const PROMISE = "Within one working day a person writes back, to tell you when it's ready or that we're not the right team for it.";
+export const PRIVACY = "We use your details to make your build and to stay in touch about it and our work. Tell us to stop any time.";
