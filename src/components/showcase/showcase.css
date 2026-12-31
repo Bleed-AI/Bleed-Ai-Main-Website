@@ -7,7 +7,7 @@
 .sc-top { width:var(--w); margin-inline:auto; scroll-margin-top:84px; }
 .sc .sc-h { outline:none; font-weight:500; font-size:clamp(40px,5.4vw,78px); line-height:1.02; letter-spacing:-.036em; text-wrap:balance; }
 .sc.is-on .sc-h { font-size:clamp(32px,3.7vw,52px); line-height:1.08; letter-spacing:-.031em; max-width:20em; } .sc.is-on .sc-h.is-long { font-size:clamp(28px,2.9vw,42px); line-height:1.12; max-width:24em; }
-.sc-line { margin-top:14px !important; font-size:18px; line-height:28px; color:var(--k-grey); max-width:42em; text-wrap:pretty; }
+.sc-line { margin-top:14px !important; font-size:18px; line-height:28px; color:var(--k-grey); max-width:42em; text-wrap:pretty; } .sc-line.is-wide { max-width:56em; }
 
 /* the six names, a way back and not a checklist */
 .sc-row ol { display:flex; gap:4px 26px; flex-wrap:wrap; margin-bottom:26px; } .sc-row button { background:none; border:0; padding:6px 0; min-height:32px; font-size:15px; line-height:20px; color:var(--k-grey); border-bottom:2px solid transparent; transition:color .28s var(--k-swap); }
@@ -22,11 +22,12 @@
 .sc-table.no-red .sc-red { opacity:0; }
 /* before the start the first sheet is narrower, so that a finished piece lies beside it */
 @media (min-width:1101px) {
-  .is-start .sc-spot { width:calc(var(--w) * .63); } .is-start .sc-track { gap:44px; } .is-start .sc-spot:nth-child(2) { width:460px; } .is-start .sc-red { left:calc(50% - var(--w) * .2); width:calc(var(--w) * .33 + 22px); }
+  .is-start .sc-spot { width:calc(var(--w) * .63); } .is-start .sc-track { min-height:0; align-items:stretch; } .is-start .sc-spot > * { height:100%; } .is-start .sc-track { gap:44px; } .is-start .sc-spot:nth-child(2) { width:460px; } .is-start .sc-red { left:calc(50% - var(--w) * .2); width:calc(var(--w) * .33 + 22px); }
 }
 .sc-count { padding:30px 32px 26px; container-type:inline-size; } .sc-count-q { margin-top:8px; font-size:clamp(19px,5cqw,24px); line-height:1.3; font-weight:500; letter-spacing:-.018em; text-wrap:balance; } .sc-count ol { margin-top:16px; } .sc-count li { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:0 12px; padding:9px 0 0; } .sc-count li b { font-weight:500; font-size:clamp(20px,5.6cqw,28px); line-height:1.2; letter-spacing:-.025em; } .sc-count li span { font-size:14px; line-height:20px; color:var(--k-grey); font-variant-numeric:tabular-nums; } .sc-count li i { grid-column:1/-1; height:3px; margin-top:8px; background:linear-gradient(#17171A,#17171A) 0 0/calc(var(--p) * 100%) 100% no-repeat #E7E4DD; } .sc-count-low { margin-top:18px; font-size:15px; line-height:22px; color:var(--k-grey); }
 @media (prefers-reduced-motion:no-preference) { .is-play li { animation:k-line .45s var(--k-swap) both; animation-delay:calc(700ms + var(--i) * 260ms); } .is-play .sc-count-low { animation:k-line .45s var(--k-swap) both; animation-delay:2.2s; } }
-.sc-again { width:var(--w); margin:-28px auto 40px; font-size:16px; } .sc-one .sc-again { width:auto; margin:28px 0 0; }
+.sc-again { width:var(--w); margin:-28px auto 40px; font-size:16px; } .sc-one .sc-again { width:auto; margin:44px 0 0; } .sc-one:has(.sc-again) > .sc-red { bottom:64px; }
+@media (min-width:761px) { .sc-one:has(.is-one) { --w:724px; margin-inline:max(32px,calc((100vw - 1080px) / 2)) auto; } }
 .sc-blank { height:440px; background:var(--k-paper); border-radius:2px; padding:44px 48px; } .sc-blank b { display:block; font-weight:500; font-size:28px; line-height:34px; letter-spacing:-.02em; color:#5B5B66; max-width:7em; }
 @media (prefers-reduced-motion:no-preference) {
   .sc-track { transition:transform .9s var(--k-slide),height .5s var(--k-land); } .sc-spot { transition:width .8s var(--k-slide); }
@@ -34,6 +35,7 @@
   .sc-in { animation:k-line .5s var(--k-swap) both; animation-delay:calc(120ms + var(--i,0) * 130ms); }
 }
 .sc-first.sc-sheet { padding-top:56px; }
+.sc-table:not(.is-start) .is-at > .sc-sheet { min-height:440px; }
 .sc-sheet { position:relative; background:#fff; border-radius:2px; box-shadow:var(--k-sh); padding:44px 52px 40px; container-type:inline-size; }
 .sc-cap { font-size:15px; line-height:22px; color:var(--k-grey); display:block; } .sc-big { font-weight:500; font-size:34px; line-height:40px; letter-spacing:-.026em; text-wrap:balance; }
 .sc-bad { color:#17171A; font-size:16px; line-height:24px; font-weight:600; border-left:4px solid var(--k-red); padding:2px 0 2px 12px !important; margin-top:12px !important; } .sc-bad.is-calm { border-color:#17171A; font-weight:500; }
@@ -133,7 +135,7 @@
   .sc .sc-h { font-size:40px !important; line-height:43px !important; } .sc.is-on .sc-h { font-size:31px !important; line-height:35px !important; } .sc.is-on .sc-h.is-long { font-size:26px !important; line-height:31px !important; } .sc-line { font-size:17px; line-height:26px; }
   .sc-none { min-height:320px; } .sc-row { position:relative; margin-inline:-20px; overflow-x:auto; scrollbar-width:none; } .sc-row ol { flex-wrap:nowrap; width:max-content; padding-inline:20px !important; gap:22px; margin-bottom:16px !important; } .sc-row button { white-space:nowrap; min-height:44px; }
   .sc-table { padding:28px 0 44px; } .sc-table .sc-red { top:12px; bottom:26px; width:calc(var(--w) / 2 + 10px); } .sc-track { min-height:320px; } .sc-blank { height:320px; padding:28px 22px; } .sc-one { margin-block:24px 56px; } .sc-one .sc-red { top:-14px; bottom:-14px; width:calc(var(--w) / 2 + 10px); }
-  .sc-sheet { padding:26px 22px 26px; } .sc-first { min-height:300px; } .sc-first-low { padding-top:24px; } .sc-first-low .k-btn { width:100%; } .sc-back .k-link { margin-left:0; margin-right:18px; min-height:44px; } .sc .k-link { min-height:32px; }
+  .sc-sheet { padding:26px 22px 26px; } .sc-table:not(.is-start) .is-at > .sc-sheet { min-height:320px; } .sc-first.sc-sheet { padding-top:26px; } .sc-first { min-height:300px; } .sc-first-low { padding-top:24px; } .sc-first-low .k-btn { width:100%; } .sc-back .k-link { margin-left:0; margin-right:18px; min-height:44px; } .sc .k-link { min-height:32px; }
   .sc-quotes li { padding:13px 0; font-size:18px; } .sc-coming li { font-size:18px; } .sc-fix-two span { flex-wrap:wrap; } .sc-fix-two .k-btn { width:100%; }
   .sc-chat { min-height:360px; } .sc-chat-in { padding:24px 18px 18px; } .sc-ask { padding:18px 20px 21px !important; border-radius:24px 24px 6px 24px; max-width:100%; font-size:25px; } .sc-more { grid-template-columns:1fr; padding:0 20px 18px; } .sc-chat-bar { margin:0 14px 16px; height:54px; }
   /* the marks go under each name */

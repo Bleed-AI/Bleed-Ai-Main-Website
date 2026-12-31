@@ -190,7 +190,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
     !open(0) ? <>Reading {host}.</> : fixed ? <>You sell {plain(fixed)}.</> : company.data.sells ? <>You sell {plain(company.data.sells)}{company.data.buyers ? <> to {plain(company.data.buyers)}</> : null}.</> : company.headline ? `${plain(company.headline)}.` : <>Here&rsquo;s what we read on {host}.</>,
     !open(1) ? "Working out what your buyer asks." : question.data.asker ? <>{cap(plain(question.data.asker))} might ask AI this.</> : <>Here&rsquo;s what your buyer might ask AI.</>,
     !open(2) ? "Asking them the same question." : v.kind === "none" ? "We didn't get an answer this time." : v.kind === "nobody" ? "Nobody came up." : v.kind === "in" && v.all && v.today ? `All ${["", "one", "two", "three", "four", "five"][v.said.length] ?? v.said.length} named you today.` : v.today ? "Here's who they named today." : <>Here&rsquo;s who they named on {v.date}.</>,
-    !picked ? (open(3) ? "What should we make first?" : "Picking the first thing to make.") : <>{picked !== ours ? "Then we make this first:" : <>We&rsquo;d make this first:</>}<br />{picked === "ai" && v.kind === "out" ? <>an article for the question you&rsquo;re missing from.</> : `${nameOf.a}.`}</>,
+    !picked ? (open(3) ? "What should we make first?" : "Picking the first thing to make.") : <>{picked !== ours ? "Then we make this first:" : <>We&rsquo;d make this first:</>}<br />{picked === "ai" && v.kind === "out" ? <>an article on that question.</> : `${nameOf.a}.`}</>,
     open(4) && picked && !skeleton.data[picked] ? "This one starts with a person." : "Here's the start of yours.",
     sent ? "Got it. The team is on it." : "Where should we send it?",
   ];
@@ -247,7 +247,7 @@ export default function Showcase({ page = "/free-build/" }: { page?: string }) {
         )}
         <h1 ref={head} tabIndex={-1} className={`sc-h ${at === 0 && !h && (company.data.sells ?? "").length + (company.data.buyers ?? "").length > 62 ? "is-long" : ""}`}><span key={started ? `${h ? hand : at}${seen}${sent}${picked ?? ""}` : "start"} className={started ? "k-swap" : ""}>{title}</span></h1>
         {(!started || h && !sent) && <p className="sc-line">{h ? h.line : START.line}</p>}
-        {at === 3 && !h && <p className="sc-line k-swap" key={`${picked}`}>{picked && ours && picked !== ours ? KIND[picked].line : (v.kind === "none" && open(2) ? picked && KIND[picked].line : run?.pick?.reason) || (open(3) ? "You know your buyers best, so pick the one you'd use first." : "You can already look at what each one is.")}</p>}
+        {at === 3 && !h && <p className="sc-line is-wide k-swap" key={`${picked}`}>{picked && ours && picked !== ours ? KIND[picked].line : (v.kind === "none" && open(2) ? picked && KIND[picked].line : run?.pick?.reason) || (open(3) ? "You know your buyers best, so pick the one you'd use first." : "You can already look at what each one is.")}</p>}
       </div>
 
       {h ? <div className="sc-one"><div className="sc-red" aria-hidden="true" />{hand === "unreadable" && !sent ? <Company key="again" typed={typed} onType={setTyped} onStart={submit} bad={bad} box={box} started={false} busy={busy} host={host} step={company} open={false} fixed="" onFix={setFixed} onOther={submit} back={null} short /> : null}{form}{!sent && <p className="sc-again"><button type="button" className="k-link" onClick={restart}>{hand === "none" ? "I do have a website" : "Try another website"}</button></p>}</div>

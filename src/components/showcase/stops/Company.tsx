@@ -9,10 +9,11 @@ const STOP = new Set("and the for our are can has its not all any but was were w
 const root = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/(ing|ers|er|ed|es|s)$/u, "");
 /** Which words of their line carried the answer: the ones that come back in "what you sell" and "to whom". */
 export function telling(text: string, said: string): { t: string; on: boolean }[] {
-  const key = new Set(said.split(/\s+/).map(root).filter((w) => w.length > 2 && !STOP.has(w)));
+  const key = [...new Set(said.split(/[\s/-]+/).map(root).filter((w) => w.length > 2 && !STOP.has(w)))];
+  const hit = (w: string) => w.length > 2 && !STOP.has(w) && key.some((k) => k === w || (Math.min(k.length, w.length) >= 3 && Math.abs(k.length - w.length) <= 4 && (k.startsWith(w) || w.startsWith(k))));
   const out: { t: string; on: boolean }[] = [];
   for (const w of text.split(/(\s+)/)) {
-    const on = !!w.trim() && key.has(root(w)), last = out[out.length - 1];
+    const on = !!w.trim() && w.split(/[/-]+/).some((x) => hit(root(x))), last = out[out.length - 1];
     if (last && (last.on === on || !w.trim())) last.t += w; else out.push({ t: w, on });
   }
   return out;
