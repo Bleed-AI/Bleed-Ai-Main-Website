@@ -62,7 +62,7 @@ export default function OutboundPage() {
         <div id="results" className="ox-count120 ox-joinrule">
         <h3>120,000 people written to since April. This is what came back.</h3>
         <p className="ox-rates rv"><b>1.9%</b> wrote back. <b>0.5%</b> were interested.</p>
-        <p className="ox-inter">Interested means they wrote back and wanted to know more. It is not a call yet. Ours and our clients&rsquo; campaigns, 17 April to 22 December 2026, automatic replies left out. Without our best one it&rsquo;s 1.6% and 0.3%.</p>
+        <p className="ox-inter">A separate, longer count than the marks above, which include automatic replies. Interested means they wrote back and wanted to know more. It is not a call yet. Ours and our clients&rsquo; campaigns, 17 April to 22 December 2026, automatic replies left out. Without our best one it&rsquo;s 1.6% and 0.3%.</p>
         </div>
         <h3 className="ox-four">Four campaigns, the flop included. <span>The first two are not in that count.</span></h3>
         <div className="ox-results">
