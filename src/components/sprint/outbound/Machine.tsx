@@ -54,7 +54,7 @@ function Doors() {
 export default function Machine() {
   return (
     <div className="ox-machine is-joined">
-      <h2 className="ox-mh">Nobody missed, nothing stuck in spam.</h2>
+      <h2 className="ox-mh">Who we find, and what lands.</h2>
       <div className="ox-pair">
         <Finder />
         <Doors />
