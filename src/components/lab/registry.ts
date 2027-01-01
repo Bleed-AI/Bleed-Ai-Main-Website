@@ -6,15 +6,20 @@ export type Section = { id: string; name: string; job: string; fresh?: boolean; 
 export const HERS = (idea: string): Version => ({ id: "hers", name: "Sophiya's", idea, hers: true });
 
 export const SECTIONS: Section[] = [
-  { id: "hero", name: "First screen", job: "Say who we are, and make them stay.", versions: [
+  { id: "hero", name: "First screen", job: "Say who we are, and make them stay.", note: "New on 1 January, after Taha turned down the shelf: N, L, K, J and M. No made-up emails or chats in them. N, L and K are about the visitor's own company, J is Sophiya's screen with more depth, M is our real work.", versions: [
     HERS("The word in the red strip changes, with app icons and questions around it."),
+    { id: "N", name: "Who does your marketing?", idea: "The page asks. You answer, and thirty jobs change hands in front of you. Three stay yours.", pick: true },
+    { id: "L", name: "The shadow", idea: "A few small people, and the shadow of a crowd behind them. Its own line: you don't have to look small." },
+    { id: "K", name: "How many are you?", idea: "Set the size of your company, 2 to 50. Thirty red figures come up behind your people, one for each marketing job we do." },
+    { id: "J", name: "Sophiya's, with depth", idea: "Her line, her red strip and her icons. Now a buyer asks one question at a time, her headline answers it, and the app it was asked in comes forward." },
+    { id: "M", name: "Two months of work", idea: "A round wall of everything three people really made for our own company. It turns, and films play when you point at them." },
     { id: "A", name: "The stack", idea: "Finished pieces of real work, large. An article first, then the others take its place." },
     { id: "B", name: "One reply", idea: "One email thread, very large: a buyer writes back and Penn answers." },
     { id: "C", name: "The answer", idea: "A buyer asks ChatGPT who to hire. Its own line: be the name they bring up." },
     { id: "D", name: "The poster", idea: "The line, huge, on red. Nothing else competes." },
     { id: "E", name: "The nameless", idea: "Anyone can build it now. Getting known is the hard part. The visitor types their name and stands out." },
     { id: "F", name: "The one with a name", idea: "Taha's line on top. Under it a wall of nameless companies, and the visitor's own name, very large, in red." },
-    { id: "G", name: "The shelf", idea: "A red shelf full of red books, and three white ones that come forward. Very few words. It is the picture of our own article: ChatGPT pulls up 36 pages and shows you 3.", pick: true },
+    { id: "G", name: "The shelf", idea: "A red shelf full of red books, and three white ones that come forward. Very few words. It is the picture of our own article: ChatGPT pulls up 36 pages and shows you 3." },
     { id: "H", name: "The yes", idea: "One short email, and the answer: sure, send it. Very few words." },
     { id: "I", name: "The gallery", idea: "Our work framed on a wall, and Penn looking at it. Very few words." } ] },
   { id: "ways", name: "What we do", job: "The four ways buyers find a company, understood at once.", versions: [
@@ -34,9 +39,9 @@ export const SECTIONS: Section[] = [
     { id: "C", name: "Write back", idea: "The visitor types a reply and watches Penn read it and decide." },
     { id: "D", name: "Four words", idea: "A four word reply, and the four things he read before answering." } ] },
   { id: "why", name: "Why not just ChatGPT", job: "The question in every founder's head.", fresh: true, versions: [
-    { id: "A", name: "Same brief, twice", idea: "ChatGPT wrote a good email and handed it back. Ours keeps going. We really ran it." },
+    { id: "A", name: "Same brief, twice", idea: "ChatGPT wrote a good email and handed it back. Ours keeps going. We really ran it.", pick: true },
     { id: "B", name: "Three fair answers", idea: "ChatGPT, a hire or an agency: a fair answer to each, with proof." },
-    { id: "C", name: "Still on your desk", idea: "Press a choice and see how many of 14 jobs stay yours.", pick: true },
+    { id: "C", name: "Still on your desk", idea: "Press a choice and see how many of 14 jobs stay yours. Says the same as first screen N, so never use both." },
     { id: "D", name: "35 pages, 3 shown", idea: "Anyone can write the page now. Getting it picked is the job." } ] },
   { id: "how", name: "Start free, then the price", job: "Starting feels easy.", versions: [
     HERS("Three steps with a phone, then the gift box."),

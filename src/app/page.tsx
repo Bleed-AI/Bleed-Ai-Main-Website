@@ -3,11 +3,11 @@ import Navigation from "@/components/Navigation";
 import SiteFooter from "@/components/SiteFooter";
 import { LOOK } from "@/components/lab/look/script";
 import HomeMotion from "@/components/home/HomeMotion";
-import Hero from "@/components/lab/hero/G";
+import Hero from "@/components/lab/hero/N";
 import Ways from "@/components/lab/ways/B";
 import Proof from "@/components/lab/proof/B";
 import Penn from "@/components/lab/penn/B";
-import Why from "@/components/lab/why/C";
+import Why from "@/components/lab/why/A";
 import How from "@/components/lab/how/A";
 import Founder from "@/components/lab/missing/C";
 import Faq from "@/components/lab/faq/A";
@@ -18,6 +18,7 @@ import "./paper.css";
 import "@/components/lab/look/look.css";
 
 // The PROPOSED homepage, 30 December 2026 evening (campaign-master sprint-2027-01 DECISIONS S27 to S36): Claude's pick for every section.
+// 1 January 2027: first screen N instead of the shelf (Taha), so why/A instead of why/C, which makes the same point as N.
 // All other versions, Sophiya's own first, stand on /lab/home/. Sophiya decides; when she has chosen, change the imports here and leave
 // /lab/ out of the build. The earlier homepages: branch sprint-home-2026-12-30 (morning), origin/paper-preview (Sophiya's).
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });

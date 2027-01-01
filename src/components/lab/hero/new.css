@@ -1,0 +1,12 @@
+/* First screens J to N (1 January 2027). One screen high, under the menu (58 px). */
+.k.hs { padding:0; overflow:hidden; min-height:min(calc(100svh - 58px),1120px); display:flex; flex-direction:column; }
+.hs canvas { position:absolute; inset:0; width:100% !important; height:100% !important; display:block; opacity:0; transition:opacity .5s ease; } .hs [data-gl="yes"] canvas { opacity:1; }
+.hs .hs-line { font-size:20px; line-height:30px; color:var(--k-grey); text-wrap:balance; }
+@media (max-width:760px) { .k.hs { min-height:min(calc(100svh - 58px),860px); } .hs .hs-line { font-size:17px; line-height:26px; } }
+/* no 3D in this browser: the finished picture instead */
+.heroK [data-gl="no"] { background:url(/images/lab-hero/k-still.webp) center/cover no-repeat; } .heroL [data-gl="no"] { background:url(/images/lab-hero/l-still.webp) center/cover no-repeat; }
+/* the lab page keeps a menu inside <main>, which already leaves room for it */
+@media (max-width:760px) { .lb-main.bai:has(.hs) { padding-top:0 !important; } }
+/* name tags over the 3D pictures (K, L) */
+.hs-tag { position:absolute; left:0; top:0; z-index:2; margin:0; padding:7px 12px; border-radius:7px; background:#17171A; color:#fff; font-size:15px; line-height:20px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; opacity:0; transition:opacity .3s; pointer-events:none; } .hs-tag::after { content:""; position:absolute; left:50%; bottom:-4px; width:9px; height:9px; margin-left:-4.5px; background:inherit; rotate:45deg; }
+.hs-tag.is-new { animation:hs-tag .45s cubic-bezier(.23,1,.32,1); } @keyframes hs-tag { from { opacity:0; } } @media (max-width:760px) { .hs-tag { font-size:13px; line-height:18px; padding:5px 9px; } } @media (prefers-reduced-motion:reduce) { .hs-tag.is-new { animation:none; } }

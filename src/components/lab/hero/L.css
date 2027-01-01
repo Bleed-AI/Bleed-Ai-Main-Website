@@ -1,0 +1,4 @@
+.k.heroL { background:#ecebe9; } .heroL-stage { position:absolute; inset:0; }
+.heroL-words { position:relative; z-index:2; flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding-bottom:9svh; pointer-events:none; } .heroL-words a { pointer-events:auto; }
+html[data-look="2"] .k.heroL .k-h1, .k.heroL .k-h1 { max-width:6.3em; font-size:min(6.2vw,12svh,92px) !important; } .heroL .hs-line { max-width:25em; margin:22px 0 28px; color:#4b4b54; }
+@media (max-width:760px) { .heroL-words { justify-content:flex-start; padding-top:30px; } .heroL .k-h1 br { display:none; } html[data-look="2"] .k.heroL .k-h1, .k.heroL .k-h1 { font-size:50px !important; max-width:none; } .heroL .hs-line { margin:14px 0 20px; } }
