@@ -190,3 +190,24 @@
   .ox-results article { padding: 18px 0 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ox *, .ox *::before { transition: none !important; animation: none !important; } }
+
+/* 2 Jan 2027: "60 companies" and "30 more words" are one part, side by side on a wide screen. */
+.ox-scene h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }
+.ox-machine.is-joined { gap: clamp(36px, 4vw, 52px); }
+.ox-machine .ox-mh { font-size: clamp(30px, 4vw, 52px); line-height: 1.1; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+.ox-pair { display: grid; gap: 56px; }
+@media (min-width: 900px) {
+  .ox-pair { grid-template-columns: 1fr 1fr; gap: 64px; align-items: stretch; }
+  .ox-pair .ox-scene { display: flex; flex-direction: column; }
+  .ox-pair .ox-crowd { grid-template-columns: repeat(15, 1fr); gap: 12px 10px; margin: auto 0 24px; padding-top: 28px; }
+  .ox-pair .ox-scene.is-doors { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto 1fr; gap: 28px 22px; align-items: end; }
+  .ox-pair .is-doors .ox-scenehead { grid-column: 1 / -1; align-self: start; }
+  .ox-pair .ox-letter { height: 200px; padding: 16px 12px; }
+  .ox-pair .ox-letter i { height: 6px; margin-bottom: 9px; }
+  .ox-pair .ox-door > div { height: 152px; }
+  .ox-pair .ox-door figcaption { flex-wrap: wrap; font-size: 15px; gap: 7px; }
+  .ox-pair .ox-door figcaption b { margin-left: 0; flex-basis: 100%; }
+}
+/* The replies and the count of people written to are one part now: the count follows the pile under a rule. */
+.ox-joinrule { margin-top: clamp(56px, 7vw, 88px); padding-top: clamp(40px, 5vw, 60px); border-top: 1px solid #D9D3C5; }
+.ox-count120 h3 { font-size: clamp(25px, 3vw, 36px); line-height: 1.18; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }

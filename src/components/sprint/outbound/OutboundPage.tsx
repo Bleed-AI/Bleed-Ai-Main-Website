@@ -59,40 +59,8 @@ export default function OutboundPage() {
       <Section id="what-comes-back" tone="paper" seed={12}>
         <SectionHead title="What really comes back." sub="3,842 replies to cold emails. One mark is one reply." />
         <ReplyPile />
-      </Section>
-
-      <Section id="replies">
-        <SectionHead title="Penn answers the easy replies and asks you about the hard ones." sub="Penn is our AI agent, on day and night. Go on, answer Marcus." />
-        <PennDesk />
-      </Section>
-
-      <Section id="how-we-run-it" tone="ink" seed={27}>
-        <Machine />
-      </Section>
-
-      <Section id="aim">
-        <SectionHead title="Who should we write to?" sub="Every square is a company in your market, every dot a person. Switch any month, same price." />
-        <Aim />
-      </Section>
-
-      <Section id="a-month">
-        <SectionHead title="What a month looks like, and what it costs." sub="Email stays quiet for two weeks on purpose, new inboxes have to warm up first. You give it about two hours." />
-        <div className="ox-monthgrid">
-          <FirstMonth />
-          <div className="pp-sheet is-ink ox-tag25">
-            <p className="ox-usd"><b>{usd(PLAN_FROM)}</b> a month</p>
-            <ul>{HOLDS.map((h) => <li key={h[0]}>{h[0]} <span>{h[1]}</span></li>)}</ul>
-            <p>Every outside tool is paid by us. Sending domains are the one extra, about $13 each, once, and they stay yours. The full 15,000 emails need about 14.</p>
-            <p>Month to month. The first month costs the same and sends less.</p>
-            <TextLink href="/pricing/">Want more, or a different mix? See pricing</TextLink>
-          </div>
-        </div>
-        <p className="ox-day30"><b>Day 30.</b> Most people who say yes do it within a day, so by now we know. If your market didn&rsquo;t bite, we change the market or the offer, or move the work to something else at the same price.</p>
-      </Section>
-
-      <Section id="results" tone="paper" seed={47}>
-        <div className="ox-count120">
-        <SectionHead title="120,000 people written to since April. This is what came back." />
+        <div id="results" className="ox-count120 ox-joinrule">
+        <h3>120,000 people written to since April. This is what came back.</h3>
         <p className="ox-rates rv"><b>1.9%</b> wrote back. <b>0.5%</b> were interested.</p>
         <p className="ox-inter">Interested means they wrote back and wanted to know more. It is not a call yet. Ours and our clients&rsquo; campaigns, 17 April to 22 December 2026, automatic replies left out. Without our best one it&rsquo;s 1.6% and 0.3%.</p>
         </div>
@@ -124,6 +92,34 @@ export default function OutboundPage() {
         </div>
       </Section>
 
+      <Section id="replies">
+        <SectionHead title="Penn answers the easy replies and asks you about the hard ones." sub="Penn is our AI agent, on day and night. Go on, answer Marcus." />
+        <PennDesk />
+      </Section>
+
+      <Section id="how-we-run-it" tone="ink" seed={27}>
+        <Machine />
+      </Section>
+
+      <Section id="aim">
+        <SectionHead title="Who should we write to?" sub="Every square is a company in your market, every dot a person. Switch any month, same price." />
+        <Aim />
+      </Section>
+
+      <Section id="a-month">
+        <SectionHead title="What a month looks like, and what it costs." sub="Email stays quiet for two weeks on purpose, new inboxes have to warm up first. You give it about two hours." />
+        <div className="ox-monthgrid">
+          <FirstMonth />
+          <div className="pp-sheet is-ink ox-tag25">
+            <p className="ox-usd"><b>{usd(PLAN_FROM)}</b> a month</p>
+            <ul>{HOLDS.map((h) => <li key={h[0]}>{h[0]} <span>{h[1]}</span></li>)}</ul>
+            <p>Every outside tool is paid by us. Sending domains are the one extra, about $13 each, once, and they stay yours. The full 15,000 emails need about 14.</p>
+            <p>Month to month. The first month costs the same and sends less.</p>
+            <TextLink href="/pricing/">Want more, or a different mix? See pricing</TextLink>
+          </div>
+        </div>
+        <p className="ox-day30"><b>Day 30.</b> Most people who say yes do it within a day, so by now we know. If your market didn&rsquo;t bite, we change the market or the offer, or move the work to something else at the same price.</p>
+      </Section>
 
       <Section id="not-for-you" className="ox-notsec">
         <div className="ox-not">

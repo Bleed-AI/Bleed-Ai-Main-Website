@@ -116,6 +116,7 @@ export default function AiPage() {
               <>
                 <h1 className="pp-h1">Somebody gets named.{" "}<br />We work on making it you.</h1>
                 <p className="av-why">Ask ChatGPT, Claude, Perplexity or Google who to hire, and this happens.</p>
+                <div className="av-free"><Btn href="/free-build/?build=ai" plain>Get your first build free</Btn></div>
               </>
             }
           />

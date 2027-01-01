@@ -151,3 +151,6 @@ i[data-k="used"] { box-shadow: inset 0 0 0 2.5px var(--p-red) !important; } i[da
 }
 @media (prefers-reduced-motion: reduce) { .av-name, .av-name[data-lit], .av-site, .av-blocks i, .av-face > i { animation: none; transition: none; } }
 #month .pp-head, #promise .pp-head { max-width: none; }
+
+/* 2 Jan 2027: the free build can be asked for from the opening. Quieter than "Ask again". */
+.av-free { margin-top: 18px; }

@@ -84,7 +84,7 @@ export function typedAsNote(id: BuildId | null, typed: string): string {
 
 /** The one promise about time, the same words on every page. We answer within a working day, and the answer can be a kind no.
  *  Do not promise the day the piece lands until the reply itself names it and somebody covers Taha's days off (rest-of-site.md). */
-export const REPLY_LINE = "Within one working day a person writes back.";
+export const REPLY_LINE = "You hear from us within one working day.";
 
 export const FREE_BUILD_PAGE = {
   headline: "Get your first build",

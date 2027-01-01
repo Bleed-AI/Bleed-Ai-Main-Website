@@ -15,7 +15,7 @@ function Finder() {
   return (
     <div ref={ref} className="ox-scene">
       <div className="ox-scenehead">
-        <h2>60 companies. Three tools. 13 with nobody to write to.</h2>
+        <h3>60 companies. Three tools. 13 with nobody to write to.</h3>
         <p>Those 13 stay on the list, and we look for them by hand.</p>
       </div>
       <div className="ox-crowd" aria-hidden="true">{spots.map((id, i) => <svg key={i} viewBox="0 0 20 24" className={id < TOOLS[k].n ? "in" : ""} style={{ transitionDelay: `${(i % 20) * 18}ms` }}><path d="M10 11.5a4.6 4.6 0 1 0-.1-9.2 4.6 4.6 0 0 0 .1 9.2ZM1.8 22.4c.4-5.6 3.6-8.4 8.2-8.4s7.8 2.8 8.2 8.4Z" /></svg>)}</div>
@@ -40,7 +40,7 @@ function Doors() {
   return (
     <div ref={ref} className="ox-scene is-doors">
       <div className="ox-scenehead">
-        <h2>30 more words, and Microsoft shuts the door.</h2>
+        <h3>30 more words, and Microsoft shuts the door.</h3>
         <p>The same pitch at two lengths, and how much of it reached the inbox in our own test. <a className="pp-link" href={LENGTH_ARTICLE}>Read the test</a></p>
         <div className="ox-chips" role="group" aria-label="Length of the email">{LEN.map((l, k) => <button key={l.w} type="button" aria-pressed={i === k} onClick={() => setI(k)}>{l.w} words</button>)}</div>
       </div>
@@ -53,9 +53,12 @@ function Doors() {
 
 export default function Machine() {
   return (
-    <div className="ox-machine">
-      <Finder />
-      <Doors />
+    <div className="ox-machine is-joined">
+      <h2 className="ox-mh">Nobody missed, nothing stuck in spam.</h2>
+      <div className="ox-pair">
+        <Finder />
+        <Doors />
+      </div>
       <div className="ox-rest">
         <p>Your own domain never sends a cold email. Each person gets one email, one follow-up and a LinkedIn request. When they answer, everything else stops.</p>
         <a href={INFRA} target="_blank" rel="noopener">See the whole machine<svg className="pp-arrow" viewBox="0 0 24 14" aria-hidden="true"><path d="M1.5 7.4C7 6.6 14 7.3 22 7M16.6 1.6C18.2 3.8 20 5.6 22.3 7 20 8.4 18.4 10.2 16.9 12.4" /></svg></a>
