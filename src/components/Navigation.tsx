@@ -68,7 +68,7 @@ export default function Navigation({}: { light?: boolean } = {}) {
           </a>
           <div className="hidden items-center gap-7 lg:flex">
             {SERVICES.filter((s) => s.id !== "ai").map((s) => (
-              <a key={s.id} href={s.href} aria-current={here(s.href)} className="pp-nav-link">{s.name}</a>
+              <a key={s.id} href={s.href} aria-current={here(s.href) ?? (s.id === "inbound" ? here("/get-recommended-by-ai/") : undefined)} className="pp-nav-link">{s.name}</a>
             ))}
             <span aria-hidden="true" className="h-4 w-px bg-[#D9D3C5]" />
             <a href="/pricing/" aria-current={here("/pricing/")} className="pp-nav-link">Pricing</a>
