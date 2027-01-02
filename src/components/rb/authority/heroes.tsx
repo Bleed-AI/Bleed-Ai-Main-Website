@@ -5,6 +5,7 @@ import { App, at, Face, Go, Quiet, Say, Tick, useLoop } from "../kit";
 import { Clip, Post, Truck, Wave, Who } from "./bits";
 import { IMG, LAB } from "./paths";
 
+const NOTE = <>For companies of 2 to 25 people. {START.authority.note}</>;
 const Ask = () => <><Go href={START.authority.href}>{START.authority.label}</Go><Quiet href={CALL.href}>{CALL.label}</Quiet></>;
 const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(" ");
 
@@ -16,7 +17,7 @@ export function HeroSentence() {
   const lab = (k: number, t: string) => <span className="k-blab"><i>{k + 1}</i>{t}</span>;
   return (
     <div ref={ref} className="rh-one">
-      <div className="rh-say"><Say center title={<>Say it once.<br />Be known for it.</>} sub="For companies of 2 to 25 people. What you know becomes LinkedIn posts, short films and comments. Nothing goes out before you say yes." note={START.authority.note}><Ask /></Say></div>
+      <div className="rh-say"><Say center title={<>Say it once.<br />Be known for it.</>} sub="You say clever things all day and post none of them. We turn them into LinkedIn posts, films and comments. Nothing goes out before you say yes." note={NOTE}><Ask /></Say></div>
       <button type="button" className={st(0)} onClick={() => go(0)}>{lab(0, "You say it")}<span className="rh-card rh-voice"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.6 16.2 10 6 16.4z" /></svg><Wave on={!calm && i === 0} n={24} /><em>0:07</em></span><q>A follow-up has to bring something. Never just bump.</q></span></button>
       <button type="button" className={st(1)} onClick={() => go(1)}>{lab(1, "We write the post")}<Post who={<Who role="" when="8 December" s={36} />} img="bumping" acts={false}><p><b>“Just bumping this to the top of your inbox.”</b></p></Post></button>
       <button type="button" className={st(2)} onClick={() => go(2)}>{lab(2, "We draw the film")}<span className="rh-film"><Clip src={`${LAB}/line/circle-back.mp4`} poster={`${LAB}/line/circle-back.webp`} w={648} h={810} label="Our film about Phil, who keeps circling back" /></span></button>
@@ -47,7 +48,7 @@ export function HeroFeed() {
   const mine = (k: number) => cx("rh-mine", i === k && "is-on");
   return (
     <div className="pp-in rh-two" ref={ref}>
-      <div><Say title="Be the name they already know." sub="For companies of 2 to 25 people. We write your LinkedIn posts, draw your short films and comment for you. Nothing goes out before you say yes." note={START.authority.note}><Ask /></Say></div>
+      <div><Say title="Be the name they already know." sub="The LinkedIn post you never get round to? We write it. Short films and comments too. Nothing goes out before you say yes." note={NOTE}><Ask /></Say></div>
       <div className="rh-phone">
         <div className="rh-dana" key={i}><Face name="Dana Whitlock" s={54} /><p><b>{WEEKS[i].think}</b><span>Dana, a buyer. {WEEKS[i].does}.</span></p></div>
         <div className="rh-feed">
@@ -81,7 +82,7 @@ export function HeroFilm() {
       <div className="rh-wall" aria-hidden="true" />
       <div className="rh-words">
         <h1><span>You talk.</span><span>We post.</span></h1>
-        <div className="rh-panel"><p className="pp-sub">LinkedIn posts, short films like this one and comments, for companies of 2 to 25 people. Nothing goes out before you say yes.</p><div className="k-acts"><Ask /></div></div>
+        <div className="rh-panel"><p className="pp-sub">You run the company all day. We do the LinkedIn you never get to: posts, films like this one and comments. Nothing goes out before you say yes.</p><div className="k-acts"><Ask /></div><p className="k-note">{NOTE}</p></div>
       </div>
       <div className="rh-screen">
         <Clip className="is-wide" src={`${IMG}/open-wide.mp4`} poster={`${IMG}/open-wide.webp`} w={1280} h={720} label="Our film about two nice people who can’t say no. Phil sends a proposal, Nadia doesn’t want it, so she says: let’s circle back after Easter." />

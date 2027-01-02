@@ -1,6 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
-import { App, Ex, Face, Head, Quiet, Room, Tabs, Tick, useLoop } from "../kit";
+import { App, Ex, Face, Go, Head, Room, Tabs, Tick, useLoop } from "../kit";
 import { START } from "../offers";
 import { Clip, Post, Truck, Who } from "./bits";
 import { LAB, IMG, TAHA } from "./paths";
@@ -105,7 +105,7 @@ const WallRow = ({ copy }: { copy?: boolean }) => <ul aria-hidden={copy || undef
 export function Posts() {
   return (
     <Room id="posts" tone="paper" className="rs-posts">
-      <Head title="These are real. They’re ours." sub="Words, pictures, pages to swipe and films, on Taha’s own profile and on our company page. Press one to read it on LinkedIn." />
+      <Head title="These are real. They’re ours." sub="From Taha’s own profile and our company page. Press one to read it on LinkedIn." />
       <div className="rs-wall" tabIndex={0} role="group" aria-label="Posts we published"><div><WallRow /><WallRow copy /></div></div>
     </Room>
   );
@@ -153,7 +153,7 @@ export function Films() {
         <Screen look="With characters" line="For something everybody has lived through." set={FILMS} loud={loud} setLoud={setLoud} />
         <Screen look="Only paper and words" line="For when nobody should be grinning." set={QUIET} loud={loud} setLoud={setLoud} />
       </div>
-      <p className="rs-after"><Quiet href={START.authority.href}>Start with one film, free</Quiet></p>
+      <div className="rs-mid"><Go href={START.authority.href}>{START.authority.label}</Go><p>{START.authority.note}</p></div>
     </Room>
   );
 }
@@ -183,7 +183,7 @@ export function Comments() {
           </div></div>
         </div>
       </div>
-      <div className="rs-inv"><p><b>This one is new.</b> It runs on Taha’s own profile since 23 December. You’d be one of the first after him. The three here are real, one is shortened.</p><p><b>We also invite your buyers to connect.</b> First the ones who post: 24% of them said yes to Taha, 11% of the others. It’s the LinkedIn part of <a href="/outbound/#channels">outbound</a>.</p></div>
+      <div className="rs-inv"><p><b>New. It already runs on our own company,</b> on Taha’s profile since 23 December. The three here are real, one is shortened.</p><p><b>We also invite your buyers to connect.</b> First the ones who post: 24% of them said yes to Taha, 11% of the others. It’s the LinkedIn part of <a href="/outbound/#channels">outbound</a>.</p></div>
     </Room>
   );
 }
@@ -210,7 +210,7 @@ export function Found() {
           <a className="k-quiet" href="/blog/ai-search-citation-study-2026/">Read ours</a>
         </div>
       </div>
-      <Ex>Listing: real, 22 to 27 December 2026. Most searches we worked on went up or held, one slipped from 7th to 10th. Study: 20 questions, four AI assistants, five times each. For a client you’d be one of the first.</Ex>
+      <Ex>Listing: 22 to 27 December 2026. Most searches went up or held, one slipped from 7th to 10th. Study: 20 questions, four AI assistants, five times each. New. It already runs on our own company.</Ex>
     </Room>
   );
 }
