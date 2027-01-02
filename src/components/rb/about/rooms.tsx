@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { PENN_SITE } from "../offers";
-import { App, at, Ex, Head, Penn, Room, Tabs, Tick, useLoop, Win } from "../kit";
-import { Figure, Name } from "./heroes";
+import { CALL, PENN_SITE } from "../offers";
+import { App, at, Ex, Go, Head, Penn, Room, Tabs, Tick, useLoop, Win } from "../kit";
+import { ASK, Figure, Name } from "./heroes";
 import { face, FIVE, type Id } from "./people";
 
 /* eslint-disable @next/next/no-img-element */
@@ -38,37 +38,33 @@ export function Team() {
   );
 }
 
-/* ================================================================== 2. Taha's story in four moments */
-/* Sources: PROOF-AND-CREDIBILITY.md 1b (a million students); PROOF-COMMENT-FACTS.md academy-years (2018 to 2023) and one-marketplace; sales call 9 July 2026, 23:08
-   ("I used to teach computer vision, then I created computer vision and natural language processing softwares for companies"); company founded 2021;
-   posts 2026-12-22-journey-upwork and 2026-12-30-journey-losing-months (the article, the first paid month). */
-const Dots = () => <div className="at-dots">{Array.from({ length: 20 }, (_, k) => <i key={k} style={{ animationDelay: `${k * 0.07}s` }} />)}<p><b>1,000,000</b> students. One dot is a thousand.</p></div>;
-const SEEN: [string, number, number, number, number][] = [["person", 29, 4, 62, 88], ["laptop", 1, 61, 54, 38], ["plant", 17, 18, 25, 48], ["notebook", 56, 88, 28, 11]];
-const Sees = () => <div className="at-sees"><img src="/images/rb/taha-desk.webp" width={1400} height={933} alt="Taha at his desk, with the boxes a computer draws around what it recognises" loading="lazy" />{SEEN.map(([n, x, y, w, h], k) => <i key={n} style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, animationDelay: `${0.3 + k * 0.45}s` }}><b>{n}</b></i>)}</div>;
-const Doors = () => <div className="at-doors"><div><p>Until May</p><img src="/images/upwork-icon.svg" width={74} height={74} alt="Upwork" loading="lazy" /><span>almost every client</span></div><svg viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h54M46 3l10 9-10 9" /></svg><div className="is-new"><p>Since June</p><App n="gmail" s={74} /><span>our own emails</span></div></div>;
-const Gift = () => <div className="at-gift"><div className="k-up"><Win title="One finished article" right="sent before any money"><p className="at-h4">The answer their buyers kept asking for</p><p>Written for their own website. Ready to publish.</p></Win></div><p className="at-paid k-pop"><Tick s={22} /> They paid for their first month</p></div>;
+/* ================================================================== 2. Taha, in his own words, with the years beside it */
+/* HIS LINES, where he said them: engineer who turned marketer, and no salesperson on the call: sales call 9 July 2026, 23:08 to 23:43 · "I don't trust a rule until
+   we've tested it": his LinkedIn About, 25 November · "It's the service we sell, so we try it on our own company first": 23 December · 20 posts before lunch, months for
+   knowing which lines to throw out: 28 November · "If I ask them on a call, they know I didn't look": 31 December · easier to answer than another reminder: 13 December.
+   THE YEARS: PROOF-AND-CREDIBILITY.md 1b (a million students); PROOF-COMMENT-FACTS.md academy-years and one-marketplace; posts of 22 and 30 December. */
+const LINES: [string, string][] = [
+  ["We engineer this.", "I don’t trust a rule until we’ve tested it."],
+  ["We try it on ourselves first.", "It’s the service we sell, so our own company gets it before you do."],
+  ["AI writes 20 posts before lunch.", "What took us months was knowing which lines to throw out."],
+  ["I read your website before we talk.", "If I ask you what’s on it, you know I didn’t look."],
+  ["I’d rather send you finished work than another reminder.", "It’s a lot easier to answer."],
+];
 const LIFE: { y: string; t: string; p: string; pic: ReactNode }[] = [
-  { y: "2018", t: "I taught AI.", p: "I ran an academy for computer vision, the part of AI that sees. More than a million students learned from me.", pic: <Dots /> },
-  { y: "2021", t: "Then I built it.", p: "I started BleedAI and made software for companies. It looked at pictures and read text.", pic: <Sees /> },
-  { y: "May 2026", t: "Then I saw our weak spot.", p: "We found customers for other companies. Ours came from one marketplace. So we became our own first client.", pic: <Doors /> },
-  { y: "Dec 2026", t: "Now we give first.", p: "A company had said yes and gone quiet. We made them something anyway. We’ve done it every week since.", pic: <Gift /> },
+  { y: "2018", t: "I taught AI", p: "An academy for computer vision. More than a million students.", pic: <span className="at-mini"><i /><b>1,000,000</b></span> },
+  { y: "2021", t: "I built it", p: "Software for companies that looks at pictures and reads text.", pic: <span className="at-mini"><em>person</em><em>laptop</em></span> },
+  { y: "May 2026", t: "I saw our weak spot", p: "Our clients came from one marketplace. Since June they come from our own emails.", pic: <span className="at-mini"><img src="/images/upwork-icon.svg" width={34} height={34} alt="" loading="lazy" /><u /><App n="gmail" s={34} /></span> },
+  { y: "Dec 2026", t: "We give first", p: "A company had said yes and gone quiet. We sent a finished article. They paid for month one.", pic: <span className="at-mini"><Tick s={20} /><b>One finished article</b></span> },
 ];
 export function Story() {
-  const { ref, i, go, calm, on } = useLoop(LIFE.length, [5200, 5200, 5200, 6800], { rest: 0 }), seen = useSeen(on);
+  const { ref, i, go, calm } = useLoop<HTMLOListElement>(LIFE.length, 3600, { rest: -1 });
   return (
     <Room id="story" tone="ink">
-      <div ref={ref} className={`at-story ${calm ? "is-calm" : ""}`}>
-        <Head title="I taught AI first. Then I put it to work." />
-        <div className="at-life">
-          {LIFE.map((m, k) => (calm || k === i) && (
-            <article key={`${m.y}${seen}`} className={calm ? "" : "at-moment"}>
-              <div><p className="at-year">{m.y}</p><h3>{m.t}</h3><p className="at-tell">{m.p}</p>{k === LIFE.length - 1 && <p className="at-sign"><img src={face("taha")} width={44} height={44} alt="" loading="lazy" />Taha</p>}</div>
-              <div className="at-pic">{m.pic}</div>
-            </article>
-          ))}
-        </div>
-        {!calm && <div className="at-years" role="group" aria-label="Moments">{LIFE.map((m, k) => <button key={m.y} type="button" aria-pressed={k === i} className={at(k, i)} onClick={() => go(k)}><i />{m.y}</button>)}</div>}
+      <div className="at-me">
+        <div className="at-me-pic"><img src="/images/rb/taha-desk.webp" width={1400} height={933} alt="Taha Anwar at his desk" loading="lazy" /></div>
+        <div className="at-me-say"><h2 className="pp-h2">I’m an engineer.<br />I turned marketer.</h2><div>{LINES.map(([t, p]) => <p key={t}><b>{t}</b> {p}</p>)}</div><p className="at-sign">Taha Anwar, founder</p><Go href={CALL.href}>{ASK}</Go></div>
       </div>
+      <ol className="at-life" ref={ref}>{LIFE.map((m, k) => <li key={m.y}><button type="button" aria-pressed={k === i} className={calm || k <= i ? "is-past" : ""} onClick={() => go(k)}><span className="at-year">{m.y}</span>{m.pic}<strong>{m.t}</strong><span>{m.p}</span></button></li>)}</ol>
     </Room>
   );
 }

@@ -10,10 +10,12 @@ import type { StartId } from "./starts";
  */
 export type Answers = Record<string, string>;
 type P = { a: Answers; host: string };
+/** Outside the components on purpose: a new list on every render would start the clock again with each letter somebody types. */
+const MS = { out: [2200, 2200, 3600], app: [1700, 2400, 2600, 2600, 4600], ai: [1400, 5000] };
 const Tag = ({ children }: { children: ReactNode }) => <p className="fs-tag">{children}</p>;
 
 function Out({ a }: P) {
-  const { ref, i, calm } = useLoop(3, [2200, 2200, 3600]); const s = calm ? 2 : i;
+  const { ref, i, calm } = useLoop(3, MS.out); const s = calm ? 2 : i;
   return (
     <div className="fs-p fs-out" ref={ref}>
       <div className="fs-big"><p><b>1,500</b><span>people at most{a.who && <>: <em key={a.who} className="k-pop">{a.who}</em></>}</span></p></div>
@@ -24,19 +26,21 @@ function Out({ a }: P) {
   );
 }
 
+/* An app that reads a picture, for a repair company that is made up. What it does after the answer is HOLDS.inbound in ../offers.ts. */
+const AFTER = ["Asks their name", "Adds them to your newsletter", "Shows what you sell"];
 function Collects({ a }: P) {
-  const { ref, i, calm } = useLoop(4, [1500, 1500, 1800, 4200]); const s = calm ? 3 : i, page = a.kind === "A landing page", slack = a.leads === "A Slack channel";
+  const { ref, i, go, calm } = useLoop(5, MS.app, { rest: 4 }); const page = a.kind === "A landing page", slack = a.leads === "A Slack channel", n = i - 2;
   return (
     <div className="fs-p fs-app" ref={ref}>
-      <div className="fs-w"><Tag>Example for a software company</Tag><p className="fs-bar is-web"><i /><i /><i /><span>{page ? "a page on their site" : "a small app on their site"}</span></p>
-        <div className="fs-app-in">
-          <p className="fs-h4">{page ? "Switch in seven weeks. We do the moving." : "How long until we’re up and running?"}</p>
-          {page ? <ul>{["Who does what", "What you need ready", "What can go wrong"].map((x) => <li key={x}><Tick s={16} />{x}</li>)}</ul>
-            : <><p className="fs-lab">People on your team <b>{[12, 24, 38, 38][s]}</b></p><div className="fs-slide"><i style={{ transform: `scaleX(${[0.2, 0.42, 0.66, 0.66][s]})` }} /><u style={{ transform: `translateX(${[20, 42, 66, 66][s]}%)` }} /></div><p className="fs-sum"><b>{["3 weeks", "5 weeks", "7 weeks", "7 weeks"][s]}</b></p></>}
-          <p className="fs-get"><span>tom@kestrelparts.com</span><b>Send me the plan</b></p>
-        </div>
+      <div className="fs-w"><Tag>Example for a repair company</Tag><p className="fs-bar is-web"><i /><i /><i /><span>{page ? "a page on their site" : "a small app on their site"}</span></p>
+        {page ? <div className="fs-page"><p className="fs-h4">Your cold room, checked before the heat.</p><ul>{["40 minutes, both rooms", "A list of what to fix first", "Photos, so you see it too"].map((x) => <li key={x}><Tick s={16} />{x}</li>)}</ul></div>
+          : <div className="fs-read"><div className={`fs-plate ${i > 0 || calm ? "is-read" : ""}`} aria-label="A photo of a machine label"><div><b>COMPRESSOR</b><span>MODEL CR-420</span><span>SERIAL 0098 112</span><span>CHARGE 3.2 KG</span></div><i /></div>
+            <div className="fs-means"><p>Snap the label. AI tells you what it means.</p>{i > 0 || calm ? <ul className={calm ? "" : "k-up"}><li>From 2011</li><li>That gas is getting hard to buy</li><li><b>Replace it by spring</b></li></ul> : <p className="is-wait">Reading your photo</p>}</div></div>}
       </div>
-      <div className={`fs-w fs-back ${s > 2 ? "in" : ""}`}><App n={slack ? "slack" : "gmail"} s={34} /><p><b>New name: Tom Brandt</b>38 people. On your newsletter too.</p></div>
+      <div className="fs-after">
+        <ol>{AFTER.map((x, k) => <li key={x}><button type="button" aria-pressed={k === n} className={calm || k < n ? "done" : k === n ? "on" : ""} onClick={() => go(k + 2)}><i>{calm || k < n ? <Tick s={13} /> : k + 1}</i>{x}</button></li>)}</ol>
+        <div key={Math.max(n, 0)} className={calm || n < 0 ? "fs-then1" : "fs-then1 k-up"}>{n < 1 ? <p className="fs-get"><span>priya@norrland.example</span><b>{page ? "Pick a morning" : "Send me the answer"}</b></p> : n === 1 ? <p className="fs-new"><App n={slack ? "slack" : "gmail"} s={30} /><span><b>New name: Priya Raman</b>On your newsletter from Tuesday</span></p> : <p className="fs-new"><span><b>The spring check</b>40 minutes</span><b className="is-btn">Pick a morning</b></p>}</div>
+      </div>
       {a.asked && <p className="fs-yours k-pop" key={a.asked}><b>Yours answers:</b> “{a.asked}”</p>}
     </div>
   );
@@ -87,7 +91,7 @@ function Film() {
 /* Real: src/content/boards/managed-it-providers.json, 48 answers, 20 and 22 December 2026. */
 const NAMED: [string, number][] = [["Dataprise", 28], ["Ntiva", 28], ["Thrive", 25]];
 function Ai({ a, host }: P) {
-  const { ref, i, calm } = useLoop(2, [1400, 5000], { loop: false }); const on = calm || i > 0, own = a.question && a.question !== "You choose the question";
+  const { ref, i, calm } = useLoop(2, MS.ai, { loop: false }); const on = calm || i > 0, own = a.question && a.question !== "You choose the question";
   const rival = a.rival && !/^(No idea|I’ll tell you)/.test(a.rival) ? a.rival : "";
   return (
     <div className="fs-p fs-ai" ref={ref}>
@@ -115,13 +119,22 @@ export default function Pic({ id, ...p }: P & { id: StartId }) {
   return id === "outbound" ? <Out {...p} /> : id === "inbound" ? <Collects {...p} /> : id === "linkedin" ? <Week {...p} /> : id === "film" ? <Film /> : id === "ai" ? <Ai {...p} /> : <Any {...p} />;
 }
 
-/** The small picture on a choice. Still: the large one beside it moves. */
-export function Tile({ id }: { id: StartId }) {
+/** The film on its tile: a picture until it is picked, then it plays. Silent, and held by the button that holds the page. */
+function TileFilm({ on }: { on: boolean }) {
+  const v = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const turn = () => { const x = v.current; if (!x) return; if (on && document.documentElement.dataset.still !== "1" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) x.play().catch(() => {}); else x.pause(); };
+    turn(); window.addEventListener("rb-still", turn); return () => window.removeEventListener("rb-still", turn);
+  }, [on]);
+  return <video ref={v} muted loop playsInline preload="none" poster="/images/sprint-home/tap-the-song.webp" src="/images/sprint-home/tap-the-song-loop.mp4" width={540} height={675} tabIndex={-1} />;
+}
+/** The small picture on a choice. Still, so the large one beside it is the one that moves. */
+export function Tile({ id, on }: { id: StartId; on: boolean }) {
   const I: Record<StartId, ReactNode> = {
     outbound: <><App n="gmail" s={38} /><span className="t-faces">{["Dana Whitlock", "Tom Brandt", "Ines Carvalho"].map((n, k) => <Face key={n} name={n} s={34} tone={k} />)}</span></>,
-    inbound: <span className="t-app"><i /><b>7 weeks</b></span>,
+    inbound: <span className="t-plate"><b>MODEL CR-420</b><i /></span>,
     linkedin: <><App n="linkedin" s={36} /><span className="t-week"><b>3 posts</b><b>5 comments</b></span></>,
-    film: <img src="/images/sprint-home/tap-the-song.webp" width={540} height={675} alt="" />,
+    film: <TileFilm on={on} />,
     ai: (["chatgpt", "claude", "perplexity", "google"] as AppName[]).map((n) => <App key={n} n={n} s={30} />),
     any: <img src="/images/rb/about/taha-face.webp" width={176} height={176} alt="" className="t-face" />,
   };
