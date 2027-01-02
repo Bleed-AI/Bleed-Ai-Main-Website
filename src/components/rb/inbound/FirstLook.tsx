@@ -20,10 +20,19 @@ const NO: Record<string, string> = {
 };
 const BUSY = ["Opening the page", "Reading it like a stranger", "Looking for the sentence that loses them"];
 
+/** An open connection can die without a word (seen on 3 January 2027: Chrome then waits 20 seconds). So after 5 quiet seconds we ask once more
+ *  on a new connection ("omit" never shares one with "same-origin"), and the first answer wins. The server does the work only once per site. */
+function ask(site: string): Promise<Say> {
+  const stop = new AbortController(), url = `/api/first-look/?site=${encodeURIComponent(site)}`;
+  const one = async (credentials: RequestCredentials): Promise<Say> => (await fetch(url, { signal: stop.signal, credentials, cache: "no-store" })).json();
+  const t = setTimeout(() => stop.abort(), 28_000); let late: ReturnType<typeof setTimeout> | undefined;
+  const second = new Promise<Say>((ok, no) => { late = setTimeout(() => one("omit").then(ok, no), 5000); });
+  return Promise.any([one("same-origin"), second]).finally(() => { clearTimeout(t); clearTimeout(late); stop.abort(); });
+}
 /** null while we ask, then whether the server part is there and switched on. */
 export function useFirstLook() {
   const [on, setOn] = useState<boolean | null>(null);
-  useEffect(() => { const c = new AbortController(); fetch("/api/first-look", { signal: c.signal }).then((r) => r.json()).then((j) => setOn(!!j?.ready)).catch(() => { if (!c.signal.aborted) setOn(false); }); return () => c.abort(); }, []);
+  useEffect(() => { const c = new AbortController(); fetch("/api/first-look/", { signal: c.signal }).then((r) => r.json()).then((j) => setOn(!!j?.ready)).catch(() => { if (!c.signal.aborted) setOn(false); }); return () => c.abort(); }, []);
   return on;
 }
 export default function FirstLook({ quick, openQuick }: { quick: boolean; openQuick: (x: boolean) => void }) {
@@ -33,7 +42,7 @@ export default function FirstLook({ quick, openQuick }: { quick: boolean; openQu
   const send = async (e: FormEvent) => {
     e.preventDefault(); if (busy) return; const site = v.trim(); if (!site) { setNo("site"); input.current?.focus(); return; }
     setNo(""); setStep(0);
-    let r: Say; try { const a = await fetch(`/api/first-look?site=${encodeURIComponent(site)}`, { signal: AbortSignal.timeout(28_000) }); r = await a.json(); } catch { r = { ok: false, reason: "ai" }; }
+    let r: Say; try { r = await ask(site); } catch { r = { ok: false, reason: "ai" }; }
     setStep(-1);
     if (r.ok && r.better) { setLook(r as Look); openQuick(false); if (window.innerWidth < 900) requestAnimationFrame(() => box.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })); }
     else { const why = r.reason && NO[r.reason] ? r.reason : "ai"; setNo(why); setLook(EXAMPLE); if (why === "site") input.current?.focus(); if (!["site", "away", "nothing"].includes(why)) openQuick(true); }

@@ -25,7 +25,7 @@ export default async function handler(req, res) {
   if (site == null) return res.status(200).json({ ok: true, ready: true });
   const host = site.length < 300 ? cleanHost(site) : null; if (!host) return no('site');
   const old = kept.get(host); if (old && Date.now() - old.at < KEEP_MS) return res.status(200).json(old.out);
-  const stop = allow(String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'none'); if (stop) return no(stop);
+  const stop = busy.has(host) ? '' : allow(String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'none'); if (stop) return no(stop);
   try {
     if (!busy.has(host)) busy.set(host, firstLook(host, key).finally(() => busy.delete(host)));
     const { cost, readMs, detail, ...out } = await busy.get(host);
