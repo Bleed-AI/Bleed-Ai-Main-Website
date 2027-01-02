@@ -2,15 +2,16 @@
 import { Faq, PaperShell } from "@/components/paper";
 import { App, Head, OneLook, Openings, Quiet, Room, Tick } from "../kit";
 import { HeroAsk, HeroCount } from "./heroes";
+import { BigAsk, BigCount, BigFix, BigWrite } from "./big";
 import { AskEnd, Lists, Month, Moved, Names, Narrow, Promise } from "./sections";
 import "./ai.css";
 
 /** /get-recommended-by-ai/, the rebuild of 2 January 2027: a page inside Inbound that keeps its address for search. Claims: PROOF-AND-CREDIBILITY.md 1a, sprint/ai/askAgain.json, lab/exhibits/data.ts. */
 const LOOK = [
-  { id: "names", name: "Count", line: "Who does AI name today?", node: <div className="lk-c">{(["chatgpt", "claude", "perplexity", "google"] as const).map((a, k) => <p key={a}><App n={a} s={28} />{[0, 1, 2].map((x) => <i key={x} className={[[0], [], [0, 1], []][k].includes(x as never) ? "on" : ""} />)}</p>)}</div> },
-  { id: "start", name: "Write", line: "Answers to the questions you’re missing from.", node: <div className="lk-w"><img src="/images/blog/chatgpt-same-question-different-answers.png" alt="" width={1200} height={630} /><img src="/images/blog/how-small-companies-get-recommended-by-chatgpt.png" alt="" width={1200} height={630} /></div> },
-  { id: "month", name: "Fix", line: "So a machine can tell what you do.", node: <div className="lk-f"><s>IT solutions for all sizes</s><b>IT for law firms in Copenhagen</b></div> },
-  { id: "lists", name: "Ask", line: "To be on the lists AI reads.", node: <div className="lk-l"><p>A rival</p><p>Another rival</p><p className="you"><Tick s={17} />You</p></div> },
+  { id: "names", name: "Count", line: "Who does AI name today?", big: <BigCount />, node: <div className="lk-c">{(["chatgpt", "claude", "perplexity", "google"] as const).map((a, k) => <p key={a}><App n={a} s={28} />{[0, 1, 2].map((x) => <i key={x} className={[[0], [], [0, 1], []][k].includes(x as never) ? "on" : ""} />)}</p>)}</div> },
+  { id: "start", name: "Write", line: "Answers to the questions you’re missing from.", big: <BigWrite />, node: <div className="lk-w"><img src="/images/blog/chatgpt-same-question-different-answers.png" alt="" width={1200} height={630} /><img src="/images/blog/how-small-companies-get-recommended-by-chatgpt.png" alt="" width={1200} height={630} /></div> },
+  { id: "month", name: "Fix", line: "So a machine can tell what you do.", big: <BigFix />, node: <div className="lk-f"><s>IT solutions for all sizes</s><b>IT for law firms in Copenhagen</b></div> },
+  { id: "lists", name: "Ask", line: "To be on the lists AI reads.", big: <BigAsk />, node: <div className="lk-l"><p>A rival</p><p>Another rival</p><p className="you"><Tick s={17} />You</p></div> },
 ];
 export const QA = [
   { q: "Can you promise ChatGPT will name us?", text: "No, and nobody honestly can. We promise the work, the count, and the truth about what moved and what didn’t." },
