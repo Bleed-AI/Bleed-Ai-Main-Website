@@ -14,11 +14,17 @@ export function Clip({ src, poster, w, h, label, className, hold }: { src: strin
   const v = useRef<HTMLVideoElement>(null); const [near, setNear] = useState(false), [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = v.current; if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const a = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); a.disconnect(); } }, { rootMargin: "350px" });
+    // the page itself comes first: no film is asked for before everything else is in, and then only one that is (nearly) on the screen
+    const a = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); a.disconnect(); } }, { rootMargin: window.innerWidth < 700 ? "0px" : "120px" });
     const b = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.15 });
-    a.observe(el); b.observe(el); return () => { a.disconnect(); b.disconnect(); };
+    const start = () => a.observe(el); b.observe(el);
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+    return () => { a.disconnect(); b.disconnect(); window.removeEventListener("load", start); };
   }, []);
-  useEffect(() => { const el = v.current; if (!el || !near) return; if (seen && !hold) el.play().catch(() => {}); else el.pause(); }, [near, seen, hold]);
+  // the button bottom left holds every film still (kit: Still)
+  const [still, setStill] = useState(false);
+  useEffect(() => { const hear = () => setStill(document.documentElement.dataset.still === "1"); hear(); window.addEventListener("rb-still", hear); return () => window.removeEventListener("rb-still", hear); }, []);
+  useEffect(() => { const el = v.current; if (!el || !near) return; if (seen && !hold && !still) el.play().catch(() => {}); else el.pause(); }, [near, seen, hold, still]);
   return <video ref={v} className={cx("ra-clip", className)} muted loop playsInline preload="none" poster={poster} src={near ? src : undefined} width={w} height={h} aria-label={label} />;
 }
 
@@ -52,3 +58,12 @@ export function Post({ children, img, h = 900, when, page, who, acts = true, cla
     </div>
   );
 }
+/** A truck in the snow, for the made up founders. */
+export const Truck = () => (
+  <svg className="rh-truck" viewBox="0 14 400 176" role="img" aria-label="A delivery truck on a snowy road at night">
+    <rect width="400" height="200" fill="#22384C" /><circle cx="330" cy="42" r="17" fill="#F4E3A4" /><path d="M0 128 70 84l58 40 66-52 76 56 50-30 80 40v40H0z" fill="#2F4D66" /><rect y="146" width="400" height="54" fill="#DCE5EA" /><rect y="160" width="400" height="26" fill="#3B3F46" />
+    <g className="rh-road">{[0, 1, 2, 3, 4, 5, 6].map((k) => <rect key={k} x={k * 80} y="171" width="38" height="4" fill="#F4F1EA" />)}</g>
+    <g className="rh-van"><rect x="96" y="88" width="132" height="76" rx="5" fill="#F4F1EA" /><rect x="96" y="118" width="132" height="12" fill="#C4161C" /><path d="M232 108h38l22 26v30h-60z" fill="#C4161C" /><path d="M242 116h24l14 18h-38z" fill="#BFE0EE" /><circle cx="130" cy="166" r="14" fill="#17171A" /><circle cx="130" cy="166" r="5" fill="#8b8576" /><circle cx="256" cy="166" r="14" fill="#17171A" /><circle cx="256" cy="166" r="5" fill="#8b8576" /><path d="M292 148 372 138v26l-80-6z" fill="#F4E3A4" opacity=".45" /></g>
+    {[[40, 30], [90, 60], [150, 24], [205, 52], [262, 20], [372, 80], [22, 90], [300, 84]].map(([x, y], k) => <circle key={k} className="rh-snow" style={{ "--k": k } as CSSProperties} cx={x} cy={y} r="2.6" fill="#fff" />)}
+  </svg>
+);
