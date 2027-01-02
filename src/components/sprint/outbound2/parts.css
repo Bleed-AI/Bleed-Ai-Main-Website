@@ -1,0 +1,35 @@
+/* The six sections under the opening. Each one starts with its own picture from the 3D scene, so the visitor knows where they are. */
+.ow .pp-sec { padding-block:clamp(84px,9vw,136px); margin:0; } .ow .pp-sec { scroll-margin-top:56px; }
+#burned + .pp-sec, #plan + .ow-proof, .ow-proof + .pp-sec, .ow-month + .pp-sec, #questions + .ow-end { padding-top:0 !important; }
+.ow-monthgrid { display:grid; gap:36px; align-items:center; } .ow-monthgrid .pp-sub { margin-top:14px; } .ow-monthgrid .pp-link { display:inline-block; margin-top:20px; } @media (min-width:960px) { .ow-monthgrid { grid-template-columns:1fr 1.35fr; gap:64px; } }
+.ow-head { display:grid; gap:20px; margin-bottom:clamp(36px,4.4vw,60px); } .ow-head img { width:min(300px,72vw); height:auto; margin:-18px 0 -8px -14px; }
+.ow-head .pp-h2, .ow-end .pp-h2 { font-size:clamp(34px,4.5vw,60px); max-width:12em; line-height:1.06; } .ow-where { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:600; margin-bottom:16px; } .ow-where span { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#17171A; color:#fff; font-size:15px; } .ow-head .pp-sub { margin-top:16px; max-width:35em; }
+.ow-dark .ow-where span { background:#fff; color:#17171A; } .ow-dark .ow-head .pp-sub { color:#BDB8AD; }
+@media (min-width:900px) { .ow-head { grid-template-columns:1fr 340px; align-items:end; gap:48px; } .ow-head img { order:2; width:340px; margin:-64px 0 -12px; } }
+.ow h3 { font-weight:600; letter-spacing:-.02em; }
+.ow-chips { display:flex; flex-wrap:wrap; gap:8px; } .ow-chips button { min-height:44px; padding:0 16px; border-radius:8px; background:#fff; font-size:15px; font-weight:600; box-shadow:inset 0 0 0 1.5px #D2D2D7; transition:background .2s ease,color .2s ease,box-shadow .2s ease; } .ow-chips button[aria-pressed="true"] { background:#17171A; color:#fff; box-shadow:none; } .ow-chips button:active { transform:scale(.98); }
+@media (hover:hover) and (pointer:fine) { .ow-chips button:not([aria-pressed="true"]):hover { box-shadow:inset 0 0 0 1.5px #17171A; } }
+/* 1. the person */
+.ow-people { display:grid; gap:32px; } .ow-people h3, .ow-pennhead h3 { font-size:clamp(25px,2.7vw,36px); line-height:1.2; text-wrap:balance; } .ow-people p { font-size:17px; line-height:27px; color:#55555F; margin:12px 0 22px; }
+.ow-crowd { width:100%; height:auto; } .ow-crowd path { fill:#fff; stroke:#B4B4BB; stroke-width:1.2; transition:fill .35s ease,stroke .35s ease; transition-delay:inherit; } .ow-crowd .in path { fill:#17171A; stroke:#17171A; } .ow-crowd .hand path { fill:#C4161C; stroke:#C4161C; } .ow-people .ow-count { margin:14px 0 0; } .ow-count b { font-size:34px; color:#17171A; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+@media (min-width:900px) { .ow-people { grid-template-columns:1fr 1.15fr; gap:64px; align-items:center; } }
+/* 3. the two doors, alone on black */
+.ow-dark .ox-scene.is-doors { align-items:end; }
+/* 4. one buyer, two ways */
+.ow-lanes { display:grid; gap:28px; margin:28px 0 18px; } .ow-lane { padding:22px 0 24px; border-top:1.5px solid var(--p-hair); } .ow-lane:last-child { border-bottom:1.5px solid var(--p-hair); } .ow-way { display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; margin-bottom:14px; } .ow-way img { width:28px; height:28px; object-fit:contain; }
+.ow-lane ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px 30px; } .ow-lane li { position:relative; display:flex; align-items:center; gap:10px; min-height:52px; padding:0 18px; border-radius:8px; background:var(--p-paper); font-size:16px; font-weight:500; } .ow-lane li + li::before { content:""; position:absolute; right:100%; top:50%; width:30px; height:2px; background:#B4B4BB; }
+.ow-lane li.is-her { background:#C4161C; color:#fff; font-weight:600; } .ow-lane li.is-her::before { background:#C4161C; } .ow-lane li.is-off { background:#fff; box-shadow:inset 0 0 0 1.5px #DADADF; color:#6A6A74; } .ow-lane li.is-off span { text-decoration:line-through; } .ow-lane li.is-off::before { opacity:0; } .ow-lane small { font-size:13px; color:#6A6A74; }
+.ow-thenh { font-family:var(--look); font-size:clamp(34px,4vw,54px); line-height:1.08; } .ow-then p:last-child { font-size:18px; line-height:28px; color:#55555F; margin-top:10px; max-width:26em; }
+@media (min-width:960px) { .ow-lanes { grid-template-columns:1.75fr 1fr; gap:56px; align-items:center; } }
+@media (max-width:640px) { .ow-lane ol { flex-direction:column; gap:20px; } .ow-lane li + li::before { right:auto; left:26px; top:-20px; width:2px; height:20px; } .ow-chips button { flex:1 1 100%; } .ow-people .ow-chips button { flex:1 1 40%; } }
+@media (prefers-reduced-motion:no-preference) { .ow-two.on .ow-lane li { animation:ow-in .42s var(--e) backwards; animation-delay:calc(var(--i)*260ms); } .ow-two.on .ow-then { animation:ow-in .5s var(--e) 1.15s backwards; } }
+@keyframes ow-in { from { opacity:.25; transform:translateX(-10px); } }
+/* 5 */
+.ow-pennhead { margin-top:clamp(64px,8vw,104px); } .ow-pennhead h3 { max-width:19em; } .ow-pennhead .pp-sub { margin-top:10px; }
+/* 6. what we saw, what we changed */
+.ow-chghead { display:none; } .ow-chg article { display:grid; gap:18px; padding:34px 0; border-top:1.5px solid #17171A; } .ow-chg article:last-child { border-bottom:1.5px solid #17171A; } .ow-pic canvas { display:block; width:100%; height:132px; } .ow-saw { font-size:18px; line-height:28px; color:#3C3C45; text-wrap:pretty; } .ow-chg h3 { font-family:var(--look); font-weight:400; font-size:clamp(30px,3.2vw,44px); line-height:1.1; letter-spacing:-.008em; text-wrap:balance; } .ow-chg h3 + p { color:#55555F; font-size:17px; line-height:26px; margin-top:10px; }
+@media (min-width:900px) { .ow-chghead, .ow-chg article { display:grid; grid-template-columns:200px 1fr 1.15fr; gap:48px; align-items:center; } .ow-chghead { padding-bottom:12px; font-size:15px; font-weight:600; color:#55555F; } .ow-chghead span:first-child { grid-column:2; } .ow-pic canvas { height:150px; } }
+@media (prefers-reduced-motion:no-preference) { .ow-chg.on .ow-pic { animation:ow-wipe .9s var(--io) backwards; animation-delay:calc(var(--i)*220ms); } } @keyframes ow-wipe { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+/* proof and the end */
+.ow-say { font-size:clamp(25px,3vw,40px); line-height:1.26; letter-spacing:-.022em; color:#6A6A74; max-width:24em; text-wrap:pretty; } .ow-say b { color:#17171A; } .ow-src { margin-top:40px; max-width:44em; }
+.ow-endgrid { display:grid; gap:24px; align-items:center; } .ow-endgrid img { width:100%; height:auto; } .ow-endgrid .pp-sub { margin-top:16px; } @media (min-width:900px) { .ow-endgrid { grid-template-columns:1fr 1.1fr; gap:40px; } .ow-endgrid img { margin-block:-40px; } } .ow .pp-sec.ow-end { overflow:clip; }

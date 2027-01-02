@@ -26,7 +26,7 @@ function Finder() {
 
 /** Our own inbox test, 1 September 2026: the same pitch at 54 and at 84 words. */
 const LEN = [{ w: 54, g: 92.6, m: 85.2 }, { w: 84, g: 81.0, m: 9.5 }];
-function Doors() {
+export function Doors() {
   const { ref, seen, calm } = useSeen<HTMLDivElement>(0.5);
   const [i, setI] = useState(1); const x = LEN[i];
   useEffect(() => { if (!seen || calm) return; setI(0); const t = setTimeout(() => setI(1), 1500); return () => clearTimeout(t); }, [seen, calm]);
