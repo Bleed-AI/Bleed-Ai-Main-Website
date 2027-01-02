@@ -144,24 +144,55 @@ export function FloatHero({ say, bubbles, ms = 2300 }: { say: ReactNode; bubbles
 }
 
 /* ------------------------------------------------------------------------------------------------ the whole thing in one look */
-/** Every part of the service, each as its own small living picture. Each card leads to its section. */
-export function OneLook({ title, sub, items, cols = 3 }: { title: ReactNode; sub?: ReactNode; items: { id: string; name: string; line: string; node: ReactNode; apps?: AppName[] }[]; cols?: 2 | 3 | 4 }) {
-  const { ref, i, calm } = useLoop(items.length, 2400, { rest: -1 });
+/** `big` is a larger, richer picture for the tour (about 620 by 480, 340 by 300 on a phone); without it the card picture is shown larger. */
+type Part = { id: string; name: string; line: string; node: ReactNode; big?: ReactNode; apps?: AppName[] };
+/** Preview only: which version of the part below the opening. ?below=2 opens the second. */
+export function useBelow(n: number) {
+  const [v, setV] = useState(0), [show, setShow] = useState(false);
+  useEffect(() => { if (/(^|\.)bleedai\.com$/.test(window.location.hostname)) return; setShow(true); const q = Number(new URLSearchParams(window.location.search).get("below")); if (q >= 1 && q <= n) setV(q - 1); }, [n]);
+  const pick = (x: number) => { setV(x); const u = new URL(window.location.href); u.searchParams.set("below", String(x + 1)); window.history.replaceState(null, "", u); };
+  return { v, show, pick };
+}
+export function BelowSwitch({ names, v, pick }: { names: string[]; v: number; pick: (x: number) => void }) {
+  return <div className="k-below" role="group" aria-label="Preview only: choose a version of this part"><span>Below the opening</span>{names.map((x, i) => <button key={x} type="button" aria-pressed={i === v} onClick={() => pick(i)}>{i + 1}<em>{x}</em></button>)}</div>;
+}
+/**
+ * Every part of the service in one look, in two versions Taha can compare on a preview (?below=2). 1: cards, each its own small living
+ * picture. 2: a tour, the parts as a list and one large picture that plays through them. `extra` adds a page's own third version.
+ */
+export function OneLook({ title, sub, items, cols = 3, extra, first = 0 }: { title: ReactNode; sub?: ReactNode; items: Part[]; cols?: 2 | 3 | 4; extra?: { name: string; node: ReactNode }; first?: number }) {
+  const names = ["Cards", "Tour", ...(extra ? [extra.name] : [])], { v, show, pick } = useBelow(names.length), k = (v + first) % names.length;
   return (
     <section className="pp-sec k-look" id="one-look">
       <div className="pp-in">
+        {show && <BelowSwitch names={names} v={v} pick={pick} />}
         <Head title={title} sub={sub} center />
-        <div ref={ref} className={`k-cards c${cols}`}>
-          {items.map((x, k) => (
-            <a key={x.id} href={`#${x.id}`} className={cx("k-card", !calm && k === i && "is-on")}>
-              <div className="k-pic" aria-hidden="true">{x.node}</div>
-              {x.apps && <span className="k-apps" aria-hidden="true">{x.apps.map((a) => <span key={a}><App n={a} s={20} /></span>)}</span>}
-              <h3>{x.name}</h3><p>{x.line}</p>
-            </a>
-          ))}
-        </div>
+        {k === 0 ? <Cards items={items} cols={cols} /> : k === 1 ? <Tour items={items} /> : extra!.node}
       </div>
     </section>
+  );
+}
+function Cards({ items, cols }: { items: Part[]; cols: number }) {
+  const { ref, i, calm } = useLoop(items.length, 2400, { rest: -1 });
+  return (
+    <div ref={ref} className={`k-cards c${cols}`}>
+      {items.map((x, k) => (
+        <a key={x.id} href={`#${x.id}`} className={cx("k-card", !calm && k === i && "is-on")}>
+          <div className="k-pic" aria-hidden="true">{x.node}</div>
+          {x.apps && <span className="k-apps" aria-hidden="true">{x.apps.map((a) => <span key={a}><App n={a} s={20} /></span>)}</span>}
+          <h3>{x.name}</h3><p>{x.line}</p>
+        </a>
+      ))}
+    </div>
+  );
+}
+function Tour({ items }: { items: Part[] }) {
+  const { ref, i, go, calm } = useLoop(items.length, 3000, { rest: 0 }); const x = items[i];
+  return (
+    <div ref={ref} className="k-tour">
+      <ol>{items.map((t, k) => <li key={t.id}><button type="button" aria-pressed={k === i} onClick={() => go(k)}><i>{k + 1}</i><span><b>{t.name}</b>{t.line}</span></button></li>)}</ol>
+      <a href={`#${x.id}`} className="k-tstage" aria-label={`${x.name}: see how it works`}>{x.big ? <div key={x.id} className={cx("k-tbig", !calm && "k-pop")} aria-hidden="true">{x.big}</div> : <div key={x.id} className={cx("k-card is-on", !calm && "k-pop")} aria-hidden="true"><div className="k-pic">{x.node}</div></div>}<span>See how it works</span></a>
+    </div>
   );
 }
 
