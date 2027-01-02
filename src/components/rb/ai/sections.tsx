@@ -11,7 +11,7 @@ const FOUR: [AppName, string][] = [["chatgpt", "ChatGPT"], ["claude", "Claude"],
 
 /* ================================================================== 1. a real answer, and how often the same names come back */
 export function Names() {
-  const { ref, i, calm } = useLoop(4, [1400, 1500, 1500, 5000]);
+  const { ref, i, calm } = useLoop(4, [1400, 1500, 1500, 5000], { loop: false });
   return (
     <Room id="names">
       <Head title="This is what your buyer reads." sub="A few names, and a reason for each. If you’re not one of them, they never hear about you." />
@@ -27,7 +27,7 @@ export function Names() {
 /* ================================================================== 2. where the answer comes from: 42 real answers, 36 with somebody else's list behind them */
 const SRC = data.asks.filter((a) => a.src > 0);
 export function Lists() {
-  const { ref, i, calm } = useLoop(3, [1300, 2600, 6000]);
+  const { ref, i, calm } = useLoop(3, [1300, 2600, 6000], { loop: false });
   const lit = calm || i > 0;
   return (
     <Room id="lists" tone="ink">
@@ -53,7 +53,7 @@ export function Narrow() {
   const { ref, i, go } = useLoop(T.length, [3600, 4200, 3200, 3200, 3600], { rest: 1 }); const t = T[i];
   return (
     <Room id="start" tone="paper">
-      <Head title="We start where a small company can win." sub="On the big question the giants win. Name your trade, and a specialist comes first. So we pick your narrow question." />
+      <Head title="We start where a small company can win." sub="On the big question the giants win. Name your trade, and a specialist usually comes first. So we pick your narrow question." />
       <div className="aw" ref={ref}>
         <Tabs label="Change the kind of company" items={T.map((x) => x.chip)} i={i} go={go} />
         <div className="aw-g" key={i}>
@@ -68,13 +68,13 @@ export function Narrow() {
 
 /* ================================================================== 4. the month: four jobs, then the count again */
 const STEPS = ["Count", "Write", "Fix", "Ask", "Count again"];
-const QROW: [string, number[], number[]][] = [["Who should run our IT?", [0, 0, 0, 0], [0, 0, 1, 0]], ["Best IT firm for lawyers in Ohio?", [0, 0, 1, 0], [0, 1, 1, 1]], ["What should IT cost us?", [0, 1, 1, 0], [0, 1, 0, 0]], ["Who can take over from our IT guy?", [0, 0, 0, 0], [0, 0, 0, 0]]];
+const QROW: [string, number[], number[]][] = [["Who should run our IT?", [0, 0, 0, 0], [0, 0, 1, 0]], ["Best IT firm for lawyers in Copenhagen?", [0, 0, 1, 0], [0, 1, 1, 1]], ["What should IT cost us?", [0, 1, 1, 0], [0, 1, 0, 0]], ["Who can take over from our IT guy?", [0, 0, 0, 0], [0, 0, 0, 0]]];
 const Sheet = ({ n }: { n: 1 | 2 }) => <div className="aj-s"><p className="h"><span>{n === 1 ? "Were you named?" : "A month later"}</span>{FOUR.map(([a, x]) => <App key={x} n={a} s={24} />)}</p>{QROW.map((r) => <p key={r[0]}><span>{r[0]}</span>{r[n].map((v, k) => { const was = r[1][k]; return <i key={k} className={`${v ? "y" : ""} ${n === 2 && v !== was ? "new" : ""}`}>{v ? <Tick s={17} /> : n === 2 && was ? <Cross s={17} /> : null}</i>; })}</p>)}<p className="f">{n === 1 ? "and 16 more questions your buyers ask" : "More names, one lost. You see both."}</p></div>;
 const SIDE: [string, string][] = [
   ["First we look", "20 questions your buyers really ask. Four assistants, asked more than once, because the answer changes."],
   ["Then we write", "One article for each question you’re missing from. The answer first, with a number nobody else has. You say yes before it goes live."],
   ["We fix your page", "Plain words, so a machine can tell what you do and for whom. And we check that your website lets AI in. Some don’t, and nobody noticed."],
-  ["We ask to be added", "Lists, review sites, podcasts. We write to the person behind each one, and chase. If they want money, we leave it."],
+  ["We ask to be added", "Lists, review sites, podcasts. We write to the person behind each one, and chase. If they want money, you decide."],
   ["And we count again", "Same questions. A tracking tool does this part too. It just doesn’t do the three in the middle."],
 ];
 export function Month() {
@@ -84,9 +84,9 @@ export function Month() {
       <Duo label="A month of work" steps={STEPS} ms={[3800, 3800, 4200, 4200, 5200]}
         stage={(i, calm) => <div className={`aj ${calm ? "" : "k-up"}`} key={i}>
           {i === 0 && <Sheet n={1} />}
-          {i === 1 && <div className="aj-a"><p className="aj-m">You’re missing here: <b>Best IT firm for lawyers in Ohio?</b></p><div><h3>What a law firm in Ohio should ask an IT company</h3><p className="by">Your name, on your own website</p><p><b>Short answer:</b> ask how fast they pick up when court starts at nine. We called 22 IT firms in Ohio at 8:40. Six picked up.</p><table><tbody><tr><td>Picked up in a minute</td><td>6</td></tr><tr><td>Called back that day</td><td>9</td></tr><tr><td>Never called back</td><td>7</td></tr></tbody></table></div></div>}
-          {i === 2 && <div className="aj-f"><p className="l">Your page on a review site</p><p className="old">IT solutions for businesses of all sizes. Contact us today.</p><p className="new">We run IT for <mark>law firms of 20 to 150 people</mark> in <mark>Ohio</mark>. We pick up <mark>before court starts</mark>.</p></div>}
-          {i === 3 && <div className="aj-k"><Win app="gmail" title="Your Ohio IT list" right="Tue 9:10"><p>Hi Karen,</p><p>Your list of IT firms in Ohio is good, and has nobody who only works with law firms. We do. The facts are below, ready to paste.</p><p>Would you add us?</p></Win><ul><li><Tick />A list for Ohio<span>Chased twice, added</span></li><li><i />A legal podcast<span>Asked on Tuesday</span></li><li><Cross />A buyer’s guide<span>Wants money. We left it</span></li></ul></div>}
+          {i === 1 && <div className="aj-a"><p className="aj-m">You’re missing here: <b>Best IT firm for lawyers in Copenhagen?</b></p><div><p className="h">What a Copenhagen law firm should ask an IT company</p><p className="by">Your name, on your own website</p><p><b>Short answer:</b> ask how fast they pick up when court starts at nine. We called 22 IT firms in Copenhagen at 8:40. Six picked up.</p><table><tbody><tr><td>Picked up in a minute</td><td>6</td></tr><tr><td>Called back that day</td><td>9</td></tr><tr><td>Never called back</td><td>7</td></tr></tbody></table></div></div>}
+          {i === 2 && <div className="aj-f"><p className="l">Your page on a review site</p><p className="old">IT solutions for businesses of all sizes. Contact us today.</p><p className="new">We run IT for <mark>law firms of 20 to 150 people</mark> in <mark>Copenhagen</mark>. We pick up <mark>before court starts</mark>.</p></div>}
+          {i === 3 && <div className="aj-k"><Win app="gmail" title="Your Copenhagen IT list" right="Tue 9:10"><p>Hi Karen,</p><p>Your list of IT firms in Copenhagen is good, and has nobody who only works with law firms. We do. The facts are below, ready to paste.</p><p>Would you add us?</p></Win><ul><li><Tick />A list for Copenhagen<span>Chased twice, added</span></li><li><i />A legal podcast<span>Asked on Tuesday</span></li><li><Cross />A buyer’s guide<span>Wants money. You said no</span></li></ul></div>}
           {i === 4 && <Sheet n={2} />}
         </div>}
         side={(i) => <div className="aj-side k-up" key={i}><b>{SIDE[i][0]}</b><p>{SIDE[i][1]}</p></div>} />
@@ -104,11 +104,11 @@ const MOVED: { tab: string; cols: [string, string][]; rows: [AppName, string, Ce
     rows: [["perplexity", "Perplexity", [[0, 3], [3, 3]]], ["google", "Google", [[0, 3], [1, 2]]], ["chatgpt", "ChatGPT", [[0, 3], [0, 3]]]] },
 ];
 export function Moved() {
-  const { ref, i, go, calm } = useLoop(6, [1300, 1500, 1500, 4600, 1300, 5200], { rest: 3 });
+  const { ref, i, go, calm } = useLoop(6, [1300, 1500, 1500, 4600, 1300, 5200], { rest: 3, loop: false });
   const s = i > 3 ? 1 : 0, k = s ? i - 4 : i, m = MOVED[s];
   return (
-    <Room id="client" tone="ink">
-      <Head title="What happened when we counted." sub="A health software company near Dallas. Two articles, two questions, and every answer we got." />
+    <Room id="client" tone="ink" className="am-room">
+      <Head title="Then we counted again." sub="A health software company near Dallas. Two articles, two questions, and every answer we got." />
       <div className="am" ref={ref}>
         <Tabs label="Which article" items={MOVED.map((x) => x.tab)} i={s} go={(x) => go(x ? 5 : 3)} />
         <div className="am-g">

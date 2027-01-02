@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
-import { App, at, Cross, Ex, Face, Head, Room, SlackMsg, Tick, useLoop } from "../kit";
+import { START } from "../offers";
+import { App, at, Cross, Ex, Face, Head, Quiet, Room, Tabs, Tick, useLoop } from "../kit";
 
 /* ================================================================== the one that works: a homepage check, all of it in the browser */
 const EMPTY = ["innovative", "innovation", "solutions", "solution", "leading", "leader", "world-class", "world class", "best-in-class", "cutting-edge", "cutting edge", "state-of-the-art", "next-generation", "next-level", "end-to-end", "full-service", "one-stop", "turnkey", "seamless", "seamlessly", "robust", "scalable", "comprehensive", "holistic", "synergy", "excellence", "passionate", "committed", "dedicated", "trusted", "tailored", "bespoke", "customized", "empower", "empowering", "transform", "transforming", "leverage", "unlock", "elevate", "streamline", "optimize", "strategic", "dynamic", "premier", "top-notch", "high-quality", "quality", "unique", "unparalleled", "revolutionary", "revolutionize", "game-changing", "game changer", "value-added", "results-driven", "client-focused", "customer-centric", "welcome to", "provider of", "partner", "wide range", "of all sizes", "every size", "every industry", "your needs", "customer satisfaction"];
@@ -33,7 +34,7 @@ const BAD = "Welcome to Larkfield. We are a leading provider of innovative, end-
 const GOOD = "Cold room down? Call us and an engineer picks up, at 3 AM too. For food companies within 60 miles of Columbus.";
 
 export function Clarity() {
-  const { ref, i, calm } = useLoop(2, [4000, 6400], { rest: 0 });
+  const { ref, i, calm } = useLoop(2, [4000, 6400], { rest: 0, loop: false });
   const [mine, setMine] = useState<string | null>(null); const area = useRef<HTMLTextAreaElement>(null);
   const text = mine ?? (i === 0 || calm ? BAD : GOOD);
   const r = useMemo(() => readPage(text), [text]);
@@ -58,15 +59,23 @@ export function Clarity() {
   );
 }
 
-/* ================================================================== three more, as living windows */
+/* ================================================================== three more, one large at a time. Nothing moves on by itself. */
+const MORE: { tab: string; h: string; p: string; rows: string[]; key: string }[] = [
+  { tab: "Reads a photo", h: "They snap the label. It tells them what it means.", p: "For a repair company. AI reads the picture.", rows: ["Model CR-420, from 2011", "That gas is getting hard to buy"], key: "Plan a new one by spring" },
+  { tab: "Reads 41 pages", h: "They drop in a contract. It finds the lines that hurt.", p: "For a law firm. AI reads the file.", rows: ["41 pages read", "Page 29: late costs $900 a day"], key: "Page 36: paid after 90 days" },
+  { tab: "Looks up live prices", h: "Two places go in. Today’s price comes out.", p: "For a freight company. It asks another service for the numbers.", rows: ["Columbus to Toledo, 12 pallets", "Fuel and tolls, as of today"], key: "$410, truck free on Thursday" },
+];
 function More() {
-  const { ref, i, calm } = useLoop(4, [1500, 1700, 1700, 3200]);
-  const s = (k: number) => (calm || i >= k ? "in" : "");
+  const [k, setK] = useState(0); const m = MORE[k];
   return (
-    <div className="rm-more" ref={ref}>
-      <article><div className="rm-ph"><div className="rm-plate" aria-hidden="true"><b>COMPRESSOR</b><span>MODEL CR-420</span><span>SERIAL 0098 112</span><span>CHARGE 3.2 KG</span><i className={s(1)} /></div><ul><li className={s(1)}>Model CR-420, from 2011</li><li className={s(2)}>That gas gets hard to buy</li><li className={`${s(3)} is-key`}>Plan a new one by spring</li></ul></div><h3>It reads a photo</h3><p>They snap the label on the machine. AI tells them what it means.</p></article>
-      <article><div className="rm-pdf"><div aria-hidden="true">{["Tender, 41 pages", "1.1 Scope of works", "7.4 Penalties", "9.2 Payment"].map((x, k) => <span key={x} className={k === 2 ? `hot ${s(2)}` : k === 3 ? `hot ${s(3)}` : ""}>{x}</span>)}</div><ul><li className={s(1)}>41 pages read</li><li className={s(2)}>Page 29: late costs $900 a day</li><li className={`${s(3)} is-key`}>Page 36: paid after 90 days</li></ul></div><h3>It reads 41 pages</h3><p>They drop in a contract. It finds the two lines that will hurt.</p></article>
-      <article><div className="rm-map"><div aria-hidden="true"><i className="a" /><i className={`b ${s(1)}`} /><svg viewBox="0 0 200 110"><path className={s(2)} d="M34 82C66 30 118 96 166 30" pathLength={1} /></svg></div><ul><li className={s(1)}>Columbus to Toledo, 12 pallets</li><li className={s(2)}>Fuel and tolls looked up today</li><li className={`${s(3)} is-key`}>$410, truck free on Thursday</li></ul></div><h3>It looks things up</h3><p>Two places go in. Live prices come back, from a service it calls.</p></article>
+    <div className="rm-more">
+      <div className="rm-mh"><h3>Three more we’d build</h3><Tabs label="Example apps" items={MORE.map((x) => x.tab)} i={k} go={setK} /></div>
+      <div className="rm-one" key={k}>
+        {k === 0 && <div className="rm-plate" aria-hidden="true"><div><b>COMPRESSOR</b><span>MODEL CR-420</span><span>SERIAL 0098 112</span><span>CHARGE 3.2 KG</span></div><i /></div>}
+        {k === 1 && <div className="rm-doc" aria-hidden="true"><div><b>Tender, 41 pages</b><span>1.1 Scope of works</span><span>1.2 Site access</span><span className="hot">7.4 Penalties, $900 a day</span><span className="hot">9.2 Payment after 90 days</span></div></div>}
+        {k === 2 && <div className="rm-map" aria-hidden="true"><i className="a"><b>Columbus</b></i><i className="b"><b>Toledo</b></i><svg viewBox="0 0 200 110" preserveAspectRatio="none"><path d="M36 84C70 30 120 96 164 32" pathLength={1} vectorEffect="non-scaling-stroke" /></svg></div>}
+        <div className="rm-ans"><h4>{m.h}</h4><ul>{m.rows.map((x) => <li key={x}><Tick />{x}</li>)}<li className="is-key">{m.key}</li></ul><p>{m.p}</p></div>
+      </div>
     </div>
   );
 }
@@ -75,24 +84,23 @@ export function Magnets() {
     <Room id="try" tone="red">
       <Head title="Free apps your buyers really use." sub="A PDF gets saved and forgotten. An app answers something today. Go on, try this one." />
       <Clarity />
-      <h3 className="rm-h">Three more we’d build, for three other companies</h3>
       <More />
-      <Ex>The homepage check is real. The three below it are examples, with made-up answers.</Ex>
+      <Ex>The homepage check is real, and we built it. The three below it are examples with made-up answers.</Ex>
     </Room>
   );
 }
 
 /* ================================================================== what happens after: post, app, newsletter, offer */
-const LEGS = ["Your post gives it away", "They use it", "They get your newsletter", "It offers what you sell"];
+const LEGS = ["Your post gives it away", "They use it", "They get your newsletter", "It offers what you sell"], SHORT = ["Post", "App", "Letter", "Offer"];
 export function Chain() {
-  const { ref, i, go, calm } = useLoop(4, [2200, 3200, 3000, 5000]);
+  const { ref, i, go, calm } = useLoop(4, [2200, 3200, 3000, 5000], { loop: false });
   const c = (k: number) => `rc-s ${at(k, i, calm)}`;
   return (
     <Room id="post" className="rc">
-      <Head title="One app. It gets the name and keeps going." sub="Nobody has to remember to follow up. The app does the next three things by itself." />
+      <Head title="It gets the name, then keeps going." sub="Your free app sends you the name, puts them on your newsletter and shows them what you sell." />
       <div ref={ref} className="rc-in">
         <div className="rc-rail" role="group" aria-label="What the app does">
-          {LEGS.map((x, k) => <button type="button" key={x} className={at(k, i, calm)} aria-pressed={k === i} onClick={() => go(k)}><i>{calm || k < i ? <Tick s={14} /> : k + 1}</i>{x}</button>)}
+          {LEGS.map((x, k) => <button type="button" key={x} className={at(k, i, calm)} aria-pressed={k === i} onClick={() => go(k)}><i>{calm || k < i ? <Tick s={14} /> : k + 1}</i><span>{x}</span><em>{SHORT[k]}</em></button>)}
           <span className="rc-who" style={{ "--k": i } as React.CSSProperties} aria-hidden="true"><Face name="Priya Raman" tone={3} s={46} /></span>
         </div>
         <p className="rc-now" aria-hidden="true" key={i}>{LEGS[i]}</p>
@@ -102,9 +110,10 @@ export function Chain() {
           <div className={c(2)}><p className="rc-h"><App n="gmail" s={19} /><b>The Cold Room Letter</b></p><p>Hi Priya,</p><p>Ice on the back wall looks harmless. It’s usually the first sign.</p><p>Here’s how to tell in two minutes, with a torch.</p><p className="rc-s2">Every second Tuesday</p></div>
           <div className={c(3)}><p className="rc-h"><b>For rooms with 3 signs or more</b></p><p className="rc-off">The spring check</p><p>40 minutes, both rooms, before the heat.</p><p className="rc-btn">Pick a morning</p><p className="rc-ok"><Tick s={17} />Thursday, 8:30</p></div>
         </div>
-        <div className={`rc-slack ${calm || i > 0 ? "in" : ""}`}><SlackMsg channel="new-leads" when="now"><b>Priya Raman, Norrland Foods.</b> {i < 3 && !calm ? "Used the August check, 3 of 6 signs. She’s on your newsletter." : "3 of 6 signs, on your newsletter, and she picked Thursday 8:30."}</SlackMsg></div>
+        <div className={`rc-slack ${calm || i > 0 ? "in" : ""}`}><div className="rc-mail"><p><App n="gmail" s={20} /><b>Priya Raman, Norrland Foods</b><span>to you, just now</span></p><p>Used the August check, 3 of 6 signs. She’s on your newsletter{calm || i > 2 ? ", and she picked Thursday 8:30." : "."}</p></div><p>By email, or in Slack if you use it.</p></div>
       </div>
-      <Ex>Example. Each newsletter also says how to stop it. You approve the post, the app and every letter.</Ex>
+      <p className="rc-get"><Quiet href={START.inbound.href}>{START.inbound.label}</Quiet></p>
+      <Ex>Example. You say yes to the post, the app and every letter before they go out.</Ex>
     </Room>
   );
 }
