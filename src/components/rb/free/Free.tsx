@@ -12,6 +12,7 @@ import "./free.css";
 /* eslint-disable @next/next/no-img-element */
 /** /free-build/, the rebuild of 2 January 2027. The form is the opening. The page before it: /before/free-build/. */
 const QA = [
+  { q: "What does a campaign usually bring?", text: "About 1 in 200 people are interested across everything we’ve sent since April, about 1 in 300 if you leave out our best campaign. So 1,500 people usually means 5 to 8 who want to know more, and some of them become calls. Nobody can promise you a number." },
   { q: "Do you need my card? What happens when it ends?", text: "No card. When the free one ends, it ends. Nothing starts by itself." },
   { q: "When do I get it?", text: "We tell you when we write back, within one working day. A campaign takes longest: emails start in about two weeks, once the new inboxes are warm." },
   { q: "Who owns what you make?", text: "You do: the app, the page, the posts, the film. From a campaign you keep the list, the emails and every reply." },

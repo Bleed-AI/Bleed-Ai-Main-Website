@@ -29,9 +29,9 @@ export const STARTS: Start[] = [
       { k: "worth", ask: "What’s one new customer worth to you in a year?", hint: "We ask so we can tell you if cold email can pay off for you. A guess is fine.", taps: ["Under $2,000", "$2,000 to $10,000", "$10,000 to $50,000", "More than $50,000"], note: "One new customer is worth (a year)", card: "Worth" },
       { k: "before", ask: "Have you emailed strangers before?", taps: ["Never", "Yes, and it got us calls", "Yes, and nothing came back", "Yes, and we landed in spam"], note: "Emailed strangers before", card: "Before" },
     ],
-    gets: HOLDS.outbound.gets, not: HOLDS.outbound.not, plus: `${HOLDS.outbound.usual.replace(/\.$/, "")}, no promise. ${HOLDS.outbound.start}`,
+    gets: HOLDS.outbound.gets, not: HOLDS.outbound.not, plus: HOLDS.outbound.start,
     mail: { subject: "your free campaign", to: "Dana", yes: ["I read your site. This fits.", "These are the first five companies we’d write to. Is there anybody you’d take off?"], no: ["I read your site. I wouldn’t do a campaign for you. Your buyers find you by searching, so cold email would waste your time.", "An article would help more. Want that instead?"] },
-    then: ["You say yes to the words, we send", "Emails start in about two weeks, once the new inboxes are warm. Our usual is 5 to 8 interested people out of 1,500, no promise."] },
+    then: ["You say yes to the words, we send", "Emails start in about two weeks, once the new inboxes are warm."] },
   { id: "inbound", tag: "App or landing page", name: "An app that collects leads", line: "An app that collects leads, or a landing page. Yours to keep.", want: "A small app that collects leads, or a landing page", title: "Your free app that collects leads.", go: "Get my free app",
     qs: [
       { k: "kind", ask: "Which one?", hint: "An app answers one question for your buyers. A page explains one offer.", taps: ["A small app", "A landing page", "You choose"], note: "Wants", card: "What" },
@@ -39,7 +39,7 @@ export const STARTS: Start[] = [
       { k: "leads", ask: "Where should the names go?", taps: ["My inbox", "A Slack channel", "Not sure yet"], note: "Leads should go to", card: "Names go to" },
     ],
     gets: HOLDS.inbound.gets, not: HOLDS.inbound.not, plus: "Rather have a landing page? Same start, you pick it in the form.",
-    mail: { subject: "your free app", to: "Tom", yes: ["I read your site. This fits.", "Your buyers keep asking how long it takes, so the app tells them in one minute. Is that the question you hear most?"], no: ["I read your site. I wouldn’t make an app for you yet. Hardly anybody visits the page it would sit on.", "Writing to buyers first would help more. Want that instead?"] },
+    mail: { subject: "your free app", to: "Tom", yes: ["I read your site. This fits.", "Your customers keep sending photos and asking what’s wrong. The app reads the photo and answers. Would they use that?"], no: ["I read your site. I wouldn’t make an app for you yet. Hardly anybody visits the page it would sit on.", "Writing to buyers first would help more. Want that instead?"] },
     then: MADE },
   { id: "linkedin", tag: "Week of LinkedIn", name: "A week of LinkedIn", line: "Three posts and five comments, ready for your yes.", want: "A free week of LinkedIn", title: "Your free week of LinkedIn.", go: "Get my free week",
     qs: [

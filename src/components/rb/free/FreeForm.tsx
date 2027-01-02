@@ -25,9 +25,9 @@ export default function FreeForm({ pick, onPick, onSent }: { /** a button furthe
   const [step, setStep] = useState(0), [q, setQ] = useState(0), [raw, setRaw] = useState<Raw>({});
   const [me, setMe] = useState<Me>({ website: "", name: "", company: "", email: "", more: "", hp: "" });
   const [touched, setTouched] = useState(false), [state, setState] = useState<"form" | "sending" | "done">("form"), [failed, setFailed] = useState<"" | "no" | "slow">(""), [preview, setPreview] = useState(false), [article, setArticle] = useState(false);
-  const [wide, setWide] = useState(true), box = useRef<HTMLFormElement>(null), head = useRef<HTMLHeadingElement>(null), moved = useRef(false), jump = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [wide, setWide] = useState(true), [ready, setReady] = useState(false), box = useRef<HTMLFormElement>(null), head = useRef<HTMLHeadingElement>(null), moved = useRef(false), jump = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => setWide(window.innerWidth >= 900), []);
+  useEffect(() => { setWide(window.innerWidth >= 900); setReady(true); }, []); // not ready = Next is off, or a fast Enter would reload the page and lose the choice from the link
   // Opened from another page: the choice, the kind, the typed question and the website come along.
   useEffect(() => {
     const r = readFreeBuild(window.location.search, window.location.hash, (window as { __fbTyped?: string }).__fbTyped);
@@ -123,7 +123,7 @@ export default function FreeForm({ pick, onPick, onSent }: { /** a button furthe
 
   return (
     <div className="pp-in fs-top">
-      <div className="fs-h"><h1 className="pp-h1">{title}</h1><p className="pp-sub">For companies of 2 to 25 people. One finished piece of work, before you pay us anything.</p></div>
+      <div className="fs-h"><h1 className="pp-h1">{title}</h1><p className="pp-sub">For companies of 2 to 25 people where this never gets done. One finished piece, before you pay us anything.</p></div>
       <form ref={box} onSubmit={submit} noValidate className="fs-form" aria-label="Your free start" id="form">
         <div className="fs-left">
           <noscript><p className="fs-alert">This form needs JavaScript. Write to contact@bleedai.com instead, a person reads it.</p></noscript>
@@ -131,9 +131,9 @@ export default function FreeForm({ pick, onPick, onSent }: { /** a button furthe
 
           {step === 0 && <div className="fs-step" key="0">
             <h2 ref={head} tabIndex={-1} id="fs-pick">What should we make?</h2>
-            <div className="fs-picks" role="radiogroup" aria-labelledby="fs-pick">{STARTS.map((x) => <label key={x.id} className={`${x.id === id ? "is-seen" : ""} ${shown && x.id === id ? "is-on" : ""}`}><input type="radio" name="want" value={x.id} checked={shown && x.id === id} onChange={() => { setId(x.id); setChosen(true); setArticle(false); setTouched(false); }} /><Tile id={x.id} /><b>{x.tag}</b>{shown && x.id === id && <i aria-hidden="true"><Tick s={14} /></i>}</label>)}</div>
+            <div className="fs-picks" role="radiogroup" aria-labelledby="fs-pick">{STARTS.map((x) => <label key={x.id} className={`${x.id === id ? "is-seen" : ""} ${shown && x.id === id ? "is-on" : ""}`}><input type="radio" name="want" value={x.id} checked={shown && x.id === id} onChange={() => { setId(x.id); setChosen(true); setArticle(false); setTouched(false); }} /><Tile id={x.id} on={shown && x.id === id} /><b>{x.tag}</b>{shown && x.id === id && <i aria-hidden="true"><Tick s={14} /></i>}</label>)}</div>
             <p className="fs-line" aria-live="polite">{s.line}</p>
-            <div className="fs-go"><label>Your website<input name="website" value={me.website} onChange={set("website")} placeholder="yourcompany.com" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} aria-invalid={touched && shown && !siteOk} aria-describedby={touched && !siteOk ? "fs-e0" : undefined} /></label><button type="submit" className="pp-btn">Next</button></div>
+            <div className="fs-go"><label>Your website<input name="website" value={me.website} onChange={set("website")} placeholder="yourcompany.com" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} aria-invalid={touched && shown && !siteOk} aria-describedby={touched && !siteOk ? "fs-e0" : undefined} /></label><button type="submit" className="pp-btn is-first" disabled={!ready}>Next</button></div>
             <p className="fs-err" id="fs-e0" role="alert">{!touched ? "" : !shown ? "Pick one first, or let us choose." : siteOk ? "" : offer ? <>That’s an email address. Is your website <button type="button" onClick={() => { setMe((p) => ({ ...p, website: offer, email: p.email || me.website.trim() })); setTouched(false); }}>{offer}</button>?</> : me.website.includes("@") ? "That’s an email address. Your website, like yourcompany.com" : "Your website, like yourcompany.com"}</p>
           </div>}
 
