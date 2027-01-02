@@ -57,36 +57,54 @@ export function Channels() {
         stage={(i) => (
           <div className={`os-lanes ${i === 4 ? "is-stop" : ""}`}>
             {([["gmail", "Email", [0, 3, 4]], ["linkedin", "LinkedIn", [1, 2]]] as const).map(([a, n, on]) => <div key={n} className="os-lane"><span><App n={a} s={34} />{n}</span><div>{DAYS.slice(0, 5).map((d, k) => <i key={d} className={`${(on as readonly number[]).includes(k) ? "has" : ""} ${at(k, i)} ${k === 4 ? "is-yes" : ""}`}>{(on as readonly number[]).includes(k) && (k === 4 ? "Yes" : ["Email", "Invite", "Message", "Follow-up"][k])}</i>)}</div></div>)}
-            <p className="os-quiet">{i === 4 ? "Dana answered by email. LinkedIn stops." : "Two lanes, one plan"}</p>
+            <p className="os-quiet">{i === 4 ? "She answered by email. LinkedIn stops." : ["First an email.", "Then a hello from your own profile.", "She accepts, and gets the plan.", "One follow-up. Never a fifth."][i]}</p>
           </div>)}
-        side={(i) => <div key={i} className="k-up os-side">{SIDE[i]}</div>} />
+        side={(i) => <div className="os-side"><p className="os-sees"><Face name="Dana Whitlock" s={44} />What Dana sees</p><div key={i} className="k-up">{SIDE[i]}</div><p className="os-when">{["Tuesday, 9:04", "Wednesday, 8:40", "Friday, 11:15", "Monday, 9:30", "Monday, 11:20"][i]}</p></div>} />
       <Ex>Example. The LinkedIn messages come from your own profile, in words you approved.</Ex>
     </Room>
   );
 }
 
-/* ================================================================== 3. copy with a reason behind each line */
-const LINES = [
-  { t: "Dana,", why: "The right person", from: "Quoted in the local paper", app: null },
-  { t: "Eleven night shift jobs went up for Grove City in nine days.", why: "Something that just happened", from: "Their careers page", app: null },
-  { t: "Your first site took about four months to fill, and peak season is closer than that.", why: "What it costs them", from: "Old copies of the same page", app: null },
-  { t: "We staffed two pet food warehouses in Ohio last year, nights included.", why: "Why you", from: "Your own client list", app: null },
-  { t: "Want the plan we used there?", why: "An easy yes", from: "Your own files", app: null },
+/* ================================================================== 3. copy with a reason behind each line, in three tactics we really use */
+type Line = { t: string; why: string; from: string };
+const TACTICS: { tab: string; subject: string; to: string; sign: string; lines: Line[] }[] = [
+  { tab: "A fresh reason", subject: "night shift, Grove City", to: "Dana Whitlock", sign: "Sam", lines: [
+    { t: "Dana,", why: "The right person", from: "Quoted in the local paper" },
+    { t: "Eleven night shift jobs went up for Grove City in nine days.", why: "It just happened", from: "Their careers page" },
+    { t: "Your first site took about four months to fill, and peak season is closer than that.", why: "What it costs them", from: "Old copies of the same page" },
+    { t: "We staffed two pet food warehouses in Ohio last year, nights included.", why: "Why you", from: "Your own client list" },
+    { t: "Want the plan we used there?", why: "An easy yes", from: "Your own files" } ] },
+  { tab: "Something for them", subject: "a shift plan for two buildings", to: "Ines Carvalho", sign: "Sam", lines: [
+    { t: "Ines,", why: "The right person", from: "On your stand list for the show" },
+    { t: "You added a second shift in May and still run one rota for both.", why: "We looked closely", from: "Their job ads, two of them" },
+    { t: "So I drew one that covers both with the 46 people you have.", why: "Work, before they ask", from: "Made by us for this one email" },
+    { t: "Shall I send it over?", why: "An easy yes", from: "No call, no form" } ] },
+  { tab: "What AI says about them", subject: "who ChatGPT names in Reno", to: "Marcus Oyelaran", sign: "Sam", lines: [
+    { t: "Marcus,", why: "The right person", from: "Five weeks into the job" },
+    { t: "I asked ChatGPT who ships camping gear fastest on the west coast.", why: "He’ll want to know", from: "We ask it for every person" },
+    { t: "It named three companies. Quillan wasn’t one, and it mentioned late parcels.", why: "True, and it stings", from: "The answer, saved with its date" },
+    { t: "Want the answer, and what we’d fix first?", why: "An easy yes", from: "It’s two pages, ready" } ] },
 ];
 export function Copy() {
-  const { ref, i, go } = useLoop(LINES.length, 2800, { rest: 1 });
+  const [t, setT] = useState(0), T = TACTICS[t];
+  const { ref, i, go, play, calm } = useLoop(5, 2700, { rest: 1 }); const k = Math.min(i, T.lines.length - 1);
+  useEffect(() => { if (calm || i !== 4) return; const x = setTimeout(() => setT((v) => (v + 1) % TACTICS.length), 2600); return () => clearTimeout(x); }, [i, calm]);
   return (
     <Room id="copy" tone="paper">
-      <Head title="Every line in the email has a reason." sub="We research the person first. Then we write five short lines." />
-      <div className="os-copy" ref={ref}>
-        <div className="os-letter"><p className="os-to"><App n="gmail" s={20} /><b>night shift, Grove City</b><span>to Dana Whitlock</span></p>{LINES.map((l, k) => <button type="button" key={l.t} className={k === i ? "on" : ""} onClick={() => go(k)}>{l.t}</button>)}<p className="os-sign">Sam</p></div>
-        <div className="os-reason" key={i}><span>Line {i + 1}</span><h3 className="k-up">{LINES[i].why}</h3><p>{LINES[i].from}</p></div>
+      <Head title="Every line in the email has a reason." sub="We research the person first. Then we pick the way in." />
+      <div ref={ref}>
+        <Tabs label="Ways in" items={TACTICS.map((x) => x.tab)} i={t} go={(x) => { setT(x); play(0); }} />
+        <div className="os-copy">
+          <div className="os-letter" key={t}><p className="os-to"><App n="gmail" s={20} /><b>{T.subject}</b><span>to {T.to}</span></p>{T.lines.map((l, n) => <button type="button" key={l.t} className={n === k ? "on" : ""} onClick={() => go(n)}>{l.t}</button>)}<p className="os-sign">{T.sign}</p></div>
+          <div className="os-reason" key={`${t}${k}`}><span>Line {k + 1}</span><h3 className={calm ? "" : "k-up"}>{T.lines[k].why}</h3><p>{T.lines[k].from}</p></div>
+        </div>
       </div>
       <div className="os-test">
-        <h3>Short gets delivered. We tested it.</h3>
-        <div>{[{ w: 54, v: 85 }, { w: 84, v: 10 }].map((x) => <p key={x.w}><b>{x.w} words</b><span><i style={{ width: `${x.v}%` }} /></span><em>{x.v === 10 ? "9.5%" : "85%"}</em></p>)}</div>
+        <h3>And we keep it short, because we tested it.</h3>
+        <div>{[{ w: 54, v: 85.2, s: "85%" }, { w: 84, v: 9.5, s: "9.5%" }].map((x) => <p key={x.w}><b>{x.w} words</b><span><i style={{ width: `${x.v}%` }} /></span><em>{x.s}</em></p>)}</div>
         <small>Reached a Microsoft inbox. Same pitch, same senders, our own test, September 2026.</small>
       </div>
+      <Ex>The emails are examples for made up companies. The three ways in are ones we use.</Ex>
     </Room>
   );
 }
@@ -95,7 +113,7 @@ export function Copy() {
 type Msg = { by: "them" | "penn" | "you" | "sys"; t: React.ReactNode };
 const SCENES: { tab: string; mood: Mood[]; does: string[]; talk: Msg[] }[] = [
   { tab: "He reads up first", mood: ["reading", "reading", "thinking", "happy"], does: ["Reads Dana’s website and profile", "Reads every email you two sent", "Looks at your calendar"],
-    talk: [{ by: "them", t: "Sure, send it. What would you do differently for Grove City?" }, { by: "penn", t: "In Columbus we trained on day shift first. Grove City opens at night, so we’d start with four people who’ve done it before. Two pages attached. Thursday at 2:30?" }] },
+    talk: [{ by: "them", t: "Sure, send it. What would you do differently for Grove City?" }, { by: "sys", t: "Read: her site, 2 emails, your notes from Columbus, your calendar" }, { by: "penn", t: "In Columbus we trained on day shift first. Grove City opens at night, so we’d start with four people who’ve done it before. Two pages attached. Thursday at 2:30?" }] },
   { tab: "The hard question", mood: ["thinking", "thinking", "neutral", "proud"], does: ["Sees it’s about your price", "Holds it and asks you on Slack", "Sends it in your words"],
     talk: [{ by: "them", t: "We pay $3 an hour less today. Can you match it?" }, { by: "sys", t: <>Penn to you: <b>Marcus wants $3 less. Yes, no, or your words?</b></> }, { by: "you", t: "Yes, for three months" }, { by: "penn", t: "We can, for your first three months. After that it’s the normal rate. Does that work?" }] },
   { tab: "“Show me something”", mood: ["reading", "thinking", "reading", "celebrating"], does: ["Picks the example that fits", "Builds a page for their case", "Sends the link in the thread"],
@@ -105,7 +123,7 @@ const SCENES: { tab: string; mood: Mood[]; does: string[]; talk: Msg[] }[] = [
 ];
 export function PennRoom() {
   const [s, setS] = useState(0); const sc = SCENES[s]; const n = 4;
-  const { ref, i, go, calm } = useLoop(n, [1500, 2100, 2100, 5200]);
+  const { ref, i, play, calm } = useLoop(n, [1500, 2100, 2100, 5200]);
   useEffect(() => { if (!calm && i === n - 1) { const t = setTimeout(() => { setS((x) => (x + 1) % SCENES.length); }, 5000); return () => clearTimeout(t); } }, [i, calm]);
   const seen = calm ? sc.talk.length : Math.min(sc.talk.length, i + 1 + (sc.talk.length > 3 ? 1 : 0));
   return (
@@ -113,7 +131,7 @@ export function PennRoom() {
       <div ref={ref} className="os-pgrid">
         <div>
           <Head title="Penn gets them from a reply to a call." sub="He’s our agent, awake day and night. Pick a situation." />
-          <Tabs label="Situations" items={SCENES.map((x) => x.tab)} i={s} go={(k) => { setS(k); go(0); }} />
+          <Tabs label="Situations" items={SCENES.map((x) => x.tab)} i={s} go={(k) => { setS(k); play(0); }} />
           <div className="os-pdoes"><Penn mood={sc.mood[i]} s={148} /><ul>{sc.does.map((d, k) => <li key={d} className={at(k, i, calm)}><i>{(calm || k < i) && <Tick s={14} />}</i>{d}</li>)}</ul></div>
           <Quiet href={PENN_SITE}>Meet Penn</Quiet>
         </div>
@@ -125,7 +143,7 @@ export function PennRoom() {
 }
 
 /* ================================================================== 5. delivery: a field of inboxes */
-const ST = ["Your domain stays out", "Two weeks of warm-up", "30 a day at most", "Checked every day", "A spare steps in"];
+const ST = ["New domains", "Warm-up", "30 a day", "Daily check", "Spares"];
 const LINE = [
   ["Twelve new domains", "We send from domains made for it. Yours never sends one cold email."],
   ["98 out of 100", "An inbox waits until its warm-up score is there. Until then it sends nothing."],
@@ -136,7 +154,7 @@ const LINE = [
 export function Delivery() {
   return (
     <Room id="delivery">
-      <Head title="Thousands of emails. They arrive." sub="Getting delivered is its own craft. This is what runs under every campaign." />
+      <Head title="Thousands of emails. They arrive." sub="This runs under every campaign. You never have to think about it." />
       <Duo flip label="How delivery works" steps={ST} ms={3600}
         stage={(i) => (
           <div className={`os-field s${i}`}>

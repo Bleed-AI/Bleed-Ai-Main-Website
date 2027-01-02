@@ -34,7 +34,9 @@ export function useLoop<T extends HTMLElement = HTMLDivElement>(n: number, ms: n
     return () => clearTimeout(t);
   }, [i, on, calm, held, n, loop, ms, stop]);
   const go = useCallback((x: number) => { setI(x); setHeld((h) => h + 1); }, []);
-  return { ref, i, go, calm, on, playing: on && !calm && !stop, stop, toggle: () => setStop((s) => !s) };
+  /** Start again from step x and keep playing, for a tab that opens a new story. */
+  const play = useCallback((x = 0) => { setHeld(0); setI(x); }, []);
+  return { ref, i, go, play, calm, on, playing: on && !calm && !stop, stop, toggle: () => setStop((s) => !s) };
 }
 /** done | on | next, for a step of a story. With motion off every step is done, so nothing is missing. */
 export const at = (k: number, i: number, calm = false) => (calm ? (k === i ? "on" : "done") : k < i ? "done" : k === i ? "on" : "next");
@@ -112,13 +114,14 @@ export function Say({ title, sub, children, center, note }: { title: ReactNode; 
 export function FloatHero({ say, bubbles, ms = 2300 }: { say: ReactNode; bubbles: { label: string; node: ReactNode }[]; ms?: number }) {
   const { ref, i, go, calm } = useLoop(bubbles.length, ms, { rest: 0 });
   return (
-    <div ref={ref} className="k-float">
+    <div ref={ref} className={cx("k-float", calm && "is-calm")}>
       <div className="k-float-say">{say}</div>
       {bubbles.map((b, k) => (
         <button key={b.label} type="button" className={cx("k-bub", `b${k + 1}`, !calm && k === i && "is-on")} onClick={() => go(k)} style={{ "--k": k } as CSSProperties}>
           <span className="k-blab"><i>{k + 1}</i>{b.label}</span><span className="k-bin">{b.node}</span>
         </button>
       ))}
+      <div className="k-dots" role="group" aria-label="Steps">{bubbles.map((b, k) => <button key={b.label} type="button" aria-label={b.label} aria-pressed={k === i} onClick={() => go(k)} />)}</div>
     </div>
   );
 }
