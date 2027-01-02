@@ -27,7 +27,7 @@ export function Team() {
         <div className="at-cards">
           {FIVE.map((p, k) => (
             <article key={p.id} className={`at-card ${p.agent ? "is-agent" : ""} ${k === i ? "is-on" : ""}`}>
-              <Figure id={p.id} on />
+              <Figure id={p.id} />
               <div className="at-info"><h3><Name {...p} /></h3><p className="at-role">{p.role}</p><p className="at-line">{p.line}</p><div className={k === i && !calm ? "at-land k-up" : "at-land"}>{LANDS[p.id]}</div></div>
             </article>
           ))}
@@ -45,8 +45,8 @@ export function Team() {
 const Dots = () => <div className="at-dots">{Array.from({ length: 20 }, (_, k) => <i key={k} style={{ animationDelay: `${k * 0.07}s` }} />)}<p><b>1,000,000</b> students. One dot is a thousand.</p></div>;
 const SEEN: [string, number, number, number, number][] = [["person", 29, 4, 62, 88], ["laptop", 1, 61, 54, 38], ["plant", 17, 18, 25, 48], ["notebook", 56, 88, 28, 11]];
 const Sees = () => <div className="at-sees"><img src="/images/rb/taha-desk.webp" width={1400} height={933} alt="Taha at his desk, with the boxes a computer draws around what it recognises" loading="lazy" />{SEEN.map(([n, x, y, w, h], k) => <i key={n} style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, animationDelay: `${0.3 + k * 0.45}s` }}><b>{n}</b></i>)}</div>;
-const Doors = () => <div className="at-doors"><div><p>Until May</p><img src="/images/upwork-icon.svg" width={74} height={74} alt="Upwork" loading="lazy" /><span>almost every client</span></div><svg viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h54M46 3l10 9-10 9" /></svg><div className="is-new"><p>Since June</p><App n="gmail" s={74} /><span>our own emails, or they found us</span></div></div>;
-const Gift = () => <div className="at-gift"><div className="k-up"><Win title="One finished article" right="sent before any money"><h4>The answer their buyers kept asking for</h4><p>Written for their own website. Ready to publish.</p></Win></div><p className="at-paid k-pop"><Tick s={22} /> They paid for their first month</p></div>;
+const Doors = () => <div className="at-doors"><div><p>Until May</p><img src="/images/upwork-icon.svg" width={74} height={74} alt="Upwork" loading="lazy" /><span>almost every client</span></div><svg viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h54M46 3l10 9-10 9" /></svg><div className="is-new"><p>Since June</p><App n="gmail" s={74} /><span>our own emails</span></div></div>;
+const Gift = () => <div className="at-gift"><div className="k-up"><Win title="One finished article" right="sent before any money"><p className="at-h4">The answer their buyers kept asking for</p><p>Written for their own website. Ready to publish.</p></Win></div><p className="at-paid k-pop"><Tick s={22} /> They paid for their first month</p></div>;
 const LIFE: { y: string; t: string; p: string; pic: ReactNode }[] = [
   { y: "2018", t: "I taught AI.", p: "I ran an academy for computer vision, the part of AI that sees. More than a million students learned from me.", pic: <Dots /> },
   { y: "2021", t: "Then I built it.", p: "I started BleedAI and made software for companies. It looked at pictures and read text.", pic: <Sees /> },
@@ -75,46 +75,45 @@ export function Story() {
 
 /* ================================================================== 3. one piece of work, through three pairs of hands. Steps: about/howdata.ts, research D-service-truth 2b */
 type Who = 0 | 1 | 2;
-const HANDS: { n: string; l: string; f: Id[] }[] = [{ n: "Agents", l: "do the legwork", f: ["elara", "penn"] }, { n: "We", l: "decide", f: ["taha", "sophiya", "shahwaiz"] }, { n: "You", l: "say yes", f: [] }];
+const HANDS: { n: string; l: string; f: Id[] }[] = [{ n: "Agents", l: "dig. They’re software.", f: ["elara", "penn"] }, { n: "We", l: "decide.", f: ["taha", "sophiya", "shahwaiz"] }, { n: "You", l: "say yes.", f: [] }];
 type Step = { w: Who; t: string; doc: ReactNode };
 const Mail = ({ yes }: { yes?: boolean }) => <div className="at-doc"><p className="at-doc-h"><App n="gmail" s={17} />night shift, Grove City</p><p>Dana, eleven night shift jobs went up for Grove City in nine days. Want the plan we used in Columbus?</p>{yes && <p className="at-btns k-pop"><i>Yes, send it</i></p>}</div>;
 const Post = ({ yes }: { yes?: boolean }) => <div className="at-doc"><p className="at-doc-h"><App n="linkedin" s={17} />Your post for Tuesday</p><p>Every new client asks for a discount in week one. I stopped giving it. Here’s what happened.</p>{yes && <p className="at-btns k-pop"><i>Yes, post it</i></p>}</div>;
 const WORK: { tab: string; steps: Step[] }[] = [
   { tab: "An email to a buyer", steps: [
-    { w: 2, t: "Say who you want to reach", doc: <div className="at-doc is-talk"><p>“Whoever runs operations at a food warehouse.”</p></div> },
-    { w: 0, t: "Find them and read up", doc: <div className="at-doc"><p className="at-doc-h"><Tick s={16} />Brindlewood Pet Food</p><p>11 night shift jobs in nine days. Dana Whitlock runs operations.</p></div> },
-    { w: 1, t: "Throw out who doesn’t fit", doc: <ul className="at-doc is-list"><li>Brindlewood Pet Food</li><li className="no">Gantry Street Logistics</li><li>Hollin Kitchens</li></ul> },
-    { w: 0, t: "Write the email", doc: <Mail /> },
-    { w: 2, t: "Read it. Yes, or what’s off", doc: <Mail yes /> },
-    { w: 0, t: "Send it, answer the replies", doc: <div className="at-doc is-penn"><Penn mood="happy" s={62} /><p>Thursday at 2:30, Dana?</p></div> },
-    { w: 2, t: "Take the call", doc: <div className="at-doc is-penn"><App n="gcal" s={46} /><p>Dana Whitlock<br /><span>Thursday, 2:30 PM</span></p></div> },
+    { w: 2, t: "say who you want to reach", doc: <div className="at-doc is-talk"><p>“Whoever runs operations at a food warehouse.”</p></div> },
+    { w: 0, t: "find them and read up", doc: <div className="at-doc"><p className="at-doc-h"><Tick s={16} />Brindlewood Pet Food</p><p>11 night shift jobs in nine days. Dana Whitlock runs operations.</p></div> },
+    { w: 1, t: "throw out who doesn’t fit", doc: <ul className="at-doc is-list"><li>Brindlewood Pet Food</li><li className="no">Gantry Street Logistics</li><li>Hollin Kitchens</li></ul> },
+    { w: 0, t: "write the email", doc: <Mail /> },
+    { w: 2, t: "read it: yes, or what’s off", doc: <Mail yes /> },
+    { w: 0, t: "send it and answer the replies", doc: <div className="at-doc is-penn"><Penn mood="happy" s={62} /><p>Thursday at 2:30, Dana?</p></div> },
+    { w: 2, t: "take the call", doc: <div className="at-doc is-penn"><App n="gcal" s={46} /><p>Dana Whitlock<br /><span>Thursday, 2:30 PM</span></p></div> },
   ] },
   { tab: "A LinkedIn post", steps: [
-    { w: 1, t: "Ask you questions for 30 minutes", doc: <div className="at-doc is-talk"><p>“What do new clients always get wrong?”</p></div> },
-    { w: 2, t: "Tell us what only you know", doc: <div className="at-doc is-talk"><p>“They all want a discount in week one. I stopped giving it.”</p></div> },
-    { w: 0, t: "Turn it into a post and a picture", doc: <Post /> },
-    { w: 2, t: "Say yes, or what to change", doc: <Post yes /> },
-    { w: 0, t: "Post it, count what worked", doc: <div className="at-doc is-penn"><App n="linkedin" s={46} /><p>It’s live<br /><span>Counted again on Friday</span></p></div> },
-    { w: 1, t: "Pick what to say next", doc: <div className="at-doc is-talk"><p>“Discounts got people talking. Next one: late payers.”</p></div> },
+    { w: 1, t: "ask you questions for 30 minutes", doc: <div className="at-doc is-talk"><p>“What do new clients always get wrong?”</p></div> },
+    { w: 2, t: "tell us what only you know", doc: <div className="at-doc is-talk"><p>“They all want a discount in week one. I stopped giving it.”</p></div> },
+    { w: 0, t: "turn it into a post and a picture", doc: <Post /> },
+    { w: 2, t: "say yes, or what to change", doc: <Post yes /> },
+    { w: 0, t: "post it and count what worked", doc: <div className="at-doc is-penn"><App n="linkedin" s={46} /><p>It’s live<br /><span>Counted again on Friday</span></p></div> },
+    { w: 1, t: "pick what to say next", doc: <div className="at-doc is-talk"><p>“Discounts got people talking. Next one: late payers.”</p></div> },
   ] },
 ];
 export function Hands() {
   const [w, setW] = useState(0), steps = WORK[w].steps;
-  const { ref, i, go, calm } = useLoop(7, 2900, { rest: 0 });
+  const { ref, i, go, play, calm } = useLoop(steps.length, 2900, { rest: 0 });
   const k = Math.min(i, steps.length - 1), on = steps[k].w;
+  const Who = ({ n }: { n: Who }) => <span className={`at-av w${n}`} aria-hidden="true">{HANDS[n].f.length ? HANDS[n].f.map((f) => <img key={f} src={face(f)} width={52} height={52} alt="" loading="lazy" />) : <b>You</b>}</span>;
   return (
     <Room id="how" tone="paper">
       <Head title={<>Agents dig. We decide.<br />You say yes.</>} />
       <div ref={ref}>
-        <Tabs label="Pick a piece of work" items={WORK.map((x) => x.tab)} i={w} go={(x) => { setW(x); go(0); }} />
+        <Tabs label="Pick a piece of work" items={WORK.map((x) => x.tab)} i={w} go={(x) => { setW(x); play(0); }} />
         <div className="at-hands">
-          <div className="at-track" aria-hidden="true"><div className={`at-move m${on}`}><div key={`${w}-${k}`} className={calm ? "" : "at-in"}>{steps[k].doc}</div></div></div>
-          {HANDS.map((h, n) => (
-            <div key={h.n} className={`at-hand ${n === on ? "is-on" : ""}`}>
-              <p className="at-who"><span>{h.f.length ? h.f.map((f) => <img key={f} src={face(f)} width={44} height={44} alt="" loading="lazy" />) : <b>You</b>}</span><strong>{h.n}</strong> {h.l}</p>
-              <ol>{steps.map((s, x) => s.w === n && <li key={s.t} className={at(x, k, calm)}><button type="button" onClick={() => go(x)}><i>{!calm && x < k ? <Tick s={14} /> : x + 1}</i>{s.t}</button></li>)}</ol>
-            </div>
-          ))}
+          <div className={`at-hold w${on}`}>
+            <p className="at-who"><Who n={on} /><span><strong>{HANDS[on].n}</strong> {HANDS[on].l}</span></p>
+            <div key={`${w}-${k}`} className={calm ? "at-now" : "at-now k-pop"}>{steps[k].doc}</div>
+          </div>
+          <ol className="at-list">{steps.map((s, x) => <li key={s.t} className={at(x, k, calm)}><button type="button" aria-pressed={x === k} onClick={() => go(x)}><i className={`w${s.w}`} aria-hidden="true">{!calm && x < k ? <Tick s={14} /> : x + 1}</i><span><b>{["Agents", "We", "You"][s.w]}</b>{s.t}</span></button></li>)}</ol>
         </div>
       </div>
       <Ex>Example. Dana and the companies are made up.</Ex>
@@ -151,7 +150,7 @@ export function Talk() {
   return (
     <Room id="talk">
       <div className="at-talk">
-        <div className="at-talk-pic"><Figure id="taha" on /></div>
+        <div className="at-talk-pic"><Figure id="taha" /></div>
         <div>
           <Head title="Talk to one of us." />
           <ul>

@@ -17,9 +17,9 @@ export default function About() {
       <Bin />
       <Talk />
       <FreeEnd title="Let us make you something first." sub="One finished piece of work, free. Then decide if you like us." button={START.any.label} href={START.any.href} quiet="No card. If we’re not the right team for you, we’ll say so."
-        art={<div className="at-pile">{FIVE.map((p) => (
+        art={<div className="at-pile"><ul>{FIVE.map((p) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={p.id} src={face(p.id)} width={120} height={120} alt="" loading="lazy" />))}</div>} />
+          <li key={p.id}><img src={face(p.id)} width={120} height={120} alt="" loading="lazy" />{p.first}{p.agent && <> (agent)</>}</li>))}</ul><p>Three people. The two agents are software.</p></div>} />
     </PaperShell>
   );
 }
