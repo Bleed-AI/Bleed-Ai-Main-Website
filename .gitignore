@@ -42,3 +42,5 @@ out/_next/static/chunks/app/home-test/
 
 # Check builds (NEXT_DIST=.next-check)
 .next-check/
+.dev.log
+.build.log

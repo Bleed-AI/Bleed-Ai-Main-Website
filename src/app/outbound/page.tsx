@@ -1,22 +1,12 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import { outcomeById } from "@/lib/slots";
-import OutboundPage from "@/components/sprint/outbound/OutboundPage";
+import Outbound from "@/components/rb/outbound/Outbound";
 
-// Outbound, sprint January 2027 (Taha 30 Dec 2026). Markup lives in src/components/sprint/outbound/. The waiting list is gone:
-// the ask is 25 buyers, free, through the free build form. The older concept stays in src/components/outbound/ until Sophiya says otherwise.
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700"] });
-const outcome = outcomeById("outbound");
-
+// The rebuild of 2 January 2027 (Taha's own notes, campaign-master sprint-2027-01/PAGE-SECTIONS.md version 3). The page before it: /before/outbound/.
 export const metadata: Metadata = buildMeta({
-  title: `${outcome.name}: ${outcome.title}`,
-  description:
-    "Meetings with buyers you picked. We find the companies that fit, write to the person who decides by email and LinkedIn, and answer every email reply. See 25 of your buyers free.",
+  title: "Outbound: email and LinkedIn that end in a call",
+  description: "We find your buyers, write to them on email and LinkedIn, and answer until there is a call. For B2B companies with small teams. Start with a free campaign.",
   path: "/outbound",
   noindex: false,
 });
-
-export default function Page() {
-  return <div className={jakarta.variable}><OutboundPage /></div>;
-}
+export default function Page() { return <Outbound />; }

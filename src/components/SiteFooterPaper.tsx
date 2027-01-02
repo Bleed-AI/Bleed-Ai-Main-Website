@@ -2,7 +2,6 @@ import Image from "next/image";
 import { DEFINING_SENTENCE, FACT_SENTENCE } from "@/lib/brand";
 import { FREE_BUILD, SERVICES } from "@/lib/offer";
 import { TornEdge } from "@/components/paper/Pieces";
-import Logo2 from "@/components/lab/look/Logo2";
 import "@/app/paper.css";
 
 /**
@@ -50,7 +49,7 @@ export default function SiteFooter({ fact = FACT_SENTENCE, plain = false }: { da
         <div className="grid gap-12 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
           <div>
             <a href="/" aria-label="BleedAI, home" className="inline-block">
-              <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={140} height={48} className="look1-only h-10 w-auto" /><Logo2 h={32} />
+              <Image src="/images/bleed-ai-logo-ink.svg" alt="BleedAI" width={140} height={48} className="h-10 w-auto" />
             </a>
             <p className="mt-5 text-[15px] leading-[1.6] text-[#45423B]">{DEFINING_SENTENCE}</p>
             <p className="mt-2 text-[15px] leading-[1.6] text-[#6A6558]">{fact}</p>
