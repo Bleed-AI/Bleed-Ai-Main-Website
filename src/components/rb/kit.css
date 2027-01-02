@@ -53,3 +53,7 @@
 .k-pop { animation: k-pop .5s var(--k-ease) both; } .k-up { animation: k-up .55s var(--k-ease) both; } .k-left { animation: k-left .55s var(--k-ease) both; }
 @keyframes k-pop { from { opacity: 0; scale: .92; } } @keyframes k-up { from { opacity: 0; transform: translateY(14px); } } @keyframes k-left { from { opacity: 0; transform: translateX(-18px); } }
 @media (prefers-reduced-motion: reduce) { .rb *,.rb *::before,.rb *::after { animation: none !important; transition: none !important; } }
+
+/* hold the page still */
+.k-still { position: fixed; z-index: 59; left: 14px; bottom: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(23,23,26,.78); display: grid; place-items: center; cursor: pointer; opacity: .55; transition: opacity .2s; } .k-still:hover,.k-still:focus-visible,.k-still[aria-pressed=true] { opacity: 1; } .k-still svg { width: 17px; fill: #fff; }
+html[data-still="1"] .rb *,html[data-still="1"] .rb *::before,html[data-still="1"] .rb *::after { animation-play-state: paused !important; }

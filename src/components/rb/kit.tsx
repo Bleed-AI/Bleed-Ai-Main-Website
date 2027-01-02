@@ -11,32 +11,48 @@ import "./kit.css";
 const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(" ");
 
 /* ------------------------------------------------------------------------------------------------ time */
+/** The whole page can be held still with one button (<Still>, bottom left). Every clock listens. */
+const STILL = "rb-still";
+const isStill = () => typeof document !== "undefined" && document.documentElement.dataset.still === "1";
+const words = (el: HTMLElement | null) => (el?.innerText || "").toLowerCase().match(/[a-z0-9$%’']{2,}/g) ?? [];
+
 /**
- * One clock for a small story of `n` steps. Runs only while it is on screen and the tab is open. A press takes over: it jumps there and
- * the clock waits 9 seconds before it goes on. Reduced motion: `calm` is true, the clock never runs, and the step is `rest`.
+ * One clock for a small story of `n` steps. It runs only while it is on screen and the tab is open.
+ * READING TIME: `ms` is the least a step stays. If the step brought new words, it stays long enough to read them (about 230 ms a word, 11 s at most).
+ * A PRESS TAKES OVER: after `go(x)` the clock stops for good, the visitor is in charge. `play(x)` tells one story to its end, then stops too.
+ * `touched` is true from then on, so a room that moves from story to story knows to stay. Reduced motion: `calm`, the clock never runs, the step is `rest`.
  */
 export function useLoop<T extends HTMLElement = HTMLDivElement>(n: number, ms: number | number[] = 2600, opt: { rest?: number; loop?: boolean } = {}) {
   const { rest = n - 1, loop = true } = opt;
-  const ref = useRef<T | null>(null);
-  const [i, setI] = useState(0), [calm, setCalm] = useState(false), [on, setOn] = useState(false), [held, setHeld] = useState(0), [stop, setStop] = useState(false);
+  const ref = useRef<T | null>(null), before = useRef<Set<string>>(new Set());
+  const [i, setI] = useState(0), [calm, setCalm] = useState(false), [on, setOn] = useState(false), [stop, setStop] = useState(false), [touched, setTouched] = useState(false), [still, setStill] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setCalm(true); setI(rest); return; }
     const el = ref.current; if (!el) return;
     const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.28 });
     io.observe(el);
-    return () => io.disconnect();
+    const hear = () => setStill(isStill()); hear(); window.addEventListener(STILL, hear);
+    return () => { io.disconnect(); window.removeEventListener(STILL, hear); };
   }, [rest]);
   useEffect(() => {
-    if (calm || !on || stop) return;
-    if (!loop && i === n - 1) return;
-    const wait = held ? 9000 : Array.isArray(ms) ? ms[i] ?? 2600 : ms;
-    const t = setTimeout(() => { setHeld(0); setI((x) => (x + 1) % n); }, wait);
+    if (calm || !on || stop || still) return;
+    if ((!loop || touched) && i === n - 1) return;
+    const now = words(ref.current), fresh = now.filter((w) => !before.current.has(w)).length; before.current = new Set(now);
+    const least = Array.isArray(ms) ? ms[i] ?? 2600 : ms, read = i === 0 && fresh === now.length ? 0 : 500 + fresh * 230;
+    const t = setTimeout(() => setI((x) => (x + 1) % n), Math.max(least, Math.min(11000, read)));
     return () => clearTimeout(t);
-  }, [i, on, calm, held, n, loop, ms, stop]);
-  const go = useCallback((x: number) => { setI(x); setHeld((h) => h + 1); }, []);
-  /** Start again from step x and keep playing, for a tab that opens a new story. */
-  const play = useCallback((x = 0) => { setHeld(0); setI(x); }, []);
-  return { ref, i, go, play, calm, on, playing: on && !calm && !stop, stop, toggle: () => setStop((s) => !s) };
+  }, [i, on, calm, n, loop, ms, stop, still, touched]);
+  const go = useCallback((x: number) => { setI(x); setStop(true); setTouched(true); }, []);
+  /** Tell the story again from step x, for a tab that opens a new one. */
+  const play = useCallback((x = 0) => { setStop(false); setTouched(true); setI(x); }, []);
+  return { ref, i, go, play, calm, on, touched, playing: on && !calm && !stop && !still, stop, toggle: () => setStop((s) => !s) };
+}
+/** Holds every moving thing on the page still, and starts it again. Needed by people who can't read beside movement. */
+export function Still() {
+  const [still, setS] = useState(false);
+  useEffect(() => { try { if (sessionStorage.getItem(STILL) === "1") { document.documentElement.dataset.still = "1"; setS(true); window.dispatchEvent(new Event(STILL)); } } catch {} }, []);
+  const flip = () => { const x = !still; setS(x); document.documentElement.dataset.still = x ? "1" : ""; try { sessionStorage.setItem(STILL, x ? "1" : ""); } catch {} window.dispatchEvent(new Event(STILL)); document.querySelectorAll<HTMLVideoElement>(".rb video").forEach((v) => { if (v.muted) { if (x) v.pause(); else v.play().catch(() => {}); } }); };
+  return <button type="button" className="k-still" onClick={flip} aria-pressed={still} aria-label={still ? "Play the moving pictures" : "Hold the moving pictures still"} title={still ? "Play" : "Hold still"}><svg viewBox="0 0 20 20" aria-hidden="true">{still ? <path d="M6 4l10 6-10 6z" /> : <path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" />}</svg></button>;
 }
 /** done | on | next, for a step of a story. With motion off every step is done, so nothing is missing. */
 export const at = (k: number, i: number, calm = false) => (calm ? (k === i ? "on" : "done") : k < i ? "done" : k === i ? "on" : "next");
@@ -99,6 +115,7 @@ export function Openings({ items }: { items: { name: string; node: ReactNode }[]
   return (
     <>
       <div key={k} className="k-opening">{items[k].node}</div>
+      <Still />
       {show && items.length > 1 && <div className="k-switch" role="group" aria-label="Preview only: choose an opening"><span>Opening</span>{items.map((x, i) => <button key={x.name} type="button" aria-pressed={i === k} onClick={() => pick(i)}>{i + 1}<em>{x.name}</em></button>)}</div>}
     </>
   );
