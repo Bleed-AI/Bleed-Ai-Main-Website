@@ -16,7 +16,7 @@ function Out({ a }: P) {
   const { ref, i, calm } = useLoop(3, [2200, 2200, 3600]); const s = calm ? 2 : i;
   return (
     <div className="fs-p fs-out" ref={ref}>
-      <div className="fs-big"><p><b>1,500</b><span>people at most{a.who && <>: <em key={a.who} className="k-pop">{a.who}</em></>}</span></p><p><b>5 to 8</b><span>are usually interested</span></p></div>
+      <div className="fs-big"><p><b>1,500</b><span>people at most{a.who && <>: <em key={a.who} className="k-pop">{a.who}</em></>}</span></p></div>
       <div className="fs-w fs-mail"><Tag>Example for a staffing company</Tag><p className="fs-bar"><App n="gmail" s={18} /><b>night shift, Grove City</b></p><p>Dana, eleven night shift jobs went up for Grove City in nine days.</p><p>Want the plan we used in Columbus?</p></div>
       <div className={`fs-w fs-back ${s > 0 ? "in" : ""}`}><Face name="Dana Whitlock" s={40} /><p>Sure, send it. Thursday works.</p></div>
       <div className={`fs-chip ${s > 1 ? "in" : ""}`}><App n="gcal" s={26} /><b>Call with Dana</b><span>Thu, 2:30</span></div>
