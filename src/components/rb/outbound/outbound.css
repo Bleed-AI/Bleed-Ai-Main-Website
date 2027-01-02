@@ -21,7 +21,7 @@
 .ol-two { display: flex; align-items: center; } .ol-two i { width: 44px; height: 3px; background: repeating-linear-gradient(90deg,var(--k-red) 0 8px,transparent 8px 14px); background-size: 14px; animation: ol-run 1s linear infinite; } .ol-two i:last-of-type { animation-direction: reverse; } @keyframes ol-run { to { background-position-x: 14px; } }
 .ol-copy { background: #fff; border-radius: 12px; padding: 20px 22px; box-shadow: var(--k-sh); width: 84%; } .ol-copy p { margin: 0 0 8px !important; color: #17171A; font-size: 16px; } .ol-copy mark { background: #F8D9D6; border-radius: 3px; padding: 1px 2px; }
 .ol-penn { display: flex; align-items: center; gap: 4px; } .ol-penn p { background: #17171A; color: #fff !important; border-radius: 16px 16px 16px 4px; padding: 13px 17px; font-weight: 600; font-size: 16px !important; margin: 0 !important; }
-.ol-grid { display: grid; grid-template-columns: repeat(8,24px); gap: 9px; } .ol-grid i { height: 30px; border-radius: 6px; background: #CFE6D8; animation: ol-pulse 3.2s ease-in-out infinite; animation-delay: calc(var(--n)*-.37s); } @keyframes ol-pulse { 50% { background: #1E7F4F; } }
+.ol-grid { display: grid; grid-template-columns: repeat(8,24px); gap: 9px; } .ol-grid i { height: 30px; border-radius: 6px; background: #2FA36A; } .k-card.is-on .ol-grid i { animation: ol-pulse 1.1s ease-in-out; animation-delay: calc(var(--n)*35ms); } @keyframes ol-pulse { 40% { background: #CFE6D8; } }
 .ol-num b { display: block; font-family: "Look Site","Arial Narrow",sans-serif; font-weight: 400; font-size: 108px; line-height: .95; color: var(--k-red); text-align: center; } .ol-num span { font-weight: 600; font-size: 15px; }
 
 /* ---- 1 buyers */

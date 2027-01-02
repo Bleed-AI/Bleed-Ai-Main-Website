@@ -31,8 +31,8 @@ export function Buyers() {
         <Tabs label="Where we look" items={FROM.map((x) => x.tab)} i={i} go={go} />
         <div className="os-find" key={i}>
           <div className={calm ? "" : "k-left"}>{f.doc}</div>
-          <ul className="os-rows">{f.rows.map((r, k) => <li key={r.n} className={`${r.out ? "is-out" : ""} ${calm ? "" : "k-up"}`} style={{ animationDelay: `${0.35 + k * 0.28}s` }}>{r.out ? <Cross /> : <Tick />}<b>{r.n}</b><span>{r.out ?? r.w}</span></li>)}</ul>
-          <div className={`os-person ${calm ? "" : "k-pop"}`} style={{ animationDelay: "1.7s" }}><Face name={f.who} s={64} tone={f.tone} /><h3>{f.who}</h3><p>{f.role}</p><p className="os-why">{f.why}</p><small>{f.found}</small></div>
+          <ul className="os-rows">{f.rows.map((r, k) => <li key={r.n} className={`${r.out ? "is-out" : ""} ${calm ? "" : "k-up"}`} style={{ animationDelay: `${0.2 + k * 0.16}s` }}>{r.out ? <Cross /> : <Tick />}<b>{r.n}</b><span>{r.out ?? r.w}</span></li>)}</ul>
+          <div className={`os-person ${calm ? "" : "k-pop"}`} style={{ animationDelay: ".9s" }}><Face name={f.who} s={64} tone={f.tone} /><h3>{f.who}</h3><p>{f.role}</p><p className="os-why">{f.why}</p><small>{f.found}</small></div>
         </div>
       </div>
       <Ex>Example. The companies and people are made up, the sources are the ones we use.</Ex>
