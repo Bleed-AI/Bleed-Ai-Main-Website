@@ -46,7 +46,7 @@ export default function FreeForm({ pick, onPick, onSent }: { /** a start pressed
   // Until somebody picks, the picture goes round the starts once and comes to rest.
   useEffect(() => {
     if (chosen || step || me.website || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const k = STARTS.findIndex((s) => s.id === id), t = setTimeout(() => setId(STARTS[(k + 1) % STARTS.length].id), 5200);
+    const k = STARTS.findIndex((s) => s.id === id), t = setTimeout(() => setId(STARTS[(k + 1) % STARTS.length].id), 6400);
     return () => clearTimeout(t);
   }, [id, chosen, step, me.website]);
   useEffect(() => { if (!pick) return; setId(pick.id); setChosen(true); setStep(0); setQ(0); setArticle(false); moved.current = true; }, [pick]);

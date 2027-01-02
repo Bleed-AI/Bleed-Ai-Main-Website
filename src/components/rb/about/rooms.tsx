@@ -1,11 +1,14 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { PENN_SITE } from "../offers";
 import { App, at, Ex, Head, Penn, Room, Tabs, Tick, useLoop, Win } from "../kit";
 import { Figure, Name } from "./heroes";
 import { face, FIVE, type Id } from "./people";
 
 /* eslint-disable @next/next/no-img-element */
+/** False until the room has been on screen once, so a scene that draws itself starts in front of the visitor and not while nobody looks. */
+function useSeen(on: boolean) { const [s, set] = useState(false); useEffect(() => { if (on) set(true); }, [on]); return s; }
+
 /* ================================================================== 1. who does what: a name, a face, and what lands on your side */
 const LANDS: Record<Id, ReactNode> = {
   taha: <Win app="gcal" title="First call with Taha" right="15 min"><ul className="at-ul"><li><Tick s={15} />What we found about your company</li><li><Tick s={15} />Five questions, at most</li><li><Tick s={15} />What we’d do first</li></ul></Win>,
@@ -51,14 +54,14 @@ const LIFE: { y: string; t: string; p: string; pic: ReactNode }[] = [
   { y: "Dec 2026", t: "Now we give first.", p: "A company had said yes and gone quiet. We made them something anyway. We’ve done it every week since.", pic: <Gift /> },
 ];
 export function Story() {
-  const { ref, i, go, calm } = useLoop(LIFE.length, [5200, 5200, 5200, 6800], { rest: 0 });
+  const { ref, i, go, calm, on } = useLoop(LIFE.length, [5200, 5200, 5200, 6800], { rest: 0 }), seen = useSeen(on);
   return (
     <Room id="story" tone="ink">
       <div ref={ref} className={`at-story ${calm ? "is-calm" : ""}`}>
         <Head title="I taught AI first. Then I put it to work." />
         <div className="at-life">
           {LIFE.map((m, k) => (calm || k === i) && (
-            <article key={m.y} className={calm ? "" : "at-moment"}>
+            <article key={`${m.y}${seen}`} className={calm ? "" : "at-moment"}>
               <div><p className="at-year">{m.y}</p><h3>{m.t}</h3><p className="at-tell">{m.p}</p>{k === LIFE.length - 1 && <p className="at-sign"><img src={face("taha")} width={44} height={44} alt="" loading="lazy" />Taha</p>}</div>
               <div className="at-pic">{m.pic}</div>
             </article>
@@ -125,13 +128,14 @@ const CUT: { q: string; why: string }[] = [
   { q: "One free check that doubled our LinkedIn acceptance rate.", why: "We never measured that." },
   { q: "The lists got smaller. The replies didn’t.", why: "Sounds great. Nobody had counted the replies." },
 ];
+const CUT_MS = [6200, 5000, 5000];
 export function Bin() {
-  const { ref, i, go, calm } = useLoop(CUT.length, 4800, { rest: 0 });
+  const { ref, i, go, calm, on } = useLoop(CUT.length, CUT_MS, { rest: 0 }), seen = useSeen(on);
   return (
     <Room id="bin" tone="red">
       <Head title="We throw good lines away." />
-      <div ref={ref} className="at-bin">
-        <div className="at-cut" key={calm ? "calm" : i}>{(calm ? CUT : [CUT[i]]).map((c) => <div key={c.q}><blockquote><span>“{c.q}”</span></blockquote><p>{c.why}</p></div>)}</div>
+      <div ref={ref} className={`at-bin ${calm ? "is-calm" : ""}`}>
+        <div className="at-cut" key={calm ? "calm" : `${i}${seen}`}>{(calm ? CUT : [CUT[i]]).map((c) => <div key={c.q}><blockquote><div>“{c.q}”</div><div aria-hidden="true"><span>“{c.q}”</span></div></blockquote><p>{c.why}</p></div>)}</div>
         {!calm && <div className="at-dotnav" role="group" aria-label="Lines we cut">{CUT.map((c, k) => <button key={c.q} type="button" aria-pressed={k === i} aria-label={`Line ${k + 1}`} onClick={() => go(k)}><i /></button>)}</div>}
         <div className="at-counts">
           <figure><div aria-hidden="true">{Array.from({ length: 68 }, (_, k) => <svg key={k} viewBox="0 0 16 11"><path d="M0 0h16v11H0z" /><path d="M1 1l7 5 7-5" /></svg>)}</div><figcaption><b>68</b> emails held back for one line</figcaption></figure>

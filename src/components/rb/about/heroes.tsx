@@ -16,16 +16,17 @@ export function Figure({ id, on, eager }: { id: Id; on: boolean; eager?: boolean
 
 /* ---------------------------------------------------------------- 1. the team picture: three people on sand, two agents on red */
 export function HeroFive() {
-  const { ref, i, go, calm } = useLoop(FIVE.length, 2900, { rest: -1 });
-  const now = FIVE[Math.max(0, i)];
+  // Each says their line, the lines stay, and it comes to rest as one picture of all five in colour. A press brings one of them back.
+  const { ref, i, go, calm } = useLoop(FIVE.length + 1, 1350, { loop: false }), all = calm || i === FIVE.length;
+  const now = FIVE[Math.min(i, FIVE.length - 1)];
   return (
     <div className="at-five">
       <Say center title="Three people. Two agents. Your marketing." sub="For small B2B companies where the founder still does the marketing at night. This is all of us."><Acts /></Say>
       <div className="at-row" ref={ref}>
         {FIVE.map((p, k) => (
-          <button key={p.id} type="button" className={`at-one is-${p.id} ${calm || k === i ? "is-on" : ""}`} onClick={() => go(k)} aria-label={`${p.name}${p.agent ? " (agent)" : ""}, ${p.role}. ${p.says}`}>
-            <span className="at-nm"><b><Name {...p} /></b><em><span className="at-wide">{p.short}</span><span className="at-tiny">{p.tiny}</span></em></span>
-            <Figure id={p.id} on={calm || k === i} eager />
+          <button key={p.id} type="button" className={`at-one is-${p.id} ${all || k === i ? "is-lit" : ""} ${k === i ? "is-on" : ""} ${all || k <= i ? "has-said" : ""}`} onClick={() => go(k)} aria-label={`${p.name}${p.agent ? " (agent)" : ""}, ${p.role}. ${p.says}`}>
+            <span className="at-nm"><b><Name {...p} /></b><em>{p.short}</em></span>
+            <Figure id={p.id} on={all || k === i} eager />
             <span className="at-say">“{p.says}”</span>
           </button>
         ))}
