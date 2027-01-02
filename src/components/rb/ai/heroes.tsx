@@ -28,7 +28,7 @@ export function HeroAsk() {
   return (
     <div className="ah" ref={ref}>
       <div className="ah-say">
-        <Say center title={<>Buyers ask AI.<br />Be in the answer.</>} sub="We count who gets named, then write, fix and ask until there’s a good reason to name you." note={START.ai.note}><Acts /></Say>
+        <Say center title={<>Buyers ask AI.<br />Be in the answer.</>} sub="For companies of 2 to 25 people. We count who gets named, then write, fix and ask until there’s a reason to name you." note={START.ai.note}><Acts /></Say>
         <p className="ah-q" key={q}><span className={calm ? "" : "k-up"}>{QS[q].text}</span></p>
         <p className="ah-src">Real answers, 20 December 2026. None of these companies paid us.</p>
       </div>
@@ -40,11 +40,11 @@ export function HeroAsk() {
 /* ---------------------------------------------------------------- 2. the count: the same question twelve times */
 const Q0 = ASKS.filter((a) => a.q === 0), ROWS = QS[0].names.map((x, i) => ({ ...x, i })).sort((a, b) => b.c - a.c).slice(0, 5), ONCE = QS[0].names.filter((x) => x.c === 1).length;
 export function HeroCount() {
-  const { ref, i, calm } = useLoop(14, [900, ...Array(12).fill(430), 5200], { rest: 13 });
+  const { ref, i, calm } = useLoop(14, [900, ...Array(12).fill(430), 5200], { rest: 13, loop: false });
   const seen = calm ? 12 : Math.min(12, i + 1);
   return (
     <div className="pp-in ac" ref={ref}>
-      <Say title="AI names the same few. Get in there." sub="We do the work that gets a small company named. Then we count again, so you can see if it’s working." note={START.ai.note}><Acts /></Say>
+      <Say title="AI names the same few. Get in there." sub="For companies of 2 to 25 people. We do the work that gets a small name in, then count again so you see if it’s working." note={START.ai.note}><Acts /></Say>
       <div className="ac-b">
         <p className="ac-q">{QS[0].text}</p>
         <div className="ac-g">
