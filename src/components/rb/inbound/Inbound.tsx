@@ -19,7 +19,7 @@ const LOOK = [
 ];
 const QA = [
   { q: "Almost nobody visits my website. Is this for me?", text: "Yes, but we’d start somewhere else. First the articles, the posts and the places AI and buyers already look. The page and the app come once there are people to use them." },
-  { q: "When do I see something?", text: "A page or an app can be live in the first month. Articles are slower, count on two to three months before the first ones show up in Google. We won’t promise a number of leads, and be careful with anyone who does." },
+  { q: "When do I see something?", text: "A page can be live in the first month, an app soon after it. Articles are slower, count on two to three months before the first ones show up in Google. We won’t promise a number of leads, and be careful with anyone who does." },
   { q: "We don’t sell anything you can calculate. What would our app do?", text: "It could read a photo, a contract or a spreadsheet, or tell people which of your services they need. We bring three ideas, you pick one." },
   { q: "Where do the leads arrive?", text: "In a Slack channel with us in it. You see who it is, what they typed, what we found about them and what happens next." },
   { q: "Who can put it on our website?", text: "We can, if somebody can let us in. If nobody can, we host the page or the app for you, in your colours. It’s yours to keep." },
