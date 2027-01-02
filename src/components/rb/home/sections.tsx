@@ -1,54 +1,29 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CLIPS, Play, useWatch, type Clip } from "@/components/lab/proof/Watch";
-import { HOLDS, START } from "../offers";
-import { App, at, Cross, Ex, Face, Head, Penn, Quiet, Room, SlackMsg, Tick, useLoop, type AppName } from "../kit";
-import { cls, Cover, Door, GptBit, Loop, MailBit, PostBit, ToolBit, You } from "./pieces";
-
-/* ================================================================== right below: Sophiya's six living cards, in three groups */
-const SIX: { g: string; say: string; tone: string; items: { href: string; name: string; line: string; node: ReactNode }[] }[] = [
-  { g: "Outbound", say: "We go and find them", tone: "ink", items: [
-    { href: "#outbound", name: "Email and LinkedIn", line: "To people you’d love to sell to.", node: <div className="h6-mail"><MailBit answer={false} /><p className="h6-acc"><App n="linkedin" s={26} /><span><b>Priya accepted</b>your invitation</span><Tick /></p></div> },
-    { href: "#outbound", name: "Every email answered", line: "Until there’s a call.", node: <div className="h6-chat"><p>Can you do two sites?</p><p><Penn mood="happy" s={44} />We can. Thursday at 2:30?</p><p>Works!</p></div> } ] },
-  { g: "Inbound", say: "They come to you", tone: "paper", items: [
-    { href: "#inbound", name: "Articles AI reads", line: "So ChatGPT and Google bring you up.", node: <div className="h6-gpt"><GptBit /></div> },
-    { href: "#inbound", name: "Small apps that collect leads", line: "They use it. You get the name.", node: <div className="h6-tool"><ToolBit /></div> } ] },
-  { g: "Authority", say: "They know your name", tone: "red", items: [
-    { href: "#authority", name: "Posts in your name", line: "From what you tell us, not from thin air.", node: <div className="h6-post"><PostBit /></div> },
-    { href: "#authority", name: "Animated films", line: "The thing people send to each other.", node: <div className="h6-film"><Loop name="empty-hands" label="One of our films, playing" /></div> } ] },
-];
-export function Six() {
-  const { ref, i, calm } = useLoop(6, 2300, { rest: -1 });
-  return (
-    <section className="h6" id="one-look"><div className="pp-in">
-      <Head title="The marketing you never get to. Done." center />
-      <div className="h6-g" ref={ref}>{SIX.map((g, a) => (
-        <div key={g.g} className={`h6-col is-${g.tone}`}><div className="h6-h"><h3>{g.say}</h3><p>{g.g}</p></div>
-          {g.items.map((x, b) => <a key={x.name} href={x.href} className={cls(!calm && i === b * 3 + a && "is-on")}><div className="h6-pic" aria-hidden="true">{x.node}</div><h4>{x.name}</h4><p>{x.line}</p></a>)}
-        </div>))}</div>
-    </div></section>
-  );
-}
+import { START } from "../offers";
+import { App, at, Cross, Ex, Face, Go, Head, Penn, Quiet, Room, SlackMsg, Tick, useLoop, type AppName } from "../kit";
+import { cls, Cover, Door, Loop, ToolBit, You } from "./pieces";
 
 /* ================================================================== outbound: your phone, while you are at a customer */
 const PUSH: { app: AppName; from: string; t: string; say: string; min: string }[] = [
   { app: "gmail", from: "Priya Raman", t: "11:52", say: "Can you check two sites in one week?", min: "11:52" },
-  { app: "slack", from: "Penn, in # your-leads", t: "11:54", say: "I said yes and offered Thursday.", min: "11:54" },
-  { app: "gmail", from: "Priya Raman", t: "12:10", say: "Thursday at 2:30 is good.", min: "12:10" },
-  { app: "gmail", from: "BleedAI, by email", t: "12:11", say: "Priya said yes. Thursday at 2:30, two sites.", min: "12:11" },
+  { app: "slack", from: "Penn asks you", t: "11:54", say: "“We can. Thursday at 2:30?” Send it?", min: "11:54" },
+  { app: "gmail", from: "Priya Raman", t: "12:10", say: "Thursday is good.", min: "12:10" },
+  { app: "gmail", from: "BleedAI, by email", t: "12:11", say: "Priya said yes. Thursday at 2:30.", min: "12:11" },
 ];
 export function OutRoom() {
-  const { ref, i, calm } = useLoop(5, [1500, 1700, 1700, 2000, 5400], { loop: false }), n = Math.min(i + 1, 4);
+  const { ref, i, calm } = useLoop(4, [1700, 1400, 1700, 5000], { loop: false }), n = [2, 2, 3, 4][i], yes = calm || i >= 1;
   return (
     <Room id="outbound" tone="ink" className="ho" flush>
       <div className="ho-g" ref={ref}>
         <div className="ho-t"><Head title="You’re with a customer. Penn books the call." sub="We find your buyers and write to them. When one writes back, Penn answers. He’s our agent: software that reads and answers email." />
-          <p className="ho-yes">His answers wait for your yes, until you tell him he can answer alone. You hear it in Slack, or by email.</p>
+          <p className="ho-yes">He asks you first, in Slack or by email. One press and it’s sent. Later you can let him answer alone.</p>
           <Quiet href="/outbound/">See how outbound works</Quiet>
           <Ex>Example. Priya is made up.</Ex></div>
-        <div className="ho-penn"><Penn mood={(["reading", "happy", "thinking", "celebrating", "proud"] as const)[i]} s={210} /></div>
+        <div className="ho-penn"><Penn mood={(["thinking", "happy", "celebrating", "proud"] as const)[i]} s={210} /></div>
         <div className="ho-phone"><div className="ho-scr"><p className="ho-date">Tuesday, January 12</p><p className="ho-clock" key={PUSH[n - 1].min}>{PUSH[n - 1].min}</p>
-          <ul>{PUSH.map((p, k) => <li key={p.say} className={cls(k < n && "in", !calm && k === n - 1 && i < 4 && "is-new", k === 3 && "is-cal")}><App n={p.app} s={34} /><p><b>{p.from}</b><time>{p.t}</time><span>{p.say}</span></p></li>)}</ul></div></div>
+          <ul>{PUSH.map((p, k) => <li key={p.say} className={cls(k < n && "in", !calm && k === n - 1 && i < 3 && "is-new", k === 3 && "is-cal")}><App n={p.app} s={34} /><p><b>{p.from}</b><time>{p.t}</time><span>{p.say}</span>{k === 1 && <em className={cls("ho-ask", yes && "is-yes")}>{yes ? <><Tick s={15} />You said yes</> : <><i>Yes</i><i>Change it</i></>}</em>}</p></li>)}</ul></div></div>
       </div>
     </Room>
   );
@@ -181,11 +156,12 @@ export function Proof() {
   const { watch, dialog } = useWatch();
   return (
     <Room id="proof" className="hp">
-      <div className="hp-n"><b>529</b><div><h2>people wanted a software company’s free trial.</h2><p>One campaign, 11,436 people emailed. It’s our best one. Across everything since April, about 1 in 200 are interested. Without our best campaign, 1 in 300.</p></div></div>
+      <div className="hp-n"><b>529</b><div><h2>people wanted a software company’s free trial.</h2><p>One campaign, 11,436 people emailed. It’s our best one, the usual is about 1 in 200.</p></div></div>
       <h3 className="hp-h">Or ask them yourself.</h3>
       <div className="hp-g">{PEOPLE.map((p) => <button key={p.photo} type="button" onClick={() => watch(p.clip)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/images/lab-media/people/${p.photo}.webp`} alt="" width={840} height={1050} loading="lazy" /><span className="hp-play"><Play />Hear {p.clip.name.split(" ")[0]}</span><span className="hp-who"><b>{p.say}</b>{p.clip.name}, {p.co}</span></button>)}</div>
+      <p className="hp-go"><Go href={START.any.href}>{START.any.label}</Go></p>
       {dialog}
     </Room>
   );
@@ -205,7 +181,7 @@ export function People() {
 
 /* ================================================================== the end: pick one of the three free starts */
 const FREE: { id: "outbound" | "inbound" | "authority"; name: string; line: string; button: string; say: string; node: ReactNode }[] = [
-  { id: "outbound", name: "An email campaign", line: "To up to 1,500 people, if you fit", button: "Start my free campaign", say: `${HOLDS.outbound.usual} Penn answers them, and you say yes to the emails first.`, node: <div className="he-a"><b>1,500</b><p><App n="gmail" s={28} /> by email</p></div> },
+  { id: "outbound", name: "An email campaign", line: "To up to 1,500 people, if you fit", button: "Start my free campaign", say: "We find the people, you say yes to the emails, and Penn answers the replies.", node: <div className="he-a"><b>1,500</b><p><App n="gmail" s={28} /> by email</p></div> },
   { id: "inbound", name: "An app that collects leads", line: "Or a landing page. Yours to keep", button: "Build my free app", say: "It answers what your buyers ask, asks for their email, and sends you every name.", node: <div className="he-b"><ToolBit /></div> },
   { id: "authority", name: "A week of LinkedIn", line: "Three posts, five comments. Or one film", button: "Get my free week", say: "Written and designed by us. You say yes before anything goes out.", node: <div className="he-c"><Loop name="just-say-ovens" label="One of our films" /></div> },
 ];

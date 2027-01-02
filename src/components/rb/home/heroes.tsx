@@ -21,7 +21,7 @@ export function HeroList() {
   const end = i === 6, x = LIST[i - 1], near = (k: number) => !end && (i === 0 ? k < 2 : k === i - 1 || k === i);
   return (
     <div className="hm-list" ref={ref}>
-      <div className="hm-ls"><Say title="Hand us your marketing. Get your evenings back." sub={<>We email your buyers, write your posts and articles, make the films and answer the replies. For companies of 2 to 25 people.</>} note={PAY}><Acts /></Say></div>
+      <div className="hm-ls"><Say title="Hand us your marketing. Get your evenings back." sub="The post never gets written, the 50 emails never go out. We write, email, film and answer, for companies of 2 to 25 people." note={PAY}><Acts /></Say></div>
       <div className="hm-lp">
         <div className="hm-note">
           <p className="hm-nt"><b>{i === 0 ? "Sunday, 11:08 PM" : end ? "Sunday, four weeks later" : x.week}</b><span>To do</span></p>
@@ -57,7 +57,7 @@ export function HeroLast() {
     <div className="hm-last" ref={ref}>
       <div className="k-say is-center">
         <h1 className="pp-h1"><span className="sr-only">The last marketing team you’ll ever hire.</span><span aria-hidden="true">The last <span className="hm-word">{WORDS.map((w, k) => <span key={k} className={at(k, i)}>{w}</span>)}</span> team <br />you’ll ever hire.</span></h1>
-        <p className="pp-sub">We email your buyers, write your posts and articles, and make the films. For companies of 2 to 25 people.</p>
+        <p className="pp-sub">Referrals come and go, the last agency vanished. We email, write and film for companies of 2 to 25 people.</p>
         <div className="k-acts"><Acts /></div>
       </div>
       <div className="hm-dock">
@@ -79,7 +79,7 @@ export function HeroSeat() {
   return (
     <div className="hm-seat" ref={ref}>
       <div className="pp-in">
-        <div className="hm-sh"><h1 className="pp-h1">The marketing team you don’t have to hire.</h1><div><p className="pp-sub">For companies of 2 to 25 people. You run the company, the marketing still gets done every week.</p><div className="k-acts"><Acts /></div></div></div>
+        <div className="hm-sh"><h1 className="pp-h1">The marketing team you don’t have to hire.</h1><div><p className="pp-sub">Marketing is nobody’s job in a company of 2 to 25 people. Make it ours, and it gets done every week.</p><div className="k-acts"><Acts /></div></div></div>
         <div className="hm-org">
           <div className="hm-days" role="group" aria-label="Days of the week"><b>Your company <span>example</span></b>{DAYS.map((d, k) => <button key={d} type="button" aria-pressed={k === i} className={at(k, i, calm)} onClick={() => go(k)}>{d}</button>)}</div>
           <div className="hm-crew">

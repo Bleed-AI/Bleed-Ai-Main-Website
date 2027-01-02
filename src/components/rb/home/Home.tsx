@@ -2,9 +2,11 @@ import { preload } from "react-dom";
 import { Faq, PaperShell } from "@/components/paper";
 import { Head, Openings, Quiet, Room } from "../kit";
 import { HeroLast, HeroList, HeroSeat } from "./heroes";
-import { AuRoom, End, Held, InRoom, Month, OutRoom, People, Proof, Six, Yes } from "./sections";
+import { AuRoom, End, Held, InRoom, Month, OutRoom, People, Proof, Yes } from "./sections";
+import { Below } from "./below";
 import "./home.css";
 import "./rooms.css";
+import "./below.css";
 
 /** The homepage, rebuilt 2 January 2027 (campaign-master sprint-2027-01/BUILD-BRIEF.md). The one before: /before/home/, every older option: /lab/home/.
  *  Claims: clients/bleedai/PROOF-AND-CREDIBILITY.md (1a, 1b, 3), PROOF-COMMENT-FACTS.md (held-68-emails), components/lab/penn/B.tsx (the 51). */
@@ -25,7 +27,7 @@ export default function Home() {
         <figure><figcaption><b>“I have a letter of intent coming from a big player!”</b><span>John Speights, JAMS Media</span></figcaption></figure>
         <p><b>5.0</b>on Clutch</p><p><b>4.9</b>on Upwork, Taha’s profile</p>
       </div></div>
-      <Six />
+      <Below />
       <OutRoom />
       <InRoom />
       <AuRoom />
