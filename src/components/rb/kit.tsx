@@ -36,14 +36,15 @@ export function useLoop<T extends HTMLElement = HTMLDivElement>(n: number, ms: n
     const hear = () => setStill(isStill()); hear(); window.addEventListener(STILL, hear);
     return () => { io.disconnect(); window.removeEventListener(STILL, hear); };
   }, [rest]);
+  const pace = useRef(ms); pace.current = ms; // a list written inside the call is new on every render and must not restart the clock
   useEffect(() => {
     if (calm || !on || stop || still) return;
     if ((!loop || touched) && i === n - 1) return;
     const now = words(ref.current), fresh = now.filter((w) => !before.current.has(w)).length; before.current = new Set(now);
-    const least = Array.isArray(ms) ? ms[i] ?? 2600 : ms, read = i === 0 && fresh === now.length ? 0 : 500 + fresh * 230;
+    const m = pace.current, least = Array.isArray(m) ? m[i] ?? 2600 : m, read = i === 0 && fresh === now.length ? 0 : 500 + fresh * 230;
     const t = setTimeout(() => setI((x) => (x + 1) % n), Math.max(least, Math.min(11000, read)));
     return () => clearTimeout(t);
-  }, [i, on, calm, n, loop, ms, stop, still, touched]);
+  }, [i, on, calm, n, loop, stop, still, touched]);
   useEffect(() => { if (calm || !on) return; count(1); return () => count(-1); }, [calm, on]);
   const go = useCallback((x: number) => { setI(x); setStop(true); setTouched(true); }, []);
   /** Tell the story again from step x, for a tab that opens a new one. */
