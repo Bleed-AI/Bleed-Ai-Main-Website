@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { INFRA_SITE, PENN_SITE } from "../offers";
-import { App, at, Cross, Duo, Ex, Face, Head, Penn, Quiet, Room, SlackMsg, Tabs, Tick, useLoop, Win, type Mood } from "../kit";
+import { INFRA_SITE, PENN_SITE, START } from "../offers";
+import { App, at, Cross, Duo, Ex, Face, Go, Head, Penn, Quiet, Room, SlackMsg, Tabs, Tick, useLoop, Win, type Mood } from "../kit";
 
 /* ================================================================== 1. buyers from anywhere */
 type Row = { n: string; w: string; out?: string };
@@ -130,10 +130,10 @@ export function PennRoom() {
     <Room id="penn" tone="red" className="os-penn">
       <div ref={ref} className="os-pgrid">
         <div>
-          <Head title="Penn gets them from a reply to a call." sub="He’s our agent, awake day and night. Pick a situation." />
+          <Head title="Penn gets them from a reply to a call." sub="Penn is our agent: software that reads every reply, day and night. Pick a situation." />
           <Tabs label="Situations" items={SCENES.map((x) => x.tab)} i={s} go={(k) => { setS(k); play(0); }} />
           <div className="os-pdoes"><Penn mood={sc.mood[i]} s={148} /><ul>{sc.does.map((d, k) => <li key={d} className={at(k, i, calm)}><i>{(calm || k < i) && <Tick s={14} />}</i>{d}</li>)}</ul></div>
-          <Quiet href={PENN_SITE}>Meet Penn</Quiet>
+          <p className="os-pgo"><Go href={START.outbound.href} light>{START.outbound.label}</Go><Quiet href={PENN_SITE}>Meet Penn</Quiet></p>
         </div>
         <div className="os-talk" key={s}><p className="os-th"><App n="gmail" s={19} />The conversation</p>{sc.talk.map((m, k) => <div key={k} className={`m is-${m.by} ${k < seen ? "in" : ""}`}>{m.t}</div>)}</div>
       </div>
@@ -148,20 +148,20 @@ const LINE = [
   ["Twelve new domains", "We send from domains made for it. Yours never sends one cold email."],
   ["98 out of 100", "An inbox waits until its warm-up score is there. Until then it sends nothing."],
   ["Many inboxes, few emails each", "Many small senders look like people. One big one looks like spam."],
-  ["Bounces, spam, scores", "We look at each inbox, and test where the emails really land."],
+  ["Every inbox, every morning", "We check where our emails really land. This one started to slip, so it’s out the same morning."],
   ["A warm spare is waiting", "One gets tired, it rests. A warm spare takes its place."],
 ];
 export function Delivery() {
   return (
     <Room id="delivery">
       <Head title="Thousands of emails. Built to arrive." sub="From new domains, never from yours. This runs under every campaign, so you don’t have to think about it." />
-      <Duo flip label="How delivery works" steps={ST} ms={3600}
+      <Duo flip label="How delivery works" steps={ST} ms={4200}
         stage={(i) => (
           <div className={`os-field s${i}`}>
             <div className="os-own"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2m-13 0h14v10H5z" /></svg><b>yourcompany.com</b><span>Never used</span></div>
             <div className="os-iso" aria-hidden="true">{Array.from({ length: 24 }, (_, k) => <i key={k} className={k === 9 ? "is-tired" : k === 23 ? "is-spare" : ""} style={{ "--h": `${[20, 34, 26, 40, 30, 22, 38, 28, 36, 30, 24, 40, 32, 26, 36, 22, 30, 38, 26, 34, 28, 40, 24, 32][k]}px`, "--d": `${(k % 6) * 60 + Math.floor(k / 6) * 90}ms` } as React.CSSProperties}><u /><s /><b /></i>)}</div>
           </div>)}
-        side={(i) => <div className="os-dside k-up" key={i}><b>{LINE[i][0]}</b><p>{LINE[i][1]}</p>{i === 3 && <SlackMsg channel="inbox-check" when="6:00 AM">22 of 24 inboxes healthy. Two are resting.</SlackMsg>}</div>} />
+        side={(i) => <div className="os-dside k-up" key={i}><b>{LINE[i][0]}</b><p>{LINE[i][1]}</p>{i >= 2 && <ul className="os-check">{[["Warm-up score", "98 or more"], ["Bounces", "under 3%"], ["Our test emails", i === 3 ? "one fell in spam" : "in the inbox"]].map(([a, b], k) => <li key={a} className={i === 3 && k === 2 ? "bad" : ""}>{i === 3 && k === 2 ? <Cross s={16} /> : <Tick s={16} />}{a}<b>{b}</b></li>)}</ul>}{i === 3 && <SlackMsg channel="inbox-check" when="6:00 AM">Inbox 10 is out. It rests from today.</SlackMsg>}{i === 4 && <SlackMsg channel="inbox-check" when="6:02 AM">Spare 24 is in. Nobody noticed a thing.</SlackMsg>}</div>} />
       <Ex>The setup for 15,000 emails a month. A smaller campaign needs fewer inboxes.</Ex>
       <p className="os-more"><Quiet href={INFRA_SITE}>Walk through the whole setup</Quiet></p>
     </Room>

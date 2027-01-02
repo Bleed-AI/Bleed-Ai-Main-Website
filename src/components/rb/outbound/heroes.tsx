@@ -9,7 +9,7 @@ const Acts = () => <><Go href={START.outbound.href}>{START.outbound.label}</Go><
 export function HeroAround() {
   return (
     <FloatHero
-      say={<Say center title="From stranger to booked call." sub="Done for you, for companies of 2 to 25 people. We find them, write to them and answer their emails until there’s a call." note={START.outbound.note}><Acts /></Say>}
+      say={<Say center title="From stranger to booked call." sub="You’ve no salesperson and no evenings left. We find your buyers, write to them and answer until there’s a call." note={START.outbound.note}><Acts /></Say>}
       bubbles={[
         { label: "We find them", node: <div className="ho-find"><p><Tick s={15} /><b>Brindlewood Pet Food</b></p><p>11 night shift jobs open</p><div className="ho-who"><Face name="Dana Whitlock" s={38} /><span><b>Dana Whitlock</b>Runs operations</span></div></div> },
         { label: "We email them", node: <div className="ho-mail"><p><App n="gmail" s={17} /><b>night shift, Grove City</b></p><p>Dana, eleven night shift jobs went up for Grove City in nine days.</p></div> },
@@ -43,10 +43,11 @@ export function HeroOneBuyer() {
   const second = i > 4, set = second ? MARCUS : DANA, k = i % 5;
   return (
     <div className="pp-in ho-two" ref={ref}>
-      <Say title="Book calls with buyers you picked." sub="For companies of 2 to 25 people. We find your buyers, write to them on email and LinkedIn, and answer their emails until there’s a call." note={START.outbound.note}><Acts /></Say>
+      <Say title="Book calls with buyers you picked." sub="You sell, you deliver, and nobody has time to find the next customer. We find them, write to them and answer until there’s a call." note={START.outbound.note}><Acts /></Say>
       <div className="ho-story">
         <div className="ho-person" key={second ? "m" : "d"}><Face name={second ? "Marcus Oyelaran" : "Dana Whitlock"} s={44} tone={second ? 1 : 0} /><p><b>{second ? "Marcus" : "Dana"}</b>{second ? "The complicated one" : "The easy one"}</p><div>{["Dana", "Marcus"].map((x, n) => <button key={x} type="button" aria-pressed={second === !!n} onClick={() => go(n * 5)}>{x}</button>)}</div></div>
         <div className="ho-win"><div key={i} className={calm ? "" : "ho-swap"}>{set[k].node}</div></div>
+        <p className="ho-made">Example. Dana, Marcus and their companies are made up.</p>
         <ol className="ho-way">{set.map((b, n) => <li key={b.way} className={at(n, k)}><button type="button" onClick={() => go((second ? 5 : 0) + n)}><i>{n < k || calm ? <Tick s={14} /> : n + 1}</i>{b.way}</button></li>)}</ol>
       </div>
     </div>
@@ -66,7 +67,7 @@ export function HeroWeek() {
   const last = WEEK[Math.max(0, i - 1)];
   return (
     <div className="ho-week" ref={ref}>
-      <div className="pp-in"><Say center title="You take the calls. We do the rest." sub="We find your buyers, write to them and answer their emails. For companies of 2 to 25 people." note={START.outbound.note}><Acts /></Say></div>
+      <div className="pp-in"><Say center title="You take the calls. We do the rest." sub="No salesperson? No problem. We find your buyers, write to them and answer until they say yes to a call." note={START.outbound.note}><Acts /></Say></div>
       <div className="ho-calwrap"><div className="ho-calbox">
         <div className="ho-calbar"><App n="gcal" s={26} /><b>Your week</b><small>example</small><span className="ho-why" key={i}>{i > 0 && <><App n={last.app} s={18} /><b>{last.who.split(",")[0]}:</b> {last.what}</>}</span></div>
         <div className="ho-grid">
@@ -79,3 +80,6 @@ export function HeroWeek() {
     </div>
   );
 }
+
+/** The windows of Dana's story, stacked, for the larger pictures of the tour. */
+export const Windows = ({ from, to }: { from: number; to: number }) => <div className="ob-stack">{DANA.slice(from, to).map((b) => <div key={b.way}>{b.node}</div>)}</div>;

@@ -1,7 +1,7 @@
 // The free start of each page (Taha, 2 January 2027, campaign-master sprint-2027-01 DECISIONS S100, S105, S106). One place for the words.
 // `build` is the choice the free page opens with (lib/free-build.ts). No em or en dashes in this file.
 export const START = {
-  outbound: { label: "Start a free outbound campaign today", href: "/free-build/?build=outbound", note: "By email, to up to 1,500 people, if your company fits. No card." },
+  outbound: { label: "Start a free outbound campaign today", href: "/free-build/?build=outbound", note: "By email, to up to 1,500 people, if your company fits. First emails in about two weeks. No card." },
   inbound: { label: "Get a free app that collects leads", href: "/free-build/?build=inbound", note: "Or a landing page. Built for your company, yours to keep." },
   authority: { label: "Get a free week of LinkedIn", href: "/free-build/?build=linkedin", note: "Three posts and five comments, ready for your yes. Or one animated film." },
   ai: { label: "See who AI names instead of you", href: "/free-build/?build=ai", note: "Free, with an article for the biggest gap." },
