@@ -1,0 +1,7 @@
+/* ONE LOOK ON EVERY PAGE (Taha, 2 January 2027: "all the pages will have a similar kind of theme"). The proposed homepage set its headlines in Special
+   Gothic Condensed One and its logo with the drop as the b; the other pages still had the old letter and logo. This puts the same two on all of them.
+   size-adjust makes the narrow letter about as wide as the old one, so every page keeps its own sizes and line breaks.
+   /?look=1 shows the old letter and logo on the whole site, /?look=2 goes back. The homepage keeps its own rules (components/lab/look/look.css). */
+@font-face { font-family:"Look Site"; src:url("/fonts/look-condensed.woff2") format("woff2"); font-weight:400; font-display:swap; size-adjust:134%; }
+html[data-look="2"] :is(.pp-h1,.pp-h2,.ps-h1,.ox-mh,.pb h2[id$="-q"],.sa .sa-hero h1,.sa .sa-end h2,#fd-h) { font-family:"Look Site","Arial Narrow",sans-serif !important; font-weight:400 !important; letter-spacing:-.008em !important; line-height:1.24 !important; }
+html[data-look="2"] :is(.pp-h1,.ps-h1,.sa .sa-hero h1) { line-height:1.2 !important; }

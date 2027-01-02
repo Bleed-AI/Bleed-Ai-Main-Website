@@ -7,6 +7,8 @@ import { generateMetadata, organizationSchema, viewport as defaultViewport } fro
 import { BRAND_DESCRIPTION } from "@/lib/brand";
 import { TAKE_TYPED_TEXT } from "@/lib/free-build";
 import "./globals.css";
+import './look-site.css';
+import { LOOK } from '@/components/lab/look/script';
 import "./phone.css";
 import "./phone-global.css";
 
@@ -46,6 +48,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: LOOK }} />
         {/* Before analytics: text a visitor typed on another page never stays in the address (src/lib/free-build.ts). */}
         <script dangerouslySetInnerHTML={{ __html: TAKE_TYPED_TEXT }} />
 

@@ -21,8 +21,14 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
+// A count we repeat, one page per trade, at its own address. It stands here too, so everything there is to read is in one place (Taha, 2 January 2027).
+const COUNT = { href: '/who-ai-names/managed-it-providers/', title: 'Who ChatGPT, Claude, Perplexity and Google Name for Managed IT', date: '2026-12-22', img: '/images/free-build/post-who-ai-names.webp', w: 800, h: 1000, more: 'See the count' };
+
 export default function BlogIndexPage() {
-  const posts = getAllPosts();
+  const posts = [
+    ...getAllPosts().map((p) => ({ href: `/blog/${p.slug}/`, title: p.title, date: lastChanged(p), updated: lastChanged(p) !== p.date, img: p.banner, w: 1200, h: 675, more: 'Read article' })),
+    { ...COUNT, updated: false },
+  ].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className={`${jakarta.variable} bai-jakarta`}>
@@ -44,21 +50,21 @@ export default function BlogIndexPage() {
           ) : (
             <div className="ps-grid">
               {posts.map((post) => (
-                <a key={post.slug} href={`/blog/${post.slug}/`} className="ps-card ps-tape ps-post">
+                <a key={post.href} href={post.href} className="ps-card ps-tape ps-post">
                   <div className="ps-img">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.banner} alt={post.title} width={1200} height={675} loading="lazy" />
+                    <img src={post.img} alt={post.title} width={post.w} height={post.h} loading="lazy" />
                   </div>
                   <div className="ps-pbody">
                     <div className="ps-pm">
-                      <time dateTime={lastChanged(post)}>
-                        {lastChanged(post) !== post.date ? 'Updated ' : ''}
-                        {formatDate(lastChanged(post))}
+                      <time dateTime={post.date}>
+                        {post.updated ? 'Updated ' : ''}
+                        {formatDate(post.date)}
                       </time>
                     </div>
                     <h2>{post.title}</h2>
                     <span className="ps-more" style={{ marginTop: 'auto' }}>
-                      Read article
+                      {post.more}
                       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                       </svg>
