@@ -28,7 +28,7 @@ export function HeroAsk() {
   return (
     <div className="ah" ref={ref}>
       <div className="ah-say">
-        <Say center title={<>Buyers ask AI.<br />Be in the answer.</>} sub="For companies of 2 to 25 people. We count who gets named, then write, fix and ask until there’s a reason to name you." note={START.ai.note}><Acts /></Say>
+        <Say center title={<>Buyers ask AI.<br />Be in the answer.</>} sub="You’re good at this, and ChatGPT has no idea. We count who it names, then write, fix and ask until there’s a reason to name you." note={START.ai.note}><Acts /></Say>
         <p className="ah-q" key={q}><span className={calm ? "" : "k-up"}>{QS[q].text}</span></p>
         <p className="ah-src">Real answers, 20 December 2026. None of these companies paid us.</p>
       </div>
@@ -44,7 +44,7 @@ export function HeroCount() {
   const seen = calm ? 12 : Math.min(12, i + 1);
   return (
     <div className="pp-in ac" ref={ref}>
-      <Say title="AI names the same few. Get in there." sub="For companies of 2 to 25 people. We do the work that gets a small name in, then count again so you see if it’s working." note={START.ai.note}><Acts /></Say>
+      <Say title="AI names the same few. Get in there." sub="Word of mouth got you this far. Now buyers ask ChatGPT too. We do the work that gets a small name in, then count again." note={START.ai.note}><Acts /></Say>
       <div className="ac-b">
         <p className="ac-q">{QS[0].text}</p>
         <div className="ac-g">

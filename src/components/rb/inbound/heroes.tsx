@@ -19,7 +19,7 @@ export function HeroDoors() {
   const tok = (n: number) => !calm && step === 0 && k === n && <span className="ri-tok k-pop"><Face name={v.who} tone={v.tone} s={40} /></span>;
   return (
     <div className="ri-doors" ref={ref}>
-      <div className="ri-doors-say"><Say center title="Let buyers come to you." sub="For companies of 2 to 25 people. We get you found on ChatGPT, Google and LinkedIn, and get you their name." note={START.inbound.note}><Acts /></Say><p className="ri-ex">Larkfield and its visitors are made up.</p></div>
+      <div className="ri-doors-say"><Say center title="Let buyers come to you." sub="Referrals are lovely, until they stop. We get you found on ChatGPT, Google and LinkedIn, and get you their name." note={START.inbound.note}><Acts /></Say><p className="ri-ex">Larkfield and its visitors are made up.</p></div>
       <div className="ri-dl">
         <p className={cls("ri-lab", !calm && step === 0 && "is-on")}><i>1</i>They find you</p>
         <button type="button" className={door(0)} onClick={() => go(0)}><span className="ri-dh"><App n="chatgpt" s={19} />ChatGPT</span><em>Who fixes cold rooms in Columbus?</em><span>Larkfield Refrigeration is one to call. They cover nights and weekends.</span>{tok(0)}</button>
@@ -57,7 +57,7 @@ export function HeroNight() {
     <div className={cls("ri-night", up && "is-up")} ref={ref}>
       <i className="ri-sun" aria-hidden="true" style={{ "--y": `${[50, 47, 43, 36, 0][i]}%` } as React.CSSProperties} />
       <div className="pp-in ri-night-in">
-        <Say center title="Wake up to new leads." sub="For companies of 2 to 25 people. We build the pages, articles and small apps that bring buyers in and get their name." note={START.inbound.note}><Acts /></Say>
+        <Say center title="Wake up to new leads." sub="Your evenings are for sleeping, not for marketing. We build the pages, articles and small apps that bring buyers in and get their name." note={START.inbound.note}><Acts /></Say>
         <div className="ri-bed">
           <div className="ri-clock"><b key={clock} className={calm ? "" : "k-up"}>{clock}</b><span>{up ? "Good morning. Four to call back." : "You’re asleep."}</span><small>The names are made up.</small></div>
           <div className="ri-list"><p className="ri-lh"><b>Your new leads</b><em><App n="slack" s={17} />Slack or<App n="gmail" s={17} />email</em><span>{n} new</span></p>
@@ -79,7 +79,7 @@ export function HeroLeaver() {
     : [["Stayed", i ? "14 seconds" : "counting", i > 0], ["Did", i ? "nothing" : "reading", i > 0], ["Name", "", false]];
   return (
     <div className="pp-in ri-leave" ref={ref}>
-      <Say title="Visitors leave. Get their name first." sub="For companies of 2 to 25 people. We turn a website people just read into one that helps them and gets their name." note={START.inbound.note}><Acts /></Say>
+      <Say title="Visitors leave. Get their name first." sub="Nobody has touched yours since the last agency vanished. We turn it into a website that helps people and gets their name." note={START.inbound.note}><Acts /></Say>
       <div className="ri-lv">
         <div className="ri-lv-t" role="group" aria-label="Before and after"><button type="button" aria-pressed={!after} onClick={() => go(0)}>Your page today</button><button type="button" aria-pressed={after} onClick={() => go(2)}>After us</button></div>
         <div className={cls("ri-lv-w", `s${i}`, calm && "is-calm")}>

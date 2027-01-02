@@ -1,7 +1,8 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import { START } from "../offers";
-import { App, at, Cross, Ex, Face, Head, Quiet, Room, Tabs, Tick, useLoop } from "../kit";
+import FirstLook, { useFirstLook } from "./FirstLook";
+import { App, at, Cross, Ex, Face, Go, Head, Room, Tick, useLoop } from "../kit";
 
 /* ================================================================== the one that works: a homepage check, all of it in the browser */
 const EMPTY = ["innovative", "innovation", "solutions", "solution", "leading", "leader", "world-class", "world class", "best-in-class", "cutting-edge", "cutting edge", "state-of-the-art", "next-generation", "next-level", "end-to-end", "full-service", "one-stop", "turnkey", "seamless", "seamlessly", "robust", "scalable", "comprehensive", "holistic", "synergy", "excellence", "passionate", "committed", "dedicated", "trusted", "tailored", "bespoke", "customized", "empower", "empowering", "transform", "transforming", "leverage", "unlock", "elevate", "streamline", "optimize", "strategic", "dynamic", "premier", "top-notch", "high-quality", "quality", "unique", "unparalleled", "revolutionary", "revolutionize", "game-changing", "game changer", "value-added", "results-driven", "client-focused", "customer-centric", "welcome to", "provider of", "partner", "wide range", "of all sizes", "every size", "every industry", "your needs", "customer satisfaction"];
@@ -59,33 +60,27 @@ export function Clarity() {
   );
 }
 
-/* ================================================================== three more, one large at a time. Nothing moves on by itself. */
-const MORE: { tab: string; h: string; p: string; rows: string[]; key: string }[] = [
-  { tab: "Reads a photo", h: "They snap the label. It tells them what it means.", p: "For a repair company. AI reads the picture.", rows: ["Model CR-420, from 2011", "That gas is getting hard to buy"], key: "Plan a new one by spring" },
-  { tab: "Reads 41 pages", h: "They drop in a contract. It finds the lines that hurt.", p: "For a law firm. AI reads the file.", rows: ["41 pages read", "Page 29: late costs $900 a day"], key: "Page 36: paid after 90 days" },
-  { tab: "Looks up live prices", h: "Two places go in. Today’s price comes out.", p: "For a freight company. It asks another service for the numbers.", rows: ["Columbus to Toledo, 12 pallets", "Fuel and tolls, as of today"], key: "$410, truck free on Thursday" },
-];
-function More() {
-  const [k, setK] = useState(0); const m = MORE[k];
-  return (
-    <div className="rm-more">
-      <div className="rm-mh"><h3>Three more we’d build</h3><Tabs label="Example apps" items={MORE.map((x) => x.tab)} i={k} go={setK} /></div>
-      <div className="rm-one" key={k}>
-        {k === 0 && <div className="rm-plate" aria-hidden="true"><div><b>COMPRESSOR</b><span>MODEL CR-420</span><span>SERIAL 0098 112</span><span>CHARGE 3.2 KG</span></div><i /></div>}
-        {k === 1 && <div className="rm-doc" aria-hidden="true"><div><b>Tender, 41 pages</b><span>1.1 Scope of works</span><span>1.2 Site access</span><span className="hot">7.4 Penalties, $900 a day</span><span className="hot">9.2 Payment after 90 days</span></div></div>}
-        {k === 2 && <div className="rm-map" aria-hidden="true"><i className="a"><b>Columbus</b></i><i className="b"><b>Toledo</b></i><svg viewBox="0 0 200 110" preserveAspectRatio="none"><path d="M36 84C70 30 120 96 164 32" pathLength={1} vectorEffect="non-scaling-stroke" /></svg></div>}
-        <div className="rm-ans"><h4>{m.h}</h4><ul>{m.rows.map((x) => <li key={x}><Tick />{x}</li>)}<li className="is-key">{m.key}</li></ul><p>{m.p}</p></div>
-      </div>
+/* ================================================================== three more, side by side (a phone swipes) */
+const More = () => (
+  <div className="rm-more">
+    <h3>Three more we’d build</h3>
+    <div className="rm-three">
+      <article><div className="rm-plate" aria-hidden="true"><div><b>COMPRESSOR</b><span>MODEL CR-420</span><span>CHARGE 3.2 KG</span></div><i /></div><div className="rm-ans"><h4>It reads a photo</h4><p>A kitchen snaps the label on a machine.</p><p className="is-key">Model from 2011. Plan a new one by spring.</p></div></article>
+      <article><div className="rm-doc" aria-hidden="true"><div><b>Tender, 41 pages</b><span>1.1 Scope of works</span><span className="hot">7.4 Late: $900 a day</span><span className="hot">9.2 Paid after 90 days</span></div></div><div className="rm-ans"><h4>It reads 41 pages</h4><p>A builder drops in a contract.</p><p className="is-key">Two lines will hurt. Page 29 and page 36.</p></div></article>
+      <article><div className="rm-map" aria-hidden="true"><i className="a"><b>Aarhus</b></i><i className="b"><b>Malmö</b></i><svg viewBox="0 0 200 110" preserveAspectRatio="none"><path d="M36 84C70 30 120 96 164 32" pathLength={1} vectorEffect="non-scaling-stroke" /></svg></div><div className="rm-ans"><h4>It looks up live prices</h4><p>A shipper types two places.</p><p className="is-key">€410 today. A truck is free on Thursday.</p></div></article>
     </div>
-  );
-}
+  </div>
+);
 export function Magnets() {
+  const on = useFirstLook(), [quick, setQuick] = useState(false);
   return (
     <Room id="try" tone="red">
-      <Head title="Free apps your buyers really use." sub="A PDF gets saved and forgotten. An app answers something today. Go on, try this one." />
-      <Clarity />
+      <Head title="Free apps your buyers really use." sub={on === false ? "A PDF gets saved and forgotten. An app answers something today. Go on, try this one." : "Not a PDF. An app with AI in it that does something for them today. This one is ours, try it."} />
+      {on !== false && <FirstLook quick={quick} openQuick={setQuick} />}
+      {(on === false || quick) && <div className={on === false ? "" : "rm-quick"}><Clarity /></div>}
+      <p className="rm-get"><Go light href={START.inbound.href}>{START.inbound.label}</Go><span>Yours answers what your buyers ask, and sends you their name.</span></p>
       <More />
-      <Ex>The homepage check is real, and we built it. The three below it are examples with made-up answers.</Ex>
+      <Ex>{on === false ? "The homepage check is real." : "The website reader is real."} The three below it are examples, with made-up answers.</Ex>
     </Room>
   );
 }
@@ -112,7 +107,6 @@ export function Chain() {
         </div>
         <div className={`rc-slack ${calm || i > 0 ? "in" : ""}`}><div className="rc-mail"><p><App n="gmail" s={20} /><b>Priya Raman, Norrland Foods</b><span>to you, just now</span></p><p>Used the August check, 3 of 6 signs. She’s on your newsletter{calm || i > 2 ? ", and she picked Thursday 8:30." : "."}</p></div><p>By email, or in Slack if you use it.</p></div>
       </div>
-      <p className="rc-get"><Quiet href={START.inbound.href}>{START.inbound.label}</Quiet></p>
       <Ex>Example. You say yes to the post, the app and every letter before they go out.</Ex>
     </Room>
   );

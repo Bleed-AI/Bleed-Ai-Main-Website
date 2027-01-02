@@ -5,7 +5,8 @@ import { AiAnswer } from "@/components/lab/exhibits";
 import { PT_NAMES } from "@/components/lab/exhibits/data";
 import data from "@/components/sprint/ai/askAgain.json";
 import { freeBuildHref } from "@/lib/free-build";
-import { App, at, Cross, Duo, Ex, Head, Quiet, Room, Tabs, Tick, useLoop, Win, type AppName } from "../kit";
+import { START } from "../offers";
+import { App, at, Cross, Duo, Ex, Go, Head, Quiet, Room, Tabs, Tick, useLoop, Win, type AppName } from "../kit";
 
 const FOUR: [AppName, string][] = [["chatgpt", "ChatGPT"], ["claude", "Claude"], ["perplexity", "Perplexity"], ["google", "Google"]];
 
@@ -62,6 +63,7 @@ export function Narrow() {
         </div>
       </div>
       <p className="aw-m"><Quiet href="/blog/how-small-companies-get-recommended-by-chatgpt/">Read the whole test</Quiet><span>100 questions to ChatGPT, 23 December 2026</span></p>
+      <p className="aw-get"><Go href={START.ai.href}>{START.ai.label}</Go></p>
     </Room>
   );
 }
@@ -148,7 +150,7 @@ export function AskEnd() {
     <section className="k-room is-red k-end" id="ask">
       <div className="pp-in k-endgrid">
         <div>
-          <h2 className="pp-h2">Now ask yours.</h2><p className="pp-sub">We ask it for real, show you who gets named, and write an article for the biggest gap. Free.</p>
+          <h2 className="pp-h2">Now ask yours.</h2><p className="pp-sub">Made for companies of 2 to 25 people. We ask it for real, show you who gets named, and write an article for the biggest gap. Free.</p>
           <form className="ae" action="/free-build/" method="get" onSubmit={send} noValidate>
             <input type="hidden" name="build" value="ai" />
             <label htmlFor="buyer-question">A question your buyers ask</label>
