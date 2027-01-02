@@ -84,8 +84,10 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" />
 
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2" />
-        <link rel="shortcut icon" href="/favicon.png?v=2" />
+        {/* The fonts of older pages come after the first paint; the pages of 2027 bring their own. */}
+        <script dangerouslySetInnerHTML={{ __html: `addEventListener("load",function(){if(document.querySelector(".rb"))return;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap";document.head.appendChild(l)})` }} />
+        <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3" />
+        <link rel="shortcut icon" href="/favicon-64.png?v=3" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
       </head>
       <body className="antialiased bg-white dark:bg-[#050508] text-black dark:text-white transition-colors" suppressHydrationWarning>
