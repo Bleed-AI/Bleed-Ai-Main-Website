@@ -4,7 +4,8 @@
 // The list (Taha 2026-12-30, sprint-2027-01): 25 buyers, a page or a tool, an article, a post, who AI names plus an article.
 // No em or en dashes anywhere in this file.
 
-export type BuildId = "outbound" | "inbound" | "article" | "linkedin" | "ai" | "any";
+/** `film` came with the free starts of 2 January 2027 (S106). It is not in BUILDS, the list the older pages draw. */
+export type BuildId = "outbound" | "inbound" | "article" | "linkedin" | "film" | "ai" | "any";
 
 /**
  * `want` is what the form sends as build_wanted. Slack, the CRM and the first reply ("Got your ask on our site for ...")
@@ -18,7 +19,8 @@ export const BUILDS: { id: BuildId; name: string; want: string; line: string }[]
   { id: "ai", name: "Who AI names", want: "Who AI names when buyers ask, with an article for the biggest gap", line: "when buyers ask, plus an article" },
   { id: "any", name: "You choose for me", want: "Not sure, you pick", line: "we read your site and pick" },
 ];
-export const buildById = (id: BuildId) => BUILDS.find((b) => b.id === id)!;
+const FILM: (typeof BUILDS)[number] = { id: "film", name: "An animated film", want: "One animated film, up to 90 seconds", line: "script, voice and pictures" };
+export const buildById = (id: BuildId) => (id === "film" ? FILM : BUILDS.find((b) => b.id === id)!);
 
 /** A page or a tool: the visitor can say which. The first is shown when they have not. */
 export type InboundKind = "landing-page" | "calculator";
@@ -34,6 +36,7 @@ const ALIAS: Record<string, { id: BuildId; kind?: InboundKind }> = {
   "landing-page": { id: "inbound", kind: "landing-page" }, page: { id: "inbound", kind: "landing-page" },
   calculator: { id: "inbound", kind: "calculator" }, tool: { id: "inbound", kind: "calculator" }, article: { id: "article" },
   linkedin: { id: "linkedin" }, authority: { id: "linkedin" }, "linkedin-authority": { id: "linkedin" }, post: { id: "linkedin" },
+  film: { id: "film" }, "animated-film": { id: "film" }, video: { id: "film" },
   ai: { id: "ai" }, "ai-visibility": { id: "ai" }, "ai-search": { id: "ai" }, shortlisted: { id: "ai" },
   any: { id: "any" },
 };
