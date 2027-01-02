@@ -52,15 +52,15 @@ const SIDE = [
 export function Channels() {
   return (
     <Room id="channels" tone="ink">
-      <Head title="Email and LinkedIn, acting like one person." sub="They see your name twice, in two places. The moment they answer in one, the other goes quiet." />
+      <Head title="Email and LinkedIn, acting like one person." sub="They see your name in two places. When they answer in one, we stop the other." />
       <Duo label="The days" steps={DAYS} ms={[3000, 3000, 3000, 3000, 4600]}
         stage={(i) => (
           <div className={`os-lanes ${i === 4 ? "is-stop" : ""}`}>
             {([["gmail", "Email", [0, 3, 4]], ["linkedin", "LinkedIn", [1, 2]]] as const).map(([a, n, on]) => <div key={n} className="os-lane"><span><App n={a} s={34} />{n}</span><div>{DAYS.slice(0, 5).map((d, k) => <i key={d} className={`${(on as readonly number[]).includes(k) ? "has" : ""} ${at(k, i)} ${k === 4 ? "is-yes" : ""}`}>{(on as readonly number[]).includes(k) && (k === 4 ? "Yes" : ["Email", "Invite", "Message", "Follow-up"][k])}</i>)}</div></div>)}
-            <p className="os-quiet">{i === 4 ? "She answered by email. LinkedIn stops." : ["First an email.", "Then a hello from your own profile.", "She accepts, and gets the plan.", "One follow-up. Never a fifth."][i]}</p>
+            <p className="os-quiet">{i === 4 ? "She answered by email. LinkedIn stops." : ["First an email.", "Then a hello from your own profile.", "She accepts, and gets the plan.", "One follow-up. Then we leave her alone."][i]}</p>
           </div>)}
         side={(i) => <div className="os-side"><p className="os-sees"><Face name="Dana Whitlock" s={44} />What Dana sees</p><div key={i} className="k-up">{SIDE[i]}</div><p className="os-when">{["Tuesday, 9:04", "Wednesday, 8:40", "Friday, 11:15", "Monday, 9:30", "Monday, 11:20"][i]}</p></div>} />
-      <Ex>Example. The LinkedIn messages come from your own profile, in words you approved.</Ex>
+      <Ex>Example. LinkedIn runs from your own profile, in words you approved. There you answer, and we tell you who wrote.</Ex>
     </Room>
   );
 }
@@ -79,16 +79,16 @@ const TACTICS: { tab: string; subject: string; to: string; sign: string; lines: 
     { t: "You added a second shift in May and still run one rota for both.", why: "We looked closely", from: "Their job ads, two of them" },
     { t: "So I drew one that covers both with the 46 people you have.", why: "Work, before they ask", from: "Made by us for this one email" },
     { t: "Shall I send it over?", why: "An easy yes", from: "No call, no form" } ] },
-  { tab: "What AI says about them", subject: "who ChatGPT names in Reno", to: "Marcus Oyelaran", sign: "Sam", lines: [
-    { t: "Marcus,", why: "The right person", from: "Five weeks into the job" },
-    { t: "I asked ChatGPT who ships camping gear fastest on the west coast.", why: "He’ll want to know", from: "We ask it for every person" },
-    { t: "It named three companies. Quillan wasn’t one, and it mentioned late parcels.", why: "True, and it stings", from: "The answer, saved with its date" },
-    { t: "Want the answer, and what we’d fix first?", why: "An easy yes", from: "It’s two pages, ready" } ] },
+  { tab: "What AI says about them", subject: "who ChatGPT names in Copenhagen", to: "Astrid, a consultancy", sign: "Sam", lines: [
+    { t: "Astrid,", why: "The right person", from: "She owns the firm and signs the reports" },
+    { t: "I asked ChatGPT who helps Danish factories choose new planning software.", why: "She’ll want to know", from: "We ask it for every person" },
+    { t: "It named three firms. Yours wasn’t one.", why: "True, and it stings", from: "The answer, saved with its date" },
+    { t: "Want to see what it said, and why it picked those three?", why: "An easy yes", from: "It’s two pages, ready" } ] },
 ];
 export function Copy() {
   const [t, setT] = useState(0), T = TACTICS[t];
-  const { ref, i, go, play, calm } = useLoop(5, 2700, { rest: 1 }); const k = Math.min(i, T.lines.length - 1);
-  useEffect(() => { if (calm || i !== 4) return; const x = setTimeout(() => setT((v) => (v + 1) % TACTICS.length), 2600); return () => clearTimeout(x); }, [i, calm]);
+  const { ref, i, go, play, calm, touched } = useLoop(5, 2700, { rest: 1 }); const k = Math.min(i, T.lines.length - 1);
+  useEffect(() => { if (calm || touched || i !== 4) return; const x = setTimeout(() => setT((v) => (v + 1) % TACTICS.length), 2600); return () => clearTimeout(x); }, [i, calm, touched]);
   return (
     <Room id="copy" tone="paper">
       <Head title="Every line in the email has a reason." sub="We research the person first. Then we pick the way in." />
@@ -112,20 +112,20 @@ export function Copy() {
 /* ================================================================== 4. Penn */
 type Msg = { by: "them" | "penn" | "you" | "sys"; t: React.ReactNode };
 const SCENES: { tab: string; mood: Mood[]; does: string[]; talk: Msg[] }[] = [
-  { tab: "He reads up first", mood: ["reading", "reading", "thinking", "happy"], does: ["Reads Dana’s website and profile", "Reads every email you two sent", "Looks at your calendar"],
+  { tab: "He reads up first", mood: ["reading", "reading", "thinking", "happy"], does: ["Reads Dana’s website and profile", "Reads every email you two sent", "Checks when you’re free"],
     talk: [{ by: "them", t: "Sure, send it. What would you do differently for Grove City?" }, { by: "sys", t: "Read: her site, 2 emails, your notes from Columbus, your calendar" }, { by: "penn", t: "In Columbus we trained on day shift first. Grove City opens at night, so we’d start with four people who’ve done it before. Two pages attached. Thursday at 2:30?" }] },
   { tab: "The hard question", mood: ["thinking", "thinking", "neutral", "proud"], does: ["Sees it’s about your price", "Holds it and asks you on Slack", "Sends it in your words"],
     talk: [{ by: "them", t: "We pay $3 an hour less today. Can you match it?" }, { by: "sys", t: <>Penn to you: <b>Marcus wants $3 less. Yes, no, or your words?</b></> }, { by: "you", t: "Yes, for three months" }, { by: "penn", t: "We can, for your first three months. After that it’s the normal rate. Does that work?" }] },
-  { tab: "“Show me something”", mood: ["reading", "thinking", "reading", "celebrating"], does: ["Picks the example that fits", "Builds a page for their case", "Sends the link in the thread"],
+  { tab: "“Show me something”", mood: ["reading", "thinking", "reading", "celebrating"], does: ["Picks the example that fits", "Puts their numbers in", "Sends it in the thread"],
     talk: [{ by: "them", t: "Do you have anything for a site our size?" }, { by: "sys", t: <span className="os-made"><i /><span><b>Night shift plan, 120 people</b>Made for Hollin Kitchens</span></span> }, { by: "penn", t: "I put your numbers in: 120 people, two shifts, first crew in three weeks." }] },
   { tab: "They go quiet", mood: ["sleeping", "thinking", "reading", "waving"], does: ["Waits, doesn’t nag", "Comes back with something new", "Stops when it would annoy them"],
     talk: [{ by: "sys", t: "Day 3. Nothing. Penn waits." }, { by: "sys", t: "Day 8. Their second site made the news." }, { by: "penn", t: "Saw Grove City opens in March. The plan still fits, I moved the dates. Worth 15 minutes?" }, { by: "them", t: "Good timing. Tuesday?" }] },
 ];
 export function PennRoom() {
   const [s, setS] = useState(0); const sc = SCENES[s]; const n = 4;
-  const { ref, i, play, calm } = useLoop(n, [1500, 2100, 2100, 5200]);
-  useEffect(() => { if (!calm && i === n - 1) { const t = setTimeout(() => { setS((x) => (x + 1) % SCENES.length); }, 5000); return () => clearTimeout(t); } }, [i, calm]);
-  const seen = calm ? sc.talk.length : Math.min(sc.talk.length, i + 1 + (sc.talk.length > 3 ? 1 : 0));
+  const { ref, i, play, calm, touched } = useLoop(n, [2200, 2600, 2800, 6000]);
+  useEffect(() => { if (!calm && !touched && i === n - 1) { const t = setTimeout(() => { setS((x) => (x + 1) % SCENES.length); }, 8000); return () => clearTimeout(t); } }, [i, calm, touched]);
+  const seen = calm ? sc.talk.length : Math.min(sc.talk.length, i + (sc.talk.length > 3 ? 1 : 0) + 1);
   return (
     <Room id="penn" tone="red" className="os-penn">
       <div ref={ref} className="os-pgrid">
@@ -135,9 +135,9 @@ export function PennRoom() {
           <div className="os-pdoes"><Penn mood={sc.mood[i]} s={148} /><ul>{sc.does.map((d, k) => <li key={d} className={at(k, i, calm)}><i>{(calm || k < i) && <Tick s={14} />}</i>{d}</li>)}</ul></div>
           <Quiet href={PENN_SITE}>Meet Penn</Quiet>
         </div>
-        <div className="os-talk" key={s}>{sc.talk.map((m, k) => <div key={k} className={`m is-${m.by} ${k < seen ? "in" : ""}`}>{m.t}</div>)}</div>
+        <div className="os-talk" key={s}><p className="os-th"><App n="gmail" s={19} />The conversation</p>{sc.talk.map((m, k) => <div key={k} className={`m is-${m.by} ${k < seen ? "in" : ""}`}>{m.t}</div>)}</div>
       </div>
-      <Ex>Examples. He answers by himself or waits for your yes, you choose. On LinkedIn a person answers.</Ex>
+      <Ex>Examples. Replies wait for your yes too, until you tell Penn he can answer alone. You agree first what he may send.</Ex>
     </Room>
   );
 }
@@ -147,14 +147,14 @@ const ST = ["New domains", "Warm-up", "30 a day", "Daily check", "Spares"];
 const LINE = [
   ["Twelve new domains", "We send from domains made for it. Yours never sends one cold email."],
   ["98 out of 100", "An inbox waits until its warm-up score is there. Until then it sends nothing."],
-  ["24 inboxes, few each", "Many small senders look like people. One big one looks like spam."],
+  ["Many inboxes, few emails each", "Many small senders look like people. One big one looks like spam."],
   ["Bounces, spam, scores", "We look at each inbox, and test where the emails really land."],
-  ["Swapped the same day", "One gets tired, it rests. A spare that is already warm takes its place."],
+  ["A warm spare is waiting", "One gets tired, it rests. A warm spare takes its place."],
 ];
 export function Delivery() {
   return (
     <Room id="delivery">
-      <Head title="Thousands of emails. They arrive." sub="This runs under every campaign. You never have to think about it." />
+      <Head title="Thousands of emails. Built to arrive." sub="From new domains, never from yours. This runs under every campaign, so you don’t have to think about it." />
       <Duo flip label="How delivery works" steps={ST} ms={3600}
         stage={(i) => (
           <div className={`os-field s${i}`}>
@@ -162,6 +162,7 @@ export function Delivery() {
             <div className="os-iso" aria-hidden="true">{Array.from({ length: 24 }, (_, k) => <i key={k} className={k === 9 ? "is-tired" : k === 23 ? "is-spare" : ""} style={{ "--h": `${[20, 34, 26, 40, 30, 22, 38, 28, 36, 30, 24, 40, 32, 26, 36, 22, 30, 38, 26, 34, 28, 40, 24, 32][k]}px`, "--d": `${(k % 6) * 60 + Math.floor(k / 6) * 90}ms` } as React.CSSProperties}><u /><s /><b /></i>)}</div>
           </div>)}
         side={(i) => <div className="os-dside k-up" key={i}><b>{LINE[i][0]}</b><p>{LINE[i][1]}</p>{i === 3 && <SlackMsg channel="inbox-check" when="6:00 AM">22 of 24 inboxes healthy. Two are resting.</SlackMsg>}</div>} />
+      <Ex>The setup for 15,000 emails a month. A smaller campaign needs fewer inboxes.</Ex>
       <p className="os-more"><Quiet href={INFRA_SITE}>Walk through the whole setup</Quiet></p>
     </Room>
   );
@@ -169,9 +170,9 @@ export function Delivery() {
 
 /* ================================================================== 6. how we decide */
 const SAW = [
-  { n: "0 of 1,457", saw: "were interested. Companies that had just raised money.", did: "We dropped it.", why: "Everybody writes to them that week." },
-  { n: "686", saw: "“I left the company” replies named somebody else.", did: "We write to that person.", why: "Most tools throw these away." },
-  { n: "1 in 22", saw: "said yes to trying something free. Usually it’s 1 in 200.", did: "We start with an easy yes.", why: "The call comes after they’ve seen it." },
+  { n: "0 of 1,457", saw: "were interested. Companies that had just raised money.", did: "We dropped it.", why: "Our guess: everybody writes to them that week." },
+  { n: "686", saw: "“I left the company” replies named somebody else.", did: "We write to that person.", why: "It looks like a dead end. It’s a new name." },
+  { n: "1 in 22", saw: "were interested in trying something free. Across everything it’s about 1 in 200.", did: "We start with an easy yes.", why: "The call comes after they’ve seen it." },
 ];
 export function Decide() {
   return (

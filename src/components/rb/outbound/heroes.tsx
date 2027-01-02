@@ -9,7 +9,7 @@ const Acts = () => <><Go href={START.outbound.href}>{START.outbound.label}</Go><
 export function HeroAround() {
   return (
     <FloatHero
-      say={<Say center title="Book calls with buyers you picked." sub="We find them, write to them on email and LinkedIn, and answer until there’s a call. You show up." note={START.outbound.note}><Acts /></Say>}
+      say={<Say center title="From stranger to booked call." sub="Done for you, for companies of 2 to 25 people. We find them, write to them and answer their emails until there’s a call." note={START.outbound.note}><Acts /></Say>}
       bubbles={[
         { label: "We find them", node: <div className="ho-find"><p><Tick s={15} /><b>Brindlewood Pet Food</b></p><p>11 night shift jobs open</p><div className="ho-who"><Face name="Dana Whitlock" s={38} /><span><b>Dana Whitlock</b>Runs operations</span></div></div> },
         { label: "We email them", node: <div className="ho-mail"><p><App n="gmail" s={17} /><b>night shift, Grove City</b></p><p>Dana, eleven night shift jobs went up for Grove City in nine days.</p></div> },
@@ -43,7 +43,7 @@ export function HeroOneBuyer() {
   const second = i > 4, set = second ? MARCUS : DANA, k = i % 5;
   return (
     <div className="pp-in ho-two" ref={ref}>
-      <Say title="From stranger to booked call. Done for you." sub="We find buyers, write to them on email and LinkedIn, and answer until there’s a call." note={START.outbound.note}><Acts /></Say>
+      <Say title="Book calls with buyers you picked." sub="For companies of 2 to 25 people. We find your buyers, write to them on email and LinkedIn, and answer their emails until there’s a call." note={START.outbound.note}><Acts /></Say>
       <div className="ho-story">
         <div className="ho-person" key={second ? "m" : "d"}><Face name={second ? "Marcus Oyelaran" : "Dana Whitlock"} s={44} tone={second ? 1 : 0} /><p><b>{second ? "Marcus" : "Dana"}</b>{second ? "The complicated one" : "The easy one"}</p><div>{["Dana", "Marcus"].map((x, n) => <button key={x} type="button" aria-pressed={second === !!n} onClick={() => go(n * 5)}>{x}</button>)}</div></div>
         <div className="ho-win"><div key={i} className={calm ? "" : "ho-swap"}>{set[k].node}</div></div>
@@ -59,16 +59,16 @@ const WEEK: { d: number; t: string; who: string; from: string; app: "gmail" | "l
   { d: 0, t: "11:00", who: "Ines, Hollin Kitchens", from: "Met at a trade show", app: "linkedin", row: 2, h: 2, what: "One LinkedIn message" },
   { d: 4, t: "10:00", who: "Marcus, Quillan", from: "Your old lead", app: "outlook", row: 1, h: 2, what: "Back from holiday, asked for a better price" },
   { d: 1, t: "3:00", who: "Priya, Norrland", from: "From a directory", app: "gmail", row: 6, h: 2, what: "Asked for an example first, Penn sent one" },
-  { d: 2, t: "9:30", who: "Tom, Kestrel Parts", from: "You named them", app: "linkedin", row: 0, h: 2, what: "Went quiet, Penn wrote again" },
+  { d: 2, t: "9:30", who: "Tom, Kestrel Parts", from: "You named them", app: "gmail", row: 0, h: 2, what: "Went quiet, Penn wrote again" },
 ];
 export function HeroWeek() {
   const { ref, i, calm } = useLoop(WEEK.length + 1, [900, 2300, 2300, 2300, 2300, 4200], { rest: WEEK.length });
   const last = WEEK[Math.max(0, i - 1)];
   return (
     <div className="ho-week" ref={ref}>
-      <div className="pp-in"><Say center title="You take the calls. We do the rest." note={START.outbound.note}><Acts /></Say></div>
+      <div className="pp-in"><Say center title="You take the calls. We do the rest." sub="We find your buyers, write to them and answer their emails. For companies of 2 to 25 people." note={START.outbound.note}><Acts /></Say></div>
       <div className="ho-calwrap"><div className="ho-calbox">
-        <div className="ho-calbar"><App n="gcal" s={26} /><b>Your week</b><span className="ho-why" key={i}>{i > 0 && <><App n={last.app} s={18} /><b>{last.who.split(",")[0]}:</b> {last.what}</>}</span></div>
+        <div className="ho-calbar"><App n="gcal" s={26} /><b>Your week</b><small>example</small><span className="ho-why" key={i}>{i > 0 && <><App n={last.app} s={18} /><b>{last.who.split(",")[0]}:</b> {last.what}</>}</span></div>
         <div className="ho-grid">
           {["Mon 11", "Tue 12", "Wed 13", "Thu 14", "Fri 15"].map((d, n) => <div key={d} className="ho-day"><b>{d}</b>
             <i className="ho-busy" style={{ top: `${[58, 20, 52, 24, 66][n]}%`, height: `${[18, 16, 22, 12, 14][n]}%` }}>{["Team", "Payroll", "Site visit", "Lunch", "Invoices"][n]}</i>

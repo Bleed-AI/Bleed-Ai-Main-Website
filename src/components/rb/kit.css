@@ -3,7 +3,7 @@
 .rb *:where(h1,h2,h3,p,ul,ol,figure) { margin: 0; padding: 0; } .rb :where(ul,ol) { list-style: none; } :where(.rb) button { font: inherit; color: inherit; }
 .k-app { display: block; flex: none; object-fit: contain; } .k-tick,.k-cross { flex: none; fill: none; stroke: #1E7F4F; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .k-cross { stroke: var(--k-red); }
 .rb .k-face { border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; line-height: 1; margin: 0; padding: 0; font-weight: 600; object-fit: cover; } .k-penn { display: block; flex: none; object-fit: contain; }
-.k-ex { font-size: 13px; color: #77726A; margin-top: 16px !important; } .is-ink .k-ex { color: #A8A297; } .is-red .k-ex { color: #FBD9D7; }
+.k-ex { font-size: 14.5px; line-height: 1.5; color: #6A655C; margin-top: 16px !important; } .is-ink .k-ex { color: #B9B4A9; } .is-red .k-ex { color: #FFE7E5; }
 .k-note { font-size: 14.5px; color: var(--k-grey); } .k-quiet { font-weight: 600; font-size: 16px; color: inherit; text-decoration: underline; text-decoration-color: rgba(196,22,28,.5); text-underline-offset: 5px; min-height: 44px; display: inline-flex; align-items: center; } .k-quiet:hover { color: var(--k-red); }
 
 /* windows */
