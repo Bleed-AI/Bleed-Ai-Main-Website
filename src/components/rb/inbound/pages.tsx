@@ -15,7 +15,7 @@ function Larkfield({ after }: { after: boolean }) {
 const DOCKS = [[[2, 30, "Kestrel"], [40, 26, "Norrland"], [72, 24, "Quillan"]], [[10, 38, "Hollin"], [54, 30, "Brindlewood"]], [[0, 22, "Lindqvist"], [28, 30, "Alder"], [64, 32, "Kestrel"]]] as [number, number, string][][];
 
 export function Landing() {
-  const { ref, i, go, calm } = useLoop(2, [2600, 6800], { rest: 1 });
+  const { ref, i, go, calm } = useLoop(2, [1900, 7200], { rest: 1 });
   return (
     <Room id="page" tone="paper">
       <Head title="A landing page with one job." sub="One offer, one question, one button. In your look, not ours." />

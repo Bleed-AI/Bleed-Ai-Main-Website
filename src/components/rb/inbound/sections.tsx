@@ -5,7 +5,7 @@ import { App, at, Duo, Ex, Face, Head, Quiet, Room, Tabs, Tick, useLoop, Win, ty
 /* ================================================================== 1. AI repeats what others say: four places, one empty line in each */
 const AI_APPS: AppName[] = ["chatgpt", "claude", "perplexity", "google"];
 export function AiRoom() {
-  const { ref, i, go, calm } = useLoop(5, [2600, 2600, 2600, 2600, 4200]);
+  const { ref, i, go, calm } = useLoop(5, [1700, 2400, 2400, 2400, 4600]);
   const on = (k: number) => calm || i >= k; const c = (k: number) => `ra-p ${at(k, i, calm)}`;
   return (
     <Room id="ai" tone="ink">
@@ -54,7 +54,7 @@ function News() {
     <div className="rn">
       <div className="rn-t"><h3>Each one becomes a LinkedIn newsletter too.</h3><p>LinkedIn invites your followers to subscribe. Then every edition reaches them by email and notification.</p></div>
       <div className="rn-row" ref={ref}>
-        <div className={`rn-c ${at(0, i, calm)}`}><p className="rn-l">The article</p><div className="rn-art"><img src="/images/blog/how-many-follow-up-emails.png" alt="" width={1200} height={630} loading="lazy" /><b>How Many Follow-Ups? The Second Email Is Worth Half the First</b></div></div>
+        <div className={`rn-c ${at(0, i, calm)}`}><p className="rn-l">The article</p><div className="rn-art"><img src="/images/blog/how-many-follow-up-emails.png" alt="" width={1200} height={630} loading="lazy" /><b>How Many Follow-Ups? The Second Email Is Worth Half the First</b><p>Taha Anwar, 23 December 2026</p><a className="pp-link" href="/blog/how-many-follow-up-emails/">Read it on our blog</a></div></div>
         <div className={`rn-c ${calm ? "done" : i === 1 || i === 2 ? "on" : i > 2 ? "done" : "next"}`}><p className="rn-l">The LinkedIn edition</p><div className="rn-ed"><p><App n="linkedin" s={22} /><span><b>Your newsletter</b>Edition 4</span></p><img src="/images/blog/how-many-follow-up-emails.png" alt="" width={1200} height={630} loading="lazy" /><b>The second email is worth half the first</b><em className={calm || i >= 2 ? "in" : ""}>{calm || i > 2 ? "Published" : "Publish"}</em></div><small>A person presses publish. LinkedIn wants it that way.</small></div>
         <div className={`rn-c ${at(3, i, calm)}`}><p className="rn-l">Your subscribers</p><div className="rn-ph"><p className={calm || i > 2 ? "in" : ""}><App n="linkedin" s={26} /><span><b>LinkedIn</b>New edition: The second email is worth half the first</span></p><p className={calm || i > 2 ? "in" : ""}><App n="gmail" s={26} /><span><b>Your newsletter</b>The second email is worth half the first</span></p></div></div>
       </div>
@@ -66,7 +66,7 @@ function News() {
 const SEEN = [
   { who: "Tom Brandt", co: "Kestrel Parts, Ohio", tone: 4, x: 44, y: 52, px: 20, py: 24, say: "Third visit this week. Spent two minutes on prices.", us: true },
   { who: "Lindqvist Foods", co: "Malmö, Sweden", tone: 5, x: 8, y: 76, px: 30, py: 36, say: "Somebody there read the cold room guide.", us: false },
-  { who: "Priya Raman", co: "Norrland Foods, Ohio", tone: 3, x: 56, y: 16, px: 62, py: 74, say: "First visit, from your LinkedIn post.", us: true },
+  { who: "Priya Raman", co: "Norrland Foods, Ohio", tone: 3, x: 69, y: 15, px: 62, py: 74, say: "First visit, from your LinkedIn post.", us: true },
 ];
 export function Visitors() {
   const { ref, i, calm } = useLoop(5, [2900, 1500, 2700, 1500, 4600]);
@@ -78,7 +78,7 @@ export function Visitors() {
         <div className="rv-site">
           <p className="rv-bar"><i /><i /><i /><span>larkfield.example</span></p>
           <div className="rv-pg" aria-hidden="true"><b>Cold room down? We pick up at 3 AM.</b><div><p><strong>Prices</strong><span>Call out, $180</span><span>Yearly check, $640</span><span>New cold room, from $9,500</span></p><p><strong>Guide</strong><span>Too warm? Check three things</span><span>Ice on the back wall</span><span>When to replace it</span></p><p><strong>Who we help</strong><span>Kitchens</span><span>Food warehouses</span><span>Florists</span></p></div></div>
-          {SEEN.map((s, k) => <span key={s.who} className={`rv-cur ${known(k) ? "is-known" : ""}`} style={{ transform: `translate(${moved(k) ? s.x : s.px}cqw, ${moved(k) ? s.y : s.py}cqh)` }}><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2l17 12.5-7.6 1.2 4.3 8.2-3.6 1.9-4.2-8.4L3 22.8z" /></svg><b>{known(k) ? s.who : "Somebody"}</b></span>)}
+          {SEEN.map((s, k) => <span key={s.who} className={`rv-cur ${known(k) ? "is-known" : ""}`} style={{ transform: `translate(min(${moved(k) ? s.x : s.px}cqw, calc(100cqw - 176px)), ${moved(k) ? s.y : s.py}cqh)` }}><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2l17 12.5-7.6 1.2 4.3 8.2-3.6 1.9-4.2-8.4L3 22.8z" /></svg><b>{known(k) ? s.who : "Somebody"}</b></span>)}
         </div>
         <div className="rv-feed"><p><App n="slack" s={20} /><b># website-visitors</b></p>{SEEN.map((s, k) => <div key={s.who} className={known(k) ? "in" : ""}><Face name={s.who} tone={s.tone} s={40} /><p><b>{s.who}</b><span>{s.co}</span>{s.say}</p></div>)}</div>
       </div>
@@ -88,7 +88,7 @@ export function Visitors() {
 }
 
 /* ================================================================== 6. every lead handled: the journey and its detail */
-const STEPS = ["Somebody asks", "We look them up", "You hear about it", "Your reply goes out", "The call is booked"];
+const STEPS = ["They ask", "Looked up", "You’re told", "Answered", "Booked"];
 const WHY: [string, string][] = [
   ["Any way in", "Your form, your free app, a visitor who came back three times. They all land in the same place."],
   ["Who is this, really?", "Their company, their size, what changed lately. You don’t call anybody blind."],
@@ -130,14 +130,14 @@ export function Decide() {
     <Room id="decide">
       <Head title="We look first. Then we build." sub="Same service, three companies, three different starts." />
       <Tabs label="Your situation" items={SIT} i={i} go={go} />
-      <div className="rd-g" ref={ref} key={i}>
+      <div ref={ref} className="rd"><div className="rd-g" key={i}>
         <div className="rd-pic">
           {i === 0 && <div className="rd-rank"><p className="h"><span>Five searches</span><span>1st</span><span>Not in the top 72</span></p>{RANK.map(([from, to], k) => <p key={k} className={to > from ? "down" : ""}><span>{from > 72 ? "nowhere" : ord(from)} to <b>{ord(to)}</b></span><i style={{ "--a": `${pos(from)}cqw`, "--b": `${pos(to)}cqw`, "--l": `${Math.min(pos(from), pos(to))}%`, "--w": `${Math.abs(pos(from) - pos(to))}%`, "--d": `${k * 130}ms` } as React.CSSProperties}><em /><s /><u /></i></p>)}<p className="f">22 to 27 December 2026, five days after the new words went in</p></div>}
           {i === 1 && <ol className="rd-days"><li><b>Day 0</b><span>It’s live on their own blog, a day after we sent it</span></li><li><b>Day 3</b><span>Perplexity names them, 3 times out of 3</span></li><li><b>Day 12</b><span>0 out of 3. It slipped</span></li></ol>}
           {i === 2 && <div className="rd-dots"><div aria-hidden="true">{Array.from({ length: 500 }, (_, k) => <i key={k} className={[63, 141, 268, 352, 447].includes(k) ? "on" : ""} />)}</div><p><b>5</b> names from 500 visits</p></div>}
         </div>
         <div className="rd-say"><h3>{DO[i].h}</h3><p>{DO[i].p}</p><small>{DO[i].real}</small></div>
-      </div>
+      </div></div>
     </Room>
   );
 }
