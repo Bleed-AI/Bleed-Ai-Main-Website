@@ -32,11 +32,12 @@ function ask(site: string): Promise<Say> {
 /** null while we ask, then whether the server part is there and switched on. */
 export function useFirstLook() {
   const [on, setOn] = useState<boolean | null>(null);
-  useEffect(() => { const c = new AbortController(); fetch("/api/first-look/", { signal: c.signal }).then((r) => r.json()).then((j) => setOn(!!j?.ready)).catch(() => { if (!c.signal.aborted) setOn(false); }); return () => c.abort(); }, []);
+  useEffect(() => { const c = new AbortController(); fetch("/api/first-look/", { signal: c.signal }).then((r) => r.json().then((j) => setOn(!!j?.ready), () => { if (!c.signal.aborted) setOn(false); }), () => { /* the network hiccuped: keep the app, sending says more */ }); return () => c.abort(); }, []);
   return on;
 }
 export default function FirstLook({ quick, openQuick }: { quick: boolean; openQuick: (x: boolean) => void }) {
-  const [v, setV] = useState(""), [look, setLook] = useState<Look>(EXAMPLE), [no, setNo] = useState(""), [step, setStep] = useState(-1);
+  const [v, setV] = useState(""), [look, setLook] = useState<Look>(EXAMPLE), [no, setNo] = useState(""), [step, setStep] = useState(-1), [up, setUp] = useState(false);
+  useEffect(() => setUp(true), []); // before this the button would reload the page and lose what they typed
   const busy = step >= 0, mine = look !== EXAMPLE, box = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
   useEffect(() => { if (step < 0 || step > 1) return; const t = setTimeout(() => setStep(step + 1), step ? 2200 : 1400); return () => clearTimeout(t); }, [step]);
   const send = async (e: FormEvent) => {
@@ -51,7 +52,7 @@ export default function FirstLook({ quick, openQuick }: { quick: boolean; openQu
     <div className="fl">
       <form className="fl-ask" onSubmit={send} noValidate>
         <label htmlFor="fl-site">Type your website. AI reads it like a stranger.</label>
-        <div><input id="fl-site" ref={input} value={v} onChange={(e) => { setV(e.target.value); setNo(""); }} placeholder="yourcompany.com" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} aria-describedby="fl-note" aria-invalid={no === "site"} /><button type="submit" className="pp-btn" aria-disabled={busy}>{busy ? "Reading" : "Read my website"}</button></div>
+        <div><input id="fl-site" ref={input} value={v} onChange={(e) => { setV(e.target.value); setNo(""); }} placeholder="yourcompany.com" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={200} aria-describedby="fl-note" aria-invalid={no === "site"} /><button type="submit" className="pp-btn" disabled={!up} aria-disabled={busy}>{busy ? "Reading" : "Read my website"}</button></div>
         <p id="fl-note" role={no ? "alert" : undefined} className={no ? "is-no" : ""}>{no ? NO[no] : "It really opens your page. Takes about ten seconds."}</p>
       </form>
       <div ref={box} className={`fl-out ${busy ? "is-busy" : ""}`} aria-live="polite" aria-busy={busy}>
