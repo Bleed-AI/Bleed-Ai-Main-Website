@@ -1,42 +1,12 @@
 import type { Metadata } from "next";
 import { generateMetadata as buildMeta } from "@/lib/seo";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import Navigation from "@/components/Navigation";
-import SiteFooterPaper from "@/components/SiteFooterPaper";
-import "../home-light.css";
-import "../paper.css";
-import AuthorityPage from "@/components/sprint/authority/AuthorityPage";
-import { FAQS } from "@/components/sprint/authority/faqs";
+import Authority from "@/components/rb/authority/Authority";
 
-// Authority and branding (sprint of 30 December 2026). Same address as before. The page before it was LinkedInConcept.
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap", weight: ["400", "500", "600", "700", "800"] });
-
-const description = "Posts and animated films for your LinkedIn profile and your company page, every week, made from what you already know. You talk, we make it, you say yes.";
-
+// The rebuild of 2 January 2027 (Taha's own notes, campaign-master sprint-2027-01/PAGE-SECTIONS.md version 3). The page before it: /before/linkedin-authority/.
 export const metadata: Metadata = buildMeta({
-  title: "LinkedIn Posts and Films for Founders and Company Pages",
-  description,
+  title: "LinkedIn posts, films and comments for founders",
+  description: "You talk for 30 minutes. We write the LinkedIn posts, draw the short films and comment where your buyers read, so they know your name before they need you. Start with a free week.",
   path: "/linkedin-authority",
   noindex: false,
 });
-
-const ld = [
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.text } })) },
-  { "@context": "https://schema.org", "@type": "Service", name: "Authority and branding", description, url: "https://bleedai.com/linkedin-authority/", provider: { "@type": "Organization", name: "BleedAI", url: "https://bleedai.com" } },
-];
-
-export default function LinkedinAuthorityPage() {
-  return (
-    <div className={`${jakarta.variable} bai-jakarta pp`}>
-      <a href="#main" className="pp-skip">Skip to content</a>
-      <div className="bai bai-light">
-        <Navigation light />
-      </div>
-      <main id="main" className="bai bai-light"><AuthorityPage /></main>
-      <SiteFooterPaper />
-      {ld.map((o, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
-      ))}
-    </div>
-  );
-}
+export default function Page() { return <Authority />; }

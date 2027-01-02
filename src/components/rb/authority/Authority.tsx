@@ -1,0 +1,51 @@
+import { Faq, PaperShell } from "@/components/paper";
+import { START } from "../offers";
+import { App, FreeEnd, Head, OneLook, Openings, Quiet, Room, Tick } from "../kit";
+import { Clip, Wave, Who } from "./bits";
+import { IMG, LAB, TAHA } from "./paths";
+import { HeroFeed, HeroFilm, HeroSentence } from "./heroes";
+import { Comments, Decide, Films, Found, Posts, Study, Talk, Twenty } from "./sections";
+import "./authority.css";
+
+/**
+ * /linkedin-authority/, the rebuild of 2 January 2027. Plan: campaign-master sprint-2027-01/PAGE-SECTIONS.md version 3.
+ * Claims: 38 = content_pieces, Taha's profile, published 31 October to 2 January. The rest stands beside its room in sections.tsx.
+ */
+const LOOK = [
+  { id: "talk", name: "You talk", line: "30 minutes, about things you know.", node: <div className="rl-talk"><Wave n={26} /><p>“So this customer calls me on a Sunday…”</p></div> },
+  // eslint-disable-next-line @next/next/no-img-element
+  { id: "posts", name: "Posts", line: "On your profile and your company page.", node: <div className="rl-posts">{["bumping", "length"].map((x) => <img key={x} src={`${IMG}/post-${x}.webp`} width={720} height={900} alt="" loading="lazy" />)}</div> },
+  { id: "films", name: "Short films", line: "Drawn by us. You stay off camera.", node: <Clip className="rl-film" src={`${LAB}/wall/just-say-ovens.mp4`} poster={`${LAB}/wall/just-say-ovens.webp`} w={432} h={540} label="Our film Just say ovens" /> },
+  { id: "comments", name: "Comments", line: "Useful ones, where your buyers read.", node: <div className="rl-com"><p>Why do our emails land in spam?</p><div><Who s={36} role="2 hours ago" /><em>Under 60 words, almost 90% got in.</em></div></div> },
+  { id: "found", name: "Profile and listings", line: "So they find you when they look.", node: <div className="rl-rank"><b>1st</b><span>from below place 72</span></div> },
+  { id: "study", name: "Your own study", line: "A number with your name on it.", node: <div className="rl-study">{Array.from({ length: 60 }, (_, k) => <i key={k} className={k < 10 ? "on" : ""} />)}</div> },
+];
+const QA = [
+  { q: "I’ve never posted. What would I even say?", text: "More than you think. We don’t ask what inspired you. We ask about the Sunday a customer called, the job you turned down, the thing your market gets wrong. The posts are already in your answers." },
+  { q: "Will people notice that AI helped?", text: "AI does most of the drafting. The stories are yours, every number needs a source, and whatever you’d never say out loud goes back. You read and approve everything before it goes live." },
+  { q: "How much of my time does it take?", text: "About two hours a month: one talk of 30 minutes, a quarter of an hour a week to read and say yes, and a call about what comes next." },
+  { q: "My profile or our company page?", text: "Both. Up to five posts a week are shared between them, and each gets its own words. In health, legal and finance it’s up to three, and your own expert reads everything first." },
+  { q: "When does it bring in work?", text: "Nobody can give you a date, and we won’t. Being known takes months. If you need calls this quarter, start with outbound and let the posts run next to it." },
+  { q: "Who answers the people who write to me?", text: "You do. They’re talking to you, and it’s the part they remember." },
+  { q: "What happens when I stop?", text: "It’s month to month. Everything we made for you stays yours." },
+];
+export default function Authority() {
+  return (
+    <PaperShell className="rb rb-auth">
+      <header><Openings items={[{ name: "One sentence", node: <HeroSentence /> }, { name: "Four weeks", node: <HeroFeed /> }, { name: "The film", node: <HeroFilm /> }]} /></header>
+      <div className="pp-in"><div className="ra-proof"><b>38</b><p>posts and films on our own founder’s profile in nine weeks. We try it on ourselves first.</p><a className="k-quiet" href={TAHA} target="_blank" rel="noopener noreferrer"><App n="linkedin" s={20} /> Have a look</a></div></div>
+      <OneLook title={<>You talk once.<br />People see you all month.</>} items={LOOK} />
+      <Talk />
+      <Posts />
+      <Twenty />
+      <Films />
+      <Comments />
+      <Found />
+      <Study />
+      <Decide />
+      <Room id="questions"><div className="ra-qa"><Head title="Before you ask."><p className="rs-after"><Quiet href="/pricing/">See pricing</Quiet></p></Head><Faq schema items={QA} /></div></Room>
+      <FreeEnd title="Your first week on LinkedIn is free." sub="Three posts and a plan for your comments. Or one animated film, if you’d rather have that." button="Get my free week" href={START.authority.href} quiet="No card. Rewriting your profile and your listings is not part of the free week, that comes later."
+        art={<ul className="ra-week">{[["Mon", "A post"], ["Tue", "Who to comment on"], ["Wed", "A post"], ["Fri", "A post"]].map(([d, t], k) => <li key={d}><b>{d}</b><span>{t}</span>{k === 1 ? <App n="linkedin" s={22} /> : <Tick s={22} />}</li>)}</ul>} />
+    </PaperShell>
+  );
+}
